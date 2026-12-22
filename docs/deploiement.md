@@ -62,7 +62,7 @@ npm ci && npm run build && npm start -- -p 3000
 ```
 
 - Laisser le processus sous la garde d'un gestionnaire (systemd, pm2, conteneur) qui le relance.
-- Placer devant un serveur web qui gère le HTTPS et transmet `Host`, `X-Forwarded-Host` et `X-Real-IP`. Le formulaire s'en sert pour refuser les envois venus d'un autre site et pour limiter les abus.
+- Placer devant un serveur web qui gère le HTTPS et transmet `Host`, `X-Forwarded-Host` et `X-Real-IP`. Il doit **remplacer** `X-Real-IP` par l'adresse réelle du visiteur, jamais laisser passer celle qu'il envoie, sinon la limite d'envois se contourne. Le port de Next.js ne doit pas être ouvert à l'extérieur. Le formulaire s'en sert pour refuser les envois venus d'un autre site et pour limiter les abus.
 - Cette limite est tenue en mémoire par chaque processus. Avec plusieurs processus, elle devient plus souple ; pour la rendre exacte, remplacer `lib/limite.ts` par un stockage partagé.
 
 ## 4. Les services à brancher
@@ -86,6 +86,8 @@ Chaque service s'allume quand **toutes** ses variables sont remplies, et reste �
 
 - Un message n'est annoncé « envoyé » au visiteur que si l'un des services de réception l'a accepté. Google Agenda seul ne compte pas.
 - Seuls Resend et n8n transportent les pièces jointes. Sans eux, l'écran dit au visiteur que ses fichiers ne sont pas partis et lui demande de les envoyer par e-mail.
+- Un service qui répond par une redirection, ou par une erreur dans une réponse « 200 », compte comme une panne. Donnez l'adresse finale du webhook, en `https`.
+- Un service trop lent (plus de 9 secondes) n'est ni un succès ni un échec : l'écran dit que l'on ne sait pas si le message est arrivé.
 - Tous les services branchés reçoivent le message. Si l'un tombe, les autres suffisent, et l'erreur est écrite dans le journal du serveur avec la référence du message, sans nom ni contenu.
 - Le visiteur ne reçoit pas d'accusé de réception par e-mail. C'est un choix : l'écran donne sa référence.
 - La page Confidentialité cite toute seule les services branchés.
@@ -107,7 +109,9 @@ LIENS_SECRET="votre phrase" NEXT_PUBLIC_SITE_URL="https://votre-adresse.fr" node
 
 4. Payer ce lien avec une carte de test, puis seulement passer à la clé réelle.
 
-Le montant est signé : le client ne peut pas le modifier. Aucun bouton du site ne mène au paiement, vous envoyez le lien vous-même.
+Le montant est signé : le client ne peut pas le modifier. Aucun bouton du site ne mène au paiement, vous envoyez le lien vous-même. Un lien faux, expiré ou en panne ramène à la page Contact, avec une explication.
+
+**À savoir :** le site ne garde aucune trace des paiements. Le même lien peut donc être payé deux fois pendant ses 30 jours. Vérifiez dans Stripe et remboursez le doublon s'il arrive.
 
 ## 6. Après la mise en ligne
 

@@ -138,12 +138,13 @@ export const projets: Record<IdProjet, Projet> = {
 }
 
 export const page = {
-  titre: { fr: 'Particuliers : portfolio, CV, mariage, petite boutique', en: 'For individuals: portfolio, CV, wedding, small shop' },
-  description: { fr: 'Dites quel est votre projet : la page vous montre ce qu’on fabriquerait, un aperçu à essayer, un ordre de prix et ce qu’il faut préparer.', en: 'Tell us your project: the page shows what we would build, a preview to try, a rough price and what to prepare.' },
+  titre: { fr: 'Portfolio étudiant, CV et site de mariage', en: 'Student portfolio, online CV, wedding site' },
+  description: { fr: 'Étudiant, artiste, futurs mariés : dites votre projet, la page montre ce qu’on fabriquerait, un aperçu à essayer, un ordre de prix et ce qu’il faut préparer.', en: 'Student, artist or getting married? Tell us your project: the page shows what we would build, a preview to try, a rough price and what to prepare.' },
   h1: { fr: 'Un petit projet\nfait une vraie tour.', en: 'A small project\nmakes a real tower.' },
-  chapo: { fr: 'Portfolio, CV, faire-part, petite boutique : nous fabriquons aussi pour vous, pas seulement pour les entreprises. Le plus simple commence à {prix}.', en: 'Portfolio, CV, wedding invitation, small shop: we build for you too, not only for companies. The simplest starts at {prix}.' },
+  chapo: { fr: 'Portfolio d’étudiant, CV, faire-part, petite boutique : nous fabriquons aussi pour vous, pas seulement pour les entreprises. Le plus simple commence à {prix}.', en: 'Student portfolio, CV, wedding invitation, small shop: we build for you too, not only for companies. The simplest starts at {prix}.' },
   question: { fr: 'Quel est votre projet ?', en: 'What is your project?' },
-  resume: { fr: '{objet}, {prix}, en {duree}.', en: '{objet}, {prix}, in {duree}.' },
+  resume: { fr: '{objet}{pages}, {prix}, en {duree}.', en: '{objet}{pages}, {prix}, in {duree}.' },
+  /** collé au prix : une page, plusieurs */ pages: { fr: [' d’une page', ' de {n} pages'], en: [' (one page)', ' ({n} pages)'] },
   voir: { fr: 'Essayer l’aperçu', en: 'Try the preview' },
   mots: { fr: 'Ou dites-le avec vos mots', en: 'Or say it in your own words' },
   exemple: { fr: 'un site pour notre mariage', en: 'a website for our wedding' },
@@ -155,6 +156,7 @@ export const page = {
   exempleSeul: { fr: 'Exemple à manipuler. Rien n’est envoyé, rien n’est enregistré.', en: 'An example to play with. Nothing is sent, nothing is stored.' },
   fonctions: { fr: 'Ce qu’on n’oublierait pas', en: 'What we would not forget' },
   prix: { fr: 'À payer une fois', en: 'Paid once' },
+  changer: { fr: 'Changer vos textes et vos photos vous-même : en option, {prix}.', en: 'Changing your words and pictures yourself: optional, {prix}.' },
   mois: { fr: 'Puis {prix} par mois, pour garder le tout en marche.', en: 'Then {prix} a month, to keep it all running.' },
   duree: { fr: 'Temps de travail', en: 'Working time' },
   dureeAide: { fr: 'L’attente de vos textes et de vos images s’y ajoute.', en: 'Waiting for your words and pictures comes on top.' },
@@ -163,12 +165,12 @@ export const page = {
   preparerPart: { fr: '{n} sur {t}. Le reste se prépare ensemble.', en: '{n} of {t}. We can get the rest ready together.' },
   preparerTout: { fr: 'Tout est prêt. C’est ce qui raccourcit le plus un projet.', en: 'All ready. Nothing shortens a project more.' },
   configurer: { fr: 'Continuer avec ce projet', en: 'Carry on with this project' },
-  configurerAide: { fr: 'Le configurateur s’ouvre déjà rempli. Vous pourrez tout changer.', en: 'The configurator opens already filled in. You can change everything.' },
+  configurerAide: { fr: 'Déjà rempli, et tout se change.', en: 'Already filled in, and you can change it all.' },
 }
 
 export const argent = {
   titre: { fr: 'Parlons d’argent.\nEt faisons-le baisser.', en: 'Let’s talk money.\nThen bring it down.' },
-  texte: { fr: 'Trois choses font vraiment baisser le prix. Essayez-les : le calcul est le même que dans notre configurateur.', en: 'Three things really bring the price down. Try them: the sums are the same as in our configurator.' },
+  texte: { fr: 'Voici ce qui fait baisser le prix, et ce qui aide à rester en bas de la fourchette. Le calcul est celui de notre configurateur.', en: 'Here is what brings the price down, and what helps you stay at the low end. The sums are the same as in our configurator.' },
   pages: { fr: 'Moins de pages', en: 'Fewer pages' },
   pagesAide: { fr: 'Une bonne page vaut mieux que cinq pages à moitié vides. Les autres peuvent venir plus tard.', en: 'One good page beats five half-empty ones. The others can come later.' },
   pagesSans: { fr: 'Ici, il n’y a pas de pages à compter. Pour payer moins, commencez par une seule tâche.', en: 'There are no pages to count here. To pay less, start with a single chore.' },
@@ -193,10 +195,10 @@ export const argent = {
 export const questions = {
   titre: { fr: 'Ce qu’on n’ose\npas demander.', en: 'What people\ndon’t like to ask.' },
   liste: [
+    { q: { fr: 'Je pourrai changer mes photos moi-même ?', en: 'Can I change my photos myself?' }, r: { fr: 'Oui, avec l’option « Modifier le site vous-même » : {cms} en plus, une seule fois. Pour un petit portfolio, c’est beaucoup. Si vous changez deux photos par an, envoyez-les-nous plutôt : le prix d’une retouche s’écrit dans le devis.', en: 'Yes, with the “Edit the site yourself” option: {cms} extra, paid once. For a small portfolio, that is a lot. If you change two photos a year, send them to us instead: the price of an edit goes in the quote.' } },
     { q: { fr: 'Je n’y connais rien.', en: 'I know nothing about this.' }, r: { fr: 'Vous n’avez rien à connaître. Vous parlez de votre projet comme à un ami, nous posons les questions. Si un mot technique nous échappe, arrêtez-nous : c’est à nous de trouver le mot simple.', en: 'You do not need to. Talk about your project as you would to a friend, and we will ask the questions. If we let a technical word slip, stop us: finding the plain word is our job.' } },
     { q: { fr: 'C’est trop petit pour vous ?', en: 'Is it too small for you?' }, r: { fr: 'Non. Le plus petit projet que nous chiffrons est un portfolio d’une seule page, {petit}. En dessous, un outil gratuit rend souvent le même service, et nous préférons vous le dire.', en: 'No. The smallest project we price is a one-page portfolio, {petit}. Below that, a free tool often does the same job, and we would rather tell you so.' } },
-    { q: { fr: 'Et si je n’aime pas ?', en: 'What if I don’t like it?' }, r: { fr: 'Dites-le, et dites-le tôt. Vous voyez le dessin avant que nous construisions, justement pour ça. Le nombre d’allers-retours est écrit dans le devis : c’est la première ligne à chercher avant de signer.', en: 'Say so, and say it early. You see the design before we build, for exactly that reason. The number of rounds of changes is written in the quote: look for that line first, before you sign.' } },
-    { q: { fr: 'Et si je change d’avis en route ?', en: 'What if I change my mind halfway?' }, r: { fr: 'Cela arrive. Comment on s’arrête, ce qui est dû et ce que vous gardez doivent être écrits dans le devis. Si vous ne trouvez pas la phrase, demandez-la.', en: 'It happens. How we stop, what is owed and what you keep should all be written in the quote. If you cannot find the sentence, ask for it.' } },
+    { q: { fr: 'Et si je n’aime pas ?', en: 'What if I don’t like it?' }, r: { fr: 'Dites-le tôt : vous voyez le dessin avant que nous construisions, justement pour ça. Le nombre d’allers-retours, et ce que chacun garde si on s’arrête en route, sont écrits dans le devis. Cherchez ces deux lignes avant de signer.', en: 'Say so early: you see the design before we build, for exactly that reason. The number of rounds of changes, and what each side keeps if we stop halfway, are written in the quote. Look for those two lines before you sign.' } },
     { q: { fr: 'Je n’ai pas tout l’argent maintenant.', en: 'I don’t have all the money now.' }, r: { fr: 'Alors on ne fait pas tout maintenant. Une page d’abord, le reste quand vous voudrez : elle est construite pour qu’on ajoute sans démolir. Les dates de paiement, elles aussi, s’écrivent dans le devis.', en: 'Then we do not do it all now. One page first, the rest when you like: it is built so we can add without knocking down. Payment dates go in the quote too.' } },
     { q: { fr: 'Je pourrais le faire moi-même, non ?', en: 'Couldn’t I just do it myself?' }, r: { fr: 'Souvent, oui. Si vous avez du temps et que le résultat vous plaît, faites-le. Venez nous voir quand vous y aurez passé trois week-ends et que ce ne sera toujours pas ça.', en: 'Often, yes. If you have the time and you like the result, do it. Come and see us when you have spent three weekends on it and it still isn’t right.' } },
   ] as { q: L; r: L }[],

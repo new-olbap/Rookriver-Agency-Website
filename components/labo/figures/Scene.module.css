@@ -23,4 +23,3 @@
   .clavier [data-grave] { display: none; }
   .clavier button { left: calc((var(--i) - 4) * 100% / var(--n)); }
 }
-@media (prefers-reduced-motion: reduce) { .clavier button { transition: none; } }

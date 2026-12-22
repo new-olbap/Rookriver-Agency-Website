@@ -11,7 +11,7 @@ import { construction as K, cout as C, limites as R, meuble, ouverture, page } f
 import { mention, provisoire, valide } from '@/content/tarifs'
 import { estLangue } from '@/lib/i18n'
 import { choixVide, devisProjet, duree, euros, fourchette, versAdresse } from '@/lib/prix'
-import { meta } from '@/lib/seo'
+import { jsonLd, meta, service } from '@/lib/seo'
 import s from '@/components/ia/page.module.css'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/intelligence-artificielle'>) {
@@ -24,6 +24,7 @@ export default async function IntelligenceArtificielle({ params }: PageProps<'/[
   if (!estLangue(lang)) notFound()
   const d = devisProjet('assistant'), O = ouverture, choix = '?' + versAdresse({ ...choixVide, projets: ['assistant'] })
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(service(lang, 'ia', page.description))} />
     <Ouverture lang={lang} prix={<p className={s.prix}><strong>{O.prixAvant[lang]} {fourchette(d.cuivre, lang)}, {O.prixPuis[lang]} {fourchette(d.eau, lang)} {O.mois[lang]}</strong> {O.delai[lang]} {duree(d.semaines, lang)} {O.environ[lang]} <span>{mention[lang]}</span></p>} />
     <Section theme="nuit" eau id="metiers" className={s.metiers}>
       <div className={s.teteMetiers}><Titre taille={1}>{meuble.titre[lang]}</Titre><p className="chapo">{meuble.chapo[lang]}</p></div>
@@ -40,6 +41,8 @@ export default async function IntelligenceArtificielle({ params }: PageProps<'/[
         <dl>{R.regles.map(r => <div key={r.non.fr}><dt><span className="vh">{R.seule[lang]} : </span><span className={s.barre} aria-hidden="true"><span>{r.non[lang]}</span></span>{r.non[lang]}</dt><dd><span className="vh">{R.tenue[lang]} : </span>{r.oui[lang]}</dd></div>)}</dl>
       </div>
       <div className={s.ensemble}>
+        <h3>{R.trajet[lang]}</h3>
+        <ol className={s.trajet}>{R.etapes.map((e, i) => <li key={i} data-dehors={e.dehors}><strong>{e.lieu[lang]}</strong>{e.fait[lang]}</li>)}</ol>
         <h3>{R.ensemble[lang]}</h3>
         <ul>{R.questions[lang].map(q => <li key={q}>{q}</li>)}</ul>
         <p>{R.ecrit[lang]}</p>

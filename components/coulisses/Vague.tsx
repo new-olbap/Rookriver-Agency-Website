@@ -55,7 +55,7 @@ export function Vague({ lang, code }: { lang: Lang; code: string }) {
         </form>
         <figure>
           <figcaption>{T.fichier[lang]}{lang === 'fr' ? '\u00a0: ' : ': '}<code>lib/onde.ts</code></figcaption>
-          <pre tabIndex={0} aria-label="lib/onde.ts"><code>{lignes.map((x, i) => <span key={i} data-vu={vu && x.includes(`this.${vu}`) ? '' : undefined}>{x || ' '}{'\n'}</span>)}</code></pre>
+          <pre tabIndex={0} role="region" aria-label="lib/onde.ts"><code>{lignes.map((x, i) => <span key={i} data-vu={vu && x.includes(`this.${vu}`) ? '' : undefined}>{x || ' '}{'\n'}</span>)}</code></pre>
         </figure>
       </div>
     </div>

@@ -11,7 +11,7 @@ import { calcul, canal, garder, ouverture, page, souvent } from '@/content/autom
 import { mention, provisoire, valide } from '@/content/tarifs'
 import { estLangue } from '@/lib/i18n'
 import { devisProjet, duree, euros, fourchette } from '@/lib/prix'
-import { meta } from '@/lib/seo'
+import { jsonLd, meta, service } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/automatisations'>) {
   const { lang } = await params
@@ -24,6 +24,7 @@ export default async function Automatisations({ params }: PageProps<'/[lang]/aut
   const d = devisProjet('automatisation'), p = ouverture.prix[lang], dit = mention[lang] + (valide ? '' : ` ${provisoire[lang]}`)
   const prix = <p>{p[0]} <strong>{fourchette(d.cuivre, lang)}</strong>{p[1]} <strong>{fourchette(d.eau, lang)}</strong> {p[2]} <span>{dit}</span></p>
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(service(lang, 'automatisations', page.description))} />
     <Ouverture lang={lang} prix={prix} court={`${ouverture.court[lang]} ${euros(d.cuivre[0], lang)}, ${lang === 'fr' ? 'prix estimé' : 'estimated'}.`} />
     <Section theme="vert" eau id="essai" className={s.canal}>
       <div className={s.prix}>{prix}</div>

@@ -10,10 +10,8 @@
 .rives path:last-child { stroke: #8fc3b1; stroke-width: 3px; stroke-dasharray: 90 60 30 60; opacity: .55; }
 .rives::before, .rives::after { content: ''; position: absolute; z-index: 1; left: var(--a); top: -.6rem; width: calc(var(--large) + 4rem); height: 1.2rem; translate: -50%; background: var(--cuivre); border: 3px solid var(--encre); }
 .rives::after { left: var(--b); top: auto; bottom: -.6rem; }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .rives path:last-child { animation: descendre linear both; animation-timeline: view(); }
-  @keyframes descendre { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
-} }
+@supports (animation-timeline: view()) { .rives path:last-child { animation: descendre linear both; animation-timeline: view(); } }
+@keyframes descendre { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
 .rives li { position: relative; display: grid; grid-template-columns: calc(var(--x) - var(--large) / 2) var(--large) minmax(0, 1fr); align-items: center; min-height: clamp(12rem, 18.5vw, 21rem); font-size: var(--t-4); line-height: 1.4; }
 .rives h3 { grid-area: 1 / 2; font-size: clamp(1.05rem, 1.6vw, 2.1rem); line-height: .96; text-align: center; color: var(--ecume); }
 .rives li p { max-width: 24em; } .rives li .nous { max-width: 30em; }
@@ -36,7 +34,8 @@
 .equipe { padding-block: clamp(5rem, 9vw, 9rem) clamp(7rem, 11vw, 12rem); }
 .teteEquipe h2 { font-size: min(6.2vw, (100vw - 30rem) / 11); white-space: pre-line; max-width: none; text-wrap: wrap; }
 .teteEquipe { padding-inline: var(--marge); display: grid; grid-template-columns: 1fr 22rem; gap: 1.5rem 3rem; align-items: end; }
-.question { margin: clamp(2.5rem, 5vw, 5rem) var(--marge) 0; font: 400 var(--t-3)/1 var(--affiche); letter-spacing: -.03em; color: var(--fort); }
+.question { margin: clamp(2.5rem, 5vw, 5rem) var(--marge) 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.4rem; }
+.question p:first-child { font: 400 var(--t-3)/1 var(--affiche); letter-spacing: -.03em; color: var(--fort); }
 .rempart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: var(--marge); margin-top: 1.4rem; }
 .rempart > div { display: flex; flex-direction: column; }
 .rempart button { position: relative; height: 14rem; width: 100%; display: flex; align-items: flex-end; text-align: left; }

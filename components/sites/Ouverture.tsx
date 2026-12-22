@@ -13,7 +13,7 @@ import s from './Ouverture.module.css'
 
 const LARGE = { part: .56, debut: surEtage(2, { z: 8.8, sx: .6, part: .56, tour: .16 }), fin: { x: 0, h: 1.35, z: 25, fov: 30, sx: .5, sy: horizon(.7), tour: .5, niveau: .35 } }
 const ETROIT = { part: .315, debut: surEtage(2, { z: 14.6, part: .315, tour: .16 }), fin: { ...LARGE.fin, z: 37, sx: .1, sy: horizon(.455) } }
-const IMAGE = <Repli nom="sites" part={LARGE.part} partEtroit={ETROIT.part} />
+const IMAGE = <Repli nom="sites" part={LARGE.part} partEtroit={ETROIT.part} sx={LARGE.debut.sx} />
 const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading: () => IMAGE })
 
 /** L'atelier est ouvert, une page s'y monte. En défilant, la caméra recule, l'étage se referme et la tour tient debout à côté du dernier mot. */

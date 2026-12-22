@@ -2,13 +2,14 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as Pointeur } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { Titre } from '@/components/Titre'
-import { directions, fonctions, mention, offres, projets, provisoire, reglages, valide, type Direction, type IdFonction, type IdOffre, type TypeProjet } from '@/content/tarifs'
+import { courte, directions, fonctions, mention, offres, projets, provisoire, reglages, valide, type Direction, type IdFonction, type IdOffre, type TypeProjet } from '@/content/tarifs'
 import { T } from '@/content/tarifs-page'
 import type { Lang } from '@/lib/i18n'
-import { borner, observerTaille, pointeur, useImage } from '@/lib/mouvement'
+import { borner, observerTaille, pointeur, quandPolices, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
-import { aDesPages, chiffrer, choixVide, devisOffre, devisProjet, duree, fourchette, versAdresse, type F } from '@/lib/prix'
+import { aDesPages, chiffrer, choixVide, devisOffre, devisProjet, duree, euros, fourchette, versAdresse, type F } from '@/lib/prix'
 import { jouer } from '@/lib/son'
+import { mini } from '@/components/configurateur/calcul'
 import { Cuve } from './cuve'
 import { largeurMin, useBassin } from './etat'
 import { AIR, basculer, COLS, depart, echelle, gabarit, pose, refus, REPOS, tailler, type Id, type Pose } from './pile'
@@ -33,7 +34,7 @@ export function Bassin({ lang }: { lang: Lang }) {
     if (largeurMin() > 2) useBassin.getState().retasser()
     const { pile, devis, vague } = useBassin.getState()
     c.ranger(pile, devis, vague)
-    const ro = observerTaille(mesurer); ro.observe(scene.current!); document.fonts.ready.then(mesurer)
+    const ro = observerTaille(mesurer); ro.observe(scene.current!); quandPolices(scene.current!, mesurer)
     return () => ro.disconnect()
   }, [lang, palier])
   useEffect(() => { cuve.current!.ranger(pile, devis, vague); if (reduit) cuve.current!.image(0, 0, true) }, [pile, devis, vague, reduit])
@@ -130,6 +131,7 @@ export function Bassin({ lang }: { lang: Lang }) {
 
       <div className={s.quai}>
         <div className={s.tete}>
+          <p className={s.entrees}>{(['portfolio', 'automatisation', 'site', 'assistant'] as const).map((p, i) => <span key={p}>{i ? ', ' : ''}{i ? mini(projets[p].nom[lang]) : projets[p].nom[lang]} {T.des[lang]} <b>{euros(devisProjet(p).cuivre[0], lang)}</b></span>)}. {T.puis[lang]}</p>
           <p className={s.intro}>{T.intro[lang]}</p>
           <div className={s.somme}>
             {vide ? <p className={s.rien}>{T.vide[lang]}</p> : <>
@@ -164,7 +166,7 @@ export function Bassin({ lang }: { lang: Lang }) {
           {vide ? <p>{T.vide[lang]}</p> : <>
             <dl>{devis.lignes.map(l => <div key={l.id}><dt>{l.nom[lang]}</dt>{l.compris ? <dd>{T.compris[lang]}</dd> : <>{prix(l.cuivre) && <dd>{prix(l.cuivre)}</dd>}{prix(l.eau) && <dd className={s.deau}>{prix(l.eau)} {T.chaque[lang]}</dd>}</>}</div>)}
               <div className={s.tout}><dt>{T.total[lang]}</dt><dd>{prix(devis.cuivre)}</dd>{prix(devis.eau) && <dd className={s.deau}>{prix(devis.eau)} {T.chaque[lang]}</dd>}</div></dl>
-            <p className="petit">{T.arrondi[lang]} {mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+            <p className="petit">{T.arrondi[lang]} {courte[lang]}</p>
             <div className={s.suite}><Bouton vers="configurateur" suite={`?${versAdresse(choix)}`}>{T.continuer[lang]}</Bouton><Bouton vers="contact" genre="ligne" suite={`?sujet=devis&${versAdresse(choix)}`}>{T.devis[lang]}</Bouton></div>
           </>}
         </div>

@@ -11,6 +11,8 @@ export type Projet = {
   resume: L
   /** liquide dans lequel la couronne du projet est figée sur la page Créations */
   liquide: L
+  /** dit sous le prix : ce qu'il ne couvre pas */
+  horsPrix?: L
   /** couleurs propres au projet : fond, texte, accent */
   fond: string
   texte: string
@@ -29,10 +31,11 @@ export const projets: Projet[] = [
   {
     // le nom de l'entreprise n'est pas affiché : à ajouter ici seulement avec son accord
     slug: 'penelope', nom: 'PÉNÉLOPE', reel: true,
-    genre: { fr: 'agent IA d’une entreprise de chauffage', en: 'AI agent for a heating company' },
+    genre: { fr: 'agent IA d’une société de chauffage', en: 'AI agent for a heating company' },
     resume: { fr: 'Elle retrouve le client, propose les lignes du devis, puis s’arrête. Rien ne s’enregistre sans un clic humain.', en: 'It finds the customer, drafts the quote lines, then stops. Nothing is saved without a human click.' },
     liquide: { fr: 'teinture', en: 'dye' }, fond: '#ddd04a', texte: '#211810', accent: '#8f1626',
     services: [{ fr: 'Assistant IA', en: 'AI assistant' }, { fr: 'Dictée vocale', en: 'Voice dictation' }, { fr: 'Logiciel métier', en: 'Trade software' }],
+    horsPrix: { fr: 'C’est le prix d’un assistant et d’une automatisation simples. Relier un logiciel de gestion ou ajouter la voix, comme ici, se chiffre dans le devis.', en: 'That is the price of a simple assistant and a simple automation. Connecting management software or adding voice, as here, is priced in the quote.' },
   },
   {
     slug: 'eclat', nom: 'ÉCLAT',
@@ -79,7 +82,7 @@ export const projets: Projet[] = [
   {
     slug: 'individual', nom: 'INDIVIDUAL',
     genre: { fr: 'portfolio personnel', en: 'personal portfolio' },
-    resume: { fr: 'Le portfolio d’une étudiante, au budget d’une étudiante. Aucune 3D, beaucoup de soin.', en: 'A student’s portfolio on a student’s budget. No 3D, plenty of care.' },
+    resume: { fr: 'Le portfolio d’une étudiante, en une seule phrase qu’on déplie. Aucune 3D, beaucoup de soin.', en: 'A student’s portfolio, in a single sentence that unfolds. No 3D, plenty of care.' },
     liquide: { fr: 'encre', en: 'ink' }, fond: '#f7f5ef', texte: '#1d1a3a', accent: '#2c2bd1',
     services: [{ fr: 'Portfolio', en: 'Portfolio' }, { fr: 'CV interactif', en: 'Interactive CV' }, { fr: 'Petit budget', en: 'Small budget' }],
   },

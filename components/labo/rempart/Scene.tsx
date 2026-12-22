@@ -1,7 +1,7 @@
 'use client'
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react'
 import { Icone } from '../../Icone'
-import { borner, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import type { PropsExperience } from '../types'
@@ -41,7 +41,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   useEffect(() => { dernier.current = reg; e.current.ech = 1; e.current.vu = ''; moteur.current?.regler(reg); if (reduit && actif) figer() }, [reg.hauteur, reg.usure, reg.heure, reg.pierre, palier, reduit, essai]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // mouvement réduit : une image fixe, refaite quand un réglage, un trait ou la taille change
-  useEffect(() => { if (!reduit || !actif) return; const o = new ResizeObserver(figer); o.observe(cadre.current!); return () => o.disconnect() }, [reduit, actif, figer, essai])
+  useEffect(() => { if (!reduit || !actif) return; const o = observerTaille(figer); o.observe(cadre.current!); return () => o.disconnect() }, [reduit, actif, figer, essai])
 
   useImage(cadre, (_, dt) => {
     const m = e.current, g = moteur.current; if (!g) return

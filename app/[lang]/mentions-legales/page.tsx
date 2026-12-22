@@ -10,7 +10,7 @@ import { meta } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/mentions-legales'>) {
   const { lang } = await params
-  return estLangue(lang) ? { ...meta(lang, 'mentions', nomsRoutes.mentions, T.description), ...(manques.length && { robots: { index: false } }) } : {}
+  return estLangue(lang) ? { ...meta(lang, 'mentions', { fr: 'Mentions légales et crédits', en: 'Legal notice and credits' }, T.description), ...(manques.length && { robots: { index: false } }) } : {}
 }
 
 const Champs = ({ de, lang }: { de: typeof editeur; lang: Lang }) => (

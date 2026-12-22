@@ -6,13 +6,13 @@ import { Titre } from '@/components/Titre'
 import { defilerVers } from '@/components/Vie'
 import { departs, etapes, questions, T } from '@/content/configurateur'
 import { projets as concepts } from '@/content/projets'
-import { mention, provisoire, valide, type IdFonction } from '@/content/tarifs'
+import { courte, type IdFonction } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
 import { animer, suivre } from '@/lib/mouvement'
 import { reduit } from '@/lib/prefs'
 import { chiffrer, choixVide, depuisAdresse, euros, fourchette, type Choix } from '@/lib/prix'
 import { jouer } from '@/lib/son'
-import { bornes, ecrire, etagesCoules, hauteurPrix, liste, relire, reportesDe, tourVide, type Tour } from './calcul'
+import { bornes, ecrire, etagesCoules, hauteurPrix, liste, relire, reportesDe, saute, tourVide, trou, type Tour } from './calcul'
 import { Chantier } from './Chantier'
 import { ecrans } from './Questions'
 import s from './Configurateur.module.css'
@@ -65,8 +65,8 @@ export function Configurateur({ lang }: { lang: Lang }) {
     if (lien) { t = { ...tourVide, choix: lien, reportes: reportesDe(location.search, lien), fait: [!!lien.profil, true, true, true, !!lien.budget, true], atteint: 6 }; i = 6; setNote({ texte: T.duLien[lang], mienne }) }
     else if (concept) { t = { ...tourVide, choix: { ...choixVide, ...concept }, fait: [false, true, true, true, false, false] }; i = 0; setNote({ texte: T.duProjet[lang].replace('{nom}', concepts.find(p => p.slug === slug)?.nom ?? slug), mienne }) }
     else if (mienne) {
-      const reste = mienne.fait.filter(f => !f).length, trou = mienne.fait.indexOf(false)
-      t = mienne; if (!u.get('etape')) i = mienne.atteint === 6 || trou < 0 ? 6 : trou
+      const reste = mienne.fait.filter((f, i) => !f && !saute(i, mienne.choix)).length
+      t = mienne; if (!u.get('etape')) i = mienne.atteint === 6 || trou(mienne) < 0 ? 6 : trou(mienne)
       setNote({ texte: T.reprise[lang].replace('{reste}', T.reste[lang][reste]) })
     }
     // l'adresse d'un lien ou d'un concept est gardée : recharger la page rouvre la même tour
@@ -87,17 +87,17 @@ export function Configurateur({ lang }: { lang: Lang }) {
     const choix = { ...t.choix, ...p }, fait = t.fait.map((f, k) => k === i ? (i === 1 ? choix.projets.length > 0 : i === 4 ? !!choix.budget : true) : f)
     return { ...t, choix, fait, reportes: [...new Set([...t.reportes, ...reportes])].filter(f => !choix.fonctions.includes(f)) }
   }), [changer])
-  const vider = useCallback(() => { touchee.current = false; setNote(null); setTour(tourVide) }, [])
+  const vider = useCallback(() => { touchee.current = false; setNote(null); setTour(tourVide); history.replaceState(null, '', `?etape=${etapes[etapeRef.current]}`) }, []) // l'adresse d'un lien partagé porte aussi les réponses
   useEffect(() => { addEventListener('rr-effacer', vider); return () => removeEventListener('rr-effacer', vider) }, [vider])
   const zero = () => { try { localStorage.removeItem(CLE) } catch { /* rien à effacer */ } history.pushState(null, '', `?etape=${etapes[0]}`); montrer(0); vider() }
 
   const { choix, fait } = tour, fin = etape === 6, q = questions[etape], Ecran = ecrans[etape]
   const [bas, haut] = fin && choix.projets.length ? chiffrer(choix).cuivre : bornes(choix, fait)
-  const quoi = T.inconnus[lang].filter((x, i) => x && !fait[i])
+  const quoi = T.inconnus[lang].filter((x, i) => x && !fait[i] && !saute(i, choix))
   const pourquoi = fin || !quoi.length ? T.ecartFin[lang] : !fait[1] ? T.ecartDepart[lang] : T.ecart[lang].replace('{quoi}', liste(quoi, lang))
-  const mentions = mention[lang] + (valide ? '' : ` ${provisoire[lang]}`), yb = hauteurPrix(choix.budget ?? 0)
-  const repondu = etape === 3 || fait[etape]
-  const suivant = () => { if (etape === 3) repondre(3, {}); aller(etape + 1) }
+  const connu = choix.projets.length > 0, yb = hauteurPrix(choix.budget ?? 0)
+  const repondu = etape === 3 || fait[etape], pas = (n: 1 | -1) => aller(etape + n * (saute(etape + n, choix) ? 2 : 1))
+  const suivant = () => { if (etape === 3) repondre(3, {}); pas(1) }
 
   return (
     <section ref={racine} className={s.app} data-theme="ciel" data-etape={etape} data-fin={fin || undefined} aria-label={T.application[lang]}>
@@ -105,22 +105,22 @@ export function Configurateur({ lang }: { lang: Lang }) {
       <div className={s.scene}>
         <Chantier {...{ racine, lang, etape, choix }} coules={etagesCoules(tour)} quandBudget={b => repondre(4, { budget: b })} />
         <nav className={s.niveaux} aria-label={T.etages[lang]}>
-          <ol>{questions.map((x, i) => <li key={i} style={{ '--y': [1.2, 2.95, 4.65, 6.3, 7.4, 8.3, 9.2][i], '--d': !i ? 0 : i === 1 ? 'var(--o0)' : 'calc(var(--o0) + var(--o1))' } as CSSProperties}>
+          <ol>{questions.map((x, i) => !saute(i, choix) && <li key={i} style={{ '--y': [1.2, 2.95, 4.65, 6.3, 7.4, 8.3, 9.2][i], '--d': !i ? 0 : i === 1 ? 'var(--o0)' : 'calc(var(--o0) + var(--o1))' } as CSSProperties}>
             <button type="button" onClick={() => aller(i)} aria-current={i === etape ? 'step' : undefined} data-fait={i < 6 && fait[i] || undefined} aria-label={`${x.nom[lang]}, ${i === 6 ? '' : fait[i] ? T.fait[lang] : T.afaire[lang]}`.replace(/, $/, '')}><span>{x.nom[lang]}</span></button>
           </li>)}</ol>
         </nav>
         <div className={s.reperes} aria-hidden="true">
-          <p style={{ '--y': hauteurPrix(haut) } as CSSProperties}><small>{T.auPlus[lang]}</small><Glisse n={haut} lang={lang} /></p>
+          {connu && <p style={{ '--y': hauteurPrix(haut) } as CSSProperties}><small>{T[quoi.length && !fin ? 'jusqua' : 'auPlus'][lang]}</small><Glisse n={haut} lang={lang} /></p>}
           <p style={{ '--y': hauteurPrix(bas) } as CSSProperties} className={s.bas}><small>{T.auMoins[lang]}</small><Glisse n={bas} lang={lang} /></p>
           {choix.budget && etape > 4 && (yb < hauteurPrix(bas) - 1.3 || yb > hauteurPrix(haut) + 1.3 || (yb > hauteurPrix(bas) && yb < hauteurPrix(haut) - .75)) && <p style={{ '--y': yb } as CSSProperties} className={s.votre}><small>{T.votreBudget[lang]}</small></p>}
         </div>
-        {!fin && <p className={`petit ${s.mention}`}>{mentions}</p>}
+        {!fin && <p className={`petit ${s.mention}`}>{courte[lang]}</p>}
       </div>
 
       <div ref={panneau} className={s.panneau} tabIndex={-1} data-theme={fin ? 'chaux' : undefined} role="group" aria-labelledby="question">
-        <p className="vh" aria-live="polite">{T.vocal[lang].replace('{f}', fourchette([bas, haut], lang))}</p>
+        <p className="vh" aria-live="polite">{T.vocal[lang].replace('{f}', connu ? fourchette([bas, haut], lang) : `${T.auMoins[lang]} ${euros(bas, lang)}`)}</p>
         {note && <div className={s.note} role="status"><p>{note.texte}</p>
-          {note.mienne ? <button onClick={() => { const m = note.mienne!; setTour(m); setNote(null); aller(m.atteint === 6 ? 6 : Math.max(0, m.fait.indexOf(false))) }}>{T.mienne[lang]}</button> : <button onClick={zero}>{T.zero[lang]}</button>}
+          {note.mienne ? <button onClick={() => { const m = note.mienne!; setTour(m); setNote(null); aller(m.atteint === 6 ? 6 : Math.max(0, trou(m))) }}>{T.mienne[lang]}</button> : <button onClick={zero}>{T.zero[lang]}</button>}
           <button onClick={() => { setNote(null); panneau.current?.focus({ preventScroll: true }) }}>{T.garder[lang]}</button></div>}
         {fin ? <Resultat {...{ lang, tour, garde, aller, repondre }} nommer={nom => changer(t => ({ ...t, nom }))} /> : (
           <form key={etape} className={s.question} data-recul={recul || undefined} onSubmit={e => { e.preventDefault(); suivant() }}>
@@ -128,10 +128,10 @@ export function Configurateur({ lang }: { lang: Lang }) {
             <p className={s.aide}>{q.aide[lang]}</p>
             <Ecran {...{ lang, tour, repondre, aller }} />
             <div className={s.pied}>
-              <p className={`petit ${s.pourquoi}`}>{pourquoi} <span className={s.mentionBas}>{mentions}</span></p>
+              <p className={`petit ${s.pourquoi}`}>{pourquoi} <span className={s.mentionBas}>{courte[lang]}</span></p>
               <div className={s.actions}>
                 <Bouton type="submit" grand genre={repondu ? 'plein' : 'ligne'}>{!repondu ? T.passer[lang] : etape === 5 ? T.voir[lang] : T.suivant[lang]}</Bouton>
-                {etape > 0 && <Bouton genre="nu" onClick={() => aller(etape - 1)}>{T.retour[lang]}</Bouton>}
+                {etape > 0 && <Bouton genre="nu" onClick={() => pas(-1)}>{T.retour[lang]}</Bouton>}
               </div>
             </div>
           </form>

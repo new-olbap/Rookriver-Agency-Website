@@ -6,11 +6,11 @@ import type { Direction, IdFonction } from './tarifs'
 export const etapes = ['vous', 'projets', 'style', 'fonctions', 'budget', 'rythme', 'resultat'] as const
 
 export const questions: { nom: L; titre: L; aide: L }[] = [
-  { nom: { fr: 'Vous', en: 'You' }, titre: { fr: 'Pour qui bâtit-on ?', en: 'Who are we building for?' }, aide: { fr: 'Six questions, et vous repartez avec une estimation écrite. Rien n’est envoyé tant que vous ne le demandez pas.', en: 'Six questions, and you leave with a written estimate. Nothing is sent until you ask us to.' } },
+  { nom: { fr: 'Vous', en: 'You' }, titre: { fr: 'Pour qui bâtit-on ?', en: 'Who are we building for?' }, aide: { fr: 'Six questions au plus, et vous repartez avec une estimation écrite. Rien n’est envoyé tant que vous ne le demandez pas.', en: 'Six questions at most, and you leave with a written estimate. Nothing is sent until you ask us to.' } },
   { nom: { fr: 'Projets', en: 'Projects' }, titre: { fr: 'Que construit-on ?', en: 'What are we building?' }, aide: { fr: 'Prenez-en un ou plusieurs. Menés ensemble, ils partagent le travail de départ, et cela se voit sur le prix.', en: 'Pick one or several. Done together they share the groundwork, and the price shows it.' } },
   { nom: { fr: 'Style', en: 'Style' }, titre: { fr: 'Dans quel style ?', en: 'In what style?' }, aide: { fr: 'Chaque style demande plus ou moins de temps de dessin. Touchez-en un : la tour change de métal, l’exemple change d’allure.', en: 'Each style takes more or less design time. Touch one: the tower changes metal, the sample changes its look.' } },
   { nom: { fr: 'Fonctions', en: 'Features' }, titre: { fr: 'Que doit-elle savoir faire ?', en: 'What should it do?' }, aide: { fr: 'Rien n’est obligatoire. Ce qui est rangé en bas s’ajoute très bien plus tard.', en: 'None of this is compulsory. Whatever sits at the bottom can easily be added later.' } },
-  { nom: { fr: 'Budget', en: 'Budget' }, titre: { fr: 'Versez votre budget.', en: 'Pour in your budget.' }, aide: { fr: 'L’eau monte le long de la tour jusqu’à la somme que vous indiquez. Ce chiffre nous aide à choisir avec vous, il ne change pas l’estimation.', en: 'Water rises up the tower to the amount you give. It helps us choose with you, it does not change the estimate.' } },
+  { nom: { fr: 'Budget', en: 'Budget' }, titre: { fr: 'Quel est votre budget ?', en: 'What is your budget?' }, aide: { fr: 'Rien à payer ici. Ce montant nous aide à choisir avec vous, il ne change pas l’estimation.', en: 'Nothing to pay here. The amount helps us choose with you, it does not change the estimate.' } },
   { nom: { fr: 'Rythme', en: 'Pace' }, titre: { fr: 'C’est pour quand ?', en: 'When do you need it?' }, aide: { fr: 'Aller vite mobilise plus de monde en même temps. Prendre son temps coûte un peu moins.', en: 'Going fast ties up more people at once. Taking your time costs a little less.' } },
   { nom: { fr: 'Résultat', en: 'Result' }, titre: { fr: 'Votre tour est montée.', en: 'Your tower is up.' }, aide: { fr: '', en: '' } },
 ]
@@ -83,10 +83,10 @@ export const T = {
   tour: { fr: 'Votre tour en construction', en: 'Your tower under construction' },
   suivant: { fr: 'Suivant', en: 'Next' }, passer: { fr: 'Passer cette question', en: 'Skip this question' },
   retour: { fr: 'Revenir', en: 'Back' }, voir: { fr: 'Voir le résultat', en: 'See the result' },
-  auMoins: { fr: 'au moins', en: 'at least' }, auPlus: { fr: 'au plus', en: 'at most' }, votreBudget: { fr: 'votre budget', en: 'your budget' },
-  tourner: { fr: 'Tourner', en: 'Turn' }, verser: { fr: 'Verser', en: 'Pour' },
+  auMoins: { fr: 'au moins', en: 'at least' }, auPlus: { fr: 'au plus', en: 'at most' }, jusqua: { fr: 'en général jusqu’à', en: 'usually up to' }, votreBudget: { fr: 'votre budget', en: 'your budget' },
+  tourner: { fr: 'Tourner', en: 'Turn' }, verser: { fr: 'Glisser', en: 'Drag' },
   // pourquoi les repères sont écartés
-  ecartDepart: { fr: 'L’écart est large, c’est normal : chaque réponse le resserre.', en: 'The gap is wide, and that is normal. Each answer narrows it.' },
+  ecartDepart: { fr: 'Le prix se précise à chaque réponse.', en: 'Each answer makes the price clearer.' },
   ecart: { fr: 'L’écart tient à ce qu’on ne sait pas encore : {quoi}.', en: 'The gap comes from what we don’t know yet: {quoi}.' },
   ecartFin: { fr: 'L’écart qui reste, ce sont les détails. Le devis le referme.', en: 'The gap that remains is in the details. The quote closes it.' },
   inconnus: { fr: ['', 'le projet', 'le style', 'les pages et les fonctions', '', 'le rythme'], en: ['', 'the project', 'the style', 'the pages and features', '', 'the pace'] },
@@ -100,18 +100,23 @@ export const T = {
   // pages
   pages: { fr: 'Combien de pages ?', en: 'How many pages?' }, page: { fr: ['page', 'pages'], en: ['page', 'pages'] },
   pagesAide: { fr: 'Accueil, services, contact : trois pages suffisent souvent. Les premières coûtent plus que les suivantes.', en: 'Home, services, contact: three is often enough. The first ones cost more than the rest.' },
+  taches: { fr: 'Combien de tâches à automatiser ?', en: 'How many tasks to automate?' }, tache: { fr: ['tâche', 'tâches'], en: ['task', 'tasks'] },
+  tachesAide: { fr: 'Une automatisation, c’est une seule tâche : ranger les factures, ou relancer les devis.', en: 'One automation is one task: filing invoices, or chasing quotes.' },
   touchez: { fr: 'Touchez une fonction pour voir ce qu’elle fait, ce qu’elle coûte et ce qu’elle change sur la tour.', en: 'Touch a feature to see what it does, what it costs and what it changes on the tower.' },
-  dejaCompris: { fr: 'déjà compris dans votre projet', en: 'already part of your project' },
+  dejaCompris: { fr: 'Déjà compris dans votre projet', en: 'Already part of your project' },
   parMois: { fr: 'par mois', en: 'a month' }, uneFois: { fr: 'une fois', en: 'once' },
   styleInutile: { fr: 'Ce que vous avez choisi n’a pas d’écran à dessiner : le style ne changera pas le prix.', en: 'What you picked has no screen to design: style will not change the price.' },
   // budget
-  somme: { fr: 'Votre budget, en euros', en: 'Your budget, in euros' }, curseur: { fr: 'Verser plus ou moins', en: 'Pour more or less' },
-  budgetVide: { fr: 'Rien n’est versé pour l’instant. Vous pouvez aussi passer : beaucoup de gens préfèrent en parler de vive voix.', en: 'Nothing poured yet. You can also skip this: plenty of people would rather talk it through.' },
+  somme: { fr: 'Votre budget, en euros', en: 'Your budget, in euros' }, curseur: { fr: 'Augmenter ou baisser le budget', en: 'Raise or lower the budget' },
+  budgetVide: { fr: 'Pas encore de montant. Vous pouvez aussi passer.', en: 'No amount yet. You can also skip this.' },
   sansProjet: { fr: 'C’est noté. Dites-nous ce qu’on construit et nous pourrons comparer.', en: 'Noted. Tell us what we are building and we can compare.' },
   large: { fr: 'L’eau passe au-dessus du repère haut. Tout ce que vous avez choisi tient.', en: 'The water is above the upper marker. Everything you picked fits.' },
   entre: { fr: 'L’eau est entre les deux repères. Tout tient, en choisissant les détails avec soin.', en: 'The water sits between the two markers. It all fits, if we choose the details carefully.' },
   reporter: { fr: 'Il manque un peu d’eau pour tout faire d’un coup. Rien d’embêtant : on commence par l’essentiel, et ceci vient plus tard : {quoi}.', en: 'There isn’t quite enough water to do everything at once. That’s fine: start with the essentials and leave this for later: {quoi}.' },
   reporterBouton: { fr: 'Garder ça pour plus tard', en: 'Keep that for later' },
+  reduire: { fr: 'Avec {b}, on peut commencer plus petit : {quoi}. Comptez {prix}. Le reste pourra s’ajouter plus tard.', en: 'With {b}, we can start smaller: {quoi}. Expect {prix}. The rest can be added later.' },
+  reduireBouton: { fr: 'Prendre cette version', en: 'Take this version' },
+  sansOptions: { fr: 'sans les options', en: 'no extras' }, sansUrgence: { fr: 'sans urgence', en: 'no rush' }, styleSimple: { fr: 'dans un style simple', en: 'in a simple style' },
   tropCourt: { fr: 'Même au plus simple, ce projet demande {prix}. On peut revoir ce qu’on construit, ou le bâtir en plusieurs fois.', en: 'Even at its simplest, this project needs {prix}. We can rethink what we build, or build it in stages.' },
   revoir: { fr: 'Revoir les projets', en: 'Rethink the projects' },
   // rythme
@@ -154,6 +159,7 @@ export const R = {
   },
   dedansNote: { fr: 'Le nombre d’allers-retours et le suivi après la mise en ligne sont écrits dans le devis.', en: 'The number of revision rounds and any follow-up after launch are written in the quote.' },
   plusTard: { fr: 'Ce qui peut attendre', en: 'What can wait' }, plusTardVide: { fr: 'Rien : vous êtes déjà à l’essentiel.', en: 'Nothing: you are already down to the essentials.' },
+  uneSeule: { fr: 'avec une seule page : {prix} en tout', en: 'with a single page: {prix} in all' }, pageEnMoins: { fr: 'Une page de moins', en: 'One page fewer' },
   remettre: { fr: 'Remettre', en: 'Put back' }, repousser: { fr: 'Repousser', en: 'Leave for later' }, misDeCote: { fr: 'mis de côté', en: 'set aside' },
   hypotheses: { fr: 'Ce que nous avons supposé', en: 'What we assumed' },
   h: {
@@ -162,18 +168,19 @@ export const R = {
     rythme: { fr: 'Rythme non précisé : nous avons compté les temps habituels.', en: 'Pace not specified: we counted our usual timings.' },
     contenu: { fr: 'Vous fournissez les textes et les photos, ou nous en parlons au moment du devis.', en: 'You supply the text and photos, or we discuss it when we quote.' },
     ia: { fr: 'La part mensuelle de l’assistant dépend du nombre de questions qu’on lui pose.', en: 'The assistant’s monthly cost depends on how many questions people ask it.' },
+    taches: { fr: 'Une automatisation, c’est une seule tâche. Le nombre de personnes qui s’en servent et les logiciels à relier ne sont pas comptés ici : dites-les-nous, le devis les chiffre.', en: 'One automation is one task. The number of people using it and the software to connect are not counted here: tell us, and the quote will price them.' },
     langues: { fr: 'Une langue en plus. La traduction elle-même n’est pas comprise.', en: 'One extra language. The translation itself is not included.' },
     budget: { fr: 'Budget indiqué : {b}.', en: 'Budget given: {b}.' },
   },
   suite: { fr: 'La suite, si vous voulez', en: 'What happens next, if you like' },
   suiteListe: {
-    fr: ['Vous nous envoyez cette tour, avec un mot si vous en avez envie.', 'Nous la lisons et nous vous posons les questions qui manquent.', 'Vous recevez un devis avec un prix, un calendrier et les conditions. C’est lui qui compte.', 'On commence quand vous dites oui.'],
-    en: ['You send us this tower, with a note if you feel like it.', 'We read it and ask whatever questions are missing.', 'You get a quote with a price, a schedule and the terms. That is the one that counts.', 'We start when you say yes.'],
+    fr: ['Vous nous envoyez cette estimation, avec un mot si vous en avez envie.', 'Nous la lisons et nous vous posons les questions qui manquent.', 'Vous recevez un devis avec un prix, un calendrier et les conditions. C’est lui qui compte.', 'On commence quand vous dites oui.'],
+    en: ['You send us this estimate, with a note if you feel like it.', 'We read it and ask whatever questions are missing.', 'You get a quote with a price, a schedule and the terms. That is the one that counts.', 'We start when you say yes.'],
   },
   emporter: { fr: 'Emportez-la.', en: 'Take it with you.' },
   garde: { fr: 'Elle est déjà gardée dans ce navigateur. Vous pouvez fermer la page.', en: 'It is already saved in this browser. You can close the page.' },
   gardeKo: { fr: 'Ce navigateur refuse de garder vos réponses. Copiez le lien pour les retrouver.', en: 'This browser won’t save your answers. Copy the link to find them again.' },
-  pdf: { fr: 'Télécharger le plan en PDF', en: 'Download the drawing as PDF' }, pdfCours: { fr: 'Le plan se dessine…', en: 'Drawing the plan…' }, pdfFait: { fr: 'Le plan est dans vos téléchargements.', en: 'The drawing is in your downloads.' }, pdfKo: { fr: 'Le plan n’a pas pu être dessiné. Réessayez, ou copiez le brief.', en: 'We couldn’t draw the plan. Try again, or copy the brief.' },
+  pdf: { fr: 'Télécharger l’estimation (PDF)', en: 'Download the estimate (PDF)' }, pdfCours: { fr: 'Le PDF se prépare…', en: 'Preparing the PDF…' }, pdfFait: { fr: 'L’estimation est dans vos téléchargements.', en: 'The estimate is in your downloads.' }, pdfKo: { fr: 'Le PDF n’a pas pu être créé. Réessayez, ou copiez le brief.', en: 'We couldn’t create the PDF. Try again, or copy the brief.' },
   copier: { fr: 'Copier le brief', en: 'Copy the brief' }, copie: { fr: 'Le brief est copié. Collez-le où vous voulez.', en: 'Brief copied. Paste it wherever you like.' },
   lien: { fr: 'Partager un lien', en: 'Share a link' }, lienCopie: { fr: 'Le lien est copié. Il rouvre cette tour, sans votre nom.', en: 'Link copied. It reopens this tower, without your name.' },
   copieKo: { fr: 'Ce navigateur bloque la copie. Le texte est ici, à copier à la main :', en: 'This browser blocks copying. Here is the text to copy by hand:' },
@@ -189,7 +196,7 @@ export const R = {
   ko: {
     non_configure: { fr: 'Votre demande n’est pas partie. L’envoi de messages n’est pas encore branché sur ce site.', en: 'Your request was not sent. Messaging isn’t connected on this site yet.' },
     echec: { fr: 'Votre demande n’est pas partie. La connexion ou notre messagerie a lâché en route.', en: 'Your request was not sent. The connection or our mail service gave way.' },
-    coupe: { fr: 'La connexion a coupé avant la réponse : nous ne savons pas si votre demande est arrivée. Vous pouvez la renvoyer.', en: 'The connection dropped before we got an answer, so we cannot tell whether your request arrived. You can send it again.' },
+    coupe: { fr: 'L’envoi a pris trop de temps ou la connexion a coupé : nous ne savons pas si votre demande est arrivée. Vous pouvez la renvoyer.', en: 'Sending took too long or the connection dropped, so we cannot tell whether your request arrived. You can send it again.' },
     trop: { fr: 'Votre demande n’est pas partie. Il y a eu plusieurs envois de suite : réessayez dans dix minutes.', en: 'Your request was not sent. There were several attempts in a row: try again in ten minutes.' },
     refuse: { fr: 'Votre demande n’est pas partie. Le formulaire a été refusé par notre filtre contre les robots. Réessayez dans quelques secondes.', en: 'Your request was not sent. Our anti-robot filter turned it down. Try again in a few seconds.' },
   },
@@ -207,7 +214,7 @@ export const S = {
 }
 
 export const P = {
-  plan: { fr: 'Élévation de votre tour', en: 'Elevation of your tower' }, titreFichier: { fr: 'rook-river-estimation', en: 'rook-river-estimate' },
-  sansNom: { fr: 'Votre projet', en: 'Your project' }, date: { fr: 'Dessiné le', en: 'Drawn on' }, feuille: { fr: 'Feuille', en: 'Sheet' }, sur: { fr: 'sur', en: 'of' }, echelle: { fr: 'Sans échelle : un étage par service', en: 'Not to scale: one floor per service' },
-  reprendre: { fr: 'Reprendre cette tour en ligne', en: 'Reopen this tower online' }, metal: { fr: 'Métal', en: 'Metal' }, resume: { fr: 'En clair', en: 'In plain words' },
+  plan: { fr: 'Estimation de votre projet', en: 'Your project estimate' }, titreFichier: { fr: 'rook-river-estimation', en: 'rook-river-estimate' },
+  sansNom: { fr: 'Votre projet', en: 'Your project' }, date: { fr: 'Établie le', en: 'Dated' }, feuille: { fr: 'Feuille', en: 'Sheet' }, sur: { fr: 'sur', en: 'of' }, echelle: { fr: 'Sans échelle : un étage par service', en: 'Not to scale: one floor per service' },
+  reprendre: { fr: 'Rouvrir cette estimation en ligne', en: 'Reopen this estimate online' }, metal: { fr: 'Métal', en: 'Metal' }, resume: { fr: 'En clair', en: 'In plain words' }, services: { fr: 'Ce que fait chaque service', en: 'What each service does' },
 }

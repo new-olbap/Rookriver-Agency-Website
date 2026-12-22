@@ -8,7 +8,7 @@ import { Nom } from '@/components/Marque'
 import { Titre } from '@/components/Titre'
 import { contact as T, descriptions, livre as L, pannes, questions, sansBudget } from '@/content/contact'
 import { studio } from '@/content/studio'
-import { mention, offres, provisoire, valide } from '@/content/tarifs'
+import { courte, offres } from '@/content/tarifs'
 import { erreur, FICHIERS, reponses, sujets, type Retour, type Sujet } from '@/lib/contact'
 import type { Lang } from '@/lib/i18n'
 import { chiffrer, devisOffre, euros, fourchette, type Choix } from '@/lib/prix'
@@ -20,14 +20,15 @@ import s from './Conversation.module.css'
 
 const Bassin = dynamic(() => import('./Bassin').then(m => m.Bassin), { ssr: false })
 const CLE = 'rr-contact'
-export type Depart = { sujet: string; choix: Choix | null; vu: string | null; acompte: 'recu' | 'annule' | null }
+export type Depart = { sujet: string; choix: Choix | null; vu: string | null; acompte: keyof typeof T.acompte | null }
 type Etat = 'ecrit' | 'envoi' | 'livre' | keyof typeof pannes
 type Ici = Question | 'fin'
+const oublier = () => { try { localStorage.removeItem(CLE) } catch { /* stockage interdit : rien à effacer */ } }
 
 export function Conversation({ lang, depart, secours }: { lang: Lang; depart: Depart; secours: ReactNode }) {
   const [v, setV] = useState<Valeurs>({ ...vide, sujet: depart.sujet, budget: depart.choix?.budget ? euros(depart.choix.budget, lang) : '' })
   const [faits, setFaits] = useState<string[]>(depart.sujet ? ['sujet'] : [])
-  const [ici, setIci] = useState<Ici>('nom')
+  const [ici, setIci] = useState<Ici>(depart.sujet ? 'nom' : 'sujet')
   const [tout, setTout] = useState(false)
   const [fautes, setFautes] = useState<Fautes>({})
   const [fichiers, setFichiers] = useState<File[]>([])
@@ -38,11 +39,11 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   const [choix, setChoix] = useState(depart.choix)
   const scene = useRef<HTMLElement>(null), poste = useRef<HTMLDivElement>(null), gouttes = useRef<Chute[]>([]), ouvert = useRef(0), bouge = useRef(false), piege = useRef<HTMLInputElement>(null)
 
-  const suite = parcours(v.sujet), rang = ici === 'fin' ? suite.length : suite.indexOf(ici), nom = prenom(v.nom)
+  const suite = parcours(v), rang = ici === 'fin' ? suite.length : suite.indexOf(ici), nom = prenom(v.nom)
   const joint = useMemo(() => [choix && resumer(choix, lang), depart.vu && T.vu[lang] + deux(lang) + depart.vu].filter(Boolean).join('\n\n'), [choix, depart.vu, lang])
   const poser = (c: keyof Valeurs, x: string) => { setV(a => ({ ...a, [c]: x })); setFautes(f => { const reste = { ...f }; delete reste[c]; if (c === 'reponse') delete reste.telephone; return reste }); setCopie('non'); if (etat !== 'envoi') setEtat('ecrit') }
 
-  const zero = () => { setV(vide); setFaits([]); setFichiers([]); setFautes({}); setRestaure(false); setChoix(null); setEtat('ecrit'); setIci('nom'); ouvert.current = Date.now(); localStorage.removeItem(CLE) }
+  const zero = () => { setV(vide); setFaits([]); setFichiers([]); setFautes({}); setRestaure(false); setChoix(null); setEtat('ecrit'); setIci('sujet'); ouvert.current = Date.now(); oublier() }
   // le brouillon vit sur l'appareil, jamais ailleurs
   useEffect(() => {
     ouvert.current = Date.now()
@@ -97,8 +98,8 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     const f: Fautes = { ...verifierTout(v), ...(!fichiersBons(fichiers) && { fichiers: 'fichiers' }) }
     const fautif = (f: Fautes) => {
       jouer('erreur'); setEtat('ecrit'); bouge.current = true
-      const premier = [...suite, 'entreprise', 'budget', 'date'].find(q => f[q as Question] || (q === 'description' && f.fichiers) || (q === 'reponse' && f.telephone)) as Question | undefined
-      if (!tout) setIci(premier ?? 'nom')
+      const premier = [...suite, 'courriel', 'entreprise', 'budget', 'date'].find(q => f[q as Question] || (q === 'description' && f.fichiers) || (q === 'reponse' && f.telephone)) as Question | undefined
+      if (!tout) setIci(premier ?? 'sujet')
       setFautes(f)
       if (tout) document.getElementById(`tout-${Object.keys(f).sort((a, b) => ordreEcran.indexOf(a) - ordreEcran.indexOf(b))[0]}`)?.focus()
     }
@@ -112,8 +113,8 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     let r: Retour
     try { r = await (await fetch('/api/contact', { method: 'POST', body: corps, signal: AbortSignal.timeout(45e3) })).json() } catch { jouer('erreur'); setIci('fin'); return setEtat(navigator.onLine ? 'coupe' : 'hors_ligne') }
     if (r.etat === 'invalide') return fautif(r.champs)
-    if (r.etat === 'livre') { localStorage.removeItem(CLE); setReference(r.reference); setSansFichiers(!!r.sansFichiers); jouer('reussite'); bouge.current = true; scrollTo({ top: 0, behavior: 'instant' }) } else { jouer('erreur'); setIci('fin') } // la panne se lit à la dernière question, même si on relisait une réponse
-    setEtat(r.etat)
+    if (r.etat === 'livre') { oublier(); setReference(r.reference); setSansFichiers(!!r.sansFichiers); jouer('reussite'); bouge.current = true; scrollTo({ top: 0, behavior: 'instant' }) } else { jouer('erreur'); setIci('fin') } // la panne se lit à la dernière question, même si on relisait une réponse
+    setEtat(r.etat === 'livre' || r.etat in pannes ? r.etat : 'echec')
   }
   const texte = texteLettre(v, lang, [fichiers.length && T.aJoindre[lang] + deux(lang) + fichiers.map(f => f.name).join(', '), joint].filter(Boolean).join('\n\n'))
   const copier = () => navigator.clipboard.writeText(texte).then(() => setCopie('oui'), () => setCopie('rate'))
@@ -167,7 +168,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
       {choix && <Estimation {...{ choix, lang }} retirer={() => setChoix(null)} />}
     </div>
   </>
-  const phase = etat === 'livre' || etat === 'envoi' ? etat : panne ? 'trouble' : 'ecrit', poses = suite.filter(c => faits.includes(c)).length, reste = suite.length - rang
+  const phase = etat === 'livre' || etat === 'envoi' ? etat : panne ? 'trouble' : 'ecrit', poses = suite.filter(c => faits.includes(c)).length, reste = suite.length - rang, libres = suite.slice(rang).filter(q => facultatifs.includes(q)).length
 
   return (
     <section ref={scene} className={s.scene} data-theme="nuit" data-etat={etat === 'livre' ? 'livre' : undefined} data-tout={tout || undefined} aria-label={T.lettre[lang]}>
@@ -209,7 +210,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
               {ici === 'budget' && <div className={`${s.options} ${s.serre}`}>
                 {(['essentiel', 'signature', 'immersion'] as const).map(k => { const prix = fourchette(devisOffre(k)!.cuivre, lang); return option('budget', `${offres[k].nom[lang]}, ${prix}`, <><span>{offres[k].nom[lang]}</span> <small>{prix}</small></>) })}
                 {option('budget', sansBudget[lang].replace(/^J/, 'j'), sansBudget[lang])}
-                <p className="petit">{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+                <p className="petit">{courte[lang]}</p>
               </div>}
               {ici === 'description' ? <textarea {...champ} className={`${s.saisie} ${s.long}`} rows={3} maxLength={6000} value={v.description} onChange={e => poser('description', e.target.value)} />
                 : ici !== 'fin' && !enListe && <input {...champ} key={ici} className={`${s.saisie} ${ici === 'nom' ? s.grand : ''}`} enterKeyHint="next" value={v[ici]} onChange={e => poser(ici, e.target.value)}
@@ -220,7 +221,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
             </div>
             <div className={s.gestes} data-ancre="etroit">
               {ici !== 'fin' && (!enListe || (ici === 'reponse' && v.reponse === 'telephone')) && <button key={ici} className={s.goutte}><svg viewBox="0 0 100 124" aria-hidden="true"><path d="M50 2C56 26 96 48 96 78C96 104 75 122 50 122S4 104 4 78C4 48 44 26 50 2Z" /></svg><span>{passe ? T.passer[lang] : T.suivant[lang]}</span></button>}
-              <p className={s.compte} aria-live="polite">{ici !== 'fin' && (lang === 'fr' ? `Encore ${reste === 1 ? 'une question' : `${reste} questions`}` : `${reste === 1 ? 'One question' : `${reste} questions`} to go`)}</p>
+              <p className={s.compte} aria-live="polite">{ici !== 'fin' && rang > 0 && (lang === 'fr' ? `Encore ${reste === 1 ? 'une question' : `${reste} questions`}${libres ? `, dont ${libres} facultative${libres > 1 ? 's' : ''}` : ''}` : `${reste === 1 ? 'One question' : `${reste} questions`} to go${libres ? `, ${libres} optional` : ''}`)}</p>
               {rang > 0 && <button type="button" className={s.trait} onClick={() => aller(suite[rang - 1])}>{T.revenir[lang]}</button>}
             </div>
           </form>
@@ -245,7 +246,7 @@ function Estimation({ choix, lang, retirer }: { choix: Choix; lang: Lang; retire
     <details className={s.estimation}>
       <summary>{T.estimation[lang]}{deux(lang)}{fourchette(d.cuivre, lang)}</summary>
       <ul>{d.lignes.map(l => <li key={l.id}><span>{l.nom[lang]}</span><span>{l.compris ? (lang === 'fr' ? 'compris' : 'included') : [l.cuivre[1] && fourchette(l.cuivre, lang), l.eau[1] && `${fourchette(l.eau, lang)} ${T.parMois[lang]}`].filter(Boolean).join(', ')}</span></li>)}</ul>
-      <p className="petit">{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+      <p className="petit">{courte[lang]}</p>
       <button type="button" className={s.trait} onClick={retirer}>{T.retirer[lang]}</button>
     </details>
   )

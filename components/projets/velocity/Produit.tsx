@@ -87,7 +87,7 @@ export function Poche({ lang, config }: { lang: Lang; config: Config }) {
         <p className={s.allureTel} aria-hidden="true"><span ref={nb}>0</span><small>km/h</small></p>
         <p className={s.pied2} aria-hidden="true"><i style={{ background: config.laque.b }} />{config.laque.nom[lang]}</p>
       </div>
-      <div className={`${s.large} ${s.petit}`} aria-hidden="true"><p className={s.nomTel}>VELOCITY</p><Profil /><Reglette nom={textes[lang].vitesse} /></div>
+      <div className={`${s.large} ${s.petit}`}><p className={s.nomTel} aria-hidden="true">VELOCITY</p><Profil /><Reglette nom={textes[lang].vitesse} /></div>
     </section>
   )
 }

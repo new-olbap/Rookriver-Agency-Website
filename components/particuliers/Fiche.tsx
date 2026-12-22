@@ -1,7 +1,9 @@
 'use client'
 import { page, projets } from '@/content/particuliers'
+import { fonctions } from '@/content/tarifs'
 import { Bouton } from '@/components/Bouton'
-import { duree, fourchette, versAdresse, type Choix, type Devis } from '@/lib/prix'
+import { aDesPages, arrondir, duree, fourchette, versAdresse, type Choix, type Devis } from '@/lib/prix'
+import { pagesDe } from './calcul'
 import type { Commun, Leviers } from './Particuliers'
 import s from './Fiche.module.css'
 
@@ -16,11 +18,12 @@ export function Fiche({ vise, lang, dit, choix, devis, prets, regler }: Commun &
           <ul key={vise.projet}>{P.fonctions[lang].map(f => <li key={f}>{f}</li>)}</ul>
         </div>
         <div className={`${s.feuille} par`} style={{ '--p': .08 } as React.CSSProperties}>
-          <h3>{P.objet[lang]}</h3>
+          <h3>{P.objet[lang]}{pagesDe(choix, lang)}</h3>
           <div className={s.prix}>
             <p>{page.prix[lang]}</p>
             <strong>{fourchette(devis.cuivre, lang)}</strong>
             {devis.eau[1] > 0 && <p>{page.mois[lang].replace('{prix}', fourchette(devis.eau, lang))}</p>}
+            {aDesPages(choix) && !choix.fonctions.includes('cms') && <p>{page.changer[lang].replace('{prix}', fourchette(arrondir(fonctions.cms.prix), lang))}</p>}
             <p className={s.duree}>{page.duree[lang]} <b>{duree(devis.semaines, lang)}</b></p>
             <p className="petit">{page.dureeAide[lang]}</p>
           </div>

@@ -8,7 +8,7 @@ import { dossier as T, metiers, type IdMetier } from '@/content/professionnels'
 import { fonctions } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
 import { borner, observerTaille } from '@/lib/mouvement'
-import { duree, fourchette } from '@/lib/prix'
+import { choixVide, devisProjet, duree, fourchette, versAdresse } from '@/lib/prix'
 import { calculerRoi } from '@/lib/roi'
 import { Devanture, dessins } from './Devantures'
 import { adresseDe, choixDe, devisDe, useMetier } from './etat'
@@ -73,7 +73,7 @@ function Temps({ m, lang }: { m: IdMetier; lang: Lang }) {
 }
 /** Deux colonnes d'eau et de cuivre : le temps qui revient, l'argent qui part. */
 export function Comptes({ lang, dit }: { lang: Lang; dit: string }) {
-  const { metier } = useMetier(), c = choixDe(metier), d = devisDe(metier), n = c.pages
+  const { metier } = useMetier(), c = choixDe(metier), d = devisDe(metier), n = c.pages, a = devisProjet('automatisation')
   return (
     <section id="prix" className={s.comptes}>
       <Temps key={metier} m={metier} lang={lang} />
@@ -81,8 +81,9 @@ export function Comptes({ lang, dit }: { lang: Lang; dit: string }) {
         <h2>{T.prix.titre[lang]}</h2>
         <p className={s.somme}><span>{fourchette(d.cuivre, lang)}</span> {T.prix.une[lang]}</p>
         <p className={s.mois}><span>{fourchette(d.eau, lang)}</span> {T.prix.mois[lang]}</p>
-        <p>{T.prix[metier === 'ecommerce' ? 'boutique' : 'compte'][lang].replace('{p}', T.prix.pages[lang][n > 1 ? 1 : 0].replace('{n}', String(n)))}{c.fonctions.map(f => fonctions[f].nom[lang].toLocaleLowerCase(lang).replace(/\bseo\b/, 'SEO')).join(', ')}. {T.prix.duree[lang].replace('{d}', duree(d.semaines, lang))} {T.prix.retirer[lang]}</p>
+        <p>{T.prix[metier === 'ecommerce' ? 'boutique' : 'compte'][lang].replace('{p}', T.prix.pages[lang][n > 1 ? 1 : 0].replace('{n}', String(n)))}{c.fonctions.map(f => fonctions[f].nom[lang].toLocaleLowerCase(lang).replace(/\bseo\b/, 'SEO')).join(', ')}. {T.prix.duree[lang].replace('{d}', duree(d.semaines, lang))}</p>
         <Bouton vers="configurateur" suite={adresseDe(metier)} grand>{T.prix.bouton[lang].replace('{m}', metiers[metier].pour[lang])}</Bouton>
+        {metier !== 'ecommerce' && <p>{T.prix.seule[lang].replace('{a}', fourchette(a.cuivre, lang)).replace('{b}', fourchette(a.eau, lang))} <Lien vers="configurateur" suite={'?' + versAdresse({ ...choixVide, projets: ['automatisation'] })}>{T.prix.chiffrer[lang]}</Lien></p>}
         <p className="petit">{dit}</p>
       </div>
     </section>

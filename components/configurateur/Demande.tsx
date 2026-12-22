@@ -17,7 +17,7 @@ type Suivi = 'repos' | 'envoi' | 'coupe' | Exclude<Retour['etat'], 'invalide'>
 const tape = { courriel: '', description: '' }
 if (typeof window !== 'undefined') addEventListener('rr-effacer', () => { tape.courriel = tape.description = '' })
 /** La demande de devis. Seule la réponse « livre » du serveur permet d'écrire que c'est parti. */
-export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resume }: { lang: Lang; tour: Tour; nommer: (n: string) => void; pdf: () => void; copier: () => void; estimation: () => string; dit: string; resume: string }) {
+export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resume }: { lang: Lang; tour: Tour; nommer: (n: string) => void; pdf: () => void; copier: (x: string) => void; estimation: () => string; dit: string; resume: string }) {
   const [suivi, setSuivi] = useState<Suivi>('repos'), [champs, setChamps] = useState<Partial<Record<Champ | 'fichiers', string>>>({}), [reference, setReference] = useState('')
   const ouvert = useRef(0), fin = useRef<HTMLDivElement>(null)
   useEffect(() => { ouvert.current = performance.now() }, [])
@@ -39,6 +39,8 @@ export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resu
     if (r.etat === 'invalide') return refuser(r.champs)
     if (r.etat === 'livre' && r.reference) { tape.description = ''; setReference(r.reference); setSuivi('livre'); jouer('reussite') } else { setSuivi(r.etat === 'livre' || !(r.etat in R.ko) ? 'echec' : r.etat); jouer('erreur') }
   }
+  // ce qu'on emporte contient aussi ce qui vient d'être tapé
+  const lettre = () => [tape.courriel, tape.description, estimation()].filter(Boolean).join('\n\n')
   const juste = (id: Champ) => setChamps(({ [id]: _, ...reste }) => reste)
   const garder = (id: keyof typeof tape) => ({ defaultValue: tape[id], onChange: (e: { target: { value: string } }) => { tape[id] = e.target.value; juste(id) } })
   const champ = (id: 'nom' | 'courriel' | 'description') => ({ name: id, id: 'd-' + id, 'aria-invalid': champs[id] ? true : undefined, 'aria-describedby': champs[id] ? `d-${id}-e` : undefined })
@@ -52,7 +54,7 @@ export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resu
       {suivi !== 'repos' && suivi !== 'envoi' && (
         <div ref={fin} tabIndex={-1} role="alert" className={s.panne}>
           <p><b>{R.ko[suivi][lang]}</b></p><p>{R.garder[lang]}</p>
-          <div className={s.outils}><button type="button" onClick={pdf}>{R.pdf[lang]}</button><button type="button" onClick={copier}>{R.copier[lang]}</button>{studio.courriel && <a href={`mailto:${studio.courriel}?subject=${encodeURIComponent('Rook & River')}&body=${encodeURIComponent(estimation())}`}>{R.ecrire[lang].replace('{c}', studio.courriel)}</a>}</div>
+          <div className={s.outils}><button type="button" onClick={pdf}>{R.pdf[lang]}</button><button type="button" onClick={() => copier(lettre())}>{R.copier[lang]}</button>{studio.courriel && <a href={`mailto:${studio.courriel}?subject=${encodeURIComponent('Rook & River')}&body=${encodeURIComponent(lettre())}`}>{R.ecrire[lang].replace('{c}', studio.courriel)}</a>}</div>
           {dit && <p role="status">{dit}</p>}
         </div>
       )}

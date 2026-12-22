@@ -3,9 +3,11 @@ import { LineCapStyle, PDFDocument, PDFString, rgb, type PDFFont, type PDFPage, 
 import { brief, hypotheses, liste, mini, nomComplet, nomStyle, prixLigne, resumer, suggerer, visuel, type Tour } from '../components/configurateur/calcul.ts'
 import { elever, objets, sommet, type Motif, type Trace } from '../components/configurateur/elevation.ts'
 import { metaux, P, R, T } from '../content/configurateur.ts'
-import { directions, fonctions, mention, provisoire, valide } from '../content/tarifs.ts'
+import { studio } from '../content/studio.ts'
+import { courte, directions, fonctions, mention, projets, provisoire, reglages, valide, type IdFonction, type TypeProjet } from '../content/tarifs.ts'
+import { T as Tarifs } from '../content/tarifs-page.ts'
 import type { Lang } from './i18n'
-import { chiffrer, duree, fourchette } from './prix.ts'
+import { chiffrer, duree, fourchette, possible } from './prix.ts'
 
 const hex = (h: string): RGB => rgb(...([1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number]))
 const encre = hex('#0a1f1b'), gris = hex('#4c625c'), cuivre = hex('#b4623b'), eau = hex('#1f6355'), pale = hex('#cfe3da'), blanc = rgb(1, 1, 1)
@@ -13,7 +15,7 @@ const encre = hex('#0a1f1b'), gris = hex('#4c625c'), cuivre = hex('#b4623b'), ea
 const TRAITS: Record<Trace['r'], [number, RGB | undefined]> = { gauche: [.55, blanc], centre: [.55, blanc], droite: [.55, blanc], trait: [.8, undefined], fin: [.35, undefined], rivets: [.9, undefined], hachure: [.28, undefined], vitre: [.45, hex('#f3cdb8')], riviere: [.45, pale], objet: [.5, blanc], toile: [.45, hex('#eef4f1')] }
 const L = 595.28, H = 841.89, M = 34
 
-/** Le relevé : page 1, l'élévation avec un étage par service et son prix en face ; page 2, le même projet en toutes lettres. */
+/** Le relevé : page 1, l'élévation avec un étage par service et son prix en face ; page 2, le même projet en toutes lettres, pour quelqu'un qui n'a pas vu le site. */
 export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour: Tour; lang: Lang; lien: string; date: Date; polices: { berge: ArrayBuffer | Uint8Array; texte: ArrayBuffer | Uint8Array; gras: ArrayBuffer | Uint8Array } }) {
   const doc = await PDFDocument.create(); doc.registerFontkit(fontkit)
   const [A, B, G] = await Promise.all([polices.berge, polices.texte, polices.gras].map(f => doc.embedFont(f, { subset: true })))
@@ -36,8 +38,8 @@ export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour:
     trait(p, M, y + h, L - M, y + h, .8); trait(p, x, y, x, y + h, .8); trait(p, x, y + 30, L - M, y + 30); trait(p, x + 118, y, x + 118, y + 30)
     const nl = large(nom, A, 11) > 200 ? couper(nom, A, 9.5, 195).slice(0, 2) : [nom]; nl.forEach((t, i) => ecrire(p, t, x + 10, y + (nl[1] ? 74 : 62) - i * 13, tenir(t, A, nl[1] ? 9.5 : 17, 200), A)); ecrire(p, P.plan[lang], x + 10, y + 44, 9, B, gris)
     ecrire(p, `${P.date[lang]} ${jour}`, x + 10, y + 11, tenir(`${P.date[lang]} ${jour}`, B, 8, 100)); ecrire(p, `${P.feuille[lang]} ${feuille} ${P.sur[lang]} 2`, x + 128, y + 11, 8)
-    const m = [mention[lang], ...(valide ? [] : [provisoire[lang]])].flatMap(t => couper(t, B, 8, x - M - 20)); m.forEach((t, i) => ecrire(p, t, M + 10, y + h - 16 - i * 10.5, 8, B, gris))
-    ecrire(p, P.reprendre[lang], M + 10, y + 13, 9.5, G, eau); trait(p, M + 10, y + 10.5, M + 10 + large(P.reprendre[lang], G, 9.5), y + 10.5, .6, eau); lier(p, M + 10, y + 7, 200, 18)
+    const m = (feuille === 1 ? [mention[lang], ...(valide ? [] : [provisoire[lang]])] : [courte[lang]]).flatMap(t => couper(t, B, 8, x - M - 20)); m.forEach((t, i) => ecrire(p, t, M + 10, y + h - 16 - i * 10.5, 8, B, gris))
+    const u = new URL(lien), ou = [u.host + u.pathname, studio.courriel].filter(Boolean).join(', '); ecrire(p, ou, M + 10, y + 27, tenir(ou, B, 9.5, x - M - 20)); ecrire(p, P.reprendre[lang], M + 10, y + 13, 9.5, G, eau); trait(p, M + 10, y + 10.5, M + 10 + large(P.reprendre[lang], G, 9.5), y + 10.5, .6, eau); lier(p, M + 10, y + 7, 200, 18)
   }
 
   // ─── feuille 1 : l'élévation
@@ -57,9 +59,10 @@ export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour:
   // cote de hauteur
   const xc = M + 16; trait(p1, xc, sol, xc, sommets, .5); for (const y of [sol, sommets]) { trait(p1, xc - 4, y - 4, xc + 4, y + 4, .8); trait(p1, xc - 6, y, xc + 22, y, .3) }
   // titre
-  ecrire(p1, nom, M + 14, H - M - 44, tenir(nom, A, 32, L - 2 * M - 28), A)
-  ecrire(p1, P.echelle[lang], M + 14, H - M - 62, 9.5, B, gris)
-  if (visuel(choix)) { const t = `${P.metal[lang]}${lang === 'fr' ? '\u00a0' : ''}: ${metaux[choix.direction].nom[lang]}`; ecrire(p1, t, L - M - 14, H - M - 62, 9.5, B, gris, true) }
+  ecrire(p1, P.plan[lang], M + 14, H - M - 42, tenir(P.plan[lang], A, 30, L - 2 * M - 28), A)
+  ecrire(p1, nom, M + 14, H - M - 63, tenir(nom, A, 15, L - 2 * M - 28), A, eau)
+  ecrire(p1, P.echelle[lang], M + 14, H - M - 80, 9.5, B, gris)
+  if (visuel(choix)) { const t = `${P.metal[lang]}${lang === 'fr' ? '\u00a0' : ''}: ${metaux[choix.direction].nom[lang]}`; ecrire(p1, t, L - M - 14, H - M - 80, 9.5, B, gris, true) }
 
   // en face de chaque étage, sa ligne du devis
   const X = 306, XF = 482, XM = L - M - 12, petit = Math.min(10.5, Math.max(6.6, h * S * .5)), rang = (y: number, l: typeof services[number], depuis: number, place = h * S) => {
@@ -83,11 +86,27 @@ export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour:
   for (const t of couper(resumer(choix, d, lang), B, 13, L - 2 * M - 28)) { ecrire(p2, t, M + 14, y, 13); y -= 18.5 }
   if (visuel(choix)) ecrire(p2, R.style[lang].replace('{s}', lang === 'fr' ? nomStyle(choix.direction, lang) : directions[choix.direction].nom.en).replace('{m}', metaux[choix.direction].nom[lang]), M + 14, y, 10.5, B, gris)
   y -= 34
-  // deux colonnes : ce qui est sûr à gauche, ce qui est supposé à droite
-  const bloc = (x: number, l: number, y0: number, titre: string, points: string[], puce: (i: number) => string) => { ecrire(p2, titre, x, y0, tenir(titre, A, 14, l), A); trait(p2, x, y0 - 8, x + l, y0 - 8, .8); let k = y0 - 24; points.forEach((q, i) => { ecrire(p2, puce(i), x, k, 9.5, G, cuivre); for (const t of couper(q, B, 9.5, l - 16)) { ecrire(p2, t, x + 16, k); k -= 13 } k -= 3 }); return k - 18 }
-  const c1 = M + 14, c2 = 310, l = 232, tiret = () => '+'
-  const a = bloc(c1, l, y, R.dedans[lang], [...R.dedansListe[lang], R.dedansNote[lang]], tiret); bloc(c1, l, a, R.suite[lang], R.suiteListe[lang], i => `${i + 1}.`)
-  const b = tour.reportes.length ? bloc(c2, l, y, R.plusTard[lang], [liste(tour.reportes.map(f => mini(fonctions[f].nom[lang])), lang)], tiret) : y, idees = suggerer(tour)
-  const e = idees.length ? bloc(c2, l, b, R.conseils[lang], idees.map(x => `${x.ligne.nom[lang]}${lang === 'fr' ? '\u00a0' : ''}: ${prixLigne(x.ligne, lang)}`), tiret) : b; bloc(c2, l, e, R.hypotheses[lang], hypotheses(tour, lang), tiret)
+  // deux colonnes : ce qu'on achète à gauche ; comment on paie et ce qui reste ouvert à droite
+  type Bloc = { titre: string; points: string[]; rang?: boolean }
+  const E = Tarifs.ecluses, Pay = Tarifs.payer, deux = lang === 'fr' ? '\u00a0: ' : ': ', pct = (n: number) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { style: 'percent' }).format(n), idees = suggerer(tour), inclus = new Set(d.lignes.map(l => l.id))
+  const aide = (id: string) => (projets[id as TypeProjet] ?? fonctions[id as IdFonction])?.aide[lang] ?? Tarifs.regle.filets.find(f => f.cle === id)!.texte[lang]
+  const dehors = (Object.keys(fonctions) as IdFonction[]).filter(f => possible(f, choix.projets) && !inclus.has(f) && !tour.reportes.includes(f) && !('compris' in fonctions[f] && (fonctions[f].compris as readonly TypeProjet[]).some(p => choix.projets.includes(p))))
+  const enumerer = (F: IdFonction[]) => liste(F.map((f, i) => i ? mini(fonctions[f].nom[lang]) : fonctions[f].nom[lang]), lang) + '.'
+  const gauche: Bloc[] = [{ titre: P.services[lang], points: d.lignes.map(l => l.nom[lang] + deux + aide(l.id)) }, { titre: R.dedans[lang], points: [...R.dedansListe[lang], R.dedansNote[lang]] }]
+  if (dehors.length) gauche.push({ titre: E.dehors[lang], points: [enumerer(dehors)] })
+  if (tour.reportes.length) gauche.push({ titre: R.plusTard[lang], points: [enumerer(tour.reportes)] })
+  const droite: Bloc[] = [{ titre: Pay.titre[lang], points: [`${pct(reglages.acompte)} ${Pay.acompte[lang]}. ${Pay.acompteTexte[lang]}`, `${pct(1 - reglages.acompte)} ${Pay.reste[lang]}. ${Pay.resteTexte[lang]}`, ...(d.eau[1] ? [Tarifs.regle.eauFin[lang]] : [])] }, { titre: R.hypotheses[lang], points: hypotheses(tour, lang) }]
+  if (idees.length) droite.push({ titre: R.conseils[lang], points: idees.map(x => x.ligne.nom[lang] + deux + prixLigne(x.ligne, lang)) })
+  droite.push({ titre: R.suite[lang], points: R.suiteListe[lang], rang: true })
+  /** Pose une colonne et rend le bas atteint ; `encrer` à faux : on mesure seulement. */
+  const colonne = (x: number, blocs: Bloc[], c: number, encrer: boolean) => blocs.filter(b => b.points.length).reduce((k, b) => {
+    if (encrer) { ecrire(p2, b.titre, x, k, tenir(b.titre, A, 13, 232), A); trait(p2, x, k - 8, x + 232, k - 8, .8) }
+    k -= 13 + c
+    b.points.forEach((q, i) => { if (encrer) ecrire(p2, b.rang ? `${i + 1}.` : '+', x, k, c, G, cuivre); for (const t of couper(q, B, c, 216)) { if (encrer) ecrire(p2, t, x + 16, k, c); k -= c * 1.35 } k -= c * .3 })
+    return k - 16
+  }, y)
+  // beaucoup de services : le texte rétrécit jusqu'à tenir au-dessus du cartouche
+  let c = 9.5; while (c > 6 && Math.min(colonne(0, gauche, c, false), colonne(0, droite, c, false)) < M + 92) c -= .25
+  colonne(M + 14, gauche, c, true); colonne(310, droite, c, true)
   return doc.save()
 }

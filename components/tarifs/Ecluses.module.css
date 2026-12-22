@@ -41,7 +41,8 @@
 :global(html:not(.js)) .fiche > button { display: none; }
 :global(html:not(.js)) .fiches { width: auto; margin-top: 4rem; }
 :global(html:not(.js)) .fiche + .fiche { margin-top: 4rem; }
-@media (prefers-reduced-motion: no-preference) { .fiche[data-actif] { animation: fiche .5s .18s var(--tour) both; } @keyframes fiche { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-1rem -100vw -1rem -1rem); } } }
+.fiche[data-actif] { animation: fiche .5s .18s var(--tour) both; }
+@keyframes fiche { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-1rem -100vw -1rem -1rem); } }
 
 @media (max-width: 1100px) and (min-width: 761px) { .offres { --fosse: 38rem; } .fiches { margin-top: calc(var(--fosse) * -.58); } .fiche dl > div { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {

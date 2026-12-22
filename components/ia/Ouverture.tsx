@@ -16,7 +16,7 @@ import s from './Ouverture.module.css'
 
 const LARGE = { part: .43, plan: surEtage(1, { z: 7.9, sx: .56, part: .43, tour: .1 }) }, ETROIT = { part: .56, plan: surEtage(1, { z: 6.4, part: .56, tour: .1 }) }
 const HUITIEME = Math.PI / 4, LONG = 200
-const IMAGE = <Repli nom="intelligence-artificielle" part={LARGE.part} partEtroit={ETROIT.part} />
+const IMAGE = <Repli nom="intelligence-artificielle" part={LARGE.part} partEtroit={ETROIT.part} sx={LARGE.plan.sx} />
 // l'image est aussi envoyée par le serveur : la tour est là avant la 3D, et sans JavaScript
 const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading: () => IMAGE })
 
@@ -78,7 +78,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
     let texte = '', piece: string | null = null, phrases: number[] = [], fin = ''
     const montrer = () => setFiche({ question, piece, phrases: [...phrases], texte, genre: fin === 'coupe' ? 'coupe' : 'ia' })
     try {
-      const r = await fetch('/api/assistant', { method: 'POST', signal: coupe.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang, messages: [{ role: 'user', content: question.slice(0, 1200) }] }) })
+      const r = await fetch('/api/assistant', { method: 'POST', signal: coupe.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang, question }) })
       if (!r.ok || !r.body) throw new Error(String(r.status))
       const flux = r.body.pipeThrough(new TextDecoderStream()).getReader()
       for (let reste = ''; ;) {
@@ -133,6 +133,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
             <input ref={champ} id="question" value={saisie} onChange={e => { setSaisie(e.target.value); setVide(false) }} maxLength={LONG} autoComplete="off" enterKeyHint="search" placeholder={T.exemple[lang]} aria-invalid={vide} aria-describedby={vide ? 'question-vide' : undefined} />
             <Bouton type="submit" icone="loupe">{T.envoyer[lang]}</Bouton>
           </div>
+          {actif && <p className="petit">{T.envoi[lang]}</p>}
           <ul className={s.pretes}>{questions.map(q => <li key={q.dit.fr}><button type="button" aria-pressed={fiche.question === q.dit[lang]} onClick={() => { setSaisie(''); demander(q.dit[lang]) }}>{q.dit[lang]}</button></li>)}</ul>
         </form>
       </div>
@@ -158,7 +159,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
           {doc ? <><h2>{doc.titre[lang]}</h2><p>{doc.phrases.map((p, i) => fiche.phrases.includes(i) ? <mark key={i + fiche.question}>{p[lang]} </mark> : <span key={i}>{p[lang]} </span>)}</p></>
             : <><h2>{T.rien[lang]}</h2><p>{T.rienAide[lang]}</p></>}
         </div>
-        <p className={s.demo}>{actif && fiche.genre !== 'repli' ? T.vraie[lang] : T.demo[lang]}</p>
+        <p className={s.demo}>{fiche.genre === 'ia' || fiche.genre === 'coupe' ? T.vraie[lang] : T.demo[lang]}</p>
       </div>
 
       <div className={s.prix}>{prix}</div>

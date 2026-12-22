@@ -21,7 +21,8 @@
 
 .quai { position: relative; z-index: 2; padding: calc(4.6rem + 3.2svh + var(--corps) * 1.02 + 1.2rem) var(--marge) var(--respiration) 1.4rem; }
 .tete { min-height: calc(100svh - 4.6rem - 3.2svh - var(--corps) * 1.02 - 4rem); display: flex; flex-direction: column; gap: clamp(1rem, 2.6svh, 1.8rem); }
-.intro { font-size: clamp(1.05rem, 1.28vw, 1.4rem); }
+.entrees, .intro { font-size: clamp(1.05rem, 1.28vw, 1.4rem); line-height: 1.4; }
+.entrees b { font-weight: 650; color: var(--fort); white-space: nowrap; }
 .fois { line-height: 1.2; }
 .fois strong { display: block; font: 400 clamp(1.7rem, 2.75vw, 3.2rem)/1 var(--affiche); letter-spacing: -.04em; color: var(--fort); padding-bottom: .1em; text-wrap: balance; }
 .mois { margin-top: .5rem; color: var(--oxyde); font-weight: 600; line-height: 1.4; }
@@ -81,7 +82,7 @@
 .suite { display: grid; gap: .7rem; margin-top: 1.4rem; }
 
 @media (max-width: 1100px) and (min-width: 861px) { .bassin { --corps: min(6.6vw, 16.5svh); grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); } .cavite { right: 7.4rem; } .filet { width: 5rem; font-size: 1rem; } }
-@media (min-width: 861px) and (max-height: 800px) { .intro { font-size: 1.02rem; line-height: 1.4; } .fois strong { font-size: min(1.9rem, 2.05vw); white-space: nowrap; } .mois { margin-top: .2rem; } .tete { gap: .7rem; } .offres button { min-height: 2.75rem; padding-block: .3rem; } }
+@media (min-width: 861px) and (max-height: 800px) { .entrees, .intro { font-size: 1.02rem; } .fois strong { font-size: min(1.9rem, 2.05vw); white-space: nowrap; } .mois { margin-top: .2rem; } .tete { gap: .7rem; } .offres button { min-height: 2.75rem; padding-block: .3rem; } }
 :global(html:lang(en)) .bassin { --corps: min(7.7vw, 16.5svh); }
 @media (max-width: 1100px) and (min-width: 861px) { :global(html:lang(en)) .bassin { --corps: min(6.2vw, 16.5svh); } }
 
@@ -122,4 +123,4 @@
 :global(html:not(.js)) .tete { min-height: 0; }
 :global(html:not(.js)) .titre { position: static; padding-left: var(--marge); grid-column: 1 / -1; }
 /* le mot « vide » attend que les blocs soient partis */
-@media (prefers-reduced-motion: no-preference) { .vide { transition: opacity .3s .9s; @starting-style { opacity: 0; } } }
+.vide { transition: opacity .3s .9s; @starting-style { opacity: 0; } }

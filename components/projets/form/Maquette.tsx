@@ -1,5 +1,5 @@
 'use client'
-import { useGLTF, useTexture } from '@react-three/drei'
+import { useTexture } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Scene } from '@/components/scene/Scene'
 import { useEffect, useMemo, useRef, type RefObject } from 'react'
@@ -7,6 +7,7 @@ import {
   BackSide, BufferAttribute, BufferGeometry, Color, DecrementWrapStencilOp, DirectionalLight, DoubleSide, FrontSide, Group, IncrementWrapStencilOp, InstancedBufferGeometry, InstancedInterleavedBuffer, InterleavedBufferAttribute, LineSegments,
   Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, NoColorSpace, NoToneMapping, NotEqualStencilFunc, Object3D, PerspectiveCamera, Plane, PlaneGeometry, ShaderMaterial, ShadowMaterial, Texture, Vector2, Vector3, Vector4, type IUniform, type WebGLProgramParametersWithUniforms,
 } from 'three'
+import { prechargerModele, useModele } from '@/lib/modele'
 import { borner, lisser, melanger, pointeur, suivre } from '@/lib/mouvement'
 import { COTES, REPERES } from './textes'
 import s from './Traversee.module.css'
@@ -30,7 +31,7 @@ export type Etat = {
 
 const DOSSIER = '/models/projets/form/', petit = typeof window !== 'undefined' && innerWidth < 900
 const MODELE = DOSSIER + 'bibliotheque.glb', CARTES = ['corps', 'terrain'].map(n => `${DOSSIER}lumiere-${n}${petit ? '-petit' : ''}.webp`)
-if (typeof window !== 'undefined') useGLTF.preload(MODELE, false, true)
+if (typeof window !== 'undefined') prechargerModele(MODELE)
 
 type Uniformes = Record<string, IUniform>
 const SITE = /* glsl */`uniform float uSite; vec3 etendre(vec3 p){ return p + uSite * 90. * (step(vec3(55.98, 31.98, 1e4), p) - step(p, vec3(-21.98, -19.98, -8.39))); }\n`
@@ -201,7 +202,7 @@ const rad = Math.PI / 180, r = new Vector3(), u = new Vector3(), c = new Vector3
 const papier = new Color(PAPIER), sombre = new Color('#14151d'), encre = new Color(ENCRE), craie = new Color('#cfd3ea')
 
 function Maquette({ etat }: { etat: RefObject<Etat> }) {
-  const { scene: glb } = useGLTF(MODELE, false, true)
+  const { scene: glb } = useModele(MODELE)
   const cartes = useTexture(CARTES, t => { for (const x of t as unknown as Texture[]) { x.flipY = false; x.colorSpace = NoColorSpace; x.anisotropy = 4; x.needsUpdate = true } }) as unknown as Texture[]
   const gl = useThree(x => x.gl)
   const { U, lames, m } = useMemo(() => {

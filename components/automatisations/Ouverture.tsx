@@ -16,7 +16,7 @@ import s from './Ouverture.module.css'
 
 const LARGE = { part: .6, debut: surEtage(0, { z: 11.6, sx: .62, part: .6, tour: .2 }) }
 const ETROIT = { part: .25, debut: surEtage(0, { z: 15, sx: .06, part: .25, tour: .2 }) }
-const IMAGE = <Repli nom="automatisations" part={LARGE.part} partEtroit={ETROIT.part} />
+const IMAGE = <Repli nom="automatisations" part={LARGE.part} partEtroit={ETROIT.part} sx={LARGE.debut.sx} sxEtroit={ETROIT.debut.sx} />
 const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading: () => IMAGE })
 const TOUR = Math.PI * 2.5 // un tour et quart pour ouvrir en grand
 

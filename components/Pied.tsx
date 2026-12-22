@@ -1,8 +1,10 @@
 'use client'
 import { ui } from '@/content/interface'
-import { nomsRoutes, type Route } from '@/content/routes'
+import { projets } from '@/content/projets'
+import { href, nomsRoutes, type Route } from '@/content/routes'
 import { studio } from '@/content/studio'
 import { useIci } from '@/lib/contexte'
+import { jsonLd, SITE } from '@/lib/seo'
 import { Bouton } from './Bouton'
 import { Section } from './Eau'
 import { Estimer } from './Estimer'
@@ -21,9 +23,15 @@ const colonnes: { t: { fr: string; en: string }; r: Route[] }[] = [
 ]
 
 export function Pied() {
-  const { lang, route } = useIci()
+  const { lang, route, slug } = useIci(), projet = projets.find(p => p.slug === slug)
   return (
     <footer data-theme="nuit" className={s.pied}>
+      {/* fil d'Ariane pour les moteurs de recherche */}
+      {route && route !== 'accueil' && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        '@type': 'BreadcrumbList', itemListElement: [
+          { name: nomsRoutes.accueil[lang], item: SITE + href(lang) }, { name: nomsRoutes[route][lang], item: SITE + href(lang, route) }, ...(projet ? [{ name: projet.nom, item: SITE + href(lang, route, slug) }] : []),
+        ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+      })} />}
       <Section theme="nuit" eau className={s.dedans}>
         {/* la page de contact et le configurateur sont déjà l'appel : on ne le répète pas */}
         {route !== 'contact' && route !== 'configurateur' && (

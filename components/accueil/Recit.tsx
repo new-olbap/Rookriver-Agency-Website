@@ -12,18 +12,19 @@ import { defilerVers } from '@/components/Vie'
 import { accroche, besoin, mots } from '@/content/accueil'
 import { mention } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, suivre, useImage } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
-import { choixVide, devisProjet, fourchette, versAdresse } from '@/lib/prix'
+import { choixVide, devisProjet, euros, fourchette, versAdresse } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import { BESOIN, etroit, FIN, MOTS, PAS, PHRASES, SORTIE, type Horloge } from './plans'
 import s from './Recit.module.css'
 
 const Monde = dynamic(() => import('./Monde'), { ssr: false })
+const HEROS = <Repli nom="heros" part={.66} partEtroit={.645} sx={.56} sxEtroit={.42} />
 const T = {
   voir: { fr: 'Voir ce qu’il me faut', en: 'Show me what I need' },
   passer: { fr: 'Passer l’ouverture', en: 'Skip the opening' }, charge: { fr: 'Chargement de la scène', en: 'Loading the scene' },
-  mois: { fr: 'par mois', en: 'a month' }, puis: { fr: 'puis', en: 'then' }, estimer: { fr: 'Estimer', en: 'Estimate' },
+  mois: { fr: 'par mois', en: 'a month' }, puis: { fr: 'puis', en: 'then' }, estimer: { fr: 'Estimer', en: 'Estimate' }, prix: { fr: 'Prix estimé :', en: 'Estimated price:' },
 }
 
 /** L'accueil, jusqu'aux services : une seule scène qui reste à l'écran pendant que la page défile devant et derrière elle. */
@@ -62,6 +63,11 @@ export function Recit({ lang }: { lang: Lang }) {
     const q = matchMedia('(max-aspect-ratio: 17/20)'), f = () => { panneau.current!.toggleAttribute('data-theme', q.matches); if (q.matches) panneau.current!.dataset.theme = 'chaux' }
     f(); q.addEventListener('change', f); return () => q.removeEventListener('change', f)
   }, [])
+  // chaque réponse s'ouvre à la hauteur de la plus longue : le panneau garde sa taille, donc sa place
+  useEffect(() => {
+    const p = panneau.current!, o = observerTaille(() => p.style.setProperty('--h', `${Math.max(...[...p.querySelectorAll(`.${s.detail} > div`)].map(d => d.scrollHeight))}px`))
+    o.observe(recit.current!); return () => o.disconnect()
+  }, [])
 
   const m = useRef({ c: 0 })
   useImage(recit, (t, dt) => {
@@ -72,7 +78,7 @@ export function Recit({ lang }: { lang: Lang }) {
     if (goutte.current) { k.c = suivre(k.c, part.current, 5, dt); goutte.current.style.setProperty('--c', k.c.toFixed(3)); goutte.current.setAttribute('aria-valuenow', String(Math.round(k.c * 100))) }
     // l'accroche s'enfonce derrière la ligne d'eau ; au mobile elle est dans le ciel, et part avec la page
     debout.current!.style.transform = S <= 0 ? '' : etroit(innerWidth, H) ? `translateY(${(-S * H).toFixed(1)}px)` : `translateY(${(lisser(0, .72, S) * 118).toFixed(2)}%)`
-    dansLeau.current!.style.opacity = eau3d ? '' : String(1 - lisser(.04, .42, S)) // en 3D, c'est l'eau qui la dissout
+    dansLeau.current!.style.opacity = String(1 - (eau3d ? lisser(4.2, 5, h.t) : lisser(.04, .42, S))) // en 3D, elle reste imprimée le temps de l'ouverture, puis l'eau la reprend et la dissout
     scene.current!.style.setProperty('--brume', lisser(BESOIN - .75, BESOIN - .2, S).toFixed(3))
     // ROOK : ligne droite, arrêt net. RIVER : ne s'arrête jamais, ralentit au passage.
     const x = Math.max(0, 1.12 - S) * 260, arrete = S > 1.12 && S < 1.62
@@ -85,18 +91,19 @@ export function Recit({ lang }: { lang: Lang }) {
   })
 
   const viser = (i: number) => defilerVers(recit.current!.offsetTop + (BESOIN + (i + .3) * PAS) * scene.current!.clientHeight)
-  const eau3d = pret && webgl && etape !== 'attente'
+  const eau3d = pret && webgl && etape !== 'attente', ouvert = Math.max(actif, 0) // la première réponse est déjà ouverte quand le panneau arrive
   return (
     <div ref={recit} className={s.recit} data-theme="ciel" data-etape={etape} data-eau={eau3d ? '3d' : undefined} style={{ '--mots': MOTS, '--besoin': SORTIE - BESOIN + 2 } as CSSProperties}>
       <div ref={scene} className={s.scene}>
         <h1 className={s.titre}>
-          <span className="vh">{`${accroche.debout[lang]} ${accroche.eau[lang]}`.replace(/[\n|~]+/g, ' ')}</span>
-          <span ref={debout} className={s.debout} aria-hidden="true"><Lignes>{accroche.debout[lang]}</Lignes></span>
+          <span className="vh">{`${accroche.quoi[lang].join(' ')} ${accroche.debout[lang]} ${accroche.eau[lang]}`.replace(/[\n|~]+/g, ' ')}</span>
+          <span ref={debout} className={s.debout} aria-hidden="true"><span className={s.quoi}>{accroche.quoi[lang].map(x => <span key={x}>{x} </span>)}</span><Lignes>{accroche.debout[lang]}</Lignes></span>
           <span ref={dansLeau} className={s.eau} aria-hidden="true"><Lignes>{accroche.eau[lang]}</Lignes></span>
         </h1>
         {mots.map((w, j) => <p key={w.mot} ref={j ? river : rook} className={`${s.mot} ${j ? s.river : ''}`} aria-hidden="true">{[...w.mot].map((c, k) => <i key={k}>{c}</i>)}</p>)}
+        <noscript><div className={s.monde}>{HEROS}</div></noscript>
         {pret && (!webgl || (retour && etape === 'attente')) && <div className={s.monde}>
-          {webgl ? <Repli nom="heros" part={.66} partEtroit={.645} /> : ['heros', 'etage-0', 'etage-1', 'etage-2', 'etage-3', 'heros'].map((n, k) => <div key={k} className={s.image} data-vu={actif + 1 === k || undefined}><Repli nom={n} part={.66} partEtroit={k ? .36 : .645} /></div>)}
+          {webgl ? HEROS : ['heros', 'etage-0', 'etage-1', 'etage-2', 'etage-3', 'heros'].map((n, k) => <div key={k} className={s.image} data-vu={actif + 1 === k || undefined}>{k ? <Repli nom={n} partEtroit={.36} {...k > 4 && { sx: .56, sxEtroit: 1.1 }} /> : HEROS}</div>)}
         </div>}
         <div className={s.monde}>{pret && webgl && charge && <Monde horloge={horloge} cadre={scene} textes={{ debout, dansLeau, rook, river }} quandPrete={prete} fini={() => setEtape('fini')} />}</div>
         <div className={s.brume} />
@@ -110,7 +117,10 @@ export function Recit({ lang }: { lang: Lang }) {
 
       <div className={s.devant}>
         <div className={s.haut}>
-          <p className={s.metiers}>{accroche.metiers[lang].map(x => <span key={x}>{x} </span>)}</p>
+          <p className={s.pour}>
+            {accroche.pour[lang].split(/[[\]]/).map((x, i) => i % 2 ? <Lien key={x} vers={accroche.vers[i >> 1][0]} suite={accroche.vers[i >> 1][1]}>{x}</Lien> : x)}
+            <span> {accroche.prix[lang].replace('{prix}', euros(devisProjet('portfolio').cuivre[0], lang))}</span>
+          </p>
           <div className={s.actions}><Estimer /><a className={s.second} href="#besoin" onClick={e => { e.preventDefault(); viser(0) }}>{T.voir[lang]}</a></div>
         </div>
         <section id="besoin" className={s.besoin} aria-labelledby="besoin-titre">
@@ -123,12 +133,12 @@ export function Recit({ lang }: { lang: Lang }) {
                 {besoin.phrases.map((p, i) => {
                   const devis = p.projet && devisProjet(p.projet)
                   return (
-                    <li key={p.dit.fr} data-actif={actif === i || undefined}>
-                      <button className={s.dit} aria-expanded={actif === i} aria-controls={`besoin-${i}`} onClick={() => viser(i)}>{lang === 'fr' ? `« ${p.dit.fr} »` : `“${p.dit.en}”`}</button>
+                    <li key={p.dit.fr} data-actif={ouvert === i || undefined}>
+                      <button className={s.dit} aria-expanded={ouvert === i} aria-controls={`besoin-${i}`} onClick={() => viser(i)}>{lang === 'fr' ? `« ${p.dit.fr} »` : `“${p.dit.en}”`}</button>
                       <div id={`besoin-${i}`} className={s.detail}><div>
                         <p className={s.reponse}>{p.titre[lang]}</p>
                         <ul className={s.choses}>{p.choses.map(c => <li key={c.fr}>{c[lang]}</li>)}</ul>
-                        {devis && <p className={s.prix}>{fourchette(devis.cuivre, lang)}{p.projet === 'automatisation' || p.projet === 'assistant' ? `, ${T.puis[lang]} ${fourchette(devis.eau, lang)} ${T.mois[lang]}` : ''}</p>}
+                        {devis && <p className={s.prix}>{T.prix[lang]} {fourchette(devis.cuivre, lang)}{p.projet === 'automatisation' || p.projet === 'assistant' ? `, ${T.puis[lang]} ${fourchette(devis.eau, lang)} ${T.mois[lang]}` : ''}</p>}
                         <div className={s.liens}>
                           <Bouton vers={p.vers.route}>{p.vers.nom[lang]}</Bouton>
                           {p.projet && <Lien vers="configurateur" suite={'?' + versAdresse({ ...choixVide, projets: [p.projet] })}>{T.estimer[lang]}</Lien>}

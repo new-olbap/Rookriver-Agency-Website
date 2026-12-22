@@ -3,7 +3,7 @@ import type { L } from '@/lib/i18n'
 
 /** Textes de la page « Notre identité ». */
 export const page = {
-  titre: { fr: 'Notre identité : des droites et une courbe', en: 'Our brand: straight lines and one curve' },
+  titre: { fr: 'Identité visuelle : la nôtre, puis la vôtre', en: 'Brand identity: ours, then yours' },
   description: { fr: 'Le monogramme, la police, les couleurs et le mouvement de Rook & River, à manipuler. Et la vôtre : logo, lettres, couleurs, interface, mouvement et 3D.', en: 'The Rook & River monogram, typeface, colours and motion, all yours to play with. And yours: logo, lettering, colours, interface, motion and 3D.' },
 } satisfies Record<string, L>
 

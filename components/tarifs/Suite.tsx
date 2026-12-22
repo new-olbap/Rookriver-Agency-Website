@@ -2,7 +2,7 @@
 import { useRef } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { LigneEau } from '@/components/Eau'
-import { mention, provisoire, reglages, valide } from '@/content/tarifs'
+import { courte, mention, provisoire, reglages, valide } from '@/content/tarifs'
 import { T } from '@/content/tarifs-page'
 import type { Lang } from '@/lib/i18n'
 import { mini } from '@/components/configurateur/calcul'
@@ -30,7 +30,7 @@ export function Payer({ lang }: { lang: Lang }) {
         <p>{P.resteTexte[lang]}</p>
       </div>
       <p className={s.non}>{P.non[lang]}</p>
-      <p className="petit">{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+      <p className="petit">{courte[lang]}</p>
     </section>
   )
 }

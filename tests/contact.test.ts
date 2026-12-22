@@ -17,6 +17,16 @@ test('chaque champ faux donne son code', () => {
   assert.ok(!v.ok); assert.deepEqual([v.champs.sujet, v.champs.nom, v.champs.courriel, v.champs.description, v.champs.date], ['sujet', 'nom', 'courriel', 'description', 'passe'])
   const t = verifier({ ...bon, reponse: 'telephone', telephone: '06' }); assert.ok(!t.ok && t.champs.telephone === 'telephone')
 })
+test('qui demande un appel et donne son numéro n’a pas d’e-mail à donner', async () => {
+  const appel = { ...bon, courriel: '', reponse: 'telephone', telephone: '06 11 22 33 44' }, v = verifier(appel); assert.ok(v.ok && v.demande.courriel === '')
+  assert.ok(verifier({ ...appel, courriel: undefined }).ok, 'le formulaire sans JavaScript n’envoie pas le champ vide')
+  for (const reponse of [undefined, 'courriel', 'visio']) { const x = verifier({ ...appel, reponse }); assert.ok(!x.ok && x.champs.courriel === 'courriel', String(reponse)) }
+  const faux = verifier({ ...appel, courriel: 'camille@' }); assert.ok(!faux.ok && faux.champs.courriel === 'courriel')
+  const deux = verifier({ reponse: 'courriel' }); assert.ok(!deux.ok && deux.champs.courriel && deux.champs.nom, 'signalé en même temps que le reste')
+  Object.assign(process.env, { RESEND_API_KEY: 'k', CONTACT_DE: 'a@b.fr', CONTACT_A: 'c@d.fr' }); const vus = reseau(() => 200)
+  assert.equal(await remettre({ ...v.demande, reference: 'RR-TEST', recu: '2026-01-01', fichiers: [] }), 'livre')
+  const r = JSON.parse(vus[0].corps); assert.ok(!('reply_to' in r) && !r.text.includes('E-mail :') && r.text.includes('06 11 22 33 44'))
+})
 test('rien de configuré : jamais « livré »', async () => { const v = reseau(() => 200); assert.equal(await remettre(message()), 'non_configure'); assert.equal(v.length, 0) })
 test('un agenda seul ne prouve pas la remise', async () => { reseau(() => 200); Object.assign(process.env, { GOOGLE_CLIENT_EMAIL: 'a', GOOGLE_PRIVATE_KEY: 'b', GOOGLE_CALENDAR_ID: 'c' }); assert.equal(await remettre(message()), 'non_configure') })
 test('tous les canaux en panne : échec ; un seul qui accepte : livré', async () => {
@@ -26,7 +36,7 @@ test('tous les canaux en panne : échec ; un seul qui accepte : livré', async (
   const r = vus.find(v => v.url.includes('resend'))!; assert.equal(JSON.parse(r.corps).reply_to, 'camille@exemple.fr'); assert.equal(r.h.get('idempotency-key'), 'RR-TEST')
 })
 test('des pièces jointes restées en route sont signalées', async () => {
-  const joint = { ...message(), fichiers: [{ nom: 'plan.pdf', type: 'application/pdf', donnees: Buffer.from('%PDF-') }] }
+  const joint = { ...message(), fichiers: [{ nom: 'plan.pdf', donnees: Buffer.from('%PDF-') }] }
   Object.assign(process.env, { CRM_WEBHOOK_URL: 'https://crm.exemple.fr/h' }); reseau(() => 200)
   assert.equal(await remettre(joint), 'livre_sans_fichiers', 'le CRM ne reçoit que les noms'); assert.equal(await remettre(message()), 'livre', 'rien à signaler sans fichier')
   Object.assign(process.env, { RESEND_API_KEY: 'k', CONTACT_DE: 'a@b.fr', CONTACT_A: 'c@d.fr' })
@@ -41,7 +51,7 @@ test('un titre d’e-mail ne contient jamais de retour à la ligne', async () =>
   await remettre({ ...message(), nom: 'A\r\nBcc: x@y.z' }); assert.doesNotMatch(JSON.parse(vus[0].corps).subject, /[\r\n]/)
 })
 test('un fichier déguisé est refusé', () => {
-  const f = (nom: string, d: string) => fichierSain({ nom, type: '', donnees: Buffer.from(d, 'latin1') })
+  const f = (nom: string, d: string) => fichierSain({ nom, donnees: Buffer.from(d, 'latin1') })
   assert.ok(f('plan.pdf', '%PDF-1.7') && f('a.png', '\x89PNG\r\n') && f('note.txt', 'bonjour'))
   assert.ok(!f('plan.pdf', 'MZ...') && !f('a.exe', 'MZ') && !f('a.svg', '<svg>') && !f('x.txt', 'a\0b'))
   assert.equal(nomPropre('../../etc/mot<de>passe.pdf'), 'mot_de_passe.pdf')

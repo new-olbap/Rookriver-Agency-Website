@@ -12,22 +12,23 @@ export const facultatifs: (keyof Valeurs)[] = ['budget', 'date', 'entreprise']
 
 /** Les questions utiles selon la raison d'écrire. */
 const suites: Record<Sujet, Question[]> = {
+  question: ['description', 'reponse', 'courriel'],
   projet: ['description', 'budget', 'date', 'entreprise', 'reponse', 'courriel'],
   devis: ['description', 'budget', 'date', 'entreprise', 'reponse', 'courriel'],
-  question: ['description', 'reponse', 'courriel'],
   partenariat: ['entreprise', 'description', 'reponse', 'courriel'],
   support: ['entreprise', 'description', 'reponse', 'courriel'],
 }
 export const estSujet = (x: unknown): x is Sujet => typeof x === 'string' && Object.hasOwn(sujets, x)
-export const parcours = (sujet: string): Question[] => ['nom', 'sujet', ...suites[estSujet(sujet) ? sujet : 'projet']]
-export const suivante = (v: Valeurs, faits: string[]) => parcours(v.sujet).find(q => !faits.includes(q)) ?? 'fin'
+/** On demande d'abord le sujet : lui seul dit combien de questions suivent. Qui veut un appel n'a pas d'e-mail à donner. */
+export const parcours = ({ sujet, reponse }: Pick<Valeurs, 'sujet' | 'reponse'>): Question[] => ['sujet', 'nom', ...suites[estSujet(sujet) ? sujet : 'projet'].filter(q => q !== 'courriel' || reponse !== 'telephone')]
+export const suivante = (v: Valeurs, faits: string[]) => parcours(v).find(q => !faits.includes(q)) ?? 'fin'
 
 const permis = { nom: 'Camille', sujet: 'projet', description: 'x'.repeat(20), courriel: 'a@exemple.fr' }
 /** Chaque champ est vérifié seul : le schéma commun tait l'erreur de téléphone tant qu'un autre champ est faux. */
 export function fautes(v: Valeurs, liste = Object.keys(vide) as (keyof Valeurs)[]): Fautes {
   const f: Fautes = {}
   for (const c of liste) {
-    const r = verifier({ ...permis, ...(c === 'telephone' && { reponse: v.reponse || undefined }), [c]: c === 'reponse' ? v[c] || undefined : v[c] })
+    const r = verifier({ ...permis, ...((c === 'telephone' || c === 'courriel') && { reponse: v.reponse || undefined }), [c]: c === 'reponse' ? v[c] || undefined : v[c] })
     // le numéro manquant est la faute du téléphone, pas du moyen choisi
     if (!r.ok && r.champs[c]) f[c] = r.champs[c]
   }
@@ -43,8 +44,8 @@ export type Phrase = { champ: Question; avant: string; mot: string; apres: strin
 export function phrases(v: Valeurs, lang: Lang): Phrase[] {
   const fr = lang === 'fr', p = (champ: Question, avant: string, mot: string, apres = '.'): Phrase => ({ champ, avant, mot, apres })
   const raison: Record<Sujet, [string, string]> = fr
-    ? { projet: ['J’ai ', 'un projet'], devis: ['Je voudrais ', 'un devis'], question: ['J’ai ', 'une question'], partenariat: ['Je voudrais ', 'travailler avec vous'], support: ['Je suis ', 'déjà client'] }
-    : { projet: ['I have ', 'a project'], devis: ['I would like ', 'a quote'], question: ['I have ', 'a question'], partenariat: ['I would like ', 'to work with you'], support: ['I am ', 'already a client'] }
+    ? { projet: ['J’ai ', 'un projet'], devis: ['Je voudrais ', 'un devis'], question: ['Je vous laisse ', 'un message'], partenariat: ['Je voudrais ', 'travailler avec vous'], support: ['Je suis ', 'déjà client'] }
+    : { projet: ['I have ', 'a project'], devis: ['I would like ', 'a quote'], question: ['I am leaving you ', 'a message'], partenariat: ['I would like ', 'to work with you'], support: ['I am ', 'already a client'] }
   const [avant, mot] = estSujet(v.sujet) ? raison[v.sujet] : [fr ? 'Je vous écris parce que ' : 'I am writing because ', '']
   const r = v.reponse, tel = v.telephone.trim()
   return [

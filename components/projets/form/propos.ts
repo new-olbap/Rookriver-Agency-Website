@@ -71,7 +71,7 @@ export const P = {
     poids: { fr: 'Poids mesuré', en: 'Measured weight' },
     colonnes: { fr: ['Ordinateur', 'Téléphone'], en: ['Computer', 'Phone'] } satisfies L<string[]>,
     pesees: [
-      { l: { fr: 'Modèle et traits', en: 'Model and lines' }, ko: [375, 375] },
+      { l: { fr: 'Modèle et traits', en: 'Model and lines' }, ko: [374, 374] },
       { l: { fr: 'Lumière', en: 'Light' }, ko: [157, 75] },
       { l: { fr: 'Dessins vectoriels', en: 'Vector drawings' }, ko: [57, 57] },
       { l: { fr: 'Code et textes', en: 'Code and copy' }, ko: [70, 70] },
@@ -79,7 +79,7 @@ export const P = {
     ] as { l: L; ko: [number, number] }[],
     total: { fr: 'Total', en: 'Total' },
     ko: { fr: 'ko', en: 'KB' },
-    note: { fr: 'Fichiers propres au projet, tels qu’ils voyagent : le serveur compresse le modèle et les dessins. Le code est compté avant compression. Le moteur 3D, partagé avec le reste du site, n’est pas compté.', en: 'Files specific to this project, as they travel: the server compresses the model and the drawings. Code is counted before compression. The 3D engine, shared with the rest of the site, is not counted.' },
+    note: { fr: 'Fichiers propres au projet, tels qu’ils voyagent : le modèle est rangé compressé, le serveur compresse les dessins. Le code est compté avant compression. Le moteur 3D, partagé avec le reste du site, n’est pas compté.', en: 'Files specific to this project, as they travel: the model is stored compressed, the server compresses the drawings. Code is counted before compression. The 3D engine, shared with the rest of the site, is not counted.' },
     emporter: { fr: 'Emporter le plan (SVG)', en: 'Take the plan with you (SVG)' },
     remonter: { fr: 'Remonter au plan', en: 'Back up to the plan' },
   },

@@ -10,9 +10,9 @@ export const fiche: Experience = {
   params: [
     { cle: 'mot', nom: { fr: 'Le mot', en: 'The word' }, type: 'texte', max: 10, defaut: 'RIVER', idees: ['RIVER', 'ROOK', 'AQUA', 'OASIS', 'MIRAGE', 'LUNA', 'SOLO', 'ORIGAMI'] },
     { cle: 'agiter', nom: { fr: 'Agiter l’eau', en: 'Stir the water' }, type: 'action' },
-    { cle: 'profondeur', nom: { fr: 'Profondeur de l’eau', en: 'Water depth' }, type: 'curseur', min: 0.2, max: 1.6, pas: 0.05, defaut: 1, unite: { fr: 'm', en: 'm' } },
-    { cle: 'vent', nom: { fr: 'Vent', en: 'Wind' }, type: 'curseur', min: 0, max: 1, pas: 0.05, defaut: 0.12 },
-    { cle: 'soleil', nom: { fr: 'Hauteur du soleil', en: 'Height of the sun' }, type: 'curseur', min: 40, max: 90, pas: 1, defaut: 72, unite: { fr: '°', en: '°' } },
+    { cle: 'profondeur', nom: { fr: 'Profondeur de l’eau', en: 'Water depth' }, type: 'curseur', min: 0.2, max: 1.6, pas: 0.05, defaut: 1, hasard: [.85, 1.15], unite: { fr: 'm', en: 'm' } },
+    { cle: 'vent', nom: { fr: 'Vent', en: 'Wind' }, type: 'curseur', min: 0, max: 1, pas: 0.05, defaut: 0.12, hasard: [0, .35] },
+    { cle: 'soleil', nom: { fr: 'Hauteur du soleil', en: 'Height of the sun' }, type: 'curseur', min: 40, max: 90, pas: 1, defaut: 72, hasard: [66, 78], unite: { fr: '°', en: '°' } },
     { cle: 'fond', nom: { fr: 'Fond du bassin', en: 'Pool floor' }, type: 'choix', options: [{ v: 'chaux', l: { fr: 'Chaux', en: 'Limewash' } }, { v: 'carreaux', l: { fr: 'Carreaux', en: 'Tiles' } }, { v: 'ardoise', l: { fr: 'Ardoise', en: 'Slate' } }], defaut: 'chaux' },
   ],
 }

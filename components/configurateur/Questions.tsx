@@ -2,10 +2,10 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { effets, exemple, metaux, rangs, T } from '@/content/configurateur'
-import { delais, directions, fonctions, profils, projets, type Delai, type Direction, type IdFonction, type Profil, type TypeProjet } from '@/content/tarifs'
+import { delais, directions, fonctions, profils, projets, reglages, type Delai, type Direction, type IdFonction, type Profil, type TypeProjet } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
-import { aDesPages, chiffrer, choixVide, duree, euros, possible, tenir, type Choix } from '@/lib/prix'
-import { hauteurPrix, liste, mini, pages, prixHauteur, prixLigne, visuel, type Tour } from './calcul'
+import { aDesPages, chiffrer, choixVide, duree, euros, fourchette, possible, TACHES_MAX, tenir, type Choix } from '@/lib/prix'
+import { bornes, hauteurPrix, liste, mini, pages, prixHauteur, prixLigne, visuel, type Tour } from './calcul'
 import s from './Questions.module.css'
 
 type Props = { lang: Lang; tour: Tour; repondre: (i: number, p: Partial<Choix>, reportes?: IdFonction[]) => void; aller: (i: number) => void }
@@ -61,19 +61,24 @@ export function Exemple({ lang, style }: { lang: Lang; style: Direction }) {
   )
 }
 
+const Compteur = ({ id, titre, aide, n, max, dit, quand }: { id: string; titre: string; aide: string; n: number; max: number; dit: string; quand: (n: number) => void }) => (
+  <div className={s.pages}>
+    <label htmlFor={id}>{titre}</label><output htmlFor={id}>{dit}</output>
+    <input id={id} type="range" min={1} max={max} value={n} aria-describedby={`${id}-aide`} aria-valuetext={dit} onChange={e => quand(+e.target.value)} style={{ '--v': (n - 1) / (max - 1) } as CSSProperties} />
+    <p id={`${id}-aide`} className="petit">{aide}</p>
+  </div>
+)
+
 export function Fonctions({ lang, tour: { choix, fait }, repondre }: Props) {
   const [vue, setVue] = useState<IdFonction | null>(null)
   const seule = (f: IdFonction) => chiffrer({ ...(choix.projets.length ? choix : choixVide), projets: choix.projets.length ? choix.projets : ['site'], fonctions: [f] }).lignes.findLast(l => l.id === f)
-  const ligne = vue && seule(vue), offertes = cles(fonctions).filter((f: IdFonction) => possible(f, choix.projets))
+  const ligne = vue && seule(vue), utiles = cles(fonctions).filter((f: IdFonction) => possible(f, choix.projets))
+  const pris = (f: IdFonction) => 'compris' in fonctions[f] && (fonctions[f].compris as readonly TypeProjet[]).some(p => choix.projets.includes(p)), offertes = utiles.filter(f => !pris(f)), deja = utiles.filter(pris), seul = choix.projets.includes('automatisation')
+  const taches = (seul || choix.fonctions.includes('automatisation')) && <Compteur id="taches" titre={T.taches[lang]} aide={T.tachesAide[lang]} n={choix.taches} max={TACHES_MAX} dit={`${choix.taches} ${T.tache[lang][choix.taches > 1 ? 1 : 0]}`} quand={n => repondre(3, { taches: n })} />
   return (
     <div className={s.fonctions}>
-      {(!choix.projets.length || aDesPages(choix)) && (
-        <div className={s.pages}>
-          <label htmlFor="pages">{T.pages[lang]}</label><output htmlFor="pages">{pages(choix.pages, lang)}</output>
-          <input id="pages" type="range" min={1} max={30} value={choix.pages} aria-describedby="pages-aide" aria-valuetext={pages(choix.pages, lang)} onChange={e => repondre(3, { pages: +e.target.value })} style={{ '--v': (choix.pages - 1) / 29 } as CSSProperties} />
-          <p id="pages-aide" className="petit">{T.pagesAide[lang]}</p>
-        </div>
-      )}
+      {(!choix.projets.length || aDesPages(choix)) && <Compteur id="pages" titre={T.pages[lang]} aide={T.pagesAide[lang]} n={choix.pages} max={reglages.pagesMax} dit={pages(choix.pages, lang)} quand={n => repondre(3, { pages: n })} />}
+      {seul && taches}
       {([1, 2, 3] as const).map(r => {
         const F = offertes.filter(f => fonctions[f].rang === r)
         return F.length > 0 && (
@@ -83,15 +88,20 @@ export function Fonctions({ lang, tour: { choix, fait }, repondre }: Props) {
           </fieldset>
         )
       })}
+      {deja.length > 0 && <p className="petit">{T.dejaCompris[lang]}{lang === 'fr' ? '\u00a0' : ''}: {liste(deja.map(f => mini(fonctions[f].nom[lang])), lang)}.</p>}
+      {!seul && taches}
       <p className={s.detail} aria-live="polite">
-        {vue && ligne ? <><b>{fonctions[vue].nom[lang]}{lang === 'fr' ? '\u00a0' : ''}: {ligne.compris ? T.dejaCompris[lang] : prixLigne(ligne, lang)}.</b> {fonctions[vue].aide[lang]} {fait[3] && choix.fonctions.includes(vue) && effets[vue][lang]}</> : T.touchez[lang]}
+        {vue && ligne ? <><b>{fonctions[vue].nom[lang]}{lang === 'fr' ? '\u00a0' : ''}: {prixLigne(ligne, lang)}.</b> {fonctions[vue].aide[lang]} {fait[3] && choix.fonctions.includes(vue) && effets[vue][lang]}</> : T.touchez[lang]}
       </p>
     </div>
   )
 }
 
-export function Budget({ lang, tour: { choix }, repondre, aller }: Props) {
-  const b = choix.budget, d = chiffrer(choix), t = tenir(choix), verser = (e: number | null) => repondre(4, { budget: e && Math.min(1e6, e) })
+export function Budget({ lang, tour: { choix, fait }, repondre, aller }: Props) {
+  const b = choix.budget, t = tenir(choix), c = t.choix, verser = (e: number | null) => repondre(4, { budget: e && Math.min(1e6, e) })
+  // ce qui change dans la version plus petite, au-delà des fonctions remises à plus tard
+  const moins = [c.taches < choix.taches && `${c.taches} ${T.tache[lang][c.taches > 1 ? 1 : 0]}`, c.pages < choix.pages && pages(c.pages, lang), c.delai !== choix.delai && T.sansUrgence[lang], c.direction !== choix.direction && T.styleSimple[lang]].filter(x => typeof x === 'string')
+  const prendre = () => { repondre(3, c, t.reportes); if (c.delai !== choix.delai) repondre(5, {}); if (c.direction !== choix.direction) repondre(2, {}) }
   return (
     <div className={s.budget}>
       <label className={s.somme} style={{ '--n': b ? new Intl.NumberFormat('fr-FR').format(b).length : 1 } as CSSProperties}><span className="vh">{T.somme[lang]}</span>{lang === 'en' && <span aria-hidden="true">€</span>}
@@ -99,9 +109,10 @@ export function Budget({ lang, tour: { choix }, repondre, aller }: Props) {
       <input type="range" className={s.vanne} aria-label={T.curseur[lang]} min={.5} max={8.9} step={.05} value={b ? hauteurPrix(b) : .5} aria-valuetext={b ? euros(b, lang) : euros(0, lang)} onChange={e => verser(prixHauteur(+e.target.value))} style={{ '--v': b ? (hauteurPrix(b) - .5) / 8.4 : 0 } as CSSProperties} />
       <div className={s.verdict} aria-live="polite">
         {!b ? <p>{T.budgetVide[lang]}</p> : !choix.projets.length ? <p>{T.sansProjet[lang]}</p>
-          : b >= d.cuivre[1] ? <p>{T.large[lang]}</p> : !t.reportes.length && t.tient ? <p>{T.entre[lang]}</p>
+          : b >= bornes(choix, fait)[1] ? <p>{T.large[lang]}</p> : c === choix ? <p>{T.entre[lang]}</p>
+          : t.tient && moins.length ? <><p>{T.reduire[lang].replace('{b}', euros(b, lang)).replace('{quoi}', [...moins, ...(t.reportes.length ? [T.sansOptions[lang]] : [])].join(', ')).replace('{prix}', fourchette(chiffrer(c).cuivre, lang))}</p><Bouton onClick={prendre}>{T.reduireBouton[lang]}</Bouton></>
           : t.tient ? <><p>{T.reporter[lang].replace('{quoi}', liste(t.reportes.map(f => mini(fonctions[f].nom[lang])), lang))}</p><Bouton onClick={() => repondre(4, { fonctions: t.choix.fonctions }, t.reportes)}>{T.reporterBouton[lang]}</Bouton></>
-          : <><p>{T.tropCourt[lang].replace('{prix}', euros(chiffrer(t.choix).cuivre[0], lang))}</p><Bouton genre="ligne" onClick={() => aller(1)}>{T.revoir[lang]}</Bouton></>}
+          : <><p>{T.tropCourt[lang].replace('{prix}', euros(chiffrer(c).cuivre[0], lang))}</p><Bouton genre="ligne" onClick={() => aller(1)}>{T.revoir[lang]}</Bouton></>}
       </div>
     </div>
   )

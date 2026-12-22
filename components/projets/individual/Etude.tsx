@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { Lien } from '@/components/Lien'
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
 import { Accordeon } from './Accordeon'
@@ -15,7 +16,7 @@ import { Supports } from './Supports'
 import { textes } from './textes'
 import s from './Etude.module.css'
 
-export default function Etude({ lang }: { lang: Lang }) {
+export default function Etude({ lang, prix, pages }: { lang: Lang; prix: string; pages: number }) {
   const t = textes[lang], coeur = useRef<HTMLElement>(null)
   const [{ ouverts, vue }, regler] = useState<{ ouverts: string[]; vue: Vue }>({ ouverts: [], vue: 'libre' })
   const affichages = useRef(new Set<Parameters<Etat['inscrire']>[0]>())
@@ -43,8 +44,8 @@ export default function Etude({ lang }: { lang: Lang }) {
         <section data-theme="individual" className={s.ouverture} aria-label={t.ouverture.nom}>
           <div className={s.tete}>
             <p className={s.concept}>{ui.marqueConcept[lang]}<span>{t.ouverture.fictif}</span></p>
-            <p className={s.accroche}>{t.ouverture.accroche}</p>
-            <p className={s.appoint}>{t.ouverture.appoint}</p>
+            <p className={s.accroche}>{t.ouverture.accroche.replace('{n}', String(pages)).replace('{prix}', prix)}</p>
+            <p className={s.appoint}>{t.ouverture.appoint} <Lien vers="particuliers" suite="?projet=travail#apercu">{t.ouverture.photos}</Lien></p>
           </div>
           <h1 className={s.nom} style={{ viewTransitionName: 'projet' }}><span className="vh">INDIVIDUAL</span><Accordeon mots={t.ouverture.mots} tirer={t.phrase.tirer} pli /></h1>
           <p className="vh">{t.ouverture.mots.join(' ').replace('’ ', '’')}</p>

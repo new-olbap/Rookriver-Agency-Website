@@ -25,6 +25,8 @@
 .dit h1:lang(en) span:first-child { font-size: min(6vw, 12svh); }
 .dit h1 span:last-child { font-size: min(3.3vw, 6.2svh); letter-spacing: -.035em; margin: .22em 0 0 .04em; font-variation-settings: 'EROS' 100; }
 .offre { margin-top: .9rem; font-size: 1.08rem; line-height: 1.36; max-width: 36em; }
+.offre a { display: block; width: fit-content; position: relative; pointer-events: auto; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.offre a::before { content: ''; position: absolute; inset: -.7rem 0; }
 
 .pres { left: 0; bottom: calc(var(--sol) - 5svh); height: calc(var(--h) * .98); transform-origin: 50vw 100%; pointer-events: none; fill: #0b2320; }
 .pres svg { position: absolute; bottom: 0; height: 74%; overflow: visible; max-width: none; }
@@ -59,7 +61,7 @@
   .dit { inset: 4.8rem 0 auto; }
   .dit h1 span:first-child, .dit h1:lang(en) span:first-child { font-size: min(11.6vw, 7.6svh); }
   .dit h1 span:last-child { font-size: min(6.9vw, 4.2svh); line-height: .95; max-width: 11em; }
-  .offre { margin-top: .5rem; font-size: .97rem; line-height: 1.33; max-width: 83vw; }
+  .offre { margin-top: .5rem; font-size: .97rem; line-height: 1.33; max-width: 83vw; } .offre a { display: inline-block; }
   .bas { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); align-content: end; }
   .jai { font-size: min(4.8vw, 1.9rem); }
   .prix { font-size: 1rem; line-height: 1.3; } .prix small { display: none; } .prix .court { display: block; }

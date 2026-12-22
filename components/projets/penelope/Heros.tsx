@@ -103,7 +103,7 @@ export function Heros({ lang }: { lang: Lang }) {
       </button>
       <div className={s.bas}>
         <p className={s.idee}>{fr ? 'Chaque mot utile devient un fil. Chaque fil remplit une case du devis. Le dernier, c’est vous qui le tirez.' : 'Every useful word becomes a thread. Every thread fills a box in the quote. The last one is yours to pull.'}</p>
-        <p className={s.reel}><strong>{ui.marqueReel[lang]}</strong><span>{fr ? 'Agent interne d’une entreprise de chauffage' : 'In-house agent for a heating company'}</span></p>
+        <p className={s.reel}><strong>{ui.marqueReel[lang]}</strong><span>{fr ? 'Faite pour une société de chauffage, que nous ne nommons pas sans son accord.' : 'Made for a heating company, which we do not name without its permission.'}</span></p>
       </div>
     </header>
   )

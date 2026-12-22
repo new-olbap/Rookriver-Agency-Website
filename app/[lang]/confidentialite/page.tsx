@@ -8,22 +8,26 @@ import s from '@/components/legal/Traces.module.css'
 import { Titre } from '@/components/Titre'
 import { confidentialite as T, manques, miseAJour } from '@/content/legal'
 import { nomsRoutes } from '@/content/routes'
-import { canaux } from '@/lib/envoi'
+import { branches } from '@/lib/envoi'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
 
+/** les services branchés se lisent à chaque visite : une page préparée à l'avance pourrait mentir après un changement de clé */
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({ params }: PageProps<'/[lang]/confidentialite'>) {
   const { lang } = await params
-  return estLangue(lang) ? { ...meta(lang, 'confidentialite', nomsRoutes.confidentialite, T.description), ...(manques.length && { robots: { index: false } }) } : {}
+  return estLangue(lang) ? { ...meta(lang, 'confidentialite', { fr: 'Confidentialité de vos données', en: 'Privacy and your data' }, T.description), ...(manques.length && { robots: { index: false } }) } : {}
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/confidentialite'>) {
   const { lang } = await params
   if (!estLangue(lang)) notFound()
   // la page dit la vérité du moment : elle lit les intégrations réellement branchées
-  const branches = canaux.filter(c => c.besoin.every(n => process.env[n]?.trim())), liste = new Intl.ListFormat(lang, { type: 'conjunction' }).format(branches.map(c => c.nom))
+  const recoivent = branches(), liste = new Intl.ListFormat(lang, { type: 'conjunction' }).format(recoivent.map(c => (lang === 'en' && c.en) || c.nom))
   const mesure = !!process.env.NEXT_PUBLIC_MESURE_SCRIPT
   const ia = !!(process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_MODEL)
+  const acompte = process.env.PAIEMENTS_ACTIFS === 'oui' && !!process.env.STRIPE_SECRET_KEY && !!process.env.LIENS_SECRET
   return <>
     <Section theme="ciel" className={s.plage}>
       <Sable />
@@ -49,8 +53,9 @@ export default async function Page({ params }: PageProps<'/[lang]/confidentialit
         </table>
       </section>
       <div className={s.paires}>
-        <section aria-labelledby="recoit"><h2 id="recoit">{T.recoit[lang]}</h2><p>{branches.length ? T.recoitTexte[lang].replace('{liste}', liste) : T.recoitPersonne[lang]}</p></section>
+        <section aria-labelledby="recoit"><h2 id="recoit">{T.recoit[lang]}</h2><p>{recoivent.length ? T.recoitTexte[lang].replace('{liste}', liste) : T.recoitPersonne[lang]}</p></section>
         <section aria-labelledby="ia"><h2 id="ia">{T.ia[lang]}</h2><p>{(ia ? T.iaActif : T.iaInactif)[lang]}</p></section>
+        {acompte && <section aria-labelledby="acompte"><h2 id="acompte">{T.acompte[lang]}</h2><p>{T.acompteTexte[lang]}</p></section>}
         {mesure && <section aria-labelledby="mesure"><h2 id="mesure">{T.mesure[lang]}</h2><p>{T.mesureTexte[lang]}</p></section>}
         <section aria-labelledby="droits"><h2 id="droits">{T.droits[lang]}</h2><p>{T.droitsTexte[lang]}</p>
           <p>{T.cnil[lang]} <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">cnil.fr</a></p>

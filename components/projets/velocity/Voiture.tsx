@@ -1,6 +1,6 @@
 'use client'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { prechargerModele, useModele } from '@/lib/modele'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { lisser, melanger, suivre } from '@/lib/mouvement'
@@ -61,7 +61,7 @@ const LAQUE: Ajouts = {
 }
 
 export function Voiture({ config }: { config: Config }) {
-  const { nodes } = useGLTF(MODELE, false, true), roues = useRef<THREE.Group>(null)
+  const { nodes } = useModele(MODELE), roues = useRef<THREE.Group>(null)
   const m = useMemo(() => {
     const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(o), ombreRoue = 'vAo *= mix(.22, 1., smoothstep(.70, .34, vMonde.y));'
     return {
@@ -104,7 +104,7 @@ export function Voiture({ config }: { config: Config }) {
     </group>
   </>
 }
-useGLTF.preload(MODELE, false, true)
+prechargerModele(MODELE)
 
 /** Tuile de sel dessinée une fois par la carte graphique : normales, crêtes, eau. Aucun fichier à télécharger. */
 const TUILE = /* glsl */`

@@ -3,13 +3,13 @@ import type { Direction, IdFonction, TypeProjet } from './tarifs'
 
 /** Textes de la page « Création de sites web ». Tous les noms, plats, dates et objets sont des exemples inventés pour l'essai. */
 export const page = {
-  titre: { fr: 'Création de sites web', en: 'Website design and build' },
-  description: { fr: 'Portfolio, site vitrine, boutique, réservation ou application : essayez un style avec le nom de votre activité, voyez le prix de départ, puis demandez un devis.', en: 'Portfolio, business site, shop, booking or web app: try a style with your own business name, see where prices start, then ask for a quote.' },
+  titre: { fr: 'Création de site internet : vitrine, boutique', en: 'Website design: business sites and shops' },
+  description: { fr: 'Création de site internet pour artisan, restaurant, PME ou portfolio : essayez un style avec votre nom, voyez le prix de départ, puis demandez un devis.', en: 'Portfolio, restaurant, trade or small company website: try a style with your own name, see where prices start, then ask for a quote.' },
 } satisfies Record<string, L>
 
 export const ouverture = {
   h1: { fr: 'Vous avez\nl’idée.\nOn la met\ndebout.', en: 'You have\nthe idea.\nWe make\nit stand.' },
-  chapo: { fr: 'Nous dessinons et développons des sites web, du portfolio d’une page à la boutique complète, pour les particuliers comme pour les entreprises.', en: 'We design and build websites, from a one-page portfolio to a full online shop, for individuals and companies alike.' },
+  chapo: { fr: 'Nous créons des sites internet, du portfolio d’une page à la boutique complète, pour un particulier, un artisan, un restaurant ou une PME.', en: 'We design and build websites, from a one-page portfolio to a full online shop, for individuals, trades, restaurants and small companies.' },
   essayer: { fr: 'Essayer un style', en: 'Try a style' },
   estimer: { fr: 'Estimer mon site', en: 'Estimate my site' },
   scene: { fr: 'L’atelier de la tour, ouvert : un chariot de cuivre pose une page web bloc par bloc sur un écran.', en: 'The tower’s workshop, opened up: a copper trolley sets a web page onto a screen, block by block.' },
@@ -200,22 +200,22 @@ export const deroulement = {
   duree: { fr: 'Pour un site de quatre pages, comptez', en: 'For a four-page site, allow' }, dureeFin: { fr: 'entre votre accord et la mise en ligne. La date exacte est écrite dans le devis.', en: 'between your go-ahead and launch. The exact date is written in the quote.' },
   etapes: [
     { quand: { fr: 'Avant tout', en: 'First of all' }, vous: { fr: 'Vous racontez votre projet, même en vrac.', en: 'You tell us about your project, even if it’s a jumble.' }, nous: { fr: 'On pose des questions et on vous dit franchement si un site est la bonne réponse.', en: 'We ask questions and tell you honestly whether a website is the right answer.' } },
-    { quand: { fr: 'Avant de commencer', en: 'Before we start' }, vous: { fr: 'Vous lisez le devis à tête reposée, et vous signez, ou pas.', en: 'You read the quote in your own time, then sign it, or don’t.' }, nous: { fr: 'On y écrit le prix, la date, ce qui est compris et ce qui ne l’est pas.', en: 'We write down the price, the date, what’s included and what isn’t.' } },
+    { quand: { fr: 'Avant de commencer', en: 'Before we start' }, vous: { fr: 'Vous lisez le devis à tête reposée, et vous signez, ou pas.', en: 'You read the quote in your own time, then sign it, or don’t.' }, nous: { fr: 'On y écrit le prix, la date, ce qui est compris ou non, et le niveau d’accessibilité visé.', en: 'We write down the price, the date, what’s included or not, and the level of accessibility to aim for.' } },
     { quand: { fr: 'Au début', en: 'At the start' }, vous: { fr: 'Vous envoyez vos textes et vos images, comme ils sont.', en: 'You send your words and pictures, as they are.' }, nous: { fr: 'On dessine la première page et on vous la montre.', en: 'We design the first page and show it to you.' } },
     { quand: { fr: 'Au milieu', en: 'Halfway' }, vous: { fr: 'Vous dites ce qui va et ce qui ne va pas.', en: 'You say what works and what doesn’t.' }, nous: { fr: 'On corrige, puis on construit le reste sur cette base.', en: 'We fix it, then build the rest from there.' } },
-    { quand: { fr: 'À la fin', en: 'At the end' }, vous: { fr: 'Vous essayez tout, et vous le faites essayer à quelqu’un d’autre.', en: 'You try everything, and get someone else to try it too.' }, nous: { fr: 'On vérifie tout une dernière fois, puis on ouvre le site au public.', en: 'We check everything one last time, then open the site to the public.' } },
-    { quand: { fr: 'Ensuite', en: 'Afterwards' }, vous: { fr: 'Vous vous servez du site. S’il vous manque quelque chose, vous écrivez.', en: 'You use the site. If something’s missing, you write to us.' }, nous: { fr: 'On vous montre comment le modifier, ou on s’en occupe si vous prenez la maintenance.', en: 'We show you how to edit it, or look after it if you take maintenance.' } },
+    { quand: { fr: 'À la fin', en: 'At the end' }, vous: { fr: 'Vous essayez tout, et vous le faites essayer à quelqu’un d’autre.', en: 'You try everything, and get someone else to try it too.' }, nous: { fr: 'On vérifie l’accessibilité (clavier, contrastes) et la sécurité (formulaires, accès), puis on ouvre le site au public.', en: 'We check accessibility (keyboard, contrast) and security (forms, logins), then open the site to the public.' } },
+    { quand: { fr: 'Ensuite', en: 'Afterwards' }, vous: { fr: 'Vous vous servez du site. S’il vous manque quelque chose, vous écrivez.', en: 'You use the site. If something’s missing, you write to us.' }, nous: { fr: 'Si vous avez pris l’option, on vous montre comment le modifier. Si vous avez pris la maintenance, on s’en occupe.', en: 'If you took that option, we show you how to edit it. If you took maintenance, we look after it.' } },
   ] as { quand: L; vous: L; nous: L }[],
 }
 
 export const propriete = {
   titre: { fr: 'Ce qui est à vous à la fin.', en: 'What’s yours at the end.' },
-  texte: { fr: 'Le détail est écrit dans le devis, avant que vous ne signiez.', en: 'The details are written in the quote, before you sign.' },
+  texte: { fr: 'Le site en ligne et la liste de ses accès. Pour le reste, quatre lignes à lire dans le devis, avant de signer.', en: 'The site online, and the list of its logins. For the rest, four lines to read in the quote, before you sign.' },
   pierres: [
-    { nom: { fr: 'Vos textes', en: 'Your words' }, note: { fr: 'Ceux que vous envoyez restent à vous. Pour ceux que nous écrivons, c’est écrit dans le devis.', en: 'The ones you send stay yours. For the ones we write, it’s set out in the quote.' } },
+    { nom: { fr: 'Vos textes', en: 'Your words' }, note: { fr: 'Ceux que vous envoyez restent à vous. Pour ceux que nous écrivons, le devis le dit.', en: 'The ones you send stay yours. For the ones we write, the quote says so.' } },
     { nom: { fr: 'Vos images', en: 'Your pictures' }, note: { fr: 'Même règle. Et si une image a été achetée pour vous, le devis dit où vous pouvez vous en servir.', en: 'Same rule. And if a picture was bought for you, the quote says where you may use it.' } },
-    { nom: { fr: 'Votre adresse', en: 'Your address' }, note: { fr: 'Le nom de domaine, de préférence réservé à votre nom. À préciser dans le devis.', en: 'The domain name, ideally registered in your name. Specified in the quote.' } },
-    { nom: { fr: 'Votre code', en: 'Your code' }, note: { fr: 'Ce qui vous est remis, et sous quelle forme, est écrit dans le devis.', en: 'What is handed over, and in what form, is written in the quote.' } },
+    { nom: { fr: 'Votre adresse', en: 'Your address' }, note: { fr: 'Le nom de domaine. Demandez qu’il soit réservé à votre nom : c’est lui qui permet de déménager.', en: 'The domain name. Ask for it to be registered in your name: it’s what lets you move house.' } },
+    { nom: { fr: 'Votre code', en: 'Your code' }, note: { fr: 'Le devis dit si les fichiers vous sont remis, et ce que vous pouvez en faire. C’est ce qui permet à quelqu’un d’autre de reprendre.', en: 'The quote says whether you receive the files, and what you may do with them. It’s what lets somebody else take over.' } },
   ] as { nom: L; note: L }[],
   essai: { fr: 'Et dessus, votre site.', en: 'And on top, your site.' },
   reprendre: { fr: 'Changer de style', en: 'Change the style' },

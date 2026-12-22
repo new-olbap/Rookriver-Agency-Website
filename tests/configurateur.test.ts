@@ -1,17 +1,36 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { adresseTour, bornes, brief, ecrire, hauteurPrix, mini, prixHauteur, relire, reportesDe, resumer, styleConseille, suggerer, tourVide, type Tour } from '../components/configurateur/calcul.ts'
+import { adresseTour, bornes, brief, ecrire, hauteurPrix, mini, prixHauteur, relire, reportesDe, resumer, saute, styleConseille, suggerer, tourVide, trou, type Tour } from '../components/configurateur/calcul.ts'
 import { directions, fonctions, projets, type Direction, type IdFonction, type TypeProjet } from '../content/tarifs.ts'
-import { chiffrer, choixVide, depuisAdresse, possible, type Choix } from '../lib/prix.ts'
+import { chiffrer, choixVide, depuisAdresse, type Choix } from '../lib/prix.ts'
 
 const F = [false, false, false, false, false, false]
-test('chaque réponse resserre les deux repères, sans jamais les écarter', () => {
-  for (const p of Object.keys(projets) as TypeProjet[]) for (const d of Object.keys(directions) as Direction[]) {
-    const c: Choix = { ...choixVide, projets: [p], direction: d, pages: 5, fonctions: (['seo', 'ia', 'troisd'] as IdFonction[]).filter(f => possible(f, [p])) }
+test('le repère du bas ne ment jamais, celui du haut reste plausible pour le projet choisi', () => {
+  const un = (o: Partial<Choix>, n = 1) => bornes({ ...choixVide, ...o }, F.map((_, i) => i <= n))
+  for (const p of Object.keys(projets) as TypeProjet[]) {
+    const [bas, haut] = un({ projets: [p] }), seul = chiffrer({ ...choixVide, projets: [p], pages: 1 }).cuivre
+    assert.equal(bas, chiffrer({ ...choixVide, projets: [p], pages: 1, delai: 'souple' }).cuivre[0]); assert.ok(haut >= seul[1] && haut <= seul[1] * 5, `${p} : jusqu’à ${haut} pour un projet qui commence à ${seul[1]}`)
+  }
+  assert.ok(un({ projets: ['portfolio'], profil: 'particulier' })[1] < 3500)
+})
+test('chaque réponse plausible resserre les deux repères, sans jamais les écarter', () => {
+  for (const p of Object.keys(projets) as TypeProjet[]) for (const d of (Object.keys(directions) as Direction[]).filter(d => directions[d].k <= 1.2)) {
+    const c: Choix = { ...choixVide, projets: [p], direction: d, pages: 5, fonctions: suggerer({ choix: { ...choixVide, projets: [p] }, reportes: [] }).flatMap(x => x.ajout.fonctions ?? []).slice(0, 1) }
     let av = bornes({ ...c, projets: [] }, F)
     for (const n of [1, 2, 3, 5]) { const b = bornes(c, F.map((_, i) => i <= n)); assert.ok(b[0] >= av[0] && b[1] <= av[1], `${p} ${d} étape ${n} : ${b} hors de ${av}`); av = b }
     assert.deepEqual(av, chiffrer(c).cuivre)
   }
+})
+test('sans rien à dessiner, la question du style est sautée', () => {
+  assert.ok(saute(2, { ...choixVide, projets: ['assistant', 'automatisation'] }) && !saute(2, { ...choixVide, projets: ['assistant', 'site'] }) && !saute(2, choixVide))
+  assert.equal(trou({ ...tourVide, choix: { ...choixVide, projets: ['assistant'] }, fait: [true, true, false, false, false, false] }), 3)
+})
+test('trois tâches se lisent dans le résumé, le brief et le lien', () => {
+  const c: Choix = { ...choixVide, projets: ['automatisation'], taches: 3 }, t: Tour = { ...tourVide, choix: c }, lien = 'https://exemple.fr/configurateur?' + adresseTour(t)
+  assert.equal(resumer(c, chiffrer(c), 'fr'), 'Nous construirions 3 automatisations.')
+  assert.deepEqual(depuisAdresse(adresseTour(t)), c)
+  const b = brief(t, 'fr', lien, []); assert.match(b, /- 3 automatisations/); assert.match(b, /Une automatisation, c’est une seule tâche/); assert.ok(b.endsWith(`Rouvrir cette estimation en ligne\u00a0: ${lien}`), 'le brief dit ce qu’est son lien')
+  assert.ok(!/trois pages/.test(b), 'rien à dire des pages quand rien ne se compte en pages')
 })
 test('l’échelle des prix se lit dans les deux sens', () => {
   for (const e of [400, 900, 2400, 12000, 60000]) assert.ok(Math.abs(prixHauteur(hauteurPrix(e)) - e) / e < .06, String(e))

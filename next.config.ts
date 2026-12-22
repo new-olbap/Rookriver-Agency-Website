@@ -13,7 +13,8 @@ const securite = [
 
 export default {
   // chaque page ne charge que ses styles : 9 à 26 ko au lieu de 30 à 47 (mesuré)
-  experimental: { cssChunking: 'graph' },
+  // sans JavaScript, le formulaire passe par une action serveur : elle doit accepter les 4 Mo de fichiers annoncés (1 Mo d'origine)
+  experimental: { cssChunking: 'graph', serverActions: { bodySizeLimit: '5mb' } },
   // un second serveur de développement peut tourner à côté : RR_DIST=.next-b
   distDir: process.env.RR_DIST || '.next',
   poweredByHeader: false,
@@ -41,10 +42,12 @@ export default {
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-        // le micro et le gyroscope servent uniquement aux expériences du labo, après accord du visiteur
-        { key: 'Permissions-Policy', value: 'camera=(), geolocation=(), microphone=(self), gyroscope=(self), accelerometer=(self)' },
+        { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
+        // le gyroscope sert à une seule expérience du labo, après accord du visiteur
+        { key: 'Permissions-Policy', value: 'camera=(), geolocation=(), microphone=(), gyroscope=(self), accelerometer=(self)' },
       ],
     },
-    { source: '/(models|img|fonts)/:p*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    // les noms de ces fichiers ne changent pas : une image remplacée se voit au plus tard le lendemain
+    { source: '/(models|img|fonts)/:p*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }] },
   ],
 } satisfies NextConfig

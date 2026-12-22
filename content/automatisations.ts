@@ -2,16 +2,16 @@ import type { L } from '@/lib/i18n'
 
 /** Textes de la page Automatisations. La logique des bassins est dans components/automatisations/traiter.ts. */
 export const page: { titre: L; description: L } = {
-  titre: { fr: 'Automatisations : vos tâches répétées, faites sans vous', en: 'Automation: your repeated tasks, done without you' },
+  titre: { fr: 'Automatisation de vos tâches répétées', en: 'Automation for your repeated tasks' },
   description: { fr: 'Ranger une demande, répondre, caler un rendez-vous, relancer une facture. Essayez une automatisation en direct, puis calculez le temps qu’elle vous rendrait.', en: 'Filing an enquiry, replying, booking a visit, chasing an invoice. Try a live automation, then work out the time it would give you back.' },
 }
 
 export const ouverture = {
   porter: { fr: ['Vous portez', 'l’eau au seau.'], en: ['You carry water', 'by the bucket.'] } as L<string[]>,
   ouvrir: { fr: ['Ouvrons', 'la vanne.'], en: ['Let’s open', 'the valve.'] } as L<string[]>,
-  chapo: { fr: 'Une automatisation, c’est une tâche répétée qui se fait sans vous : ranger une demande, préparer une réponse, relancer une facture. Pour les indépendants, les commerces et les équipes.', en: 'An automation is a repeated task that gets done without you: filing an enquiry, drafting a reply, chasing an invoice. For freelancers, shops and teams.' },
+  chapo: { fr: 'Une automatisation, c’est une tâche répétée qui se fait sans vous : ranger une demande, préparer une réponse, relancer une facture. Pour les indépendants, les commerces et les PME, sans refaire leur site.', en: 'An automation is a repeated task that gets done without you: filing an enquiry, drafting a reply, chasing an invoice. For freelancers, shops and small companies, without rebuilding their website.' },
   court: { fr: 'Une tâche répétée qui se fait sans vous. Pour les indépendants, commerces et équipes. Dès', en: 'A repeated task that gets done without you. For freelancers, shops and teams. From' },
-  prix: { fr: ['Mise en place', ', payée une fois. Puis', 'par mois.'], en: ['Setup', ', paid once. Then', 'a month.'] } as L<string[]>,
+  prix: { fr: ['Pour une tâche, comptez', ', payés une fois. Puis', 'par mois.'], en: ['For one task, allow', ', paid once. Then', 'a month.'] } as L<string[]>,
   essayer: { fr: 'Envoyer une demande d’essai', en: 'Send a test enquiry' },
   estimer: { fr: 'Estimer la mienne', en: 'Estimate mine' },
   vanne: { fr: 'Vanne', en: 'Valve' },

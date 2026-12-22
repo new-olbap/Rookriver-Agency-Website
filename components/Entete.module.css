@@ -38,7 +38,8 @@
 .etage:nth-of-type(3) { grid-area: 3 / 2; }
 .etage:nth-of-type(4) { grid-area: 1 / 3 / -1; }
 .nomEtage { font: italic 400 1.05rem/1.3 var(--texte); margin-bottom: .35rem; opacity: .8; }
-.etage a, .etage li > span { display: block; width: fit-content; font: 400 clamp(1.9rem, min(4.3vw, 7.4vh), 4.6rem)/1 var(--affiche); letter-spacing: -.035em; color: var(--fort); padding-block: .06em; font-variation-settings: inherit; }
+/* huit liens l'un sous l'autre : leur taille vient de la hauteur qui reste au-dessus des réglages */
+.etage a, .etage li > span { display: block; width: fit-content; font: 400 clamp(1.9rem, min(4.3vw, (100dvh - 22.6rem) / 9), 4.6rem)/1 var(--affiche); letter-spacing: -.035em; color: var(--fort); padding-block: .06em; font-variation-settings: inherit; }
 .etage:nth-of-type(4) a, .etage:nth-of-type(4) li > span { font-size: clamp(1.5rem, min(2.5vw, 4.6vh), 2.7rem); padding-block: .16em; }
 .etage [aria-current] { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
 .pied { position: absolute; inset: auto var(--marge) 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; color: var(--ecume); }
@@ -47,13 +48,16 @@
 .fermer { position: absolute; top: 1.1rem; right: var(--marge); color: var(--encre); }
 
 @media (max-height: 800px) and (min-width: 861px) { .suite { display: none; } }
+/* fenêtre très basse : la couronne de la tour monte jusqu'à l'en-tête, le son et la langue gardent un fond */
+@media (max-height: 560px) and (orientation: landscape) { .entete[data-theme='ciel']:not([data-pose]) .rond { background: var(--fond); } }
 /* sur le premier écran de l'accueil, le bouton est déjà dans la page */
 @media (min-width: 861px) { .entete[data-theme='ciel']:not([data-pose]) .cta { display: none; } }
 /* en em : les liens se rangent aussi quand le visiteur a agrandi le texte de son navigateur */
+@media (min-width: 861px) and (max-width: 53.75em) { .cta { display: none; } }
 @media (max-width: 79.9em) { .liens { display: none; } .marque { margin-right: auto; } .actions { margin-left: auto !important; } }
 @media (max-width: 860px) {
   /* au pouce : l'essentiel descend en bas de l'écran */
-  .entete { padding: .8rem var(--marge); }
+  .entete { padding: .8rem var(--marge); column-gap: .6rem; }
   .marque { font-size: min(1.3rem, 5.6vw); }
   .marque svg { height: min(1.8rem, 8.4vw); }
   .cta { position: fixed; z-index: 1; left: var(--marge); right: calc(var(--marge) + min(7.2rem, 31vw)); bottom: calc(.8rem + env(safe-area-inset-bottom)); margin: 0; }
@@ -64,6 +68,9 @@
   .entete[data-pose] .pouce::before { translate: 0; }
   .pouce:not(:has(.cta)) .menu { background: var(--fort); color: var(--fond); }
   .entete[data-cache]:not(:has(:focus-visible)) .actions, .entete[data-cache]:not(:has(:focus-visible)) .rond[data-son] { translate: none; }
+  /* le bloc reste en haut quand l'en-tête s'efface : lui ne prend pas le doigt, ses boutons si */
+  .actions { pointer-events: none; }
+  .actions > * { pointer-events: auto; }
   .entete[data-cache]:not(:has(:focus-visible)) .rond:not([data-son]) { opacity: 0; pointer-events: none; }
   .couche { padding: 1.6rem var(--marge) 7rem; overflow-y: auto; }
   .colonnes { grid-template-columns: 1fr; grid-template-rows: none; row-gap: .5rem; height: auto; }
@@ -87,5 +94,6 @@
 }
 /* très petit : les liens gardent la place du pouce, les réglages sont aussi au pied de la page */
 @media (max-width: 860px) and (max-height: 700px) { .pied > :first-child { display: none; } .etage:nth-of-type(4) a, .etage:nth-of-type(4) li > span { padding-block: .5em; } .etage a, .etage li > span { font-size: 4.5svh; padding-block: .16em; } }
-@media (max-height: 760px) and (min-width: 861px) { .couche { padding-top: 4.6rem; } .colonnes { row-gap: .7rem; } .etage:nth-of-type(-n + 3) :is(a, li > span) { font-size: min(4.3vw, 6.7vh); } }
+@media (max-height: 760px) and (min-width: 861px) { .couche { padding-top: 4.6rem; } .colonnes { row-gap: .7rem; } .etage:nth-of-type(-n + 3) :is(a, li > span) { font-size: clamp(1.7rem, min(4.3vw, (100dvh - 19.4rem) / 9), 4.6rem); } }
+@media (max-height: 590px) and (min-width: 861px) { .pied > :first-child { display: none; } }
 @media (max-width: 19em) { .entete { overflow-wrap: normal; hyphens: none; } }

@@ -3,7 +3,7 @@ import type { NomIcone } from '@/components/Icone'
 
 /** Textes de la page « Le studio ». L'équipe, elle, se remplit dans content/studio.ts. */
 export const page = {
-  titre: { fr: 'Le studio : une tour, une rivière', en: 'The studio: a tower and a river' },
+  titre: { fr: 'Le studio : notre méthode et nos règles', en: 'The studio: how we work and our house rules' },
   description: { fr: 'Pourquoi ce nom, comment un projet se déroule, les règles que nous suivons et que vous pouvez vérifier sur ce site même.', en: 'Why the name, how a project unfolds, and the house rules we follow, which you can check on this very site.' },
 } satisfies Record<string, L>
 
@@ -15,6 +15,8 @@ export const nom = {
   chapo: { fr: 'Un studio qui bâtit des sites, des assistants IA et des identités, et qui automatise le travail qui se répète. Pour une personne seule comme pour une entreprise.', en: 'A studio that builds websites, AI assistants and identities, and automates the work that keeps repeating. For one person or a whole company.' },
   court: { fr: 'Des sites, des assistants IA et des automatisations, pour les gens comme pour les entreprises.', en: 'Websites, AI assistants and automation, for people and for companies.' },
   prix: { fr: 'Voir les prix', en: 'See the prices' },
+  /** affiché tant que content/studio.ts n'a pas de raison sociale */
+  manque: { fr: 'Les noms, l’adresse et le numéro d’entreprise seront affichés avant la mise en ligne.', en: 'Names, address and company number will be shown before launch.' },
 }
 
 export const berge = {
@@ -53,7 +55,7 @@ export const descente = {
     { verbe: { fr: 'Dessiner', en: 'Draw' }, nous: { fr: 'D’abord le plan, en traits, pour décider de l’ordre des choses. Ensuite une vraie page, avec ses couleurs et son texte définitif.', en: 'First the plan, in plain lines, to settle what goes where. Then one real page, with its colours and its final words.' }, vous: { fr: 'Le plan et la page, côte à côte. Rien ne se construit avant votre accord.', en: 'The plan and the page, side by side. Nothing gets built until you agree.' } },
     { verbe: { fr: 'Bâtir', en: 'Build' }, nous: { fr: 'Les pages se montent l’une après l’autre, puis se vérifient au téléphone, au clavier et sur une connexion lente.', en: 'The pages go up one after another, then get checked on a phone, with a keyboard and on a slow connection.' }, vous: { fr: 'Une adresse privée où le site grandit. Vous y passez quand vous voulez.', en: 'A private address where the site is growing. Drop by whenever you like.' } },
     { verbe: { fr: 'Ouvrir la vanne', en: 'Open the valve' }, nous: { fr: 'Le site passe à votre adresse, les automatisations démarrent. Nous restons à côté pendant que l’eau arrive.', en: 'The site moves to your address and the automations start. We stand by while the water comes in.' }, vous: { fr: 'Votre site en ligne, et la liste des accès. À quel nom : c’est écrit dans le devis.', en: 'Your site online, and the list of accounts. Whose name they are in is written in the quote.' } },
-    { verbe: { fr: 'Rester', en: 'Stay' }, nous: { fr: 'Un site vit : il faut des mises à jour, des retouches, parfois une réparation. Ce que nous suivons, et pour combien, est écrit dans le devis.', en: 'A site is alive: it needs updates, touch-ups, sometimes a repair. What we look after, and for how much, is written in the quote.' }, vous: { fr: 'Une seule adresse pour demander. Et si vous préférez continuer sans nous, vous avez déjà les clés.', en: 'One address for requests. And if you would rather carry on without us, you already hold the keys.' } },
+    { verbe: { fr: 'Rester', en: 'Stay' }, nous: { fr: 'Un site vit : il faut des mises à jour, des retouches, parfois une réparation. Ce que nous suivons, et pour combien, est écrit dans le devis.', en: 'A site is alive: it needs updates, touch-ups, sometimes a repair. What we look after, and for how much, is written in the quote.' }, vous: { fr: 'Une adresse pour demander. Et si vous préférez continuer sans nous, vous avez déjà la liste des accès.', en: 'One address for requests. And if you would rather carry on without us, you already have the list of accounts.' } },
   ] satisfies Etape[],
   notes: { fr: ['Qui doit vous trouver ?', 'Qu’est-ce que vous refaites tous les jours ?', 'Que refusez-vous absolument ?', 'Combien pouvez-vous y mettre ?'], en: ['Who needs to find you?', 'What do you redo every single day?', 'What do you absolutely refuse?', 'How much can you put into it?'] },
   notesTitre: { fr: 'Les quatre premières questions', en: 'The first four questions' },
@@ -94,7 +96,6 @@ export const ambitions = {
   liste: [
     { fr: 'Remplacer nos concepts, un par un, par de vrais projets que nous aurons le droit de raconter.', en: 'Replace our concepts, one by one, with real projects we are allowed to tell you about.' },
     { fr: 'Faire des sites qu’on répare au bout de dix ans, au lieu de les jeter au bout de trois.', en: 'Make sites that get repaired after ten years, instead of thrown away after three.' },
-    { fr: 'Que la personne qui vous répond soit toujours l’une de celles qui font le travail.', en: 'Have the person who answers you always be one of the people doing the work.' },
   ] satisfies L[],
   /** {reels} et {concepts} sont comptés dans content/projets.ts */
   aujourdhui: { fr: 'Aujourd’hui : {reels} outils réels terminés, {concepts} concepts annoncés comme tels, et ce site.', en: 'Today: {reels} real, finished tools, {concepts} concepts labelled as such, and this site.' },

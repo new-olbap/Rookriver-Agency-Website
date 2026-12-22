@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, pointeur, quandPolices, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { jouer } from '@/lib/son'
 import { Volant } from './volant'
@@ -76,7 +76,7 @@ export default function Enseigne({ lang }: { lang: Lang }) {
       conduite.current!.querySelectorAll('path').forEach(p => p.setAttribute('d', d))
       e.current.long = conduite.current!.querySelector('path')!.getTotalLength()
     }
-    tracer(); const ro = new ResizeObserver(tracer); ro.observe(racine.current!); document.fonts.ready.then(tracer)
+    tracer(); const ro = observerTaille(tracer); ro.observe(racine.current!); quandPolices(racine.current!, tracer)
     return () => ro.disconnect()
   }, [])
 

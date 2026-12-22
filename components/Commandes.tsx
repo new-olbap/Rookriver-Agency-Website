@@ -2,6 +2,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { optionsPrefs, ui } from '@/content/interface'
 import { href, nomsRoutes, type Route } from '@/content/routes'
+import { faq } from '@/content/faq'
 import { projets } from '@/content/projets'
 import { studio } from '@/content/studio'
 import { useIci } from '@/lib/contexte'
@@ -10,6 +11,7 @@ import { usePrefs } from '@/lib/prefs'
 import type { L } from '@/lib/i18n'
 import { Icone, type NomIcone } from './Icone'
 import { demonter } from './Demontage'
+import { chercher } from './faq/lire'
 import { couler } from './Fonderie'
 import { defilerVers, figer } from './Vie'
 import s from './Commandes.module.css'
@@ -24,7 +26,7 @@ const alias: Partial<Record<Route, string>> = {
   sites: 'creation creer site vitrine boutique e-commerce refonte landing web design', ia: 'chatbot assistant ia agent claude ai support', automatisations: 'n8n robot tache facture relance workflow automation',
   particuliers: 'cv portfolio mariage etudiant blog wedding student resume', professionnels: 'restaurant hotel artisan medecin immobilier commerce coach startup business',
   tarifs: 'prix cout combien offre abonnement price cost', configurateur: 'devis estimation budget quote estimate', contact: 'message mail rendez-vous telephone email appointment',
-  labo: 'jeu experience 3d shader play experiment', identite: 'logo police couleur charte brand font', coulisses: 'technique performance accessibilite code',
+  labo: 'jeu experience 3d shader play experiment', identite: 'logo police couleur charte brand font', coulisses: 'technique performance accessibilite accessibility code',
 }
 
 export default function Commandes({ fermer }: { fermer: () => void }) {
@@ -50,7 +52,12 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
     ]
   }, [lang, route, slug]) // eslint-disable-line
 
-  const vues = useMemo(() => { const m = simple(q).split(/\s+/).filter(Boolean); return toutes.filter(c => (!c.secret || m.some(x => x.length > 3)) && m.every(x => simple(c.nom + ' ' + c.mots).includes(x))) }, [q, toutes])
+  // les questions de la FAQ arrivent après les pages, dès qu'un vrai mot est tapé
+  const vues = useMemo(() => {
+    const m = simple(q).split(/\s+/).filter(Boolean), long = m.some(x => x.length > 3), page = href(lang, 'faq')
+    return [...toutes.filter(c => (!c.secret || long) && m.every(x => simple(c.nom + ' ' + c.mots).includes(x))),
+      ...(long ? chercher(faq.niveaux.flatMap(n => n.questions), q, lang).slice(0, 4).map(x => ({ nom: t(x.q), mots: '', icone: 'message' as const, faire: () => { if (page === location.pathname) location.hash = x.id; else passer(`${page}#${x.id}`) } })) : [])]
+  }, [q, toutes]) // eslint-disable-line
   // avant le retrait du DOM : seul un dialogue encore en place rend le focus à l'élément d'avant
   useLayoutEffect(() => { const d = dlg.current!; d.showModal(); figer(true); return () => { d.close(); figer(false) } }, [])
   useEffect(() => setI(0), [q])

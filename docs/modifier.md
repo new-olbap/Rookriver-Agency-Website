@@ -58,6 +58,36 @@ Dans `content/tarifs.ts`, chaque prix est une fourchette `[bas, haut]` en euros.
 
 `npm test` vérifie ensuite que les additions restent justes. Un test qui cite un ancien montant échoue : c'est voulu, il rappelle de vérifier la page où ce montant est affiché.
 
+## Engagements à décider avant la mise en ligne
+
+Le site ne promet rien sur ces six points : il explique ce qui se décide et renvoie au devis. Dès qu'un point est décidé, remplacez les crochets et collez les deux phrases dans la réponse indiquée de `content/faq.ts` (`fr` et `en`), à la place de celle qui dit « cela se décide ». N'écrivez que ce que vous tiendrez, et reprenez la même phrase dans le modèle de devis.
+
+**Propriété.** Réponse `proprietaire`, puis `propriete` dans `content/sites.ts`.
+- « Une fois la facture payée, les textes, les images et le code faits pour vous sont à vous. Les polices, les photos achetées et les outils d'autres éditeurs gardent leur licence : le devis en donne la liste. »
+- “Once the invoice is paid, the words, images and code made for you are yours. Typefaces, bought photos and other companies' tools keep their own licence: the quote lists them.”
+
+**Délai de réponse.** Réponse `interlocuteur`, puis `content/contact.ts`.
+- « Nous répondons sous [2] jours ouvrés. »
+- “We reply within [2] working days.”
+
+**Interlocuteur.** Réponse `interlocuteur`, puis `equipe` dans `content/studio.ts`.
+- « [Prénom] suit votre projet du premier message à la mise en ligne. En son absence, c'est [prénom]. »
+- “[First name] follows your project from the first message to launch. When they are away, it is [first name].”
+
+**Accessibilité visée.** Réponse `accessibilite`.
+- « Nous visons le niveau [AA] des règles WCAG [2.2]. Nous vérifions au clavier, au lecteur d'écran et sur téléphone, et nous vous remettons la liste de ce qui reste à corriger. »
+- “We aim for level [AA] of WCAG [2.2]. We check with a keyboard, a screen reader and a phone, and give you the list of what is left to fix.”
+
+**Données et sous-traitance.** Réponses `donnees` et `ia-donnees`, puis la page Confidentialité (`content/legal.ts`). Faites relire le contrat par un juriste.
+- « Votre site est hébergé chez [hébergeur], en [pays]. Quand nous touchons à des données personnelles pour vous, nous signons un contrat de sous-traitance, avec la liste de nos prestataires. »
+- “Your site is hosted by [host], in [country]. When we handle personal data for you, we sign a data processing agreement, with the list of our suppliers.”
+
+**Panne.** Réponse `panne`, puis `maintenance` dans `content/tarifs.ts`.
+- « Avec la maintenance, nous commençons à réparer sous [4] heures ouvrées. Le week-end [n'est pas compris]. »
+- “With maintenance, we start fixing within [4] working hours. Weekends [are not included].”
+
+La phrase « Les noms, l'adresse et le numéro d'entreprise seront affichés avant la mise en ligne » disparaît seule de la page Studio quand `raisonSociale` est remplie dans `content/studio.ts`.
+
 ## Refaire une image de la tour
 
 Les images fixes de la tour remplacent la 3D sur les appareils qui ne l'affichent pas. Elles sont photographiées depuis le site lui-même. Après un changement de la scène, avec le site lancé dans une autre fenêtre :

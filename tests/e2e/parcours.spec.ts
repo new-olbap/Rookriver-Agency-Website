@@ -84,9 +84,10 @@ test('la demande de devis dit la vérité quand rien n’est branché', async ({
 test('la lettre s’écrit question par question et n’annonce un envoi que s’il a eu lieu', async ({ page }) => {
   await page.goto('/contact')
   const suivant = () => page.locator('#lettre-question button:not([type=button])').first().click()
+  await expect(page.getByText(/^Encore \d/)).toHaveCount(0) // pas de compte avant de savoir ce qui vous amène
+  await bouton(page, sujets.question.fr).click()
   await page.getByLabel(Q.nom.q.fr).fill('Camille')
   await suivant()
-  await bouton(page, sujets.question.fr).click()
   await page.getByLabel(descriptions.question.q.fr).fill('Court')
   await suivant(); await expect(page.locator('#pas-faute')).toBeVisible()
   await page.getByLabel(descriptions.question.q.fr).fill('Est-ce que vous travaillez avec des associations ?')
@@ -141,7 +142,7 @@ test('le formulaire refuse les envois douteux', async ({ request, baseURL }) => 
 
 test('ce qui n’est pas configuré reste éteint et le dit', async ({ request }) => {
   test.skip(!!process.env.BASE && !/localhost/.test(process.env.BASE), 'une préversion en ligne peut avoir ses clés')
-  expect((await request.get('/api/acompte')).status()).toBe(503)
+  const acompte = await request.get('/api/acompte', { maxRedirects: 0 }); expect(acompte.status()).toBe(303); expect(acompte.headers().location).toContain('/contact?acompte=indisponible')
   expect(await (await request.get('/api/assistant')).json()).toEqual({ actif: false })
 })
 

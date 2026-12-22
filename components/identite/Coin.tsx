@@ -19,10 +19,11 @@ export function Coin({ lang }: { lang: Lang }) {
     u.current = reduit ? but : suivre(u.current, but, but > u.current ? 7 : 1.8, dt)
     trace.current!.setAttribute('d', dessiner(u.current))
   })
-  return (
-    <button ref={bloc} className={s.coin} aria-pressed={garde} aria-label={T.passer[lang]} aria-describedby="coin-dit" onClick={() => { setGarde(!garde); jouer(garde ? 'pierre' : 'goutte') }}>
+  return <>
+    <button ref={bloc} className={s.coin} aria-pressed={garde} aria-describedby="coin-geste" onClick={() => { setGarde(!garde); jouer(garde ? 'pierre' : 'goutte') }}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path ref={trace} d={dessiner(0)} /></svg>
-      <span id="coin-dit"><strong>{T.titre[lang]}</strong><span>{T.dit[lang]}</span></span>
+      <span><strong>{T.titre[lang]}</strong><span>{T.dit[lang]}</span></span>
     </button>
-  )
+    <span id="coin-geste" hidden>{T.passer[lang]}</span>
+  </>
 }

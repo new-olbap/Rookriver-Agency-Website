@@ -5,4 +5,5 @@
 .curseur[data-sur='champ'] i { translate: 2px 0; scale: .25 2.1; border-radius: 0; }
 .curseur span { position: absolute; left: 28px; top: 8px; padding: .42rem .75rem .48rem; background: var(--cuivre); color: var(--encre); font: 400 .98rem/1 var(--affiche); letter-spacing: -.01em; white-space: nowrap; transform-origin: 0 50%; scale: 0 1; transition: scale .28s var(--tour); clip-path: polygon(.4rem 0, 100% 0, 100% calc(100% - .4rem), calc(100% - .4rem) 100%, 0 100%, 0 .4rem); }
 .curseur[data-sur='mot'] span { scale: 1; }
+.curseur[data-gauche] span { left: auto; right: 4px; transform-origin: 100% 50%; }
 @media print { .curseur { display: none; } }

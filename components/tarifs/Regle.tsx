@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { LigneEau, Section } from '@/components/Eau'
 import { Titre } from '@/components/Titre'
-import { fonctions, mention, projets, provisoire, reglages, valide, type IdFonction } from '@/content/tarifs'
+import { courte, fonctions, projets, reglages, type IdFonction } from '@/content/tarifs'
 import { T } from '@/content/tarifs-page'
 import type { Lang } from '@/lib/i18n'
 import { chiffrer, choixVide, devisProjet, euros, fourchette, type F } from '@/lib/prix'
@@ -28,7 +28,7 @@ export function Regle({ lang }: { lang: Lang }) {
             </dl>
           </div>
         ))}
-        <p className={`petit ${s.mention}`}>{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+        <p className={`petit ${s.mention}`}>{courte[lang]}</p>
       </div>
     </Section>
     <section data-theme="vert" className={s.eau} aria-label={R.eau[lang]}>
@@ -44,7 +44,7 @@ export function Regle({ lang }: { lang: Lang }) {
             <p><b>{f.quoi[lang]}.</b> {f.texte[lang]}</p>
           </li>) })}
       </ul>
-      <p className={s.compte}>{R.eauFin[lang]} {mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+      <p className={s.compte}>{R.eauFin[lang]}</p>
     </section>
   </>
 }

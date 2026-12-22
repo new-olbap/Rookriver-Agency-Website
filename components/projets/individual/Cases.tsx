@@ -1,7 +1,7 @@
 'use client'
 import { Fragment, useEffect, useRef } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, melanger, useProgression } from '@/lib/mouvement'
+import { borner, lisser, melanger, observerTaille, useProgression } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { textes } from './textes'
 import s from './Cases.module.css'
@@ -59,7 +59,7 @@ export function Cases({ lang }: { lang: Lang }) {
       }
       poser(p.current)
     }
-    const ro = new ResizeObserver(mesurer); ro.observe(S)
+    const ro = observerTaille(mesurer); ro.observe(S)
     document.fonts.ready.then(mesurer)
     return () => { fini = true; ro.disconnect() }
   }, [fixe, lang])

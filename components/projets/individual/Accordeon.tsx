@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, type PointerEvent } from 'react'
-import { borner, suivre, useImage } from '@/lib/mouvement'
+import { borner, observerTaille, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { axes, blanc, justifier, largeur, mesurer, oublier, rogner } from './largeurs'
 import s from './Accordeon.module.css'
@@ -52,7 +52,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       if (fixe || !actif) { e.l = 1; e.A = 0 }
       dessiner(); b.dataset.pret = ''
     }
-    const ro = new ResizeObserver(tailler); ro.observe(b)
+    const ro = observerTaille(tailler); ro.observe(b)
     document.fonts.ready.then(() => { oublier(); tailler() })
     return () => ro.disconnect()
   }, [dessiner, fixe, actif])

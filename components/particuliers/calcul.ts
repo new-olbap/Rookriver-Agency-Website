@@ -1,9 +1,12 @@
-import { ids, projets, type Cas, type IdProjet } from '../../content/particuliers.ts'
-import { choixVide, type Choix } from '../../lib/prix.ts'
+import { ids, page, projets, type Cas, type IdProjet } from '../../content/particuliers.ts'
+import type { Lang } from '../../lib/i18n.ts'
+import { aDesPages, choixVide, type Choix } from '../../lib/prix.ts'
 
 /** Le projet affiché : une des sept réponses, et une variante. */
 export type Vise = { projet: IdProjet; cas: string }
 export const leCas = (v: Vise): Cas => projets[v.projet].cas.find(c => c.id === v.cas) ?? projets[v.projet].cas[0]
+/** « de 3 pages », collé à l'objet : un prix ne se lit jamais sans son nombre de pages. */
+export const pagesDe = (c: Choix, lang: Lang) => aDesPages(c) ? page.pages[lang][+(c.pages > 1)].replace('{n}', String(c.pages)) : ''
 export const choixDe = (v: Vise): Choix => ({ ...choixVide, profil: 'particulier', ...leCas(v).choix })
 
 const mots = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').split(/[^a-z0-9]+/).filter(Boolean)

@@ -10,6 +10,8 @@ export const mention: L = {
   fr: 'Estimation indicative, hors taxes éventuelles. Le prix définitif est celui du devis.',
   en: 'Indicative estimate, before any applicable tax. The quote sets the final price.',
 }
+/** La même chose en court : la mention entière est dite une fois près du premier prix de la page. */
+export const courte: L = { fr: 'Estimation, à confirmer par un devis.', en: 'Estimate, to be confirmed by a quote.' }
 export const provisoire: L = { fr: 'Barème provisoire, en cours de validation par le studio.', en: 'Provisional rates, still being confirmed by the studio.' }
 
 type F = [bas: number, haut: number]

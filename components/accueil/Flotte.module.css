@@ -37,6 +37,8 @@
 .flotte[data-colle] .quai { width: 56vw; }
 .flotte[data-colle] .libre { width: 60vw; }
 :global(html:not(.js)) .notes { display: none; }
+/* sans JavaScript, la page ne se recouvre pas : la remontée cacherait les services et leurs prix */
+:global(html:not(.js)) .flotte { margin-top: 0; }
 
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   .scene { --eau: 71; }

@@ -20,8 +20,16 @@
 .regles dd { margin: 0; max-width: 27em; font-size: var(--t-chapo); line-height: 1.38; }
 .ensemble { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.6rem 6vw; margin: clamp(3rem, 6vw, 6rem) 0 0 calc(var(--marge) + 12vw); padding: clamp(1.6rem, 3.4vw, 3.6rem) var(--marge) clamp(1.6rem, 3vw, 3rem) clamp(1.4rem, 3.4vw, 3.6rem); background: var(--fort); color: #d9e8e1; }
 .ensemble h3 { font-size: var(--t-3); line-height: 1.08; letter-spacing: -.03em; color: var(--ecume); }
-.ensemble li { padding-block: .75rem; border-top: 1px solid rgb(143 195 177 / .35); }
-.ensemble li:first-child { border: 0; padding-top: 0; }
+.ensemble ul li { padding-block: .75rem; border-top: 1px solid rgb(143 195 177 / .35); }
+.ensemble ul li:first-child { border: 0; padding-top: 0; }
+/* le trait passe au cuivre là où quelque chose sort de chez le client */
+.trajet, .ensemble h3:first-child { grid-column: 1 / -1; }
+.trajet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: clamp(1.4rem, 3vw, 3rem); }
+.trajet li { position: relative; padding: 1.3rem 1.4rem 0 0; border-top: 4px solid #8fc3b1; line-height: 1.4; }
+.trajet li::before { content: ''; position: absolute; top: -11px; left: 0; width: 18px; height: 18px; background: #8fc3b1; }
+.trajet li[data-dehors], .trajet li[data-dehors]::before { border-color: #d98a5b; }
+.trajet li[data-dehors]::before { background: #d98a5b; }
+.trajet strong { display: block; margin-bottom: .3rem; font: 400 1.15rem/1.2 var(--affiche); color: var(--ecume); }
 .ensemble > p { grid-column: 2; font-size: var(--t-petit); }
 
 /* les étapes : des fiches qui s'empilent comme dans un tiroir, l'onglet de la précédente reste visible ;
@@ -62,6 +70,7 @@
   :is(.regles dl > div, .colonnes) { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem; }
   .regles dt { font-size: 1.95rem; }
   .ensemble { grid-template-columns: minmax(0, 1fr); margin-left: var(--marge); } .ensemble > p { grid-column: 1; }
+  .trajet { grid-template-columns: minmax(0, 1fr); } .trajet li { padding: 0 0 1.3rem 1.5rem; border: 0; border-left: 4px solid #8fc3b1; } .trajet li::before { top: 0; left: -11px; } .trajet li:last-child { padding-bottom: 0; }
   .construction { grid-template-columns: minmax(0, 1fr); } .teteConstruction { position: static; }
   .fiches { --onglet: 3.3rem; } .fiches li { top: calc(4.8rem + var(--i) * var(--onglet)); min-height: 21rem; padding-top: .9rem; } .fiches h3 { font-size: 4.75vw; } .fiches p { margin-top: .6rem; font-size: 1.0625rem; } .fiches .vous { margin-top: 1rem; }
   .cout, .fin { grid-template-columns: minmax(0, 1fr); } .cuivre { padding-inline: var(--marge); padding-bottom: 6rem; } .mensuel { margin-top: 0; padding-inline: var(--marge); }

@@ -1,6 +1,6 @@
 'use client'
 import { use, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react'
-import { animer, borner } from '@/lib/mouvement'
+import { animer, borner, observerTaille, quandPolices } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { defilerVers } from '@/components/Vie'
@@ -58,8 +58,8 @@ export function Phrase({ demo = false, defile }: { /** passe d'elle-même en vue
     return () => e.removeEventListener('beforematch', trouve)
   }, [ouverts, changer])
   useEffect(() => {
-    const ro = new ResizeObserver(traits); ro.observe(p.current!)
-    document.fonts.ready.then(traits); traits()
+    const ro = observerTaille(traits); ro.observe(p.current!)
+    quandPolices(p.current!, traits); traits()
     return () => ro.disconnect()
   }, [traits])
   useEffect(() => inscrire(() => {

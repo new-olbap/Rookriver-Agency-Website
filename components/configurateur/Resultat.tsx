@@ -8,9 +8,9 @@ import { href } from '@/content/routes'
 import { styles } from '@/content/sites'
 import { delais, directions, fonctions, mention, provisoire, valide, type IdFonction } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
-import { chiffrer, duree, fourchette, type Choix } from '@/lib/prix'
+import { aDesPages, chiffrer, duree, fourchette, type Choix } from '@/lib/prix'
 import { jouer } from '@/lib/son'
-import { adresseTour, brief, hypotheses, mini, nomComplet, nomStyle, prixLigne, resumer, styleConseille, suggerer, visuel, type Conseil, type Tour } from './calcul'
+import { adresseTour, brief, hypotheses, mini, nomComplet, pages as enPages, nomStyle, prixLigne, resumer, styleConseille, suggerer, visuel, type Conseil, type Tour } from './calcul'
 import { Demande } from './Demande'
 import { Exemple } from './Questions'
 import s from './Resultat.module.css'
@@ -42,7 +42,9 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
   const ranger = (f: IdFonction, fonctions: IdFonction[], reportes?: IdFonction[]) => { repondre(3, { fonctions }, reportes); requestAnimationFrame(() => (attente.current?.querySelector<HTMLElement>(`[data-f=${f}]`) ?? attente.current)?.focus()) }
   const conseils = suggerer(tour), style = tour.fait[2] ? choix.direction : styleConseille(choix), nom = (d: typeof style) => lang === 'fr' ? nomStyle(d, lang) : directions[d].nom.en
   const ajouter = (c: Conseil) => { repondre(c.etape, c.ajout); jouer('pierre'); setAjoute(R.ajoute[lang].replace('{prix}', fourchette(chiffrer({ ...choix, ...c.ajout }).cuivre, lang))); idees.current?.focus({ preventScroll: true }) }
-  const tard = choix.fonctions.filter(f => fonctions[f].rang === 3 && d.lignes.some(l => l.id === f && !l.compris)), prix = (f: IdFonction, c: Choix) => { const l = chiffrer(c).lignes.findLast(x => x.id === f); return l && fourchette(l.cuivre, lang) }
+  // au-dessus du budget, ce qui est seulement utile peut attendre aussi
+  const serre = choix.budget != null && d.cuivre[0] > choix.budget, enMoins = aDesPages(choix) && choix.pages > 1
+  const tard = choix.fonctions.filter(f => (fonctions[f].rang === 3 || (serre && fonctions[f].rang === 2)) && d.lignes.some(l => l.id === f && l.cuivre[1] > 0) && d.lignes.some(l => l.id === f && !l.compris)), prix = (f: IdFonction, c: Choix) => { const l = chiffrer(c).lignes.findLast(x => x.id === f); return l && fourchette(l.cuivre, lang) }
 
   return (
     <div className={s.resultat}>
@@ -103,7 +105,8 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
       <div className={s.duo}>
         <section><Titre niveau={3} taille={3}>{R.dedans[lang]}</Titre><ul className={s.dedans}>{R.dedansListe[lang].map(x => <li key={x}><Icone nom="coche" taille="1.2em" />{x}</li>)}</ul><p className="petit">{R.dedansNote[lang]}</p></section>
         <section ref={attente} tabIndex={-1}><Titre niveau={3} taille={3}>{R.plusTard[lang]}</Titre>
-          {tard.length + tour.reportes.length ? <ul className={s.tard}>
+          {enMoins || tard.length + tour.reportes.length ? <ul className={s.tard}>
+            {enMoins && <li><span>{enPages(choix.pages, lang)}<small>{R.uneSeule[lang].replace('{prix}', fourchette(chiffrer({ ...choix, pages: 1 }).cuivre, lang))}</small></span><button onClick={() => { repondre(3, { pages: choix.pages - 1 }); if (choix.pages === 2) attente.current?.focus() }}>{R.pageEnMoins[lang]}</button></li>}
             {tour.reportes.map(f => <li key={f}><span>{fonctions[f].nom[lang]}<small>{R.misDeCote[lang]}</small></span><button data-f={f} onClick={() => ranger(f, [...choix.fonctions, f])}>{R.remettre[lang]}<span className="vh"> {fonctions[f].nom[lang]}</span></button></li>)}
             {tard.map(f => <li key={f}><span>{fonctions[f].nom[lang]}<small>{prix(f, choix)}</small></span><button data-f={f} onClick={() => ranger(f, choix.fonctions.filter(x => x !== f), [f])}>{R.repousser[lang]}<span className="vh"> {fonctions[f].nom[lang]}</span></button></li>)}
           </ul> : <p>{R.plusTardVide[lang]}</p>}
@@ -112,7 +115,7 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
 
       <section className={s.supposes}><Titre niveau={3} taille={3}>{R.hypotheses[lang]}</Titre><ul>{hypotheses(tour, lang).map(x => <li key={x}>{x}</li>)}</ul></section>
       <section className={s.suite}><Titre niveau={3} taille={3}>{R.suite[lang]}</Titre><ol>{R.suiteListe[lang].map(x => <li key={x}>{x}</li>)}</ol></section>
-      <Demande {...{ lang, tour, nommer, pdf }} estimation={texte} copier={() => ecrirePresse(texte(), R.copie[lang])} dit={dit} resume={resumer(choix, d, lang)} />
+      <Demande {...{ lang, tour, nommer, pdf }} estimation={texte} copier={x => ecrirePresse(x, R.copie[lang])} dit={dit} resume={resumer(choix, d, lang)} />
     </div>
   )
 }

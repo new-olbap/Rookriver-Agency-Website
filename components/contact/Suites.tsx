@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { Titre } from '@/components/Titre'
 import { apres, mots, contact as T } from '@/content/contact'
-import { mention, projets, provisoire, reglages, valide, type TypeProjet } from '@/content/tarifs'
+import { courte, mention, projets, provisoire, reglages, valide, type TypeProjet } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
 import { borner, useProgression } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
@@ -53,7 +53,7 @@ export function Phrase({ lang }: { lang: Lang }) {
       <div className={s.prix} aria-live="polite">
         <p><strong>{fourchette(d.cuivre, lang)}</strong>{lang === 'fr' ? ', une fois' : ', once'}</p>
         {d.eau[1] > 0 && <p>{lang === 'fr' ? 'puis ' : 'then '}{fourchette(d.eau, lang)} {T.parMois[lang]}</p>}
-        <p className="petit">{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+        <p className="petit">{courte[lang]}</p>
       </div>
       <div className={s.phraseActions}>
         <Bouton vers="contact" suite={adresse} grand>{mots.joindre[lang]}</Bouton>

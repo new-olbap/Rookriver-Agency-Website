@@ -25,7 +25,7 @@ export function Arrivage({ lang }: { lang: Lang }) {
             return <tr key={i} data-note={i in NOTES || undefined}><td>{i + 4}</td><td>{l.ref}</td><td>{l.nom}</td><td><span className={s.cel}>{l.qte}{NOTES[i] && <span className={s.note}>{NOTES[i][lang]}</span>}</span></td></tr> })}
         </tbody>
       </table> : <table><tbody>{['Maison Nordique, espace professionnel', 'Fichier de stock envoyé chaque lundi.', '', 'Les quantités sont données à titre indicatif.'].map((t, i) => <tr key={i} className={s.perdu}><td>{i + 1}</td><td>{t}</td></tr>)}</tbody></table>}
-      <figcaption>{fr ? 'Extrait du classeur de démonstration, fournisseur imaginaire. L’outil saute les lignes de titre et choisit l’onglet Stock.' : 'Extract from the demo workbook, imaginary supplier. The tool skips the title rows and picks the Stock sheet.'}</figcaption>
+      <figcaption>{fr ? 'Extrait du classeur de démonstration, fournisseur imaginaire. L’outil saute les lignes de titre et choisit l’onglet Stock.' : 'Extract from the demo workbook, imaginary supplier. It is in French, like the real tool: “sur commande” means “on order”.'}</figcaption>
     </figure>
     <div className={s.lire}>
       <label htmlFor="maj-essai">{fr ? 'Écrivez une quantité comme un fournisseur l’écrirait' : 'Write a quantity the way a supplier would'}</label>

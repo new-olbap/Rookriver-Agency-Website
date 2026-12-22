@@ -8,7 +8,7 @@ import { jsonLd, meta } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/faq'>) {
   const { lang } = await params
-  return estLangue(lang) ? meta(lang, 'faq', { fr: 'Questions fréquentes', en: 'Frequently asked questions' }, faq.description) : {}
+  return estLangue(lang) ? meta(lang, 'faq', { fr: 'Questions fréquentes : prix, délais, données', en: 'FAQ: prices, timing, data and ownership' }, faq.description) : {}
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/faq'>) {

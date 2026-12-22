@@ -12,10 +12,10 @@ export function Curseur() {
   useEffect(() => {
     if (reduit || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const el = ref.current!
-    let x = -99, y = -99, vx = 0, vy = 0, presse = 0
+    let x = -99, y = -99, vx = 0, vy = 0, presse = 0, long = 0
     const survol = (e: Event) => {
       const c = e.target as Element, m = c.closest?.<HTMLElement>('[data-curseur]')?.dataset.curseur
-      if (m) mot.current!.textContent = m
+      if (m) { mot.current!.textContent = m; long = mot.current!.offsetWidth }
       el.dataset.sur = m ? 'mot' : c.closest?.('textarea, input:is([type=text], [type=email], [type=tel], [type=search], :not([type]))') ? 'champ' : c.closest?.('a, button, select, summary, label, input') ? 'lien' : ''
     }
     const bas = () => { presse = 1 }, haut = () => { presse = 0 }
@@ -29,6 +29,7 @@ export function Curseur() {
       el.style.transform = `translate(${x}px,${y}px)`
       el.style.setProperty('--etire', `rotate(${a}rad) scale(${(1 + v) * (1 - presse * .3)},${(1 - v * .55) * (1 - presse * .3)})`)
       el.style.opacity = '1'
+      el.toggleAttribute('data-gauche', x + long + 36 > innerWidth) // contre le bord droit, le mot passe de l'autre côté
     })
     return () => { stop(); removeEventListener('pointerover', survol); removeEventListener('pointerdown', bas); removeEventListener('pointerup', haut) }
   }, [reduit])

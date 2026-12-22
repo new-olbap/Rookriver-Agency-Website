@@ -18,7 +18,8 @@ type Bassin = {
   retasser: () => void
 }
 const calculer = (choix: Choix) => ({ choix, devis: chiffrer(choix) })
-const debut = depart('signature')
+/** La page s'ouvre sur l'offre la plus simple : personne n'a encore rien demandé. */
+const debut = depart('essentiel')
 /** Au téléphone, deux colonnes de blocs larges : le nom gravé reste lisible. */
 export const largeurMin = () => innerWidth <= 860 ? 3 : 2
 

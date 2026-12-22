@@ -8,7 +8,7 @@ import { jsonLd, meta, SITE } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/creations'>): Promise<Metadata> {
   const { lang } = await params
-  return meta(lang as Lang, 'creations', nomsRoutes.creations, T.description)
+  return meta(lang as Lang, 'creations', { fr: 'Portfolio : deux outils réels, sept concepts', en: 'Our work: two real tools, seven concepts' }, T.description)
 }
 
 export default async function PageCreations({ params }: PageProps<'/[lang]/creations'>) {

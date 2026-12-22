@@ -38,6 +38,21 @@ test('tenir dans un budget reporte d’abord ce qui peut attendre', () => {
   assert.equal(t.reportes[0], 'troisd'); assert.ok(t.tient && t.choix.fonctions.includes('seo') && chiffrer(t.choix).cuivre[0] <= 1700)
   assert.equal(tenir(c({ projets: ['application'], budget: 300 })).tient, false)
 })
+test('un petit budget réduit le projet avant de dire non', () => {
+  const p = c({ projets: ['portfolio'], fonctions: ['cms'], budget: 500 }), t = tenir(p)
+  assert.ok(t.tient && t.choix.pages === 1 && t.reportes[0] === 'cms' && t.choix.delai === 'normal'); assert.ok(chiffrer(t.choix).cuivre[0] <= 500)
+  const non = tenir(c({ projets: ['site'], direction: 'luxe', budget: 100 })); assert.equal(non.tient, false)
+  assert.deepEqual(chiffrer(non.choix).cuivre, chiffrer(c({ projets: ['site'], pages: 1, delai: 'souple' })).cuivre, 'le minimum annoncé est le vrai minimum')
+  const large = c({ projets: ['site'], budget: 9000 }); assert.equal(tenir(large).choix, large)
+})
+test('une automatisation égale une tâche : en compter trois coûte plus, sur la ligne du projet comme sur l’option', () => {
+  for (const o of [{ projets: ['automatisation'] }, { projets: ['site'], fonctions: ['automatisation'] }] as Partial<Choix>[]) {
+    const l = (n: number) => chiffrer(c({ ...o, taches: n })).lignes.find(x => x.id === 'automatisation')!, un = l(1), trois = l(3)
+    assert.ok(trois.cuivre[0] > un.cuivre[0] * 2.5 && trois.cuivre[1] <= un.cuivre[1] * 3 && trois.eau[0] === un.eau[0] * 3); assert.equal(trois.nom.fr, '3 automatisations')
+  }
+  assert.deepEqual(chiffrer(c({ projets: ['site'], taches: 5 })), chiffrer(c({ projets: ['site'] })), 'sans automatisation, le compte ne change rien')
+  assert.equal(depuisAdresse('quoi=automatisation&taches=999')!.taches, 10)
+})
 test('les offres montent dans l’ordre', () => {
   const [e, s, i] = (['essentiel', 'signature', 'immersion'] as const).map(o => devisOffre(o)!)
   assert.ok(e.cuivre[0] < s.cuivre[0] && s.cuivre[0] < i.cuivre[0]); assert.equal(devisOffre('surmesure'), null)

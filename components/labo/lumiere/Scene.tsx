@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react'
-import { lisser, useImage, useReduit } from '@/lib/mouvement'
+import { lisser, observerTaille, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import type { PropsExperience } from '../types'
@@ -66,7 +66,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   useEffect(() => {
     if (!immobile || !actif) return
     moteur.current?.calmer(); if (plat) { figer(); return }
-    const o = new ResizeObserver(figer); o.observe(cadre.current!); return () => o.disconnect()
+    const o = observerTaille(figer); o.observe(cadre.current!); return () => o.disconnect()
   }, [immobile, plat, actif, figer, essai])
 
   // le calcul à l'envers : environ une demi-seconde, dans un ouvrier à part ; changer de mot abandonne le précédent

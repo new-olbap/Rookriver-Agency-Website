@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { borner, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, observerTaille, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import type { PropsExperience } from '../types'
@@ -59,7 +59,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const figer = useCallback(() => { const m = e.current; m.impacts = [{ ...m.impacts.at(-1)!, t: .74 * r.tMax }]; peindre(vue()) }, [peindre, vue, r])
   useEffect(() => {
     if (!reduit || !actif) return
-    const o = new ResizeObserver(figer); o.observe(cadre.current!); return () => o.disconnect()
+    const o = observerTaille(figer); o.observe(cadre.current!); return () => o.disconnect()
   }, [reduit, actif, figer, essai])
 
   const lacher = useCallback((x: number, z: number) => {

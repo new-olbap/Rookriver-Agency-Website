@@ -23,7 +23,7 @@ export default function Etude({ lang }: { lang: Lang }) {
       <Quai lang={lang} className={s.quaiEntree} />
       <div className={s.bordereau}>
         <p className={s.reel}>{ui.marqueReel[lang]}</p>
-        <p>{fr ? 'Le fichier du fournisseur d’un côté, la boutique Shopify de l’autre. Entre les deux, un contrôle.' : 'The supplier’s file on one side, the Shopify shop on the other. In between, an inspection.'}</p>
+        <p>{fr ? 'Pour les boutiques Shopify dont le fournisseur envoie son stock par fichier. Entre les deux, un contrôle.' : 'For Shopify shops whose supplier sends stock as a file. In between, an inspection.'}</p>
         <CodeBarres texte="MAJSTOCK" />
       </div>
     </section>

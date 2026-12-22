@@ -45,7 +45,7 @@ export default async function MiseEnPage({ children, params }: LayoutProps<'/[la
       <body data-theme="nuit">
         <script dangerouslySetInnerHTML={{ __html: AVANT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-          '@type': 'ProfessionalService', '@id': `${SITE}/#studio`, name: studio.nom, url: SITE, logo: `${SITE}/img/icone-512.png`, image: `${SITE}/img/partage-fr.jpg`,
+          '@type': 'Organization', '@id': `${SITE}/#studio`, name: studio.nom, url: SITE, logo: `${SITE}/img/icone-512.png`, image: `${SITE}/img/partage-fr.jpg`,
           description: lang === 'fr' ? 'Studio de création numérique et d’automatisation : sites web, assistants IA, automatisations et identités visuelles.' : 'Digital creation and automation studio: websites, AI assistants, automation and visual identities.',
           knowsLanguage: ['fr', 'en'], ...(studio.courriel && { email: studio.courriel }), ...(studio.telephone && { telephone: studio.telephone }), ...(studio.reseaux.length && { sameAs: studio.reseaux.map(r => r.url) }),
         })} />

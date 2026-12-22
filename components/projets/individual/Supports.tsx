@@ -1,6 +1,6 @@
 'use client'
 import { use, useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { progression, useImage } from '@/lib/mouvement'
+import { observerTaille, progression, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { tracer } from './encre'
 import { Ici, Lou, phrases } from './lou'
@@ -25,7 +25,7 @@ function Feuille() {
   useLayoutEffect(ajuster, [ajuster, ouverts, lang])
   useEffect(() => {
     document.fonts.ready.then(ajuster)
-    const ro = new ResizeObserver(ajuster); ro.observe(page.current!.parentElement!)
+    const ro = observerTaille(ajuster); ro.observe(page.current!.parentElement!)
     return () => ro.disconnect()
   }, [ajuster])
   return (

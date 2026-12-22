@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { observerTaille } from '@/lib/mouvement'
 import type { Lang } from '@/lib/i18n'
 import { usePrefs } from '@/lib/prefs'
 import { axes, blanc, justifier, mesurer, oublier, rogner } from './largeurs'
@@ -15,7 +16,7 @@ export function Poids({ lang }: { lang: Lang }) {
   const t = textes[lang].poids, ligne = useRef<HTMLDListElement>(null), fixe = usePrefs(p => p.reduit)
   const [W, setW] = useState(0), [pese, setPese] = useState(false), [direct, setDirect] = useState<{ n: number; o: number } | null>(null)
   useEffect(() => {
-    const e = ligne.current!, ro = new ResizeObserver(() => setW(e.clientWidth)); ro.observe(e)
+    const e = ligne.current!, ro = observerTaille(() => setW(e.clientWidth)); ro.observe(e)
     document.fonts.ready.then(() => { if (e.isConnected) { oublier(); setW(0); setW(e.clientWidth) } })
     const io = new IntersectionObserver(([x]) => {
       if (!x.isIntersecting) return

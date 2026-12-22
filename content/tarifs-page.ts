@@ -4,10 +4,11 @@ import type { IdFonction, IdOffre, TypeProjet } from './tarifs'
 
 /** Textes de la page Tarifs. {x} est remplacé par un nombre ou un prix calculé : aucun montant n'est écrit ici. */
 export const T = {
-  titre: { fr: 'Tarifs', en: 'Pricing' },
-  description: { fr: 'Le prix d’un site web, d’un assistant IA ou d’une automatisation, bloc par bloc : ce qui se paie une fois, ce qui revient chaque mois, et ce qui n’est pas compris.', en: 'What a website, an AI assistant or an automation costs, piece by piece: what you pay once, what comes back every month, and what is not included.' },
+  titre: { fr: 'Tarifs : site internet, IA, automatisation', en: 'Pricing: websites, AI and automation' },
+  description: { fr: 'Le prix d’un site internet, d’un assistant IA ou d’une automatisation : ce qui se paie une fois, ce qui revient chaque mois, et ce qui n’est pas compris.', en: 'What a website, an AI assistant or an automation costs, piece by piece: what you pay once, what comes back every month, and what is not included.' },
   h1: { fr: 'Rien ne monte\nen douce.', en: 'Nothing rises\non the sly.' },
-  intro: { fr: 'Chaque chose a son prix, donc son poids. Posez un bloc dans le bassin : l’eau monte d’autant. Rien d’autre ne la fait bouger.', en: 'Each thing has a price, so each has a weight. Drop a block in the tank and the water rises by that much. Nothing else moves it.' },
+  intro: { fr: 'Chaque chose a son prix, donc son poids. Posez un bloc dans le bassin : l’eau monte d’autant.', en: 'Each thing has a price, so it has a weight. Drop a block in the tank and the water rises by that much.' },
+  des: { fr: 'dès', en: 'from' }, puis: { fr: 'Puis une petite part chaque mois.', en: 'Then a small part every month.' },
   surSite: { fr: 'Votre bassin', en: 'Your tank' },
   uneFois: { fr: 'une fois', en: 'once' }, parMois: { fr: 'par mois', en: 'a month' }, travail: { fr: 'de travail', en: 'of work' },
   verserOffre: { fr: 'Verser une offre toute faite', en: 'Pour in a ready-made offer' }, vider: { fr: 'Vider', en: 'Empty it' },
@@ -15,7 +16,7 @@ export const T = {
   glisser: { fr: 'Glisser', en: 'Drag' }, retirer: { fr: 'Retirer', en: 'Take out' },
   filet: { fr: 'Chaque mois, à part', en: 'Monthly, kept apart' },
   choisir: { fr: 'Prenez vos blocs.', en: 'Pick your blocks.' },
-  choisirAide: { fr: 'Cochez, ou faites glisser jusque dans l’eau. Pour en retirer un, décochez-le ou sortez-le du bassin. Au doigt, gardez le bloc appuyé un instant avant de le tirer.', en: 'Tick one, or drag it into the water. To remove it, untick it or pull it out of the tank. On a touch screen, hold the block for a moment before you drag it.' },
+  choisirAide: { fr: 'Cochez, ou faites glisser jusque dans l’eau. Au doigt, gardez le bloc appuyé un instant avant de le tirer.', en: 'Tick one, or drag it into the water. On a touch screen, hold the block for a moment before you drag it.' },
   projets: { fr: 'Ce qu’on construit', en: 'What we build' }, options: { fr: 'Ce qu’on ajoute', en: 'What we add' }, reglages: { fr: 'La taille et le style', en: 'Size and style' },
   pages: { fr: 'Nombre de pages', en: 'Number of pages' }, moins: { fr: 'Une page de moins', en: 'One page fewer' }, plus: { fr: 'Une page de plus', en: 'One more page' }, sansPages: { fr: 'Aucun projet posé ne se compte en pages.', en: 'None of your projects is priced by the page.' },
   style: { fr: 'Style', en: 'Style' },
@@ -32,13 +33,12 @@ export const T = {
 
   regle: {
     cuivre: { fr: 'En cuivre,\nce qui se paie\nune fois.', en: 'In copper,\nwhat you pay\nonce.' }, eau: { fr: 'En eau, ce qui revient chaque mois.', en: 'In water, what comes back every month.' },
-    cuivreTexte: { fr: 'C’est le travail : écouter, dessiner, écrire le code, vérifier, mettre en ligne. Une fois payé, il ne revient pas sur la facture. Voici où commence chaque bloc.', en: 'This is the work: listening, designing, writing the code, checking it, putting it online. Once paid for, it does not come back on a bill. Here is where each block starts.' },
+    cuivreTexte: { fr: 'C’est le travail : écouter, dessiner, écrire le code, vérifier, mettre en ligne. Une fois payé, il ne revient pas sur la facture. Voici où commence chaque projet. Les options ont leur prix dans le bassin.', en: 'This is the work: listening, designing, writing the code, checking it, putting it online. Once paid for, it does not come back on a bill. Here is where each project starts. Add-ons are priced in the tank.' },
     page: { fr: '{x} par page en plus', en: '{x} per extra page' },
     groupes: [
       { nom: { fr: 'Création', en: 'Design and build' }, projets: ['site', 'portfolio', 'boutique', 'application', 'identite', 'experience'], fonctions: [] },
       { nom: { fr: 'Automatisation', en: 'Automation' }, projets: ['automatisation'], fonctions: ['automatisation'] },
       { nom: { fr: 'Agents IA', en: 'AI agents' }, projets: ['assistant'], fonctions: ['ia'] },
-      { nom: { fr: 'Options', en: 'Add-ons' }, projets: [], fonctions: ['seo', 'reservation', 'paiement', 'cms', 'multilingue', 'comptes', 'tableau', 'animations', 'troisd'] },
     ] as { nom: L; projets: TypeProjet[]; fonctions: IdFonction[] }[],
     seul: { fr: 'sans site autour', en: 'on its own' }, dansSite: { fr: 'ajouté à un site', en: 'added to a website' },
     eauTexte: { fr: 'C’est ce qui fait vivre la chose une fois en ligne. Une partie ne passe que par nous pour aller à d’autres, et nous préférons vous dire à qui.', en: 'This keeps the thing alive once it is online. Some of it is really for other people, and we would rather tell you who.' },
@@ -52,9 +52,9 @@ export const T = {
   },
 
   ecluses: {
-    titre: { fr: 'Quatre\nprofondeurs.', en: 'Four\ndepths.' }, texte: { fr: 'La même eau, quatre fonds. Touchez un bassin : le fil descend jusqu’à son prix.', en: 'Same water, four floors. Touch a basin and the plumb line drops to its price.' },
+    titre: { fr: 'Quatre\nprofondeurs.', en: 'Four\ndepths.' }, texte: { fr: 'La même eau, quatre fonds. Complétez la phrase, ou touchez un bassin : le fil descend jusqu’à son prix.', en: 'Same water, four floors. Finish the sentence, or touch a basin: the plumb line drops to its price.' },
     groupe: { fr: 'Choisir une offre', en: 'Choose an offer' }, sansFond: { fr: 'le fond se mesure ensemble', en: 'we measure this one together' },
-    pour: { fr: 'Pour qui', en: 'Who it is for' }, dedans: { fr: 'Compris', en: 'Included' }, dehors: { fr: 'Pas compris, à ajouter si besoin', en: 'Not included, add if you need it' }, duree: { fr: 'Durée', en: 'Time' }, mois: { fr: 'Ensuite', en: 'Then' },
+    pour: { fr: 'Pour qui', en: 'Who it is for' }, dedans: { fr: 'Compris', en: 'Included' }, dehors: { fr: 'Pas compris, à ajouter si besoin', en: 'Not included, add if you need it' }, duree: { fr: 'Durée', en: 'Time' },
     verser: { fr: 'Verser dans le bassin', en: 'Pour it into the tank' }, verserExemple: { fr: 'Verser cet exemple', en: 'Pour in this example' },
     page: { fr: '{x} pages', en: '{x} pages' }, style: { fr: 'style {x}', en: '{x} style' }, base: { fr: 'lisible sur téléphone comme sur grand écran', en: 'works on a phone as well as a big screen' },
     qui: {
@@ -111,7 +111,6 @@ export const T = {
       { n: 'ensemble', t: { fr: 'Vous menez deux projets ensemble', en: 'You run two projects together' }, p: { fr: 'À partir du deuxième, le travail de départ est déjà fait.', en: 'From the second one on, the groundwork is already done.' } },
       { n: 'pages', t: { fr: 'Il y a beaucoup de pages', en: 'There are a lot of pages' }, p: { fr: 'Au-delà de {n} pages, la mise en page existe déjà : chaque page en plus coûte moins.', en: 'Beyond {n} pages, the layout already exists, so each extra page costs less.' } },
     ] as { n: string; t: L; p: L }[],
-    fin: { fr: 'Et le plus simple : retirer un bloc. Une option peut attendre l’année prochaine.', en: 'And simplest of all: take a block out. An add-on can wait until next year.' },
   },
 
   payer: {
@@ -130,7 +129,6 @@ export const T = {
       { q: { fr: 'Et si mon budget est plus petit que ça ?', en: 'What if my budget is smaller than that?' }, r: { fr: 'Dites-le tout de suite. On commence par ce qui sert vraiment, et on garde le reste pour plus tard. Le configurateur sait déjà ranger ce qui peut attendre.', en: 'Tell us straight away. We start with what is really useful and keep the rest for later. The configurator already knows how to sort what can wait.' } },
       { q: { fr: 'Que se passe-t-il si j’arrête de payer la part mensuelle ?', en: 'What happens if I stop the monthly part?' }, r: { fr: 'Sans hébergement, le site n’est plus en ligne : c’est vrai partout. Sans maintenance, il reste en ligne, mais plus personne ne le met à jour. Les conditions pour arrêter sont écrites dans le devis.', en: 'Without hosting, the site goes offline: that is true anywhere. Without maintenance, it stays online but nobody updates it. How to stop is written in the quote.' } },
       { q: { fr: 'Les taxes sont-elles dans ces prix ?', en: 'Is tax included in these prices?' }, r: { fr: 'Non. Les montants de cette page sont donnés hors taxes éventuelles. Le devis affiche le montant exact à payer.', en: 'No. The amounts on this page are before any applicable tax. The quote shows the exact amount to pay.' } },
-      { q: { fr: 'Un particulier peut-il vraiment vous appeler ?', en: 'Can a private person really hire you?' }, r: { fr: 'Oui. Un portfolio d’une page commence {x}, et on le traite avec le même soin qu’une application.', en: 'Yes. A one-page portfolio runs {x}, and it gets the same care as an app.' } },
     ] as { q: L; r: L }[],
   },
 

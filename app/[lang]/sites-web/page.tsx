@@ -12,7 +12,7 @@ import { constructeur, deroulement, ouverture, page, propriete, styles, type Sty
 import { directions, mention } from '@/content/tarifs'
 import { estLangue } from '@/lib/i18n'
 import { devisProjet, duree, euros } from '@/lib/prix'
-import { meta } from '@/lib/seo'
+import { jsonLd, meta, service } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/sites-web'>) {
   const { lang } = await params
@@ -24,6 +24,7 @@ export default async function SitesWeb({ params }: PageProps<'/[lang]/sites-web'
   if (!estLangue(lang)) notFound()
   const d = devisProjet('site'), quatre = devisProjet('site', 4)
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(service(lang, 'sites', page.description))} />
     <Ouverture lang={lang} prix={<p>{ouverture.prixAvant[lang]} <strong>{euros(d.cuivre[0], lang)}</strong> {ouverture.prixApres[lang]} {duree(d.semaines, lang)}. <span>{mention[lang]}</span></p>} />
     <Section theme="chaux" eau className={s.vase}><Vase lang={lang} /></Section>
     <Section theme="chaux" id="essai" className={s.essai}>

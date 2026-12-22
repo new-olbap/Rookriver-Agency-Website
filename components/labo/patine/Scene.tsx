@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react'
-import { pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs, type Palier } from '@/lib/prefs'
 import type { PropsExperience } from '../types'
 import { creer, type Geste, type Moteur, type Outil } from './moteur'
@@ -46,7 +46,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     moteur.current = x; Object.assign(m.current, { retaille: true, facteur: 1, lent: 0, avant: 0 }); x.regler(m.current.v)
     if (reduit) { x.lum[0] = -.35; x.lum[1] = .3; fixe() }
     // le cadre change de forme : la tôle est recoupée, puis rejoue ses années et vos gestes
-    const ro = new ResizeObserver(() => { if (Math.abs(d.clientWidth / Math.max(1, d.clientHeight) / x.ratio - 1) > .03) setVersion(k => k + 1); else if (reduit) fixe(); else m.current.retaille = true })
+    const ro = observerTaille(() => { if (Math.abs(d.clientWidth / Math.max(1, d.clientHeight) / x.ratio - 1) > .03) setVersion(k => k + 1); else if (reduit) fixe(); else m.current.retaille = true })
     ro.observe(d)
     const perdu = (e: Event) => e.preventDefault(), rendu = () => setVersion(k => k + 1)
     c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu); document.addEventListener('fullscreenchange', rendu)

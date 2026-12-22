@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Icone } from '@/components/Icone'
 import { Lien } from '@/components/Lien'
+import { studio } from '@/content/studio'
 import { berge as T, nom } from '@/content/studio-page'
 import { plein } from '@/lib/gl'
 import type { Lang } from '@/lib/i18n'
@@ -109,7 +110,7 @@ export function Berge({ lang }: { lang: Lang }) {
             <span aria-hidden="true" className={s.river}><Lettres lignes={nom.river[lang]} usure={100} /></span>
             <span aria-hidden="true" className={s.ensemble}><Lettres lignes={nom.ensemble[lang]} usure={0} /></span>
           </h1>
-          <div className={s.chapo}><p className={s.long}>{nom.chapo[lang]}</p><p className={s.court}>{nom.court[lang]}</p><Lien vers="tarifs">{nom.prix[lang]}</Lien></div>
+          <div className={s.chapo}><p className={s.long}>{nom.chapo[lang]}</p><p className={s.court}>{nom.court[lang]}</p>{!studio.legal.raisonSociale && <p className={s.manque}>{nom.manque[lang]}</p>}<Lien vers="tarifs">{nom.prix[lang]}</Lien></div>
         </div>
         {T.paires.map((p, i) => (
           <div key={i} className={s.paire} data-actif={etape === i + 1 || undefined}>

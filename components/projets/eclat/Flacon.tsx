@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import * as T from 'three'
 import { prechargerModele, useModele } from '@/lib/modele'
-import { suivre } from '@/lib/mouvement'
+import { quandPolices, suivre } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import flacon from './flacon.json'
 import type { Lentille } from './lentille'
@@ -75,7 +75,7 @@ export function Flacon({ etat }: { etat: RefObject<Etat> }) {
   // le titre du mur, relu par le verre : ses lettres se réfractent dans le flacon
   useEffect(() => {
     const el = etat.current.titre; if (!el) return
-    document.fonts.ready.then(() => {
+    quandPolices(el, () => {
       const c = o.mot.image as HTMLCanvasElement, x = c.getContext('2d')!, st = getComputedStyle(el); c.width = 1024; c.height = 320
       x.font = `${st.fontWeight} 200px ${st.fontFamily}`; const t = el.dataset.mot!
       x.setTransform(1024 / x.measureText(t).width, 0, 0, 1.6, 0, 320); x.fillStyle = '#fff'; x.fillText(t, 0, 0); o.mot.needsUpdate = true; reveiller() // 320 px = 1 cadratin

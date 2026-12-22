@@ -31,7 +31,7 @@ function Ecran({ lang }: { lang: Lang }) {
       <p className={s.barre}><strong>Flow</strong><span>{F.exemple}</span></p>
       <p className={s.reste} aria-live="polite">{o ? ouverte ? F.parti : F.encore(SUITE.length - i) : F.fin}</p>
       {o ? <>
-        <article key={o} className={s.doc}><h4>{nom}</h4><dl>{lignes(o, exemple[lang], lang).map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl></article>
+        <article key={o} className={s.doc}><h3>{nom}</h3><dl>{lignes(o, exemple[lang], lang).map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl></article>
         <div className={s.vanne}>
           <span>{F.glisser}</span>
           <i aria-hidden="true"><Volant /></i>

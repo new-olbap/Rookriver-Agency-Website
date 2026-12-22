@@ -1,15 +1,17 @@
 // Rend les images de repli d'une scène de la tour, aux quatre lumières et aux deux formats, fond transparent.
 // Usage, serveur lancé : node scripts/replis.mjs <chemin> <nom> [lumières, ex. jour,nuit-e] [défilement, en hauteurs d'écran]   ex. node scripts/replis.mjs /automatisations automatisations
 // SANS='h1 span' efface d'abord un texte que la scène dessine elle-même dans l'eau (accueil).
+// DENSITE=3 affine le format étroit d'une scène qui n'y occupe qu'une bande (Intelligence artificielle).
 // REDUIT=1 photographie la scène telle qu'elle s'arrête en mouvement réduit (page Coulisses : marée basse).
 import { chromium } from 'playwright'
 import sharp from 'sharp'
 
 const [chemin, nom, seules, ecrans] = process.argv.slice(2), base = process.env.BASE ?? 'http://localhost:3000'
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
-const taches = ['jour', 'aube', 'soir', 'nuit'].flatMap(h => [[h, '', 1600, 1000], [h, '-e', 780, 1688]]).filter(([h, e]) => !seules || seules.split(',').includes(h + e))
-const une = async ([heure, e, w, h]) => {
-  const etroit = e === '-e', c = await b.newContext({ viewport: { width: etroit ? 390 : w, height: etroit ? 844 : h }, deviceScaleFactor: etroit ? 2 : 1, hasTouch: etroit, isMobile: etroit, reducedMotion: process.env.REDUIT ? 'reduce' : 'no-preference' }), p = await c.newPage()
+const taches = ['jour', 'aube', 'soir', 'nuit'].flatMap(h => [[h, ''], [h, '-e']]).filter(([h, e]) => !seules || seules.split(',').includes(h + e))
+// plus larges que la plupart des fenêtres : l'image se cale alors sur la hauteur, comme la caméra
+const une = async ([heure, e]) => {
+  const etroit = e === '-e', c = await b.newContext({ viewport: etroit ? { width: 546, height: 780 } : { width: 2200, height: 1000 }, deviceScaleFactor: etroit ? +(process.env.DENSITE ?? 2) : 1, hasTouch: etroit, isMobile: etroit, reducedMotion: process.env.REDUIT ? 'reduce' : 'no-preference' }), p = await c.newPage()
   await p.addInitScript(h => localStorage.setItem('rr-prefs', JSON.stringify({ state: { heure: h, visites: 5 }, version: 0 })), heure)
   await p.goto(`${base}${chemin}${chemin.includes('?') ? '&' : '?'}qualite=cinema`, { waitUntil: 'load', timeout: 60000 })
   // le texte part dès que React a pris la page, avant que la scène ne le recopie dans l'eau

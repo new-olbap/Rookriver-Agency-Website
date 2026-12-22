@@ -10,7 +10,8 @@ export const textes = {
       // un mot par lettre : l'initiale de chacun reforme INDIVIDUAL
       mots: ['Idées', 'nouées,', 'dépliées :', 'ici,', 'vous', 'irez', 'd’', 'une', 'à', 'l’autre.'],
       fictif: 'Personnage fictif',
-      accroche: 'Le portfolio d’une étudiante, au budget d’une étudiante.',
+      accroche: 'Le portfolio d’une étudiante. Pour {n} pages de ce soin, comptez {prix}.',
+      photos: 'Des photos ? Voyez les tirages.',
       appoint: 'Aucune image, aucune 3D : une page, une phrase, une police et un point.',
     },
     phrase: {
@@ -76,7 +77,8 @@ export const textes = {
       nom: 'INDIVIDUAL',
       mots: ['I’m', 'not', 'divided:', 'I', 'vary,', 'I', 'digress.', 'Unfold', 'a', 'line.'],
       fictif: 'Fictional character',
-      accroche: 'A student’s portfolio, on a student’s budget.',
+      accroche: 'A student’s portfolio. For {n} pages made with this care, allow {prix}.',
+      photos: 'Photographs? See the prints.',
       appoint: 'No images, no 3D: one page, one sentence, one typeface and one full stop.',
     },
     phrase: {

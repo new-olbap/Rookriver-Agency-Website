@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { suivre, useImage, useReduit, pointeur } from '@/lib/mouvement'
+import { observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import type { PropsExperience } from '../types'
 import { bord, calculer, champ, COTE, nommer, repondre, type Doigt, type Forme, type Modes } from './modes'
@@ -126,7 +126,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
   useEffect(() => {
     if (!actif || !(reduit || plat)) return
     // le titre qui s'efface rend de la place à la plaque : on recadre aussi à ce moment-là
-    let i = 0; const f = () => { clearTimeout(i); i = window.setTimeout(() => dernier.current(), 90) }, o = new ResizeObserver(f), a = new MutationObserver(f), at = cadre.current!.closest('section'); o.observe(cadre.current!); if (at) a.observe(at, { attributeFilter: ['data-joue'] })
+    let i = 0; const f = () => { clearTimeout(i); i = window.setTimeout(() => dernier.current(), 90) }, o = observerTaille(f), a = new MutationObserver(f), at = cadre.current!.closest('section'); o.observe(cadre.current!); if (at) a.observe(at, { attributeFilter: ['data-joue'] })
     return () => { clearTimeout(i); o.disconnect(); a.disconnect() }
   }, [actif, reduit, plat, pret, note, force, forme, grain, nb])
 

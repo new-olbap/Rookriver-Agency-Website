@@ -29,9 +29,9 @@ const fr = {
     titreMobile: 'Sur grand écran, elle s’étire', texteMobile: 'Vous tenez la version téléphone : le nez sous le pouce, la queue vers l’horizon. Sur un ordinateur, la voiture passe de profil et occupe toute la largeur. On tire alors la peinture à la souris, le long de la carrosserie.', essaiMobile: 'Voici ce que voit un grand écran.', label: 'Vitesse, dans le téléphone',
   },
   capot: {
-    titre: 'Sous le capot', intro: 'Ce que cette page charge et calcule. Modèle, police et images pèsent ensemble 896 ko, relevés fichier par fichier, sans compter le code.',
+    titre: 'Sous le capot', intro: 'Ce que cette page charge et calcule. Modèle, police et images pèsent ensemble 532 ko, relevés fichier par fichier, sans compter le code.',
     lignes: [
-      ['La voiture', 'Modélisée par le studio dans Blender, en Python : des sections lissées, puis les passages de roue, les joints et les vis. 664 ko une fois compressée. Les jantes sont un seul secteur, répété autour du moyeu.'],
+      ['La voiture', 'Modélisée par le studio dans Blender, en Python : des sections lissées, puis les passages de roue, les joints et les vis. 300 ko une fois compressée. Les jantes sont un seul secteur, répété autour du moyeu.'],
       ['La laque', 'Pas d’image. Une formule décide, pour chaque point de la tôle, si le vent y a déjà poussé la seconde couche. Le bord garde une légère surépaisseur qui accroche la lumière.'],
       ['Le ciel', 'Une seule fonction pour tout : la carrosserie, les jantes, la verrière et l’eau sur le sel reflètent le même ciel au même instant. Aucune photo d’environnement à télécharger.'],
       ['Le sel', 'Dessiné une fois par la carte graphique au chargement. Le reflet est la scène rendue une seconde fois, vue de dessous. Il coûte cher : si la machine peine, la définition baisse, puis le reflet de la voiture disparaît.'],
@@ -71,9 +71,9 @@ const en: typeof fr = {
     titreMobile: 'On a big screen, it stretches out', texteMobile: 'You are holding the phone version: nose under your thumb, tail towards the horizon. On a computer the car turns side on and fills the full width, and you pull the paint along the bodywork with the mouse.', essaiMobile: 'This is what a large screen sees.', label: 'Speed, inside the phone',
   },
   capot: {
-    titre: 'Under the bonnet', intro: 'What this page loads and works out. Model, typeface and images weigh 896 KB together, counted file by file, code not included.',
+    titre: 'Under the bonnet', intro: 'What this page loads and works out. Model, typeface and images weigh 532 KB together, counted file by file, code not included.',
     lignes: [
-      ['The car', 'Modelled by the studio in Blender, in Python: smoothed sections first, then wheel arches, seams and screws. 664 KB once compressed. Each wheel is a single slice, repeated around the hub.'],
+      ['The car', 'Modelled by the studio in Blender, in Python: smoothed sections first, then wheel arches, seams and screws. 300 KB once compressed. Each wheel is a single slice, repeated around the hub.'],
       ['The paint', 'No image. A formula decides, for every point of the metal, whether the wind has already pushed the second coat there. Its edge stays slightly raised and catches the light.'],
       ['The sky', 'One function for everything: bodywork, wheels, canopy and the water on the salt all reflect the same sky at the same moment. No environment photo to download.'],
       ['The salt', 'Drawn once by the graphics card on load. The reflection is the scene rendered a second time, seen from below. It is expensive: when a machine struggles, the resolution drops first, then the car’s reflection goes.'],

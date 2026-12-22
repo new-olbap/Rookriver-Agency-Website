@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, pointeur, progression, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, pointeur, progression, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { jouer } from '@/lib/son'
 import { c, Cadre, FIN, GENS, GRAS, Plan, Roue, suite } from './dessin'
 import { articuler, Personne, reveiller, type Corps } from './gens'
@@ -155,7 +155,7 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
   // où tombe la citerne à l'écran : le tuyau de l'enseigne s'y raccorde
   useEffect(() => {
     const mesurer = () => { const cam = camera.current!, ech = cam.offsetWidth / 1776, vue = scene.current!.clientWidth, marge = Math.max(0, (cam.offsetWidth - vue) / 2 + 60 * ech); piste.current!.parentElement!.style.setProperty('--citerne', `${(vue / 2 + (cam.offsetWidth > vue + 4 ? borner((948 - recit.avant[0][1]) * ech, -marge, marge) : 0) + (419.3 - 888) * ech).toFixed(1)}px`) }
-    mesurer(); const ro = new ResizeObserver(mesurer); ro.observe(camera.current!)
+    mesurer(); const ro = observerTaille(mesurer); ro.observe(camera.current!)
     return () => ro.disconnect()
   }, [])
 

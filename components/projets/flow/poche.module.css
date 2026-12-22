@@ -20,7 +20,7 @@
 .doc { padding: 1.2rem 1.3rem 1.3rem; background: var(--papier); box-shadow: 0 0 0 3px var(--encre); transform: translateY(calc(var(--v) * -12px)) rotate(calc(var(--v) * -2deg)); transition: transform .4s; animation: arriver .6s cubic-bezier(.2, .9, .3, 1); }
 .ecran[data-ouverte] .doc { transform: translateY(-46rem) rotate(-7deg); transition: transform 1s .25s cubic-bezier(.5, 0, .7, .4); }
 @keyframes arriver { from { transform: translateY(30rem) rotate(4deg); } }
-.doc h4 { margin: 0 0 .7rem; font: 800 1.7rem/1 var(--flux), sans-serif; color: var(--encre); }
+.doc h3 { margin: 0 0 .7rem; font: 800 1.7rem/1 var(--flux), sans-serif; color: var(--encre); }
 .doc dl { display: grid; gap: .6rem; margin: 0; } .doc dt { font-size: 1.05rem; }
 .doc dd { margin: 0; color: var(--eau-6); font-size: 1.35rem; line-height: 1.22; font-weight: 600; font-variation-settings: 'slnt' -9; }
 .vanne { --d: 84px; position: relative; height: 96px; margin-top: auto; }

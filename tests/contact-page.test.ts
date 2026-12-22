@@ -6,16 +6,20 @@ import { choixVide } from '../lib/prix.ts'
 
 const v = (o: Partial<Valeurs>): Valeurs => ({ ...vide, ...o })
 test('une question ne demande ni budget ni date, un projet oui', () => {
-  assert.ok(!parcours('question').includes('budget')); assert.ok(parcours('projet').includes('budget') && parcours('projet').includes('date'))
-  assert.deepEqual(parcours('toString'), parcours('projet'))
+  const p = (sujet: string, reponse = '') => parcours({ sujet, reponse })
+  assert.ok(!p('question').includes('budget')); assert.ok(p('projet').includes('budget') && p('projet').includes('date'))
+  assert.deepEqual(p('toString'), p('projet')); assert.equal(p('')[0], 'sujet', 'le chemin court se choisit dès la première question')
+  assert.ok(p('question', 'courriel').includes('courriel') && p('question', 'visio').includes('courriel') && !p('question', 'telephone').includes('courriel'))
 })
 test('la question suivante est la première sans réponse, puis la relecture', () => {
   assert.equal(suivante(v({ sujet: 'question' }), ['nom', 'sujet']), 'description')
-  assert.equal(suivante(v({ sujet: 'question' }), parcours('question')), 'fin')
-  assert.equal(suivante(v({ sujet: 'projet' }), parcours('question')), 'budget') // changer d'avis fait revenir les questions qui manquent
+  assert.equal(suivante(v({ sujet: 'question' }), parcours(v({ sujet: 'question' }))), 'fin')
+  assert.equal(suivante(v({ sujet: 'projet' }), parcours(v({ sujet: 'question' }))), 'budget') // changer d'avis fait revenir les questions qui manquent
 })
 test('chaque champ donne sa faute, même quand un autre est faux', () => {
-  assert.deepEqual(fautes(v({ reponse: 'telephone', telephone: '06' })), { nom: 'nom', sujet: 'sujet', description: 'description', courriel: 'courriel', telephone: 'telephone' })
+  assert.deepEqual(fautes(v({ reponse: 'telephone', telephone: '06' })), { nom: 'nom', sujet: 'sujet', description: 'description', telephone: 'telephone' })
+  assert.deepEqual(fautes(v({ reponse: 'telephone', telephone: '06 11 22 33 44', courriel: 'jo@' }), ['courriel', 'telephone']), { courriel: 'courriel' }, 'un e-mail facultatif reste vérifié')
+  assert.deepEqual(fautes(vide, ['courriel']), { courriel: 'courriel' })
   assert.deepEqual(fautes(v({ nom: 'Jo', sujet: 'devis', description: 'Un site pour mon atelier.', courriel: 'jo@exemple.fr' })), {})
   assert.deepEqual(fautes(vide, ['budget']), {})
 })

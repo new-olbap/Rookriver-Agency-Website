@@ -13,9 +13,9 @@ export const figer = (oui: boolean) => { document.documentElement.style.overflow
 export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?: boolean; decalage?: number } = {}) => {
   if (lenis) return lenis.scrollTo(cible, { immediate: o.immediat, offset: o.decalage })
   const el = typeof cible === 'string' ? document.querySelector(cible) : cible
-  const behavior = o.immediat || usePrefs.getState().reduit ? 'auto' : 'smooth'
-  typeof el === 'number' ? scrollTo({ top: el, behavior }) : (el as HTMLElement | null)?.scrollIntoView({ behavior })
-  if (o.decalage) scrollBy(0, o.decalage)
+  if (el === null) return
+  const y = typeof el === 'number' ? el : el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(el).scrollMarginTop)
+  scrollTo({ top: y + (o.decalage ?? 0), behavior: o.immediat || usePrefs.getState().reduit ? 'auto' : 'smooth' })
 }
 
 /** Tout ce qui vit au niveau du document : préférences, défilement, lumière du moment, parallaxe de secours. */

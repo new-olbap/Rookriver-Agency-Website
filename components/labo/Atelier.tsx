@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { labo as T } from '@/content/labo'
+import { observerTaille } from '@/lib/mouvement'
 import type { L, Lang } from '@/lib/i18n'
 import { inonder } from '@/lib/navigation'
 import { jouer } from '@/lib/son'
@@ -48,7 +49,7 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
   // au téléphone, l'onglet ouvert peut être hors du rang
   useEffect(() => { const b = document.getElementById('exp-' + slug)!; b.parentElement!.scrollLeft = b.offsetLeft - b.parentElement!.clientWidth * .2 }, [slug])
   // au téléphone, la scène prend la place que la consigne laisse
-  useEffect(() => { const c = cadre.current!, p = c.querySelector<HTMLElement>('header p')!, o = new ResizeObserver(() => { if (p.offsetHeight) c.style.setProperty('--consigne', p.offsetHeight + 'px') }); o.observe(p); return () => o.disconnect() }, [])
+  useEffect(() => { const c = cadre.current!, p = c.querySelector<HTMLElement>('header p')!, o = observerTaille(() => { if (p.offsetHeight) c.style.setProperty('--consigne', p.offsetHeight + 'px') }); o.observe(p); return () => o.disconnect() }, [])
   const adresse = ecrire(x, v, x === experiences[0])
   useEffect(() => {
     if (!touche.current) return

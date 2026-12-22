@@ -3,13 +3,12 @@ import { Atelier } from '@/components/labo/Atelier'
 import { relire } from '@/components/labo/adresse'
 import { experiences } from '@/components/labo/index'
 import { labo } from '@/content/labo'
-import { nomsRoutes } from '@/content/routes'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/labo'>) {
   const { lang } = await params
-  return estLangue(lang) ? meta(lang, 'labo', nomsRoutes.labo, labo.description) : {}
+  return estLangue(lang) ? meta(lang, 'labo', { fr: 'R&R Labs : nos expériences interactives', en: 'R&R Labs: our interactive experiments' }, labo.description) : {}
 }
 
 export default async function Page({ params, searchParams }: PageProps<'/[lang]/labo'>) {

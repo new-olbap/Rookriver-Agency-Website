@@ -7,7 +7,7 @@ import { Titre } from '@/components/Titre'
 import { defilerVers } from '@/components/Vie'
 import { borner, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { devisProjet, duree, euros, fourchette, type Devis } from '@/lib/prix'
-import { leCas, places, retrouver, type Vise } from './calcul'
+import { choixDe, leCas, pagesDe, places, retrouver, type Vise } from './calcul'
 import type { Commun } from './Particuliers'
 import s from './Etabli.module.css'
 
@@ -71,7 +71,7 @@ export function Etabli({ vise, lang, dit, choisir, devis }: Commun & { choisir: 
           </li>
         ))}
       </ul>
-      <p className={s.resume}><span aria-live="polite">{remplir(page.resume[lang], { objet: P.objet[lang], prix: fourchette(devis.cuivre, lang), duree: duree(devis.semaines, lang) })}</span>{' '}
+      <p className={s.resume}><span aria-live="polite">{remplir(page.resume[lang], { objet: P.objet[lang], pages: pagesDe(choixDe(vise), lang), prix: fourchette(devis.cuivre, lang), duree: duree(devis.semaines, lang) })}</span>{' '}
         <Lien vers="particuliers" suite="#apercu" onClick={e => { e.preventDefault(); essayer() }}>{page.voir[lang]}</Lien></p>
       <form className={s.bande} method="get" onSubmit={chercher} noValidate>
         <label htmlFor="mots">{page.mots[lang]}</label>

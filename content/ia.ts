@@ -1,8 +1,8 @@
 import type { L } from '@/lib/i18n'
 
 export const page = {
-  titre: { fr: 'Assistants IA qui citent leur source', en: 'AI assistants that cite their source' },
-  description: { fr: 'Un assistant qui répond à partir de vos documents, montre la phrase exacte et dit quand il ne sait pas. Démonstration à essayer, prix et étapes.', en: 'An assistant that answers from your own documents, shows the exact sentence and says when it does not know. A demo to try, prices and steps.' },
+  titre: { fr: 'Assistant IA sur mesure qui cite sa source', en: 'Custom AI assistants that cite their source' },
+  description: { fr: 'Un assistant IA qui répond à partir de vos documents, montre la phrase exacte et dit quand il ne sait pas. Démonstration à essayer, prix et étapes.', en: 'An AI assistant that answers from your own documents, shows the exact sentence and says when it does not know. A demo to try, prices and steps.' },
 } satisfies Record<string, L>
 
 /** `reponse` est écrite à la main ; la phrase du dossier, elle, est retrouvée par lib/repondre.ts. */
@@ -15,13 +15,15 @@ export const questions: { dit: L; reponse?: L }[] = [
 
 export const ouverture = {
   h1: { fr: 'Une réponse,\net sa source.', en: 'An answer,\nand its source.' },
-  chapo: { fr: 'On construit des assistants qui ont lu vos documents. Ils répondent à vos clients ou à votre équipe, et montrent la phrase où ils ont trouvé.', en: 'We build assistants that have read your documents. They answer your customers or your team, and show the sentence they found it in.' },
+  chapo: { fr: 'On construit des assistants IA qui ont lu vos documents. Ils répondent à vos clients ou à votre équipe, et montrent la phrase où ils ont trouvé.', en: 'We build AI assistants that have read your documents. They answer your customers or your team, and show the sentence they found it in.' },
   prixAvant: { fr: 'Construction :', en: 'Building it:' }, prixPuis: { fr: 'puis', en: 'then' }, mois: { fr: 'par mois.', en: 'a month.' }, delai: { fr: 'En ligne en', en: 'Live in' }, environ: { fr: 'environ.', en: 'or so.' },
   scene: { fr: 'Le premier étage de la tour, ouvert : un meuble à tiroirs qui tourne sous une lampe, une loupe et une échelle.', en: 'The first floor of the tower, open: a revolving cabinet of drawers under a lamp, with a magnifying glass and a ladder.' },
   poser: { fr: 'Posez une question à cet atelier de vélos', en: 'Ask this bike workshop a question' }, exemple: { fr: 'Combien coûte une révision ?', en: 'How much is a service?' },
   envoyer: { fr: 'Chercher', en: 'Search' }, cherche: { fr: 'Le meuble tourne…', en: 'The cabinet is turning…' },
   vide: { fr: 'Écrivez d’abord une question.', en: 'Type a question first.' },
   longue: { fr: 'Deux cents caractères au plus : la suite n’est pas lue.', en: 'Two hundred characters at most: the rest is not read.' },
+  /** affiché avant l'envoi, seulement quand une vraie IA est branchée */
+  envoi: { fr: 'Votre question part chez Anthropic, qui calcule la réponse. N’y mettez rien de personnel.', en: 'Your question goes to Anthropic, which works out the answer. Leave out anything personal.' },
   arreter: { fr: 'Arrêter la réponse', en: 'Stop the answer' },
   demo: { fr: 'Démonstration : recherche dans cinq documents d’exemple, sans intelligence artificielle. L’atelier est fictif. Les réponses aux quatre questions prêtes ont été écrites à la main ; pour les vôtres, la phrase trouvée est recopiée telle quelle.', en: 'Demo: a search through five sample documents, with no artificial intelligence. The workshop is fictional. Answers to the four ready-made questions were written by hand; for yours, the sentence found is copied as is.' },
   vraie: { fr: 'Réponse rédigée par une vraie IA, à partir de cinq documents d’exemple. L’atelier est fictif.', en: 'Answer written by a real AI, from five sample documents. The workshop is fictional.' },
@@ -153,7 +155,7 @@ export const nuit = {
 
 export const limites = {
   titre: { fr: '« Je ne sais pas »\nest une bonne\nréponse.', en: '“I don’t know”\nis a good\nanswer.' } as L,
-  chapo: { fr: 'Une IA se trompe parfois, avec beaucoup d’aplomb. On ne peut pas l’empêcher tout à fait. On peut faire en sorte que ça se voie, et que ça n’aille pas plus loin.', en: 'An AI sometimes gets things wrong, and very confidently. That can’t be ruled out entirely. What we can do is make mistakes visible, and stop them going any further.' } as L,
+  chapo: { fr: 'Une IA se trompe parfois, avec beaucoup d’aplomb. On peut faire en sorte que ça se voie, et que ça n’aille pas plus loin.', en: 'An AI sometimes gets things wrong, and very confidently. What we can do is make mistakes visible, and stop them going any further.' } as L,
   seule: { fr: 'Ce qu’elle ferait toute seule', en: 'What it would do on its own' } as L, tenue: { fr: 'Comment on la tient', en: 'How we keep it in check' } as L,
   regles: [
     { non: { fr: 'Inventer un prix.', en: 'Make up a price.' }, oui: { fr: 'Elle répond à partir de vos documents et montre la phrase. Pas de phrase, pas de réponse.', en: 'It answers from your documents and shows the sentence. No sentence, no answer.' } },
@@ -161,9 +163,17 @@ export const limites = {
     { non: { fr: 'Trancher un litige, une embauche, un soin.', en: 'Settle a dispute, a hire, a treatment.' }, oui: { fr: 'Elle rassemble le dossier et s’arrête là. Une personne décide.', en: 'It gathers the file and stops there. A person decides.' } },
     { non: { fr: 'Se faire passer pour vous.', en: 'Pretend to be you.' }, oui: { fr: 'Elle se présente comme un assistant dès la première phrase, et sait passer la main.', en: 'It introduces itself as an assistant in the first sentence, and knows how to hand over.' } },
   ] as { non: L; oui: L }[],
-  ensemble: { fr: 'Et les données personnelles ? À décider ensemble, avant la première ligne de code.', en: 'And personal data? To be decided together, before the first line of code.' } as L,
+  trajet: { fr: 'Et les données ? Voici leur trajet.', en: 'And the data? Here is where it goes.' } as L,
+  /** `dehors` : l'étape où quelque chose sort de chez le client */
+  etapes: [
+    { lieu: { fr: 'Sur votre site', en: 'On your site' }, fait: { fr: 'Un client pose sa question.', en: 'A customer asks a question.' } },
+    { lieu: { fr: 'Dans vos documents', en: 'In your documents' }, fait: { fr: 'L’assistant cherche les passages utiles.', en: 'The assistant looks for the useful passages.' } },
+    { lieu: { fr: 'Chez un fournisseur d’IA', en: 'At an AI provider' }, fait: { fr: 'La question et ces passages y partent. La réponse s’y écrit.', en: 'The question and those passages go there. The answer is written there.' }, dehors: true },
+    { lieu: { fr: 'Sur votre site', en: 'On your site' }, fait: { fr: 'La réponse revient, avec sa source.', en: 'The answer comes back, with its source.' } },
+  ] as { lieu: L; fait: L; dehors?: true }[],
+  ensemble: { fr: 'À décider ensemble, avant la première ligne de code', en: 'To decide together, before the first line of code' } as L,
   questions: { fr: ['Quels documents a-t-il le droit de lire, et lesquels jamais ?', 'Où sont gardées les conversations, et combien de temps ?', 'Quel fournisseur de modèle, dans quel pays, avec quel contrat ?', 'Qui peut relire les échanges dans votre équipe ?', 'Comment un client demande-t-il qu’on efface les siens ?'], en: ['Which documents may it read, and which ones never?', 'Where are conversations kept, and for how long?', 'Which model provider, in which country, under what contract?', 'Who on your team can read the exchanges?', 'How does a customer ask for theirs to be erased?'] } as L<string[]>,
-  ecrit: { fr: 'Les réponses sont écrites dans le devis. Si votre métier a des règles particulières, santé ou droit par exemple, faites-les relire par votre conseil.', en: 'The answers are written into the quote. If your trade has its own rules, health or law for instance, have your adviser check them.' } as L,
+  ecrit: { fr: 'Les réponses sont écrites dans le devis. En santé ou en droit, faites-les relire par votre conseil.', en: 'The answers are written into the quote. In health or law, have your adviser check them.' } as L,
   temoin: { fr: 'Celle-ci existe.\nElle prépare, puis elle s’arrête.', en: 'This one exists.\nIt prepares, then it stops.' } as L,
 }
 

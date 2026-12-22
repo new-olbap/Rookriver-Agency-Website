@@ -3,7 +3,7 @@ import type { L, Lang } from '@/lib/i18n'
 
 /** Réglages déclarés par chaque expérience ; l'atelier fabrique les commandes, accessibles au clavier et au doigt. */
 export type Param =
-  | { cle: string; nom: L; type: 'curseur'; min: number; max: number; pas: number; defaut: number; unite?: L }
+  | { cle: string; nom: L; type: 'curseur'; min: number; max: number; pas: number; defaut: number; unite?: L; /** bornes du bouton au hasard, quand les extrêmes gâchent l'image */ hasard?: [number, number] }
   | { cle: string; nom: L; type: 'choix'; options: { v: string; l: L }[]; defaut: string }
   | { cle: string; nom: L; type: 'texte'; max: number; defaut: string; /** ce que propose le bouton au hasard */ idees: readonly string[] }
   | { cle: string; nom: L; type: 'couleur'; defaut: string }

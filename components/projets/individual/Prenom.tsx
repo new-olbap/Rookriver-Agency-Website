@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { borner } from '@/lib/mouvement'
+import { borner, observerTaille } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { axes, blanc, justifier, largeur, mesurer, oublier, rogner } from './largeurs'
 import { textes } from './textes'
@@ -21,7 +21,7 @@ export function Prenom({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     const e = scene.current!, mesure = () => { if (!e.isConnected) return; oublier(); setDim(d => ({ W: e.clientWidth, F: Math.min(e.clientHeight / .82, e.clientWidth / 1.9), v: (d?.v ?? 0) + 1 })) }
-    const ro = new ResizeObserver(mesure); ro.observe(e); document.fonts.ready.then(mesure)
+    const ro = observerTaille(mesure); ro.observe(e); document.fonts.ready.then(mesure)
     return () => { ro.disconnect(); minuteurs.current.forEach(clearTimeout) }
   }, [])
   const premiere = L[0]?.c.toLocaleUpperCase(lang).normalize('NFD')[0]

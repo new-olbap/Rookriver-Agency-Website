@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { titreVisible } from './outils'
+import { manques } from '@/content/legal'
 import { projets } from '@/content/projets'
 import { href, routes, type Route } from '@/content/routes'
 
@@ -17,8 +18,9 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
   expect(r!.status()).toBe(200)
   await expect(page.locator('h1')).toHaveCount(1)
   await expect(page.locator('html')).toHaveAttribute('lang', l)
-  expect((await page.title()).length).toBeGreaterThan(10)
-  expect((await page.locator('meta[name=description]').getAttribute('content'))!.length).toBeGreaterThan(50)
+  // au-delà, les moteurs de recherche coupent
+  expect(await page.title()).toMatch(/^.{30,60}$/)
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /^.{80,160}$/)
   await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(3)
   await page.waitForTimeout(1500)
   // l'en-tête arrive déjà dans les couleurs de la première section
@@ -33,7 +35,7 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
 
 test('le plan du site ne liste que des pages qui répondent', async ({ request }) => {
   const plan = await (await request.get('/sitemap.xml')).text(), adresses = [...plan.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
-  expect(adresses.length).toBeGreaterThanOrEqual(pages.length)
+  expect(adresses.length).toBe(pages.length - (manques.length ? 4 : 0))
   const mortes = []
   for (const a of adresses) { const r = await request.get(a, { maxRedirects: 0 }); if (r.status() !== 200) mortes.push(`${r.status()} ${a}`) }
   expect(mortes).toEqual([])

@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { faq as T, type Question } from '@/content/faq'
+import { faq as T } from '@/content/faq'
 import { nomsRoutes } from '@/content/routes'
 import type { Lang } from '@/lib/i18n'
 import { borner, observerTaille, useImage, useReduit } from '@/lib/mouvement'
@@ -9,16 +9,18 @@ import { Section } from '../Eau'
 import { Icone } from '../Icone'
 import { Lien } from '../Lien'
 import { Titre } from '../Titre'
-import { lire, repond } from './lire'
+import { chercher, lire } from './lire'
 import { riviere, type Cote } from './riviere'
 import s from './Sonde.module.css'
+
+const TOUTES = T.niveaux.flatMap(v => v.questions)
 
 export function Sonde({ lang }: { lang: Lang }) {
   const bloc = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), poulie = useRef<SVGGElement>(null), eau = useRef<ReturnType<typeof riviere>>(null)
   const mesures = useRef<{ cotes: Cote[]; lit: number }>(null)
   const [mot, setMot] = useState('')
   const reduit = useReduit()
-  const cle = mot.trim(), garde = (q: Question) => repond(q, mot, lang), n = T.niveaux.reduce((k, v) => k + v.questions.filter(garde).length, 0)
+  const cle = mot.trim(), trouves = chercher(TOUTES, mot, lang), n = trouves.length
 
   // un lien vers une question l'ouvre
   useEffect(() => {
@@ -65,7 +67,7 @@ export function Sonde({ lang }: { lang: Lang }) {
       <div ref={bloc} className={s.eau}>
         <canvas ref={toile} className={s.toile} aria-hidden="true" />
         {T.niveaux.map((v, i) => {
-          const Q = v.questions.filter(garde)
+          const Q = v.questions.filter(q => trouves.includes(q))
           return (
             <Section key={v.m} theme={v.theme} eau={!i} className={s.niveau} label={v.nom[lang]}>
               <div data-m={v.m} className={s.repere} />
@@ -86,7 +88,7 @@ export function Sonde({ lang }: { lang: Lang }) {
         })}
         <Section theme="nuit" className={s.fond} style={{ '--bouteille': 1 } as CSSProperties}>
           <div className={s.contenu}>
-            {cle && n < 18 && <button className={s.effacer} onClick={() => { setMot(''); document.getElementById('mot')!.focus() }}>{T.effacer[lang]}</button>}
+            {cle && n < TOUTES.length && <button className={s.effacer} onClick={() => { setMot(''); document.getElementById('mot')!.focus() }}>{T.effacer[lang]}</button>}
             <Titre taille={2}>{T.fond[lang]}</Titre>
             <p className="chapo">{T.fondTexte[lang]}</p>
             <Bouton vers="contact" suite="?sujet=question" grand>{T.poser[lang]}</Bouton>

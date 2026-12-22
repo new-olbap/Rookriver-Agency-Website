@@ -7,7 +7,7 @@ import s from '@/components/contact/Suites.module.css'
 import { Section } from '@/components/Eau'
 import { experiences } from '@/components/labo'
 import { Titre } from '@/components/Titre'
-import { apres, refus } from '@/content/contact'
+import { apres, contact, refus } from '@/content/contact'
 import { projets } from '@/content/projets'
 import { estLangue } from '@/lib/i18n'
 import { depuisAdresse } from '@/lib/prix'
@@ -16,7 +16,7 @@ import { meta } from '@/lib/seo'
 export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>) {
   const { lang } = await params
   if (!estLangue(lang)) return {}
-  return meta(lang, 'contact', { fr: 'Contact, écrire au studio', en: 'Contact, write to the studio' },
+  return meta(lang, 'contact', { fr: 'Contact : demander un devis ou un conseil', en: 'Contact: ask for a quote or some advice' },
     { fr: 'Parlez-nous d’un site, d’un assistant IA ou d’une tâche à automatiser. Quelques questions, et votre lettre s’écrit toute seule.', en: 'Tell us about a website, an AI assistant or a chore to automate. A few questions, and your letter writes itself.' })
 }
 
@@ -26,7 +26,7 @@ export default async function PageContact({ params, searchParams }: PageProps<'/
   const un = (k: string) => { const x = q[k]; return typeof x === 'string' ? x : '' }
   const choix = depuisAdresse(new URLSearchParams(Object.entries(q).flatMap(([k, x]) => typeof x === 'string' ? [[k, x]] : [])).toString())
   const depart = {
-    sujet: estSujet(un('sujet')) ? un('sujet') : choix ? 'devis' : '', choix, acompte: un('acompte') === 'recu' || un('acompte') === 'annule' ? un('acompte') as 'recu' : null,
+    sujet: estSujet(un('sujet')) ? un('sujet') : choix ? 'devis' : '', choix, acompte: Object.hasOwn(contact.acompte, un('acompte')) ? un('acompte') as keyof typeof contact.acompte : null,
     vu: projets.find(p => p.slug === un('depuis'))?.nom ?? experiences.find(e => e.slug === un('depuis'))?.nom[lang] ?? null,
   }
   return <>

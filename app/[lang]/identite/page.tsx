@@ -11,8 +11,9 @@ import { Usure } from '@/components/identite/Usure'
 import { Voix } from '@/components/identite/Voix'
 import { Votre } from '@/components/identite/Votre'
 import { page } from '@/content/identite'
+import { projets } from '@/content/tarifs'
 import { estLangue } from '@/lib/i18n'
-import { meta } from '@/lib/seo'
+import { jsonLd, meta, service } from '@/lib/seo'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/identite'>) {
   const { lang } = await params
@@ -23,6 +24,7 @@ export default async function Identite({ params }: PageProps<'/[lang]/identite'>
   const { lang } = await params
   if (!estLangue(lang)) notFound()
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(service(lang, 'identite', projets.identite.aide))} />
     <Trait lang={lang} />
     <Section theme="cuivre"><Usure lang={lang} /></Section>
     <section data-theme="nuit"><Patine lang={lang} /></section>

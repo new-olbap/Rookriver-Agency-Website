@@ -11,7 +11,7 @@ import { usePrefs } from '@/lib/prefs'
 import { Titre } from '../Titre'
 import s from './Maree.module.css'
 
-const IMAGE = <Repli nom="coulisses" part={.6} partEtroit={.7} />
+const IMAGE = <Repli nom="coulisses" part={.6} partEtroit={.7} sx={.46} />
 const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading: () => IMAGE })
 const T = coulisses.maree
 /** Au-dessus de cette hauteur la tour est finie ; en dessous, on ne voit que ses triangles. C'est aussi le niveau du lac à marée haute. */

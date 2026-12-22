@@ -8,8 +8,8 @@ import type { L } from '@/lib/i18n'
 export const contact = {
   titre: { fr: 'C’est votre\ntour.', en: 'Your\nmove.' },
   intro: {
-    fr: 'Un site, un assistant IA, une tâche à automatiser, ou juste une question. Répondez à votre rythme, votre lettre s’écrit toute seule.',
-    en: 'A website, an AI assistant, a chore to automate, or just a question. Answer at your own pace and your letter writes itself.',
+    fr: 'Répondez à votre rythme, votre lettre s’écrit toute seule.',
+    en: 'Answer at your own pace and your letter writes itself.',
   },
   tout: { fr: 'Tout voir d’un coup', en: 'Show me everything at once' },
   parPas: { fr: 'Revenir aux questions une par une', en: 'Go back to one question at a time' },
@@ -43,6 +43,7 @@ export const contact = {
   vu: { fr: 'Page vue avant d’écrire', en: 'Page seen before writing' },
   acompte: {
     recu: { fr: 'Vous revenez de la page de paiement. Si votre paiement a abouti, vous recevrez la confirmation de la banque ou du prestataire. D’ici, nous ne pouvons pas le vérifier. Un doute ? Écrivez-nous.', en: 'You are back from the payment page. If your payment went through, the bank or payment provider will send you a confirmation. We cannot check it from here. Not sure? Write to us.' },
+    indisponible: { fr: 'Ce lien de paiement n’est pas valable, ou ne l’est plus. Aucun paiement n’a été lancé. Écrivez-nous et nous regarderons ensemble.', en: 'This payment link is not valid, or no longer is. No payment was started. Write to us and we will look into it together.' },
     annule: { fr: 'Vous avez quitté la page de paiement avant la fin. Si vous voyez malgré tout un débit, votre banque peut vous dire où il en est. Une question sur le devis ? Écrivez-nous.', en: 'You left the payment page before the end. If you still see a charge, your bank can tell you where it stands. A question about the quote? Write to us.' },
   },
 } as const
@@ -50,23 +51,23 @@ export const contact = {
 /** Les questions. `aide` commence par « Facultatif » quand on peut passer. */
 export const questions: Record<'nom' | 'sujet' | 'budget' | 'date' | 'entreprise' | 'reponse' | 'courriel' | 'fin', { q: L; aide: L }> = {
   nom: { q: { fr: 'Comment vous appelez-vous ?', en: 'What is your name?' }, aide: { fr: 'Votre prénom suffit.', en: 'First name is fine.' } },
-  sujet: { q: { fr: 'Qu’est-ce qui vous amène ?', en: 'What brings you here?' }, aide: { fr: 'Les questions suivantes en dépendent.', en: 'The next questions depend on it.' } },
+  sujet: { q: { fr: 'Qu’est-ce qui vous amène ?', en: 'What brings you here?' }, aide: { fr: 'Pour laisser un message, quatre questions suffisent ensuite.', en: 'To leave a message, only four short questions follow.' } },
   budget: { q: { fr: 'Avez-vous un budget en tête ?', en: 'Do you have a budget in mind?' }, aide: { fr: 'Facultatif. Voici trois repères tirés de nos offres. Vous pouvez aussi écrire le vôtre.', en: 'Optional. Here are three reference points from our packages. You can also write your own.' } },
   date: { q: { fr: 'Y a-t-il une date à tenir ?', en: 'Is there a date to meet?' }, aide: { fr: 'Facultatif. Une ouverture, un mariage, un salon.', en: 'Optional. An opening, a wedding, a trade show.' } },
   entreprise: { q: { fr: 'Pour qui travaillez-vous ?', en: 'Who do you work for?' }, aide: { fr: 'Facultatif. Votre entreprise, votre association, votre école.', en: 'Optional. Your company, your charity, your school.' } },
   reponse: { q: { fr: 'Comment voulez-vous qu’on vous réponde ?', en: 'How should we get back to you?' }, aide: { fr: 'On s’en tient à votre choix.', en: 'We will stick to what you choose.' } },
-  courriel: { q: { fr: 'À quelle adresse vous écrire ?', en: 'What is your email address?' }, aide: { fr: 'Relisez-la bien : sans elle, pas de réponse possible.', en: 'Do check it: without it we cannot reply.' } },
+  courriel: { q: { fr: 'À quelle adresse vous écrire ?', en: 'What is your email address?' }, aide: { fr: 'Relisez-la bien : c’est là que partira notre réponse.', en: 'Do check it: this is where our reply will go.' } },
   fin: { q: { fr: 'Relisez, puis envoyez.', en: 'Read it over, then send it.' }, aide: { fr: 'Un passage ne va pas ? Touchez-le dans la lettre pour le changer.', en: 'Something off? Tap it in the letter to change it.' } },
 }
 export const descriptions: Record<Sujet, { q: L; aide: L }> = {
   projet: { q: { fr: 'Quelle est votre idée ?', en: 'Tell us your idea.' }, aide: { fr: 'Ce que c’est, à qui ça sert. Même en désordre.', en: 'What it is and who it is for. Messy is fine.' } },
   devis: { q: { fr: 'Qu’est-ce qu’on doit chiffrer ?', en: 'What should we price?' }, aide: { fr: 'Ce que vous avez déjà, et ce qu’il vous faut.', en: 'What you already have, and what you need.' } },
-  question: { q: { fr: 'Quelle est votre question ?', en: 'What is your question?' }, aide: { fr: 'Il n’y en a pas de trop simple.', en: 'None is too simple.' } },
+  question: { q: { fr: 'Que voulez-vous nous dire ?', en: 'What would you like to tell us?' }, aide: { fr: 'Une question, un souci, une envie. Rien n’est trop simple.', en: 'A question, a problem, an idea. Nothing is too simple.' } },
   partenariat: { q: { fr: 'Que pourrait-on faire ensemble ?', en: 'What could we do together?' }, aide: { fr: 'Votre métier, et ce que vous cherchez chez nous.', en: 'What you do, and what you are looking for from us.' } },
   support: { q: { fr: 'De quoi avez-vous besoin ?', en: 'What do you need?' }, aide: { fr: 'Ce que vous faisiez, ce que vous avez vu à l’écran.', en: 'What you were doing, what you saw on screen.' } },
 }
 export const champs = {
-  sujet: { fr: 'Le sujet', en: 'Subject' }, nom: { fr: 'Votre nom', en: 'Your name' }, courriel: { fr: 'Votre e-mail', en: 'Your email' },
+  sujet: { fr: 'Le sujet', en: 'Subject' }, nom: { fr: 'Votre nom', en: 'Your name' }, courriel: { fr: 'Votre e-mail (facultatif pour un appel)', en: 'Your email (optional for a call)' },
   entreprise: { fr: 'Votre entreprise (facultatif)', en: 'Your company (optional)' }, description: { fr: 'Votre message', en: 'Your message' },
   budget: { fr: 'Votre budget (facultatif)', en: 'Your budget (optional)' }, date: { fr: 'Date souhaitée (facultatif)', en: 'Preferred date (optional)' },
   reponse: { fr: 'Comment vous répondre', en: 'How to reply' }, telephone: { fr: 'Votre téléphone', en: 'Your phone number' }, telephoneSi: { fr: 'Téléphone (pour un appel)', en: 'Phone number (for a call)' },
@@ -81,7 +82,7 @@ export const pannes = {
   trop: { t: { fr: 'Trop d’envois d’affilée.', en: 'Too many attempts in a row.' }, p: { fr: 'Celui-ci n’est pas parti. Attendez une dizaine de minutes, puis réessayez. Votre lettre est gardée ici.', en: 'This one was not sent. Wait about ten minutes, then try again. Your letter is kept here.' } },
   refuse: { t: { fr: 'Le site a refusé l’envoi.', en: 'The site refused to send it.' }, p: { fr: 'Notre filtre contre les robots s’est trompé, ou la page est ouverte depuis trop longtemps. Rechargez-la : votre lettre sera encore là, seuls les fichiers seront à remettre.', en: 'Our robot filter got it wrong, or the page has been open too long. Reload it: your letter will still be here, only files need attaching again.' } },
   hors_ligne: { t: { fr: 'Vous êtes hors ligne.', en: 'You are offline.' }, p: { fr: 'Rien n’est parti. Votre lettre est gardée ici. Réessayez quand la connexion revient.', en: 'Nothing was sent. Your letter is kept here. Try again once you are back online.' } },
-  coupe: { t: { fr: 'La connexion a coupé.', en: 'The connection dropped.' }, p: { fr: 'Nous n’avons pas eu de réponse du site : nous ne savons pas si votre lettre est arrivée. Elle est gardée ici, vous pouvez la renvoyer.', en: 'We got no answer from the site, so we cannot tell whether your letter arrived. It is kept here and you can send it again.' } },
+  coupe: { t: { fr: 'Pas de réponse.', en: 'No answer.' }, p: { fr: 'L’envoi a pris trop de temps ou la connexion a coupé : nous ne savons pas si votre lettre est arrivée. Elle est gardée ici, vous pouvez la renvoyer.', en: 'Sending took too long or the connection dropped, so we cannot tell whether your letter arrived. It is kept here and you can send it again.' } },
 } satisfies Record<string, { t: L; p: L }>
 export const livre = {
   titre: { fr: 'C’est parti.', en: 'It’s arrived.' },

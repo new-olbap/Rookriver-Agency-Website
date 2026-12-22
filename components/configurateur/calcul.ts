@@ -1,5 +1,5 @@
-import { delais, directions, fonctions, profils, projets, type Direction, type IdFonction, type Profil, type TypeProjet } from '../../content/tarifs.ts'
-import { metaux, R, T } from '../../content/configurateur.ts'
+import { delais, directions, fonctions, offres, profils, projets, type Direction, type IdFonction, type Profil, type TypeProjet } from '../../content/tarifs.ts'
+import { metaux, P, R, T } from '../../content/configurateur.ts'
 import { aDesPages, chiffrer, choixVide, depuisAdresse, duree, euros, fourchette, possible, versAdresse, type Choix, type Devis, type F, type Ligne } from '../../lib/prix.ts'
 import type { Lang } from '../../lib/i18n'
 
@@ -8,13 +8,19 @@ export type Tour = { choix: Choix; fait: boolean[]; atteint: number; reportes: I
 export const tourVide: Tour = { choix: choixVide, fait: Array(6).fill(false), atteint: 0, reportes: [], nom: '' }
 export const etagesCoules = (t: Tour) => t.fait.filter((f, i) => f || i < t.atteint).length
 
+/** Rien à dessiner : la question du style est sautée. */
+export const saute = (i: number, c: Choix) => i === 2 && !visuel(c)
+/** La première question encore sans réponse, ou -1. */
+export const trou = (t: Tour) => t.fait.findIndex((f, i) => !f && !saute(i, t.choix))
+
 const tousProjets = Object.keys(projets) as TypeProjet[], toutesFonctions = Object.keys(fonctions) as IdFonction[]
-/** Les deux repères : le moins et le plus que l'estimation peut encore valoir, pour un projet, selon ce qui n'est pas répondu. */
+/** Les deux repères. Le bas : le moins que ce projet peut coûter. Le haut : un cas plausible, la taille et le style de l'offre Signature, avec les fonctions que nous conseillerions nous-mêmes. */
 export function bornes(c: Choix, fait: boolean[]): F {
   const bas: Choix = { ...c, direction: fait[2] ? c.direction : 'minimaliste', pages: fait[3] ? c.pages : 1, fonctions: fait[3] ? c.fonctions : [], delai: fait[5] ? c.delai : 'souple' }
-  const haut: Choix = { ...c, direction: fait[2] ? c.direction : 'immersif', pages: fait[3] ? c.pages : 30, fonctions: fait[3] ? c.fonctions : toutesFonctions, delai: fait[5] ? c.delai : 'rapide' }
-  if (c.projets.length) return [chiffrer(bas).cuivre[0], chiffrer(haut).cuivre[1]]
-  return [Math.min(...tousProjets.map(p => chiffrer({ ...bas, projets: [p] }).cuivre[0])), Math.max(...tousProjets.map(p => chiffrer({ ...haut, projets: [p] }).cuivre[1]))]
+  const { pages, direction } = offres.signature.exemple
+  const haut = (projets: TypeProjet[]): Choix => ({ ...c, projets, direction: fait[2] ? c.direction : direction, pages: fait[3] ? c.pages : pages, fonctions: fait[3] ? c.fonctions : suggerer({ choix: { ...choixVide, profil: c.profil, projets }, reportes: [] }).flatMap(x => x.ajout.fonctions ?? []), delai: fait[5] ? c.delai : 'rapide' })
+  if (c.projets.length) return [chiffrer(bas).cuivre[0], chiffrer(haut(c.projets)).cuivre[1]]
+  return [Math.min(...tousProjets.map(p => chiffrer({ ...bas, projets: [p] }).cuivre[0])), Math.max(...tousProjets.map(p => chiffrer(haut([p])).cuivre[1]))]
 }
 
 /** Une même échelle pour les prix et pour l'eau : 400 € au ras du lac, 60 000 € à la couronne. Logarithmique, car on compare des ordres de grandeur. */
@@ -47,7 +53,7 @@ export const nomComplet = (nom: string) => ['Rook & River', nom.trim()].filter(B
 export const nomStyle = (d: Direction, lang: Lang) => d === 'surmesure' ? (lang === 'fr' ? 'à trouver ensemble' : 'to be found together') : mini(directions[d].nom[lang])
 
 export function resumer(c: Choix, d: Devis, lang: Lang) {
-  const fr = lang === 'fr', P = c.projets.map(p => mini(projets[p].nom[lang]) + ('page' in projets[p] ? ` (${pages(c.pages, lang)})` : ''))
+  const fr = lang === 'fr', P = c.projets.map(p => mini(d.lignes.find(l => l.id === p)!.nom[lang]) + ('page' in projets[p] ? ` (${pages(c.pages, lang)})` : ''))
   const extra = d.lignes.slice(new Set(c.projets).size).filter(l => l.id in fonctions && !l.compris).map(l => mini(l.nom[lang]))
   const qui = c.profil && c.profil !== 'autre' ? (fr ? `Vous êtes ${mini(profils[c.profil].fr)}. ` : `You are ${mini(profils[c.profil].en)}. `) : ''
   const style = !visuel(c) ? '' : fr ? `, dans un style ${nomStyle(c.direction, lang)}` : c.direction === 'surmesure' ? ', in a style to be found together' : `, in ${/^[aeiou]/.test(nomStyle(c.direction, lang)) ? 'an' : 'a'} ${nomStyle(c.direction, lang)} style`
@@ -56,7 +62,7 @@ export function resumer(c: Choix, d: Devis, lang: Lang) {
 }
 export function hypotheses(t: Tour, lang: Lang) {
   const { choix: c, fait } = t, h = R.h
-  return [visuel(c) && !fait[2] && h.style[lang], !fait[3] && h.fonctions[lang], !fait[5] && h.rythme[lang], visuel(c) && h.contenu[lang], (c.fonctions.includes('ia') || c.projets.includes('assistant')) && h.ia[lang], c.fonctions.includes('multilingue') && h.langues[lang], c.budget && h.budget[lang].replace('{b}', euros(c.budget, lang))].filter(x => typeof x === 'string')
+  return [visuel(c) && !fait[2] && h.style[lang], !fait[3] && aDesPages(c) && h.fonctions[lang], !fait[5] && h.rythme[lang], visuel(c) && h.contenu[lang], (c.fonctions.includes('ia') || c.projets.includes('assistant')) && h.ia[lang], (c.fonctions.includes('automatisation') || c.projets.includes('automatisation')) && h.taches[lang], c.fonctions.includes('multilingue') && h.langues[lang], c.budget && h.budget[lang].replace('{b}', euros(c.budget, lang))].filter(x => typeof x === 'string')
 }
 
 const parProfil: Record<Profil, Direction> = { particulier: 'editorial', independant: 'organique', association: 'creatif', entreprise: 'corporate', startup: 'futuriste', autre: 'minimaliste' }
@@ -104,7 +110,7 @@ export function brief(t: Tour, lang: Lang, lien: string, mentions: string[]) {
     aDesPages(c) && `- ${pages(c.pages, lang)}`, '',
     t.reportes.length > 0 && `${s(R.plusTard)}${fr ? '\u00a0' : ''}: ${liste(t.reportes.map(f => mini(s(fonctions[f].nom))), lang)}`, t.reportes.length > 0 && '',
     ...(idees.length ? [s(R.conseils), ...idees.map(x => `- ${s(x.ligne.nom)}${fr ? '\u00a0' : ''}: ${prixLigne(x.ligne, lang)}`), ''] : []),
-    s(R.hypotheses), ...hypotheses(t, lang).map(x => `- ${x}`), '', ...mentions, lien,
+    s(R.hypotheses), ...hypotheses(t, lang).map(x => `- ${x}`), '', ...mentions, `${s(P.reprendre)}${fr ? '\u00a0' : ''}: ${lien}`,
   ].filter(x => typeof x === 'string').join('\n')
 }
 export const prixLigne = (l: Devis['lignes'][number], lang: Lang) => l.compris ? R.compris[lang] : [l.cuivre[1] > 0 && fourchette(l.cuivre, lang), l.eau[1] > 0 && `${fourchette(l.eau, lang)} ${T.parMois[lang]}`].filter(Boolean).join(', ')

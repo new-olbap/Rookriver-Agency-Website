@@ -78,7 +78,7 @@ export function Rue({ lang, dit: mention }: { lang: Lang; dit: string }) {
         <div ref={toits} className={s.toits}><svg viewBox="0 0 3600 260" aria-hidden="true">{[0, 1, 2].map(i => <path key={i} transform={`translate(${i * 1196})`} d={TOITS} />)}</svg></div>
         <div ref={dit} className={s.dit}>
           <h1 lang={lang}><span>{T.h1[lang][0]}</span> <span>{T.h1[lang][1]}</span></h1>
-          <p className={s.offre}>{T.chapo[lang]}</p>
+          <p className={s.offre}>{T.chapo[lang]} <a href="#equipe">{T.equipe[lang]}</a></p>
         </div>
         <div ref={monde} className={s.monde}>
           <div className={s.lac} />

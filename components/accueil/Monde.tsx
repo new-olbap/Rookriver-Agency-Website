@@ -66,7 +66,7 @@ function Realisateur({ horloge, cadre, textes, fini, etat, rides }: Props & { et
     if (mot !== k.mot) { k.mot = mot; k.force = 0; tracer(mot) }
     u.uPhraseForce.value = mot ? 0 : lisser(3.9, 5.2, T) * (1 - lisser(.04, .42, s)); u.uTremble.value = 1 + 7 * (1 - lisser(3.9, 5.6, T)) + s * 16
     k.force = suivre(k.force, mot === 1 ? lisser(1.05, 1.2, s) * (1 - lisser(1.62, 1.75, s)) : 0, 6, dt); u.uMot.value = k.force * (V === ETROIT ? .4 : .55); u.uHorizonY.value = (1 + p.sy) / 2
-    if (Math.abs(p.sy - k.sy) > .001) { k.sy = p.sy; cadre.current?.style.setProperty('--horizon', `${((1 - p.sy) * 50).toFixed(2)}%`) } // le ciel et les mots restent posés sur la ligne d'eau
+    if (Math.abs(p.sy - k.sy) > .001) { k.sy = p.sy; cadre.current?.style.setProperty('--horizon', `${((1 - p.sy) * 50).toFixed(2)}svh`) } // le ciel et les mots restent posés sur la ligne d'eau
     if (k.son < 1 && T > 0) { k.son = 1; jouer('goutte'); rides.toucher(0, 0, .5, 3) }
     if (k.son < 2 && T > 1.7) { k.son = 2; jouer('cuivre') }
     if (k.son < 3 && T > 2.4) { k.son = 3; jouer('vague') }

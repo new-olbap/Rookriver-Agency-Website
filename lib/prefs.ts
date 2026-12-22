@@ -1,6 +1,6 @@
 'use client'
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 
 export const paliers = ['performance', 'equilibre', 'cinema'] as const
 export type Palier = (typeof paliers)[number]
@@ -23,16 +23,26 @@ type Prefs = {
   regler: (p: Partial<Prefs>) => void
 }
 
+const neuf = { qualite: 'auto', heure: 'auto', mouvement: 'auto', son: false, visites: 0 } as const
+const NEUF = JSON.stringify({ state: neuf, version: 0 })
+
 export const usePrefs = create<Prefs>()(
   persist(
     set => ({
-      qualite: 'auto', heure: 'auto', mouvement: 'auto', son: false, visites: 0,
+      ...neuf,
       palier: 'equilibre', palierAuto: 'equilibre', webgl: true, reduit: false, pret: false,
       regler: p => set(s => { const n = { ...s, ...p }; return { ...p, palier: n.qualite === 'auto' ? n.palierAuto : n.qualite } }),
     }),
-    { name: 'rr-prefs', partialize: ({ qualite, heure, mouvement, son, visites }) => ({ qualite, heure, mouvement, son, visites }) },
+    {
+      name: 'rr-prefs', partialize: ({ qualite, heure, mouvement, son, visites }) => ({ qualite, heure, mouvement, son, visites }),
+      // des réglages d'origine ne s'écrivent pas : sinon la note reviendrait toute seule après « Effacer mes traces »
+      storage: createJSONStorage(() => { const l = window.localStorage; return { getItem: k => l.getItem(k), removeItem: k => l.removeItem(k), setItem: (k, v) => v === NEUF ? l.removeItem(k) : l.setItem(k, v) } }),
+    },
   ),
 )
+
+/** Revient aux réglages d'origine, et efface la note. */
+export const oublierPrefs = () => usePrefs.getState().regler(neuf)
 
 /** Estime ce que la machine peut tenir. Le compteur d'images corrige ensuite, voir components/scene/Scene.tsx. */
 export function detecter(): { palierAuto: Palier; webgl: boolean } {

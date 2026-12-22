@@ -9,7 +9,7 @@ const ordre = ['nom', 'courriel', 'sujet', 'entreprise', 'description', 'budget'
 export function Champs({ v, lang, fautes, poser, id = 'tout' }: { v: Valeurs; lang: Lang; fautes: Fautes; poser?: (c: keyof Valeurs, x: string) => void; id?: string }) {
   return ordre.map(c => {
     const f = fautes[c], ref = `${id}-${c}`, large = c === 'description'
-    const props = { id: ref, name: c, className: s.saisie, 'aria-invalid': !!f || undefined, 'aria-describedby': f ? `${ref}-f` : undefined, required: ['nom', 'courriel', 'sujet', 'description'].includes(c), ...(poser ? { value: v[c], onChange: (e: { target: { value: string } }) => poser(c, e.target.value) } : { defaultValue: v[c] }) }
+    const props = { id: ref, name: c, className: s.saisie, 'aria-invalid': !!f || undefined, 'aria-describedby': f ? `${ref}-f` : undefined, required: ['nom', 'sujet', 'description'].includes(c), ...(poser ? { value: v[c], onChange: (e: { target: { value: string } }) => poser(c, e.target.value) } : { defaultValue: v[c] }) }
     return (
       <div key={c} className={large ? s.large : undefined}>
         <label htmlFor={ref}>{nomChamp(c === 'telephone' ? 'telephoneSi' : c, lang)}</label>
