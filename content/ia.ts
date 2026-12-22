@@ -25,7 +25,7 @@ export const ouverture = {
   vraie: { fr: 'Réponse rédigée par une vraie IA, à partir de cinq documents d’exemple. L’atelier est fictif.', en: 'Answer written by a real AI, from five sample documents. The workshop is fictional.' },
   repli: { fr: 'L’IA n’a pas répondu. Voici ce que trouve la recherche simple, sans IA.', en: 'The AI did not answer. Here is what the plain search finds, without AI.' },
   coupe: { fr: 'La réponse a été coupée avant la fin. Reposez la question plus simplement.', en: 'The answer was cut short. Try asking more simply.' },
-  saitpas: { fr: 'Je ne sais pas. Aucun des cinq documents n’en parle, et je préfère vous le dire que d’inventer. Je peux transmettre la question à l’atelier.', en: 'I don’t know. None of the five documents mentions it, and I would rather say so than make something up. I can pass the question on to the workshop.' },
+  saitpas: { fr: 'Je ne sais pas. Aucun des cinq documents n’en parle, et je préfère vous le dire que d’inventer.', en: 'I don’t know. None of the five documents mentions it, and I would rather say so than make something up.' },
   transmettre: { fr: 'Transmettre la question', en: 'Pass the question on' },
   transmis: { fr: 'Chez vous, la question arriverait ici, avec la conversation, sur la liste d’une vraie personne. Dans cette démonstration, rien n’est envoyé.', en: 'In your version, the question would land on a real person’s list, along with the conversation. In this demo, nothing is sent.' },
   source: { fr: 'Trouvé dans', en: 'Found in' }, lire: { fr: 'Ouvrir un tiroir', en: 'Open a drawer' },
@@ -159,7 +159,7 @@ export const limites = {
     { non: { fr: 'Trancher un litige, une embauche, un soin.', en: 'Settle a dispute, a hire, a treatment.' }, oui: { fr: 'Elle rassemble le dossier et s’arrête là. Une personne décide.', en: 'It gathers the file and stops there. A person decides.' } },
     { non: { fr: 'Se faire passer pour vous.', en: 'Pretend to be you.' }, oui: { fr: 'Elle se présente comme un assistant dès la première phrase, et sait passer la main.', en: 'It introduces itself as an assistant in the first sentence, and knows how to hand over.' } },
   ] as { non: L; oui: L }[],
-  ensemble: { fr: 'Et les données personnelles ? À décider ensemble, avant la première ligne de code.', en: 'And personal data? To be decided together, before the first line of code.' } as L,
+  ensemble: { fr: 'Et les données personnelles ? À décider ensemble, avant la première ligne de code.', en: 'And personal data? To be decided together, before the first line of code.' } as L,
   questions: { fr: ['Quels documents a-t-il le droit de lire, et lesquels jamais ?', 'Où sont gardées les conversations, et combien de temps ?', 'Quel fournisseur de modèle, dans quel pays, avec quel contrat ?', 'Qui peut relire les échanges dans votre équipe ?', 'Comment un client demande-t-il qu’on efface les siens ?'], en: ['Which documents may it read, and which ones never?', 'Where are conversations kept, and for how long?', 'Which model provider, in which country, under what contract?', 'Who on your team can read the exchanges?', 'How does a customer ask for theirs to be erased?'] } as L<string[]>,
   ecrit: { fr: 'Les réponses sont écrites dans le devis. Si votre métier a des règles particulières, santé ou droit par exemple, faites-les relire par votre conseil.', en: 'The answers are written into the quote. If your trade has its own rules, health or law for instance, have your adviser check them.' } as L,
   temoin: { fr: 'Celle-ci existe.\nElle prépare, puis elle s’arrête.', en: 'This one exists.\nIt prepares, then it stops.' } as L,
@@ -178,7 +178,7 @@ export const construction = {
 }
 
 export const cout = {
-  titre: { fr: 'Le meuble se paie une fois. La lampe, chaque mois.', en: 'You pay for the cabinet once. The lamp, every month.' } as L,
+  titre: { fr: 'Le meuble\nse paie une fois.\nLa lampe,\nchaque mois.', en: 'You pay for\nthe cabinet once.\nThe lamp,\nevery month.' } as L,
   une: { fr: 'Une fois, en cuivre', en: 'Once, in copper' } as L, uneTexte: { fr: 'La lecture de vos documents, la construction, les essais et la mise en service.', en: 'Reading your documents, building it, testing it and putting it into service.' } as L,
   mois: { fr: 'Chaque mois, en eau', en: 'Every month, in water' } as L, parMois: { fr: 'par mois', en: 'a month' } as L,
   pourquoi: { fr: 'Pourquoi chaque mois ? Parce que l’IA ne vit pas chez vous. À chaque question, on interroge un modèle qui tourne chez un fournisseur, et il facture à l’usage : plus on lui parle, plus cela coûte. S’y ajoute l’hébergement.', en: 'Why every month? Because the AI doesn’t live with you. Each question goes to a model run by a provider, who bills by use: the more people talk to it, the more it costs. Hosting comes on top.' } as L,

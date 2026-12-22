@@ -16,6 +16,7 @@
 .teteGarder p { margin-top: 1.4rem; max-width: 26em; }
 .methode { overflow-x: clip; padding-top: clamp(5rem, 9vw, 9rem); }
 @media (max-width: 860px) {
+  .teteCalcul h2 { font-size: min(11.2vw, 5.4rem); }
   .prix { display: block; margin: 0 var(--marge) 3rem; padding: 1rem 1.2rem; background: var(--nuit); color: #d9e8e1; font-size: var(--t-petit); }
   .tete { display: block; } .tete p { margin-top: 1.2rem; }
   .teteSouvent { display: block; } .teteSouvent p { margin-top: 1.2rem; }

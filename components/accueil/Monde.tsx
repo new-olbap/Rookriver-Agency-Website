@@ -7,6 +7,7 @@ import { Ciel } from '@/components/tour/Ciel'
 import { Couronne, poserCouronne } from '@/components/tour/Couronne'
 import { texteEcran } from '@/components/tour/ecran'
 import { creerEtat } from '@/components/tour/etat'
+import { habiller } from '@/components/tour/habiller'
 import { Lac, Rides } from '@/components/tour/Lac'
 import { Patine } from '@/components/tour/patine'
 import { Tour } from '@/components/tour/Tour'
@@ -83,7 +84,7 @@ function Realisateur({ horloge, cadre, textes, fini, etat, rides }: Props & { et
 }
 
 export default function Monde({ quandPrete, ...p }: Props & { quandPrete: () => void }) {
-  const etat = useMemo(creerEtat, []), rides = useMemo(() => new Rides(), []), patine = useMemo(() => new Patine(), [])
+  const etat = useMemo(() => habiller(creerEtat()), []), rides = useMemo(() => new Rides(), []), patine = useMemo(() => new Patine(), [])
   const palier = usePrefs(p => p.palier), ombres = palier === 'cinema' ? 2048 : palier === 'equilibre' ? 1024 : 0
   return (
     <Scene immediat toujours quandPrete={quandPrete} shadows={ombres ? { type: 1 } : false}>

@@ -83,7 +83,7 @@ export function Table({ lang }: { lang: Lang }) {
         </div>
         <p className={s.genre}>{T.genre[lang]}</p>
         <p className={s.heure} aria-hidden="true"><span ref={heure}>{dire(h, lang)}</span></p>
-        <p key={voix(h).fr} className={s.voix} aria-live="polite">{voix(h)[lang]}</p>
+        <p key={voix(h).fr} className={s.voix}>{voix(h)[lang]}</p>
       </div>
       <div className={s.ourlet} data-theme="maison">
         <p className={s.note}>{direct ? T.chezVous[lang] : <button onClick={() => { e.tour = false; aller(maintenant(), true) }}>{T.revenir[lang]}</button>}</p>

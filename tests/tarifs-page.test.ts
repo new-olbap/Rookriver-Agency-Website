@@ -29,15 +29,16 @@ test('les offres tiennent sous l’eau, sur la même échelle', () => {
 })
 test('poser puis retirer dans le désordre garde une pile saine, et une option ne survit pas à son projet', () => {
   const ids: Id[] = [...Object.keys(projets).map(p => `p:${p}` as Id), ...Object.keys(fonctions).map(f => `f:${f}` as Id), 'pages']
-  let c: Choix = depart('signature'), p = ranger([], tailler(c)), g = 7, sec = 0
+  for (const min of [2, 3]) {
+  let c: Choix = depart('signature'), p = ranger([], tailler(c), undefined, min), g = 7
   for (let i = 0; i < 400; i++) {
     g = g * 16807 % 2147483647
     const id = ids[g % ids.length]
-    c = basculer(c, id); p = ranger(p, tailler(c), g % 3 ? undefined : { id, col: g % COLS }); saine(p, `tour ${i}`)
-    if (p.length && Math.max(...p.map(x => x.y + x.h)) > profondeur(p)) sec++
+    c = basculer(c, id); p = ranger(p, tailler(c), g % 3 ? undefined : { id, col: g % COLS }, min); saine(p, `tour ${i}`)
+    if (p.length) assert.ok(Math.max(...p.map(x => x.y + x.h)) <= profondeur(p) + 1e-6, `tour ${i} : une pile dépasse de l’eau`)
     assert.deepEqual(new Set(p.map(x => x.id)), new Set(tailler(c).map(x => x.id)))
   }
-  assert.ok(sec <= 40, `${sec} piles sur 400 dépassent de l’eau`)
+  }
   assert.deepEqual(basculer({ ...choixVide, projets: ['site'], fonctions: ['seo'] as IdFonction[] }, 'p:site').fonctions, [])
 })
 test('la recommandation suit conseiller(), et un bloc seul n’est pas déguisé en offre', () => {

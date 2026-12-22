@@ -4,8 +4,8 @@
 .descend { grid-column: 5 / -1; margin-top: clamp(8rem, 17vw, 17rem); }
 .bouge h2 { font-size: clamp(2.6rem, 6vw, 7rem); line-height: .9; margin-bottom: clamp(1.5rem, 3vw, 3rem); }
 .descend h2 { font-variation-settings: 'EROS' 100; }
-.bouge li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; padding: 1.4rem 0; border-top: 1px solid var(--ligne); max-width: 30rem; }
-.bouge strong { font: 400 calc(1.7rem + var(--v) * clamp(4rem, 8.4vw, 9rem))/.9 var(--affiche); letter-spacing: -.045em; color: var(--bronze); }
+.bouge li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; padding: 1.5rem 0 1.8rem; border-top: 1px solid var(--ligne); max-width: 30rem; }
+.bouge strong { font: 400 calc(1.7rem + var(--v) * clamp(4rem, 8.4vw, 9rem))/1 var(--affiche); letter-spacing: -.045em; color: var(--bronze); }
 .descend strong { color: var(--oxyde); }
 .bouge h3 { font: 650 var(--t-chapo)/1.3 var(--texte); letter-spacing: 0; }
 .finBouge { grid-column: 3 / -1; margin-top: clamp(3rem, 7vw, 7rem); font: 400 var(--t-2)/1.02 var(--affiche); letter-spacing: -.035em; color: var(--fort); text-wrap: balance; }
@@ -42,7 +42,8 @@
 .fin :global(.petit) { max-width: 36em; }
 @media (max-width: 760px) {
   .bouge { display: block; }
-  .descend { margin-top: 5rem; padding-left: 12vw; }
+  .descend { margin-top: 5rem; padding-left: 8vw; }
+  .bouge h2 { font-size: min(10.6vw, 4rem); }
   .lingot { --mini: 8.2rem; }
   .part { min-height: 13rem; padding: .9rem; }
   .part strong { font-size: 2.35rem; }

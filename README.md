@@ -6,7 +6,7 @@ Site de l'agence Rook & River : sites web, assistants IA, automatisations, ident
 
 ## Lancer le site
 
-Il faut Node 22 ou plus récent.
+Il faut Node 22.18 ou plus récent.
 
 ```bash
 npm install
@@ -28,8 +28,9 @@ Puis ouvrir <http://localhost:3000>.
 | `components/projets/` | deux outils réels (MajStock, Pénélope) et sept concepts |
 | `lib/` | moteur de prix, calcul de rentabilité, formulaire de contact, son, mouvement |
 | `assets-src/` | scripts Blender et sources qui produisent les modèles de `public/models/` |
-| `docs/` | cahier des charges, direction artistique, guide du code |
-| `tests/` | `npm test` |
+| `docs/` | [mise en ligne](docs/deploiement.md), [où modifier quoi](docs/modifier.md), [guide du code](docs/guide.md), direction artistique, cahier des charges |
+| `tests/` | calculs, prix, formulaires et contenus : `npm test` ; parcours dans un navigateur : `npm run e2e` |
+| `scripts/` | images de secours, images de partage, typographie, liens d'acompte |
 
 ## À savoir
 

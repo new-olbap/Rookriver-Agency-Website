@@ -1,7 +1,6 @@
 .ouverture { --horizon: 60%; --p: 0; --v: 0; --k: 1; --t: calc(var(--k) * clamp(3rem, min(7.6vw, 11.9svh), 11.5rem)); --r: clamp(11rem, min(17.5vw, 30svh), 22rem); height: 175svh; background: none; }
 /* l'anglais est plus long */
 .ouverture:lang(en) { --k: .87; }
-@media (max-width: 1200px) { .ouverture:lang(en) { --k: .78; } }
 .ouverture[data-plat] { height: 100svh; min-height: 40rem; }
 .colle { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: clip; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 55%) calc(var(--horizon) + 14%), var(--ciel-haut)); }
 .monde { position: absolute; inset: 0; isolation: isolate; }
@@ -40,29 +39,37 @@
 .conduite i { position: absolute; left: calc(var(--r) / 2 + .6rem); right: calc(34% + 1.8rem); top: .85rem; bottom: .85rem; overflow: hidden; background: #0b2320; box-shadow: 0 0 0 2px #4c2110; }
 .conduite i::before { content: ''; position: absolute; inset: 0; clip-path: inset(calc((1 - var(--v)) * 100%) 0 0 0); background: repeating-linear-gradient(100deg, #8fc3b1 0 1.1rem, #4fa08a 1.1rem 2.1rem, #bfe0d3 2.1rem 2.4rem); background-size: 200% 100%; animation: couler .9s linear infinite; }
 @keyframes couler { from { background-position: 0 0; } to { background-position: 2.44rem 0; } }
-.etat { position: absolute; left: calc(100% + 1.1rem); bottom: 0; width: 12.4rem; padding: .7rem .9rem; font-size: var(--t-petit); line-height: 1.4; background: var(--ciel-horizon); color: var(--ciel-lettres); }
-.etat strong { display: block; font: 400 1.15rem/1.15 var(--affiche); letter-spacing: -.02em; }
-.etat span { display: block; margin-top: .3rem; }
+/* la consigne se lit au-dessus de la roue, dans le ciel : ni la tour ni le prix ne la cachent */
+.etat { position: absolute; left: 50%; bottom: calc(100% + .9rem); translate: -50%; width: max-content; max-width: calc(var(--r) + 2rem); font: 400 1.2rem/1.1 var(--affiche); letter-spacing: -.02em; text-align: center; text-wrap: balance; color: var(--ciel-lettres); }
 
-.prix { position: absolute; right: var(--marge); bottom: clamp(1.6rem, 5svh, 3.6rem); width: 16.5rem; padding: .95rem 1.1rem; font-size: var(--t-petit); line-height: 1.45; background: var(--ciel-lettres); color: var(--ciel-horizon); opacity: calc(1 - var(--p) * 2.6); }
+.prix { position: absolute; right: var(--marge); bottom: clamp(1.6rem, 5svh, 3.6rem); width: 19rem; padding: .95rem 1.1rem; font-size: var(--t-petit); line-height: 1.45; background: var(--ciel-lettres); color: var(--ciel-horizon); opacity: calc(1 - var(--p) * 2.6); }
 .prix strong { font-size: 1.12em; white-space: nowrap; }
 :global([data-heure='nuit']) .prix { color: var(--nuit); }
 
-@media (max-width: 1240px) and (min-width: 861px) { .etat { display: none; } .prix { width: 15rem; } .dit { width: 38vw; } .long { font-size: 1.0625rem; } }
+@media (max-width: 1240px) and (min-width: 861px) { .prix { width: 17rem; } .dit { width: 38vw; } .long { font-size: 1.0625rem; } }
 
-@media (max-width: 860px) {
-  .ouverture { --horizon: 25%; --t: calc(var(--k) * min(11.6vw, 7svh)); --r: min(39vw, 19svh); height: 150svh; }
-  .monde::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 33%, var(--ciel-horizon) 45%); opacity: calc(1 - var(--p) * 1.4); }
-  .titre { top: 38.5svh; }
-  .quai { width: 100vw; height: 9.6svh; margin-block: .1em .12em; }
+/* fenêtre basse : phrase courte et titre plus serré, rien ne se recouvre */
+@media (max-height: 800px) and (min-width: 861px) {
+  .ouverture { --t: calc(var(--k) * clamp(2.6rem, min(7.6vw, 10.4svh), 11.5rem)); }
+  .titre { top: 5.4rem; } .quai { height: 11.5svh; }
+  .long { display: none; } .court { display: block; }
+}
+
+@media (max-width: 1200px) and (min-width: 861px) { .ouverture { --t: calc(var(--k) * clamp(2.6rem, min(6.9vw, 10.4svh), 11.5rem)); } .etat { max-width: 8.5rem; } }
+
+@media (max-width: 860px), (max-aspect-ratio: 17/20) {
+  .ouverture { --horizon: 25%; --t: calc(var(--k) * min(10.9vw, 7svh)); --r: min(39vw, 19svh); height: 150svh; }
+  .monde::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 32%, var(--ciel-horizon) 41%); opacity: calc(1 - var(--p) * .25); }
+  .porter { translate: calc(var(--p) * -110vw) 0; } .ouvrir { translate: none; }
+  .titre { top: 40.5svh; }
+  .quai { width: 100vw; height: 8.6svh; margin-block: .1em .12em; }
   .commande { left: var(--marge); bottom: calc(5.4rem + 1svh + env(safe-area-inset-bottom)); }
   .conduite { width: 100vw; opacity: 0; }
-  .etat { display: block; left: calc(100% + 1.1rem); top: 0; bottom: auto; width: calc(100vw - var(--r) - var(--marge) * 2 - 1.1rem); padding: 0; background: none; }
-  .etat span { display: none; }
-  .etat strong { font-size: 1.05rem; }
+  .etat { left: calc(100% + 1.1rem); top: 0; bottom: auto; translate: none; max-width: calc(100vw - var(--r) - var(--marge) * 2 - 1.1rem); font-size: 1rem; text-align: left; }
   .dit { left: calc(var(--marge) + var(--r) + 1.1rem); right: var(--marge); width: auto; bottom: calc(5.4rem + 1svh + env(safe-area-inset-bottom)); }
   .long, .actions { display: none; }
   .court { display: block; font-size: 1rem; line-height: 1.36; }
   .prix { display: none; }
 }
+@media (min-width: 861px) and (max-aspect-ratio: 17/20) { .ouverture { --r: 16svh; } .actions { display: flex; } .court { font-size: var(--t-4); } .etat { font-size: 1.4rem; } }
 @media (scripting: none) { .ouverture { height: 100svh; } }

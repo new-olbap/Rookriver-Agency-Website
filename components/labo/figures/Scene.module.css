@@ -14,7 +14,8 @@
 .clavier [aria-pressed='true'] { background: var(--accent); }
 .clavier button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 2; }
 @media (max-width: 860px) {
-  .touche { inset: 0 1.5rem; }
+  .touche { inset: 7rem 1.5rem 6rem; }
+  :global([data-plein]) .touche { top: 4.5rem; }
   .bas, :global([data-joue]) .bas { left: 0; right: 0; bottom: 0; justify-items: stretch; gap: .5rem; opacity: 1; visibility: visible; pointer-events: none; }
   .bas > * { pointer-events: auto; }
   .note, .muet { margin-inline: var(--marge); }

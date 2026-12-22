@@ -62,6 +62,7 @@
 .fin { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; margin-top: clamp(2rem, 4vw, 3.6rem); }
 .devis { max-width: 44rem; font-size: var(--t-chapo); line-height: 1.4; }
 .devis strong { font: 400 1.05em var(--affiche); letter-spacing: -.02em; color: var(--fort); white-space: nowrap; }
+.devis span { white-space: nowrap; }
 .devis small { display: block; margin-top: .5rem; font-size: var(--t-petit); }
 
 @media (max-width: 1100px) { .reglages > div { grid-template-columns: 1fr 1fr; } }
@@ -73,8 +74,8 @@
   .boite:has([data-format='ordinateur']) { height: auto; min-height: 0; }
   .atelier > :global(.vh) { order: 1; }
   .liste { order: 2; display: contents; }
-  .cotes { order: 1; margin: .8rem 0 0; }
-  .styles { order: 2; position: sticky; bottom: calc(5rem + env(safe-area-inset-bottom)); z-index: 4; margin-inline: calc(-1 * var(--marge)); background: var(--chaux); border-block: 1px solid var(--ligne); }
+  .cotes { order: 1; margin: 0 0 .8rem; }
+  .styles { order: 1; margin-inline: calc(-1 * var(--marge)); background: var(--chaux); border-top: 1px solid var(--ligne); }
   .styles legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .styles > div { position: relative; flex-flow: row nowrap; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; border: 0; padding-inline: var(--marge); }
   .styles label, .styles label:has(:checked) { flex: none; padding: 0 1rem; min-height: 3.5rem; border: 0; scroll-snap-align: center; }

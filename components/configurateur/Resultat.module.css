@@ -51,7 +51,7 @@
 .envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 .panne { width: 100%; padding: 1.2rem 1.4rem; background: var(--cuivre); color: #1a0903; display: grid; gap: .6rem; }
 .panne .outils > *, .panne b { color: #1a0903; } .panne b { font-size: 1.15em; }
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   .sommes, .demande { margin-inline: calc(var(--marge) * -1); } .sommes > div, .demande { padding-inline: var(--marge); }
   .sommes .cuivre dd { font-size: 9.4vw; } .enseigne { font-size: 11.5vw; }
   .duo { grid-template-columns: 1fr; } .demande form { grid-template-columns: 1fr; }

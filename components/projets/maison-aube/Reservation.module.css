@@ -6,14 +6,14 @@
 .faite { align-content: center; min-height: 100svh; }
 .faite h2:focus { outline: none; }
 .resa h2 { font-size: clamp(2.1rem, 4vw, 4.6rem); }
-.phrase { font: var(--graisse) clamp(1.35rem, 2.1vw, 2.4rem)/1.3 var(--kalnia); padding: 1.1rem 0; border-block: 1.5px solid var(--ligne); }
+.phrase { font: var(--graisse-petit) clamp(1.35rem, 2.1vw, 2.4rem)/1.3 var(--kalnia); padding: 1.1rem 0; border-block: 1.5px solid var(--ligne); }
 .phrase b { font-weight: 640; }
 .resa fieldset { border: 0; padding: 0; min-width: 0; }
 .resa legend { font: 500 1.15rem/1.3 var(--commissioner); margin-bottom: .8rem; padding: 0; }
 .jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; }
 .jours label, .creneaux label { position: relative; display: grid; place-items: center; min-height: 3rem; border: 1.5px solid var(--ligne); cursor: pointer; transition: background-color .3s, color .3s, border-color .3s; }
 .jours label { padding: .45rem .1rem .55rem; font-size: 1rem; line-height: 1.25; }
-.jours b { font: 460 1.5rem/1.1 var(--kalnia); }
+.jours b { font: 560 1.4rem/1.15 var(--commissioner); }
 .resa input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .resa label:has(:checked) { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); }
 .resa label:hover:not(:has(:checked, :disabled)) { border-color: var(--avant); }
@@ -24,7 +24,7 @@
 .couverts button { width: 3.2rem; height: 3.2rem; border: 1.5px solid var(--avant); border-radius: 50%; font-size: 1.6rem; line-height: 1; }
 .couverts button:hover:not(:disabled) { background: var(--avant); color: var(--fond); }
 .couverts button:disabled { opacity: .4; cursor: not-allowed; }
-.couverts output { text-align: center; font: 460 2rem/1 var(--kalnia); }
+.couverts output { text-align: center; font: 560 1.9rem/1 var(--commissioner); }
 .dessus { width: 100%; max-width: 21rem; justify-self: end; }
 .nappe { fill: color-mix(in srgb, var(--fond), #fff 62%); stroke: var(--accent); stroke-width: 2.5; transition: x .6s var(--riviere), width .6s var(--riviere); }
 .place { fill: color-mix(in srgb, var(--fond), #fff 88%); stroke: #3d0c1f; stroke-width: 2; transition: transform .6s var(--riviere); }

@@ -4,8 +4,8 @@
 .toile, .dessin { position: absolute; inset: 0; }
 .solide { transition: opacity .6s; }
 .dessin[data-cache] .solide { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
-/* la chaleur de la coulée teinte le ciel, le temps que le métal refroidisse */
-.braise { position: absolute; inset: 0; opacity: calc((var(--chaud) - .22) * .75); background: linear-gradient(transparent 8%, var(--cuivre) var(--horizon), color-mix(in srgb, var(--cuivre) 40%, transparent)); }
+/* la chaleur de la coulée rayonne autour de la tour, le temps que le métal refroidisse */
+.braise { position: absolute; inset: 0; opacity: calc((var(--chaud) - .22) * .7); background: radial-gradient(calc(5.5 * var(--u)) calc(6 * var(--u)) at var(--cx) var(--horizon), var(--cuivre), transparent); }
 
 .svg { position: absolute; left: var(--cx); top: 0; width: calc(18 * var(--u)); height: calc(10 * var(--u)); max-width: none; translate: -50% 0; }
 .monte { transform: translateY(calc((var(--g) - 9) * 1px)); }

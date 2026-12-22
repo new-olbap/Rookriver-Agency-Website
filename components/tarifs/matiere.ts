@@ -85,13 +85,13 @@ export function sculpter(b: Bloc, l: number, h: number, dpr: number, lang: Lang,
   }
   if (b.id[0] === 'p' && h > 52 && l > 90) for (const [px, py] of [[15, 15], [l - 15, 15], [15, h - 15], [l - 15, h - 15]]) { x.beginPath(); x.arc(px, py, 3.6, 0, 7); x.fillStyle = '#8b4526'; x.fill(); x.beginPath(); x.arc(px - .9, py - 1.1, 2, 0, 7); x.fillStyle = '#ffd9bf'; x.fill() }
   x.restore()
-  const nom = b.nom[lang], prix = h > 78 && l > 150; x.textAlign = 'center'; x.textBaseline = 'middle'
+  const nom = b.nom[lang], prix = h > 82 && l > 150; x.textAlign = 'center'; x.textBaseline = 'middle'
   let t = Math.min(36, h * (prix ? .3 : .46)); x.font = `400 ${t}px ${affiche}`
   let L = [nom], large = x.measureText(nom).width
   if (t * (l - 14) / large < 13 && nom.includes(' ')) { const i = nom.lastIndexOf(' '); L = [nom.slice(0, i), nom.slice(i + 1)]; large = Math.max(...L.map(m => x.measureText(m).width)); t = Math.min(t, h * .3) }
   t = Math.min(t, t * (l - 14 - Math.min(20, l * .06)) / large)
   const grave = (m: string, y: number) => { x.fillStyle = 'rgb(255 226 206 / .8)'; x.fillText(m, l / 2, y + 1.3); x.fillStyle = '#1f0a03'; x.fillText(m, l / 2, y) }
-  if (t < 9) { L = [nom]; x.font = `650 ${t = 14}px ${texte}`; t = Math.min(14, 14 * (l - 10) / x.measureText(nom).width); x.font = `650 ${t}px ${texte}`; grave(nom, h / 2) } // trop étroit pour l'affiche : la police de texte passe
-  else { x.font = `400 ${t}px ${affiche}`; const y = h / 2 - (prix ? t * .38 : 0) - (L.length - 1) * t * .5; L.forEach((m, i) => grave(m, y + i * t)); if (prix) { x.font = `600 ${Math.min(17, h * .17)}px ${texte}`; grave(euros(b.prix[1], lang), y + t * L.length * .98) } }
+  if (t < 15) { x.font = `650 15px ${texte}`; const M = x.measureText(nom).width <= l - 8 ? [nom] : L; if (h >= M.length * 18 && M.every(m => x.measureText(m).width <= l - 8)) M.forEach((m, i) => grave(m, h / 2 + (i - (M.length - 1) / 2) * 16)) } // trop étroit pour l'affiche : la police de texte, ou rien
+  else { x.font = `400 ${t}px ${affiche}`; const y = h / 2 - (prix ? t * .38 : 0) - (L.length - 1) * t * .5; L.forEach((m, i) => grave(m, y + i * t)); if (prix) { x.font = `600 ${Math.max(15, Math.min(17, h * .17))}px ${texte}`; grave(euros(b.prix[1], lang), y + t * L.length * .98) } }
   return c
 }

@@ -15,7 +15,7 @@
 .bassin[data-tient] .bulle { opacity: 0; visibility: hidden; transition: none; }
 .vide { position: absolute; inset: auto 8% 34%; font-size: var(--t-chapo); line-height: 1.35; text-align: center; color: var(--fort); }
 .filet { position: absolute; left: calc(100% + var(--mur) * 1px + .7rem); width: calc(clamp(8rem, 9.6vw, 11rem) - var(--mur) * 1px - 1.6rem); bottom: calc(44% + 3.4rem); font-weight: 600; line-height: 1.25; text-wrap: balance; color: var(--fort); }
-.filet span { font-weight: 400; }
+.filet span { font-weight: 400; white-space: nowrap; }
 .fantome { position: fixed; z-index: 60; top: 0; left: 0; pointer-events: none; }
 .fantome canvas { max-width: none; filter: drop-shadow(0 14px 12px rgb(8 23 20 / .35)); }
 
@@ -26,14 +26,15 @@
 .fois strong { display: block; font: 400 clamp(1.7rem, 2.75vw, 3.2rem)/1 var(--affiche); letter-spacing: -.04em; color: var(--fort); padding-bottom: .1em; text-wrap: balance; }
 .mois { margin-top: .5rem; color: var(--oxyde); font-weight: 600; line-height: 1.4; }
 .rien { font-size: var(--t-chapo); line-height: 1.35; }
-.offres > div { display: grid; gap: .3rem; margin-top: .5rem; }
+.offres > p { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.offres > div { display: grid; gap: .3rem; margin-top: .2rem; }
 .offres button { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; align-content: center; gap: .1rem 1rem; min-height: 2.75rem; padding: .5rem .8rem; text-align: left; font: 400 1.05rem/1 var(--affiche); letter-spacing: -.02em; color: #240c04; background: linear-gradient(#eeb393, #d98a62 60%, #bd7049); clip-path: polygon(.5rem 0, 100% 0, 100% calc(100% - .5rem), calc(100% - .5rem) 100%, 0 100%, 0 .5rem); transition: filter .2s, translate .18s var(--tour); }
 .offres small { font: 500 1rem/1.2 var(--texte); letter-spacing: 0; }
 .offres button:hover { filter: brightness(1.08); }
 .offres button:active { translate: 0 2px; }
 .offres button:focus-visible, .compteur button:focus-visible { outline-offset: -4px; outline-color: var(--encre); }
 .offres [aria-pressed='true'] { background: var(--encre); color: var(--ecume); }
-.offres .vider { justify-self: start; background: none; color: var(--fort); font: inherit; letter-spacing: 0; padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; clip-path: none; }
+.offres .vider { flex: none; background: none; color: var(--fort); font: inherit; letter-spacing: 0; padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; clip-path: none; }
 .offres .vider:disabled { opacity: .5; cursor: not-allowed; }
 .mention { font-size: var(--t-petit); line-height: 1.4; }
 
@@ -79,18 +80,19 @@
 .suite { display: grid; gap: .7rem; margin-top: 1.4rem; }
 
 @media (max-width: 1100px) and (min-width: 861px) { .bassin { --corps: min(6.6vw, 16.5svh); grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); } .cavite { right: 7.4rem; } .filet { width: 5rem; font-size: 1rem; } }
-@media (min-width: 861px) and (max-height: 760px) { .intro { font-size: 1.02rem; line-height: 1.4; } }
+@media (min-width: 861px) and (max-height: 800px) { .intro { font-size: 1.02rem; line-height: 1.4; } .fois strong { font-size: min(1.9rem, 2.05vw); white-space: nowrap; } .mois { margin-top: .2rem; } .tete { gap: .7rem; } .offres button { min-height: 2.75rem; padding-block: .3rem; } }
 :global(html:lang(en)) .bassin { --corps: min(7.7vw, 16.5svh); }
 @media (max-width: 1100px) and (min-width: 861px) { :global(html:lang(en)) .bassin { --corps: min(6.2vw, 16.5svh); } }
 
 /* Au téléphone : le titre au-dessus, le bassin collé en haut, le quai défile dessous et les blocs se tirent vers le haut. */
 @media (max-width: 860px) {
-  .bassin { display: block; padding-top: 4.4rem; }
+  .bassin { display: block; padding-top: 5rem; }
   .titre { position: static; padding-inline: var(--marge); font-size: min(14.6vw, 7rem); line-height: .86; }
   .titre > span > span:last-child { margin: 0; }
   .scene { z-index: 3; height: 48svh; min-height: 21rem; max-height: 34rem; margin-top: 1rem; background: linear-gradient(transparent, var(--fond) 1.4rem); }
   .cavite { --mur: 12; left: 5.4rem; right: 4.9rem; top: 1.4rem; bottom: 1.5rem; }
   .filet { left: calc(100% + 1.05rem); width: 3.8rem; bottom: calc(44% + 2.4rem); font-size: .95rem; line-height: 1.2; }
+  .cavite .filet { left: calc(100% + .8rem); width: 4rem; text-wrap: initial; }
   .vide { font-size: 1.05rem; inset-inline: 4%; }
   .quai { padding: 1.2rem var(--marge) 4rem; }
   .tete { min-height: 0; }
@@ -109,6 +111,8 @@
   .lingot[data-non] { background: var(--creux); }
   .barre { display: none; }
 }
+@media (min-width: 600px) and (max-width: 860px) { .titre { font-size: 10.2vw; } }
+@media (max-width: 599px) { :global(html:lang(en)) .titre { font-size: 13.4vw; } }
 :global(html:not(.js)) .scene { display: none; }
 :global(html:not(.js)) .bassin { display: block; padding-top: 7rem; }
 :global(html:not(.js)) .quai { max-width: 44rem; padding: 2rem var(--marge) 4rem; }

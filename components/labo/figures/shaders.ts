@@ -134,8 +134,8 @@ void main(){
   } else { // cuivre poli des tiges et de la vis ; acier noir du pied ; feutre
     vec3 F=uMat==1?vec3(.96,.44,.25):uMat==2?vec3(.16,.19,.18):vec3(.03);
     float haut=vP.z<-.02?ombrePlaque(vP):1.;
-    vec3 rd=reflect(-v,n); c=F*(studio(rd)*.95+.17*smoothstep(.15,-.35,rd.z)*float(uMat==1))+F*(CL*max(dot(n,L),0.)*.10*haut+CL2*max(dot(n,L2),0.)*.16);
-    c+=F*CL*pow(max(dot(n,normalize(L+v)),0.),90.)*1.6*haut; c+=F*.05;
+    vec3 rd=reflect(-v,n); c=F*(studio(rd)*1.35+.17*smoothstep(.15,-.35,rd.z)*float(uMat==1))+F*(CL*max(dot(n,L),0.)*.05*haut+CL2*max(dot(n,L2),0.)*.16);
+    c+=F*CL*pow(max(dot(n,normalize(L+v)),0.),90.)*1.6*haut; c+=F*.02;
     if(uMat==4) c=vec3(.10,.03,.018)*(CL*(.5+.5*dot(n,L))*.5+.25);
   }
   o=vec4(tirage(c),1);

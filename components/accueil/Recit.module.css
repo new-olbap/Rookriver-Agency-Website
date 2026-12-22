@@ -66,6 +66,8 @@
 .image[data-vu] { opacity: 1; }
 
 @media (max-width: 1240px) and (min-aspect-ratio: 17/20) { .panneau { width: 60vw; } .choses { display: none; } }
+/* fenêtre d'ordinateur portable : le titre laisse sa place au bouton */
+@media (max-height: 800px) and (min-aspect-ratio: 17/20) { .titre { font-size: clamp(3rem, min(9.4vw, 16.5vh), 12rem); } .haut { padding-top: clamp(5.4rem, 13vh, 10rem); } }
 @media (max-height: 760px) and (min-aspect-ratio: 17/20) { .choses, .aide { display: none; } .panneau { padding-top: 4.4rem; } }
 
 /* format portrait : autre mise en scène, la tour en haut, le texte au pouce */

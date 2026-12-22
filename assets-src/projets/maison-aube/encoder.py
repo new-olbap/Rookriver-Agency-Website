@@ -15,11 +15,11 @@ for c, k, L, l, zn in (('l', 'large', 1400, 900, 1.70), ('h', 'haut', 800, 540, 
         n = f'{c}-s{os.path.basename(f).split("_")[1][1:]}'
         if not fait(n): ecrire(np.clip(lire(f)[..., :3] / .75, 0, 1) ** (1 / 2.2), n)
     z = glob.glob(f'{T}/{k}_*profondeur*.exr'); a = f'{T}/{k}_ciel_est_{L}.exr'
-    if os.path.exists(a) and not (fait(f'{c}-plan') and z):       # rouge : opacité ; vert : proximité, .5 au plan du nom brodé
+    if os.path.exists(a) and not fait(f'{c}-plan'):       # rouge : opacité ; vert : proximité, .5 au plan du nom brodé
         al = lire(a)[..., 3]; g = np.full_like(al, .5)
-        if z: p = lire(z[0])[..., 0]; g = np.asarray(Image.fromarray(np.clip(.5 + (zn - np.where(p <= 0, 3.4, p)) * .34, 0, 1).astype('f')).resize(al.shape[::-1]).filter(ImageFilter.GaussianBlur(5)))
+        if z: p = lire(z[0])[..., 0]; g = np.asarray(Image.fromarray((np.clip(.5 + (zn - np.where(p <= 0, 3.4, p)) * .34, 0, 1) * 255).astype('u1')).resize(al.shape[::-1]).filter(ImageFilter.GaussianBlur(5))) / 255
         ecrire(np.stack([al, g, g], 2), f'{c}-plan')
 # les quatre lumières séparées de la section « sous la nappe », en fin d'après-midi
-for nom, passe, teinte in (('soleil', 's1100_900', (4.2, 2.4, 1.2)), ('ciel', 'ciel_ouest_1400', (.36, .34, .44)), ('lampe', 'lampe_1400', (1.5, .8, .36)), ('bougie', 'bougie_1400', (55, 26, 9))):
+for nom, passe, teinte in (('soleil', 's1100_900', (1.7, .95, .46)), ('ciel', 'ciel_ouest_1400', (.11, .11, .16)), ('lampe', 'lampe_1400', (.55, .28, .12)), ('bougie', 'bougie_1400', (15, 7, 2.4))):
     f = f'{T}/large_{passe}.exr'
     if os.path.exists(f) and not fait('c-' + nom): ecrire((1 - np.exp(-lire(f)[..., :3] * np.array(teinte))) ** (1 / 2.2), 'c-' + nom)

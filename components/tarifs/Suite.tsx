@@ -5,6 +5,7 @@ import { LigneEau } from '@/components/Eau'
 import { mention, provisoire, reglages, valide } from '@/content/tarifs'
 import { T } from '@/content/tarifs-page'
 import type { Lang } from '@/lib/i18n'
+import { mini } from '@/components/configurateur/calcul'
 import { lisser, useProgression } from '@/lib/mouvement'
 import { arrondir, fourchette, versAdresse } from '@/lib/prix'
 import { versBassin } from './Ecluses'
@@ -43,7 +44,7 @@ export function Fin({ lang }: { lang: Lang }) {
       <div className={s.dedans}>
         <h2 id="fin-titre">{(vide ? F.vide : F.titre)[lang]}</h2>
         {vide ? <p className={s.montant}>0 €</p> : <p className={s.montant}>{fourchette(devis.cuivre, lang)}</p>}
-        <p className={s.lignes}>{vide ? F.videTexte[lang] : <>{devis.lignes.map(l => l.nom[lang]).join(', ')}. {devis.eau[1] > 0 && `${fourchette(devis.eau, lang)} ${T.parMois[lang]}. `}{F.texte[lang]}</>}</p>
+        <p className={s.lignes}>{vide ? F.videTexte[lang] : <>{devis.lignes.map((l, i) => i ? mini(l.nom[lang]) : l.nom[lang]).join(', ')}. {devis.eau[1] > 0 && `${fourchette(devis.eau, lang).replace(/^d/, 'D')} ${T.parMois[lang]}. `}{F.texte[lang]}</>}</p>
         <div className={s.boutons}>
           {vide ? <Bouton grand onClick={versBassin}>{F.retour[lang]}</Bouton> : <Bouton grand vers="configurateur" suite={`?${versAdresse(choix)}`}>{T.continuer[lang]}</Bouton>}
           <Bouton grand genre="ligne" vers="contact" suite={vide ? '?sujet=devis' : `?sujet=devis&${versAdresse(choix)}`}>{T.devis[lang]}</Bouton>

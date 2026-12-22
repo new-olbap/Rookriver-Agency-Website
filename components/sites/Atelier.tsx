@@ -117,7 +117,7 @@ export default function Atelier({ lang }: { lang: Lang }) {
       </details>
 
       <div className={s.fin}>
-        <p className={s.devis}>{T.prix[lang]} ({nomDir.toLowerCase()}){lang === 'fr' ? '\u00a0:' : ':'} <strong>{fourchette(devis.cuivre, lang)}</strong>, {duree(devis.semaines, lang)}. <small>{mention[lang]}{!valide && ` ${provisoire[lang]}`}</small></p>
+        <p className={s.devis}>{T.prix[lang]} ({nomDir.toLowerCase()}){lang === 'fr' ? '\u00a0:' : ':'} <strong>{fourchette(devis.cuivre, lang)}</strong>, <span>{duree(devis.semaines, lang)}</span>. <small>{mention[lang]}{!valide && ` ${provisoire[lang]}`}</small></p>
         <Bouton vers="configurateur" suite={`?${versAdresse(choix)}`} grand>{T.partir[lang]}</Bouton>
       </div>
     </div>

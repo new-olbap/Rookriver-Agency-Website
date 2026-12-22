@@ -8,7 +8,7 @@
 .limites { padding-bottom: clamp(5rem, 9vw, 10rem); }
 .teteLimites { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); padding-inline: var(--marge); }
 .saitpas { grid-column: 1 / -1; font-size: clamp(3rem, 10.4vw, 12.6rem); letter-spacing: -.055em; }
-.teteLimites > p { grid-column: 5 / 9; margin-top: -.6rem; }
+.teteLimites > p { grid-column: 5 / 9; margin-top: 1.4rem; }
 .regles { margin: clamp(3.5rem, 7vw, 7rem) 0 0; padding-inline: var(--marge); }
 :is(.regles dl > div, .colonnes) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem 5vw; align-items: center; padding-block: 1.9rem; border-top: 2px solid var(--fort); }
 .regles .colonnes { padding-block: 0 .8rem; border: 0; font-weight: 600; }
@@ -42,7 +42,7 @@
 .cuivre { padding: clamp(4rem, 8vw, 9rem) clamp(1.5rem, 5vw, 6rem) clamp(4rem, 7vw, 7rem) var(--marge); }
 .cuivre h3, .mensuel h3 { font: 600 var(--t-corps)/1.3 var(--texte); letter-spacing: 0; }
 .cuivre h3 { margin-top: clamp(3rem, 7vw, 7rem); }
-.somme { margin: .5rem 0 1rem; font: 400 clamp(2.3rem, 5.2vw, 6.4rem)/.95 var(--affiche); letter-spacing: -.045em; color: var(--fort); text-wrap: balance; }
+.somme { margin: .9rem 0 1rem; font: 400 clamp(2.3rem, 5.2vw, 6.4rem)/.95 var(--affiche); letter-spacing: -.045em; color: var(--fort); text-wrap: balance; }
 .cuivre :global(.chapo) { max-width: 27em; }
 .mensuel { position: relative; margin-top: clamp(7rem, 19vw, 22rem); padding: clamp(4.6rem, 6vw, 6rem) var(--marge) clamp(3rem, 5vw, 5rem) clamp(1.5rem, 3.4vw, 4rem); --fond: #1f6355; --avant: #e6f0ec; --ligne: rgb(244 248 246 / .4); }
 .mensuel .somme { font-size: clamp(2rem, 3.5vw, 4.2rem); } .mensuel .somme span { display: block; font-size: .5em; letter-spacing: -.02em; }

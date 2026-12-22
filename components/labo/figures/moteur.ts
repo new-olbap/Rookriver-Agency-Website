@@ -127,17 +127,18 @@ export function creerMoteur(toile: HTMLCanvasElement, o: { grains: number; lectu
     gl.bindFramebuffer(gl.FRAMEBUFFER, fFlou); pFlou({ uTas: tas, uE: [1 / maille, 1 / maille] }); gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
   function dessiner(v: Vue, l: number, h: number) {
+    const doigts = v.doigts.slice(0, 8)
     if (toile.width !== l || toile.height !== h) { toile.width = l; toile.height = h }
     const t = cibler(l, h), c = viseur(v), forme = { i: NUM[v.forme] }
     // la vis porte la première ombre, puis les tiges
-    const objets = new Float32Array(36); objets.set([0, 0, .075, .062]); v.doigts.forEach((d, i) => objets.set([d.x, d.y, .34, .02], 4 * (i + 1)))
-    const commun = { uVP: c.m, uOeil: c.oeil, uFond: v.fond, uForme: forme, uObjets: objets, uNb: { i: 1 + v.doigts.length }, uTas: tas, uFlou: flou, uOnde: onde }
+    const objets = new Float32Array(36); objets.set([0, 0, .075, .062]); doigts.forEach((d, i) => objets.set([d.x, d.y, .34, .02], 4 * (i + 1)))
+    const commun = { uVP: c.m, uOeil: c.oeil, uFond: v.fond, uForme: forme, uObjets: objets, uNb: { i: 1 + doigts.length }, uTas: tas, uFlou: flou, uOnde: onde }
     gl.bindFramebuffer(gl.FRAMEBUFFER, t.brut); gl.viewport(0, 0, l, h); gl.enable(gl.DEPTH_TEST); gl.clearColor(v.fond[0], v.fond[1], v.fond[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.bindVertexArray(corps)
     const poser = (nom: string, mat: number, place = [0, 0, 0]) => { pCorps({ uMat: { i: mat }, uPlace: place }); gl.drawArrays(gl.TRIANGLES, ...plan[nom]) }
     pCorps({ ...commun, uBrosse: brosse, uMarches: { i: o.marches }, uPhase: v.onde, uPasOmbre: .062 / o.marches })
     poser(v.forme, 0); poser('vis', 1); poser('pied', 2)
-    for (const d of v.doigts) { const p = [d.x, d.y, (1 - d.s) ** 2 * .5]; poser('feutre', 4, p); poser('tige', 1, p) }
+    for (const d of doigts) { const p = [d.x, d.y, (1 - d.s) ** 2 * .5]; poser('feutre', 4, p); poser('tige', 1, p) }
     poser('table', 3)
     gl.bindVertexArray(vide); if (t.ech > 1) gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE)
     pGrain({ ...commun, uP: A.p, uV: A.v, uRayon: rayon, uPx: c.f * h / v.H, uGrain: { i: ['sable', 'sel', 'cuivre'].indexOf(v.grain) }, uDroite: c.droite, uDessus: c.dessus, uVers: c.vers, uFin: t.ech > 1 ? .06 : .5 })

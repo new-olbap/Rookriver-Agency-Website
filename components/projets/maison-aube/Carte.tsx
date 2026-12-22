@@ -18,7 +18,7 @@ export function Carte({ lang }: { lang: Lang }) {
       </div>
       <div className={s.papier}>
         <div className={s.ombre} aria-hidden="true"><i /></div>
-        <div key={ici} className={s.menu} aria-live="polite">
+        <div key={ici} className={s.menu}>
           <p className={s.mot}>{ouvert ? c.mot[lang] : T.repos[lang]}</p>
           <ul>{c.plats.map(p => <li key={p.nom.fr}><h3>{p.nom[lang]}</h3><p>{p.detail[lang]}</p><span>{prix(p.prix, lang)}</span></li>)}</ul>
           <p className={s.exemple}>{T.exemple[lang]}</p>

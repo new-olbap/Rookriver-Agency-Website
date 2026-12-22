@@ -43,8 +43,8 @@ export function Chantier({ racine, lang, etape, choix, coules, quandBudget }: { 
     for (let i = 0; i < 3; i++) { k.nu[i] = v(k.nu[i], brut.nu[i], 3); k.brun[i] = v(k.brun[i], brut.brun[i], 3) }
     k.poli = v(k.poli, brut.poli, 3); k.age = v(k.age, choix.fonctions.includes('maintenance') ? brut.age * .35 : brut.age, 1.6); k.lueur = brut.lueur
     // cadrage : la tour ne bouge pas à l'écran quand l'eau monte, c'est l'horizon qui se déplace
-    const P = L < 700 ? PLANS.etroit : L < 1200 ? PLANS.moyen : PLANS.large, q = etape === 6 ? P.fin : P
-    k.z = v(k.z, q.z + (k.ouv[0] + k.ouv[1]) * (L < 700 ? 2.1 : 2.7), 3.2); k.sx = v(k.sx, q.sx, 3.2); k.part = v(k.part, q.part, 3.2)
+    const P = L <= 860 ? PLANS.etroit : L < 1200 ? PLANS.moyen : PLANS.large, q = etape === 6 ? P.fin : P
+    k.z = v(k.z, q.z + (k.ouv[0] + k.ouv[1]) * (L <= 860 ? 2.1 : 2.7), 3.2); k.sx = v(k.sx, q.sx, 3.2); k.part = v(k.part, q.part, 3.2)
     k.niveau = v(k.niveau, etape === 4 && choix.budget ? hauteurPrix(choix.budget) - .02 : .35, 2.4)
     if (tourne && !geste.current && !reduit()) k.tire += dt * .16
     k.angle = v(k.angle, .12 + etape * .05 + k.tire, geste.current ? 14 : 4)
@@ -90,7 +90,7 @@ function Dessin({ choix, roue, fiches, etiquette }: { choix: Choix; roue: boolea
         {pieces.map((p, i) => p.salle && <g key={'s' + i} style={{ '--d': decaleSalle[i] } as CSSProperties} className={s.piece}><Traces t={p.salle} /></g>)}
         {pieces.map((p, i) => <g key={i} style={{ '--d': decale[i] } as CSSProperties} className={s.piece}><g clipPath={`url(#${id})`}><Traces t={p.traces} /><g clipPath={`url(#${id}f)`} className={s.fusion}><Traces t={p.traces.filter(x => ['gauche', 'centre', 'droite'].includes(x.r))} /></g></g></g>)}
         <g className={s.lac}><rect x="-60" y="0" width="120" height="40" /><path d="M-60 0H60" /></g>
-        {(Object.keys(objets) as IdFonction[]).map(f => <g key={f} className={s.pose} data-ici={choix.fonctions.includes(f) || undefined}><Traces t={objets[f]!} /></g>)}
+        {(Object.keys(objets) as IdFonction[]).map(f => <g key={f} className={s.pose} data-ici={choix.fonctions.includes(f) || undefined} style={f === 'animations' ? { translate: '0 calc((var(--o0) + var(--o1)) * -1px)' } : undefined}><Traces t={objets[f]!} /></g>)}
       </g>
     </svg>
   )

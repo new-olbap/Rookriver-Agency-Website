@@ -36,9 +36,9 @@ export function raconter(i: number, r: Resultat, l: Lang, message: string): [str
     r.creneaux.length ? r.creneaux.map(d => `${jour(d, l, true)} ${fr ? 'à' : 'at'} ${heure(d, l)}`).join(', ') + '.' : fr ? 'Aucun créneau\u00a0: quelqu’un doit d’abord lire le message.' : 'No time slot: someone needs to read the message first.',
     fr ? `La ligne «\u00a0${cat}\u00a0» passe à ${r.tableau.comptes[r.tri.categorie]}. ${alerte(r, l)}` : `“${M.categories[r.tri.categorie][l]}” goes up to ${r.tableau.comptes[r.tri.categorie]}. ${alerte(r, l)}`,
     fr ? `Environ ${r.temps} minutes gagnées sur cette demande.` : `About ${r.temps} minutes saved on this enquiry.`]
-  const court = message.trim().replace(/\s+/g, ' ')
-  const e = fr ? [`«\u00a0${court.slice(0, 90)}${court.length > 90 ? '…' : ''}\u00a0»`, 'Le texte du message, mot pour mot.', 'Le message et ce qu’on y a trouvé.', 'Le nom et les coordonnées trouvées.', `Le sujet (${cat}) et les informations de la fiche.`, r.infos.date ? `La date demandée, ${jour(r.infos.date, l)}, et votre agenda.` : 'Votre agenda. Aucune date n’a été demandée.', 'Le sujet et la priorité.', 'La liste de ce qui vient d’être fait.']
-    : [`“${court.slice(0, 90)}${court.length > 90 ? '…' : ''}”`, 'The text of the message, word for word.', 'The message and what was found in it.', 'The name and contact details found.', `The subject (${cat}) and the details on file.`, r.infos.date ? `The date requested, ${jour(r.infos.date, l)}, and your calendar.` : 'Your calendar. No date was requested.', 'The subject and the priority.', 'The list of everything just done.']
+  const net = message.trim().replace(/\s+/g, ' '), court = net.length > 90 ? net.slice(0, 90).replace(/\s\S*$/, '') + '…' : net
+  const e = fr ? [`«\u00a0${court}\u00a0»`, 'Le texte du message, mot pour mot.', 'Le message et ce qu’on y a trouvé.', 'Le nom et les coordonnées trouvées.', `Le sujet (${cat}) et les informations de la fiche.`, r.infos.date ? `La date demandée, ${jour(r.infos.date, l)}, et votre agenda.` : 'Votre agenda. Aucune date n’a été demandée.', 'Le sujet et la priorité.', 'La liste de ce qui vient d’être fait.']
+    : [`“${court}”`, 'The text of the message, word for word.', 'The message and what was found in it.', 'The name and contact details found.', `The subject (${cat}) and the details on file.`, r.infos.date ? `The date requested, ${jour(r.infos.date, l)}, and your calendar.` : 'Your calendar. No date was requested.', 'The subject and the priority.', 'The list of everything just done.']
   return [e[i], s[i]]
 }
 

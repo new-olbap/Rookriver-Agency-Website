@@ -19,7 +19,8 @@ export type Poignee = {
   /** autre fichier proposé au téléchargement, par exemple un STL */
   fichier?: { nom: L; extension: string; creer: () => Promise<Blob> }
 }
-export type PropsExperience = { valeurs: Valeurs; lang: Lang; actif: boolean; ref: Ref<Poignee> }
+/** `changer` : la scène règle elle-même un paramètre de sa fiche (un clavier, une poignée posée dans l'image) */
+export type PropsExperience = { valeurs: Valeurs; lang: Lang; actif: boolean; changer: (cle: string, v: number | string) => void; ref: Ref<Poignee> }
 
 export type Experience = {
   slug: string

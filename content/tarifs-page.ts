@@ -7,7 +7,7 @@ export const T = {
   titre: { fr: 'Tarifs', en: 'Pricing' },
   description: { fr: 'Le prix d’un site web, d’un assistant IA ou d’une automatisation, bloc par bloc : ce qui se paie une fois, ce qui revient chaque mois, et ce qui n’est pas compris.', en: 'What a website, an AI assistant or an automation costs, piece by piece: what you pay once, what comes back every month, and what is not included.' },
   h1: { fr: 'Rien ne monte\nen douce.', en: 'Nothing rises\non the sly.' },
-  intro: { fr: 'Un site, un assistant IA, une automatisation : chaque chose a son prix, donc son poids. Posez un bloc dans le bassin, l’eau monte d’autant. Rien d’autre ne la fait bouger.', en: 'A website, an AI assistant, an automation: each has a price, so each has a weight. Drop a block in the tank and the water rises by that much. Nothing else moves it.' },
+  intro: { fr: 'Chaque chose a son prix, donc son poids. Posez un bloc dans le bassin : l’eau monte d’autant. Rien d’autre ne la fait bouger.', en: 'Each thing has a price, so each has a weight. Drop a block in the tank and the water rises by that much. Nothing else moves it.' },
   surSite: { fr: 'Votre bassin', en: 'Your tank' },
   uneFois: { fr: 'une fois', en: 'once' }, parMois: { fr: 'par mois', en: 'a month' }, travail: { fr: 'de travail', en: 'of work' },
   verserOffre: { fr: 'Verser une offre toute faite', en: 'Pour in a ready-made offer' }, vider: { fr: 'Vider', en: 'Empty it' },

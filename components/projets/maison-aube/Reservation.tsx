@@ -33,7 +33,7 @@ export function Reservation({ lang }: { lang: Lang }) {
   const jourLong = date?.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }) ?? (fr ? 'un jour ouvert' : 'an open day')
   const choisirJour = (i: number) => { setJour(i); if (!libre(t, liste[i].date)) setT(null) }
   const choisirN = (k: number) => { setN(k); if (!libre(t, date, k)) setT(null) }
-  const phrase = <>{fr ? 'Une table pour ' : 'A table for '}<b>{n}</b>, <b>{jourLong}</b>{t !== null && <>{fr ? ', à ' : ', at '}<b>{dire(t, lang)}</b></>}.</>
+  const phrase = <>{fr ? 'Une table pour ' : 'A table for '}<b>{T.nombres[lang][n - 1]}</b>, <b>{jourLong}</b>{t !== null && <>{fr ? ', à ' : ', at '}<b>{dire(t, lang)}</b></>}.</>
 
   return (
     <section id="table-pour" className={s.resa} data-theme="maison" aria-labelledby="aube-resa">

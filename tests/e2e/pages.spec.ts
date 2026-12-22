@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test'
+import { titreVisible } from './outils'
+import { projets } from '@/content/projets'
+import { href, routes, type Route } from '@/content/routes'
+
+const pages = (['fr', 'en'] as const).flatMap(l => [
+  ...(Object.keys(routes) as Route[]).map(r => ({ l, chemin: href(l, r) })),
+  ...projets.map(p => ({ l, chemin: href(l, 'creations', p.slug) })),
+])
+
+for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async ({ page }) => {
+  const erreurs: string[] = []
+  page.on('pageerror', e => erreurs.push(e.message))
+  page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()) })
+  page.on('response', r => { if (r.status() >= 400) erreurs.push(`${r.status()} ${r.url()}`) })
+  const r = await page.goto(chemin)
+  expect(r!.status()).toBe(200)
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('html')).toHaveAttribute('lang', l)
+  expect((await page.title()).length).toBeGreaterThan(10)
+  expect((await page.locator('meta[name=description]').getAttribute('content'))!.length).toBeGreaterThan(50)
+  await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(3)
+  await page.waitForTimeout(1500)
+  // jusqu'en bas, par paliers : les images et les scènes se chargent en chemin
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .8) { scrollTo(0, y); await new Promise(f => setTimeout(f, 120)) } })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  expect(await page.evaluate(() => [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.src))).toEqual([])
+  expect(await page.evaluate(() => [...document.querySelectorAll('button, a[href]')].filter(e => !(e.closest('[aria-hidden="true"]') || e.textContent!.trim() || e.getAttribute('aria-label') || e.querySelector('[aria-label], title, img[alt]:not([alt=""])'))).map(e => e.outerHTML.slice(0, 160)))).toEqual([])
+  expect(erreurs).toEqual([])
+})
+
+test('le plan du site ne liste que des pages qui répondent', async ({ request }) => {
+  const plan = await (await request.get('/sitemap.xml')).text(), adresses = [...plan.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
+  expect(adresses.length).toBeGreaterThanOrEqual(pages.length)
+  const mortes = []
+  for (const a of adresses) { const r = await request.get(a, { maxRedirects: 0 }); if (r.status() !== 200) mortes.push(`${r.status()} ${a}`) }
+  expect(mortes).toEqual([])
+})
+
+test('une adresse inconnue répond 404 et garde une sortie', async ({ page }) => {
+  for (const [a, l] of [['/nulle-part', 'fr'], ['/en/nowhere', 'en']] as const) {
+    expect((await page.goto(a))!.status()).toBe(404)
+    await expect(page.locator('html')).toHaveAttribute('lang', l)
+    await expect(page.locator(`main a[href="${href(l, 'accueil')}"]`).first()).toBeVisible()
+  }
+})
+
+test('les anciennes formes d’adresse mènent à la bonne page', async ({ request }) => {
+  for (const [de, vers] of [['/fr/tarifs', '/tarifs'], ['/en/tarifs', '/en/pricing'], ['/fr', '/']]) {
+    const r = await request.get(de, { maxRedirects: 0 })
+    expect([301, 308]).toContain(r.status()); expect(new URL(r.headers().location, 'http://x').pathname).toBe(vers)
+  }
+})
+
+test.describe('sans JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  for (const r of Object.keys(routes) as Route[]) test(`${href('fr', r)} se lit`, async ({ page }) => {
+    await page.goto(href('fr', r))
+    await titreVisible(page)
+    expect((await page.locator('main').innerText()).length).toBeGreaterThan(400)
+    await expect(page.locator(`footer a[href="${href('fr', 'contact')}"]`).first()).toBeVisible()
+  })
+})

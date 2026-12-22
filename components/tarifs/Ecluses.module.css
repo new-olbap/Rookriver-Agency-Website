@@ -2,16 +2,18 @@
 .haut { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-items: end; padding-inline: var(--marge); }
 .haut > :first-child { grid-column: 1 / 6; }
 .haut > p { grid-column: 6 / -1; }
-.coupe { position: relative; margin-top: clamp(5rem, 9vw, 9rem); --pas: 25vw; }
+.coupe { position: relative; margin-top: clamp(6rem, 12vw, 12rem); --pas: 25vw; }
 /* une seule nappe relie les quatre bassins, comme un bief au-dessus des écluses */
 .surface { --fond: #8fc3b1; position: absolute; z-index: 0; inset: 0 0 auto; height: 2.2rem; background: var(--fond); }
 .bassins { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); height: calc(var(--fosse) * 1.16 + 2.2rem); }
 .puits { position: relative; display: block; text-align: left; height: calc(var(--fosse) * var(--h) + 2.2rem); padding-top: 2.2rem; color: var(--ecume); }
 .nom { position: absolute; z-index: 2; bottom: calc(100% + 3rem); left: var(--marge); font: 400 clamp(1.2rem, 2.5vw, 3rem)/1 var(--affiche); letter-spacing: -.035em; opacity: .82; transition: opacity .3s; font-variation-settings: 'EROS' 100; transition: font-variation-settings .6s var(--riviere), opacity .3s; }
 .puits[aria-pressed='true'] .nom, .puits:hover .nom { opacity: 1; font-variation-settings: 'EROS' 0; }
-.eau { position: absolute; inset: 2.1rem 0 0; overflow: hidden; background: linear-gradient(#8fc3b1, #5f9d8a 5rem, #2c6b5c 60%, #1d5346); background-size: 100% var(--fosse); border-inline: 3px solid #071a17; transition: filter .5s; filter: saturate(.72) brightness(.72); }
-.puits[aria-pressed='true'] .eau { filter: none; }
-@media (hover: hover) { .puits:hover .eau { filter: none; } }
+.eau { position: absolute; inset: 2.1rem 0 0; overflow: hidden; background: linear-gradient(#8fc3b1, #5f9d8a 5rem, #2c6b5c 60%, #1d5346); background-size: 100% var(--fosse); border-inline: 3px solid #071a17; }
+/* un bassin au repos s'assombrit vers le fond ; en haut, son eau reste celle de la nappe */
+.eau::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, rgb(7 26 23 / .52) 7rem); transition: opacity .5s; }
+.puits[aria-pressed='true'] .eau::after { opacity: 0; }
+@media (hover: hover) { .puits:hover .eau::after { opacity: 0; } }
 .puits[data-sans] .eau { mask: linear-gradient(#000 40%, transparent); border-bottom: 0; }
 /* sédiment : la hauteur entre le bas et le haut de la fourchette */
 .eau i { position: absolute; inset: auto 0 0; height: calc(var(--fosse) * (var(--h) - var(--b))); background: repeating-linear-gradient(-52deg, rgb(221 143 103 / .5) 0 1.5px, transparent 1.5px 13px), linear-gradient(rgb(221 143 103 / .05), rgb(221 143 103 / .4)); border-top: 1.5px solid rgb(246 195 164 / .8); }
@@ -46,10 +48,10 @@
   .haut { display: block; }
   .haut p { margin-top: 1rem; }
   .coupe { margin-top: 6.5rem; }
-  .nom { left: .6rem; font-size: 4.5vw; letter-spacing: -.04em; white-space: nowrap; bottom: calc(100% + 1.5rem); }
-  .puits:nth-child(odd) .nom { bottom: calc(100% + 3.1rem); }
+  .nom { left: .6rem; font-size: 4.5vw; letter-spacing: -.04em; white-space: nowrap; bottom: calc(100% + 2.4rem); }
+  .puits:nth-child(odd) .nom { bottom: calc(100% + 4rem); }
   .puits:last-child .nom { left: auto; right: .5rem; }
-  .fond { right: .35rem; bottom: .5rem; font-size: 3.7vw; }
+  .fond { right: .35rem; bottom: .5rem; font-size: max(15px, 3.9vw); }
   .puits[data-sans] .fond { left: .5rem; right: .3rem; font-size: .95rem; line-height: 1.2; }
   .puits:not([data-sans]) .fond { bottom: auto; top: calc(100% + .9rem); }
   .plomb::before { left: 50%; } .plomb i { left: calc(50% - .5rem); width: 1.1rem; height: 1.9rem; } .plomb::before { bottom: 1.8rem; } .plomb::after { left: calc(50% - 1.4rem); width: 2.8rem; height: .6rem; }

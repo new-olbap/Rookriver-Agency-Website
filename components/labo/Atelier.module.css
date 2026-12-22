@@ -61,7 +61,7 @@
   .atelier { height: auto; min-height: 0; grid-template: 68svh auto auto auto / 100%; }
   .atelier:not([data-plein]) .scene { position: relative; inset: auto; grid-area: 1 / 1; }
   .tete { display: contents; }
-  .tete h1 { grid-area: 1 / 1; align-self: start; padding: 6.2rem var(--marge) 0; font-size: clamp(1.6rem, 7.3vw, 3rem); }
+  .tete h1 { position: relative; z-index: 1; pointer-events: none; grid-area: 1 / 1; align-self: start; padding: 6.2rem var(--marge) 0; font-size: clamp(1.6rem, 7.3vw, 3rem); }
   .tete p { grid-area: 3 / 1; padding: 1.4rem var(--marge) .4rem; margin: 0; }
   .rang { grid-area: 2 / 1; grid-auto-columns: max-content; gap: 1.6rem; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--marge); }
   .rang button { min-height: 3.6rem; }

@@ -28,7 +28,7 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
   const { lang, route, slug } = useIci()
   const aller = useAller(), regler = usePrefs(p => p.regler), id = useId()
   const dlg = useRef<HTMLDialogElement>(null), [q, setQ] = useState(''), [i, setI] = useState(0)
-  const t = (l: L) => l[lang]
+  const t = (l: L) => l[lang], deux = lang === 'fr' ? '\u00a0: ' : ': '
 
   const toutes = useMemo<Commande[]>(() => {
     const autre = lang === 'fr' ? 'en' : 'fr'
@@ -37,8 +37,8 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
       ...projets.map(p => ({ nom: `${p.nom}, ${t(p.genre)}`, mots: `projet project ${p.reel ? 'reel real' : 'concept'}`, icone: 'image' as const, faire: () => aller(href(lang, 'creations', p.slug), 'projet') })),
       { nom: t(ui.autreLangue), mots: 'langue language english francais', icone: 'message', faire: () => aller(href(autre, route ?? 'accueil', slug)) },
       { nom: lang === 'fr' ? 'Son : activer ou couper' : 'Sound: on or off', mots: 'musique audio muet mute', icone: 'son', faire: () => regler({ son: !usePrefs.getState().son }) },
-      ...optionsPrefs.heure.map(o => ({ nom: `${t(ui.lumiere)} : ${t(o.l)}`, mots: 'heure theme sombre clair dark light', icone: (o.v === 'nuit' ? 'nuit' : 'jour') as NomIcone, faire: () => regler({ heure: o.v }) })),
-      ...optionsPrefs.qualite.map(o => ({ nom: `${t(ui.qualite)} : ${t(o.l)}`, mots: 'performance graphisme 3d quality', icone: 'reglages' as const, faire: () => regler({ qualite: o.v }) })),
+      ...optionsPrefs.heure.map(o => ({ nom: t(ui.lumiere) + deux + t(o.l), mots: 'heure theme sombre clair dark light', icone: (o.v === 'nuit' ? 'nuit' : 'jour') as NomIcone, faire: () => regler({ heure: o.v }) })),
+      ...optionsPrefs.qualite.map(o => ({ nom: t(ui.qualite) + deux + t(o.l), mots: 'performance graphisme 3d quality', icone: 'reglages' as const, faire: () => regler({ qualite: o.v }) })),
       { nom: lang === 'fr' ? 'Démonter cette page' : 'Take this page apart', mots: 'coulisses eclater 3d teardown inspect', icone: 'deplacer', faire: () => setTimeout(demonter, 60) },
       ...(studio.courriel ? [{ nom: lang === 'fr' ? 'Copier notre adresse e-mail' : 'Copy our email address', mots: 'mail contact', icone: 'copier' as const, faire: () => { navigator.clipboard.writeText(studio.courriel) } }] : []),
     ]

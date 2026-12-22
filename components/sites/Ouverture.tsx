@@ -11,9 +11,10 @@ import { lisser, melanger, useProgression } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import s from './Ouverture.module.css'
 
-const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false })
 const LARGE = { part: .56, debut: surEtage(2, { z: 8.8, sx: .6, part: .56, tour: .16 }), fin: { x: 0, h: 1.35, z: 25, fov: 30, sx: .5, sy: horizon(.7), tour: .5, niveau: .35 } }
-const ETROIT = { part: .315, debut: surEtage(2, { z: 14.6, part: .315, tour: .16 }), fin: { ...LARGE.fin, z: 35, sx: .1, sy: horizon(.55) } }
+const ETROIT = { part: .315, debut: surEtage(2, { z: 14.6, part: .315, tour: .16 }), fin: { ...LARGE.fin, z: 37, sx: .1, sy: horizon(.455) } }
+const IMAGE = <Repli nom="sites" part={LARGE.part} partEtroit={ETROIT.part} />
+const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading: () => IMAGE })
 
 /** L'atelier est ouvert, une page s'y monte. En défilant, la caméra recule, l'étage se referme et la tour tient debout à côté du dernier mot. */
 export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
@@ -30,7 +31,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
   return (
     <section ref={cadre} className={s.ouverture} data-theme="ciel" data-plat={pret && (!webgl || reduit) ? '' : undefined}>
       <div className={s.colle}>
-        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={7} immediat etiquette={T.scene[lang]} repli={<Repli nom="sites" part={LARGE.part} partEtroit={ETROIT.part} />} /></div>
+        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={7} immediat etiquette={T.scene[lang]} repli={IMAGE} /></div>
         <h1 className={s.titre}><span className="vh">{lignes.join(' ')}</span><span aria-hidden="true">{lignes.map((l, i) => <span key={l} className={i === lignes.length - 1 ? s.debout : s.ligne} style={{ '--i': i } as React.CSSProperties}>{l}</span>)}</span></h1>
         <div className={s.dit}>
           <p className={s.chapo}>{T.chapo[lang]}</p>

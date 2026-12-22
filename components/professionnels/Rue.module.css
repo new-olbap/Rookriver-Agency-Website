@@ -66,6 +66,7 @@
   .gestes > :last-child { flex: 1; }
   .pres svg { height: 66%; }
 }
+@media (max-height: 800px) and (min-width: 861px) { .rue { --h: 51svh; } .dit { inset-block-start: 5rem; } .dit h1 span:first-child { font-size: min(7.7vw, 12.6svh); } .dit h1:lang(en) span:first-child { font-size: min(6vw, 11svh); } .dit h1 span:last-child { font-size: min(3.3vw, 5.6svh); } .offre { margin-top: .6rem; font-size: 1rem; } }
 @media (max-width: 860px) and (max-height: 720px) { .rue { --h: 31svh; --sol: 15.9rem; } .offre { display: none; } }
 @media (scripting: none) { .rue { height: 100svh; } .gestes { display: none; } }
 @media (min-width: 1201px) { .offre { max-width: none; } }

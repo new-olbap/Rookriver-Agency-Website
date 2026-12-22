@@ -15,6 +15,9 @@ import { scenes } from './scenes'
 import type { Param, Poignee, Valeurs } from './types'
 import s from './Atelier.module.css'
 
+/** « 30° » se colle, « 2 % » non en français, « 2% » oui en anglais. */
+const mesure = (v: number | string, u: string | undefined, lang: Lang) => Number(v).toLocaleString(lang) + (!u ? '' : u[0] === '°' || (lang === 'en' && u[0] === '%') ? u : ` ${u}`)
+
 function Commande({ p, v, lang, changer, agir }: { p: Param; v: number | string; lang: Lang; changer: (x: number | string) => void; agir: () => void }) {
   if (p.type === 'action') return <Bouton genre="ligne" onClick={agir}>{p.nom[lang]}</Bouton>
   if (p.type === 'choix') return (
@@ -23,8 +26,8 @@ function Commande({ p, v, lang, changer, agir }: { p: Param; v: number | string;
     </fieldset>
   )
   if (p.type === 'curseur') return (
-    <label className={s.curseur}><span>{p.nom[lang]}</span><output>{Number(v).toLocaleString(lang)}{p.unite ? ' ' + p.unite[lang] : ''}</output>
-      <input type="range" min={p.min} max={p.max} step={p.pas} value={v} aria-valuetext={`${Number(v).toLocaleString(lang)} ${p.unite?.[lang] ?? ''}`.trim()} onChange={e => changer(Number(e.target.value))} style={{ '--v': (Number(v) - p.min) / (p.max - p.min) } as CSSProperties} />
+    <label className={s.curseur}><span>{p.nom[lang]}</span><output>{mesure(v, p.unite?.[lang], lang)}</output>
+      <input type="range" min={p.min} max={p.max} step={p.pas} value={v} aria-valuetext={mesure(v, p.unite?.[lang], lang)} onChange={e => changer(Number(e.target.value))} style={{ '--v': (Number(v) - p.min) / (p.max - p.min) } as CSSProperties} />
     </label>
   )
   return <label className={p.type === 'couleur' ? s.couleur : s.texte}><span>{p.nom[lang]}</span><input type={p.type === 'couleur' ? 'color' : 'text'} value={v} maxLength={p.type === 'texte' ? p.max : undefined} onChange={e => changer(e.target.value)} autoComplete="off" spellCheck={false} /></label>
@@ -84,7 +87,7 @@ export function Atelier({ lang }: { lang: Lang }) {
 
   return <>
     <section ref={cadre} data-theme={x.theme} className={s.atelier} data-plein={plein || undefined} data-joue={joue || undefined} aria-label={T.scene[lang]}>
-      <div className={s.scene} onPointerDown={() => setJoue(true)}>{Vue && <Vue key={slug} ref={recevoir} valeurs={v} lang={lang} actif={visible} />}</div>
+      <div className={s.scene} onPointerDown={() => setJoue(true)}>{Vue && <Vue key={slug} ref={recevoir} valeurs={v} lang={lang} actif={visible} changer={(c, n) => regler({ [c]: n })} />}</div>
       <header className={s.tete}>
         <h1>{T.titre[lang]}</h1>
         <p className="chapo">{x.consigne[lang]}</p>

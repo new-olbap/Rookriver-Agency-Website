@@ -86,7 +86,7 @@ export const T = {
   auMoins: { fr: 'au moins', en: 'at least' }, auPlus: { fr: 'au plus', en: 'at most' }, votreBudget: { fr: 'votre budget', en: 'your budget' },
   tourner: { fr: 'Tourner', en: 'Turn' }, verser: { fr: 'Verser', en: 'Pour' },
   // pourquoi les repères sont écartés
-  ecartDepart: { fr: 'Pourquoi si large ? Une page de portfolio et une application complète n’ont rien à voir. Chaque réponse resserre les deux repères.', en: 'Why so wide? A one-page portfolio and a full application are worlds apart. Each answer brings the two markers closer.' },
+  ecartDepart: { fr: 'L’écart est large, c’est normal : chaque réponse le resserre.', en: 'The gap is wide, and that is normal. Each answer narrows it.' },
   ecart: { fr: 'L’écart tient à ce qu’on ne sait pas encore : {quoi}.', en: 'The gap comes from what we don’t know yet: {quoi}.' },
   ecartFin: { fr: 'L’écart qui reste, ce sont les détails. Le devis le referme.', en: 'The gap that remains is in the details. The quote closes it.' },
   inconnus: { fr: ['', 'le projet', 'le style', 'les pages et les fonctions', '', 'le rythme'], en: ['', 'the project', 'the style', 'the pages and features', '', 'the pace'] },

@@ -10,6 +10,6 @@ for p in ciel_est ciel_ouest lampe bougie; do until [ -f "$TRAVAIL/haut_${p}_800
 serie haut 540 12 1.33333333
 serie large 900 12 0.33333333
 serie haut 540 12 0.33333333
-B passe large couches 800 16; B passe haut couches 480 16
+B passe large profondeur 800 8; B passe haut profondeur 480 8
 # détails, à une heure précise ; la vitre reste transparente
 for d in "pain 8.6" "couvert 17" "branche 7.6"; do set -- $d; [ -f "$TRAVAIL/essai_$1_$2.png" ] && [ "$(identify -format %w "$TRAVAIL/essai_$1_$2.png")" = 1000 ] || B essai $1 $2 1000 40; done

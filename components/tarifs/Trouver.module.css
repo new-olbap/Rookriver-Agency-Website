@@ -1,13 +1,13 @@
 .trouver { padding-inline: var(--marge); }
 .titre { font-size: var(--t-3); }
-.phrase { display: grid; gap: clamp(.8rem, 1.6vw, 1.8rem); margin-top: clamp(2rem, 4vw, 4rem); font: 400 clamp(1.7rem, 3.9vw, 4.6rem)/1.12 var(--affiche); letter-spacing: -.035em; color: var(--fort); }
+.phrase { display: grid; gap: clamp(.8rem, 1.6vw, 1.8rem); margin-top: clamp(2rem, 4vw, 4rem); font: 400 clamp(1.7rem, 3.4vw, 4.2rem)/1.12 var(--affiche); letter-spacing: -.035em; color: var(--fort); }
 .phrase label:nth-child(2) { margin-left: 12.5vw; }
 .phrase label:nth-child(3) { margin-left: 4vw; }
 .phrase select { field-sizing: content; max-width: calc(100% - .4em); min-height: 2.75rem; padding: 0 1.15em 0 .06em; font: inherit; letter-spacing: inherit; line-height: 1.2; color: var(--accent); appearance: none; border: 0; border-bottom: .06em solid currentColor; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a2711' stroke-width='3'%3E%3Cpath d='M4 8L12 16L20 8'/%3E%3C/svg%3E") right .1em center / .7em no-repeat; cursor: pointer; font-variation-settings: 'EROS' 100; transition: font-variation-settings .6s var(--riviere); }
 .phrase select:hover, .phrase select:focus { font-variation-settings: 'EROS' 0; }
 .trou { white-space: nowrap; }
 .phrase option { font: 400 1.1rem var(--texte); letter-spacing: 0; color: #081714; background: #f4f8f6; }
-.reponse { display: grid; gap: 1rem; justify-items: start; min-height: 16rem; align-content: start; width: min(100%, 40rem); margin: clamp(3rem, 6vw, 6rem) 0 0 auto; padding-top: 1.6rem; border-top: 3px solid var(--fort); }
+.reponse { display: grid; gap: 1rem; justify-items: start; align-content: start; width: min(100%, 40rem); margin: clamp(3rem, 6vw, 6rem) 0 0 auto; padding-top: 1.6rem; border-top: 3px solid var(--fort); }
 .manque { font-size: var(--t-chapo); }
 .prix { font-weight: 650; font-size: 1.2rem; color: var(--fort); }
-@media (max-width: 760px) { .phrase { gap: 1.5rem; font-size: 1.85rem; } .phrase label:nth-child(n) { margin-left: 0; } .phrase label span { display: block; } .reponse { min-height: 25rem; } }
+@media (max-width: 760px) { .phrase { gap: 1.5rem; font-size: 1.85rem; } .phrase label:nth-child(n) { margin-left: 0; } .phrase label span { display: block; } }

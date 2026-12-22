@@ -10,8 +10,8 @@ import { usePrefs } from '@/lib/prefs'
 import { aDesPages, chiffrer, choixVide, devisOffre, devisProjet, duree, fourchette, versAdresse, type F } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import { Cuve } from './cuve'
-import { useBassin } from './etat'
-import { AIR, basculer, COLS, depart, echelle, pose, refus, REPOS, tailler, type Id, type Pose } from './pile'
+import { largeurMin, useBassin } from './etat'
+import { AIR, basculer, COLS, depart, echelle, gabarit, pose, refus, REPOS, tailler, type Id, type Pose } from './pile'
 import s from './Bassin.module.css'
 
 const nomDe = (id: Id, lang: Lang) => id === 'pages' ? T.pages[lang] : id === 'style' ? T.style[lang] : id[0] === 'p' ? projets[id.slice(2) as TypeProjet].nom[lang] : fonctions[id.slice(2) as IdFonction].nom[lang]
@@ -30,6 +30,7 @@ export function Bassin({ lang }: { lang: Lang }) {
   useEffect(() => {
     const c = cuve.current = new Cuve(toile.current!, cavite.current!, lang), dpr = palier === 'performance' ? 1 : palier === 'cinema' ? 2 : 1.5
     const mesurer = () => { c.mesurer(dpr); if (usePrefs.getState().reduit) c.image(0, 0, true) }
+    if (largeurMin() > 2) useBassin.getState().retasser()
     const { pile, devis, vague } = useBassin.getState()
     c.ranger(pile, devis, vague)
     const ro = new ResizeObserver(mesurer); ro.observe(scene.current!); document.fonts.ready.then(mesurer)
@@ -54,8 +55,7 @@ export function Bassin({ lang }: { lang: Lang }) {
           if (pose(choix, id) || refus(choix, id)) { fin(); if (refus(choix, id)) poser(id); return }
           const n = basculer(choix, id), b = tailler(n).find(b => b.id === id)
           if (!b) { fin(); return } // la maintenance n'a pas de prix d'achat : rien à poser, seulement un filet d'eau
-          const large = b.prix[1] > 6000 ? 5 : [2, 3].find(u => b.prix[1] * COLS / u <= 3000) ?? 4
-          p.bloc = { ...b, col: 0, l: large, y: 0, h: b.prix[1] * COLS / large }
+          p.bloc = { ...b, ...gabarit(b.prix[1], largeurMin()), col: 0, y: 0 }
           const [l, h] = cuve.current!.taille(p.bloc); p.dx = l / 2; p.dy = h / 2
         }
         p.actif = glisse.current = true; setTient(true)
@@ -78,7 +78,7 @@ export function Bassin({ lang }: { lang: Lang }) {
     addEventListener('pointermove', bouge, { passive: false }); addEventListener('pointerup', lache); addEventListener('pointercancel', annule)
   }
 
-  const prix = (f: F) => f[1] > 0 ? fourchette(f, lang) : null
+  const prix = (f: F) => f[1] > 0 ? fourchette(f, lang).replace(/ (à|to) /, ' $1\u00a0') : null
   const lingot = (id: Id, cout: F, note?: string) => {
     const oui = pose(choix, id), non = refus(choix, id)
     return (
@@ -121,9 +121,8 @@ export function Bassin({ lang }: { lang: Lang }) {
             </>}
           </div>
           <div className={s.offres} role="group" aria-label={T.verserOffre[lang]}>
-            <p>{T.verserOffre[lang]}</p>
-            <div>{(Object.keys(offres) as IdOffre[]).filter(o => offres[o].exemple).map(o => <button key={o} aria-pressed={JSON.stringify(depart(o)) === JSON.stringify(choix)} onClick={() => { verser(depart(o)); jouer('vague') }}>{offres[o].nom[lang]}<small>{fourchette(devisOffre(o)!.cuivre, lang)}</small></button>)}
-              <button className={s.vider} disabled={vide} onClick={() => verser(null)}>{T.vider[lang]}</button></div>
+            <p>{T.verserOffre[lang]}<button className={s.vider} disabled={vide} onClick={() => verser(null)}>{T.vider[lang]}</button></p>
+            <div>{(Object.keys(offres) as IdOffre[]).filter(o => offres[o].exemple).map(o => <button key={o} aria-pressed={JSON.stringify(depart(o)) === JSON.stringify(choix)} onClick={() => { verser(depart(o)); jouer('vague') }}>{offres[o].nom[lang]}<small>{fourchette(devisOffre(o)!.cuivre, lang)}</small></button>)}</div>
           </div>
           <p className={s.mention}>{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
         </div>

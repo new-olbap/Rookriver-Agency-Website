@@ -15,7 +15,7 @@
 .ombre i { position: absolute; inset: -60%; background: repeating-linear-gradient(90deg, #4a2050 0 3.2rem, transparent 4.4rem 21rem, #4a2050 22.2rem), repeating-linear-gradient(0deg, #4a2050 0 2.6rem, transparent 3.8rem 27rem, #4a2050 28.2rem); rotate: calc((var(--h) - 13) * 9deg); translate: calc((var(--h) - 13) * 3%) 0; transition: rotate 1.8s var(--riviere), translate 1.8s var(--riviere); }
 .menu { position: relative; animation: servir .9s both; }
 @keyframes servir { from { opacity: 0; } }
-.mot { font: var(--graisse) clamp(1.25rem, 1.7vw, 1.9rem)/1.25 var(--kalnia); max-width: 20em; margin-bottom: clamp(1.8rem, 3.5vw, 3.5rem); }
+.mot { font: var(--graisse-petit) clamp(1.25rem, 1.7vw, 1.9rem)/1.25 var(--kalnia); max-width: 20em; margin-bottom: clamp(1.8rem, 3.5vw, 3.5rem); }
 .menu li { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-items: baseline; padding: clamp(.9rem, 1.4vw, 1.5rem) 0; border-top: 1.5px solid var(--ligne); }
 .menu h3 { color: inherit; font-size: clamp(1.55rem, 3.1vw, 3.3rem); }
 .menu li p { grid-row: 2; }

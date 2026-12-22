@@ -122,7 +122,6 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
       <div className={s.gauche}>
         <h1 className={s.h1}>{T.h1[lang].split('\n').map(l => <span key={l}>{l} </span>)}</h1>
         <p className={s.chapo}>{T.chapo[lang]}</p>
-        {prix}
         <form className={s.guichet} onSubmit={e => { e.preventDefault(); demander(saisie) }}>
           <label htmlFor="question">{T.poser[lang]}</label>
           {vide && <p id="question-vide" role="alert" className={s.vide}>{T.vide[lang]}</p>}
@@ -156,6 +155,8 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
         </div>
         <p className={s.demo}>{actif && fiche.genre !== 'repli' ? T.vraie[lang] : T.demo[lang]}</p>
       </div>
+
+      <div className={s.prix}>{prix}</div>
     </section>
   )
 }

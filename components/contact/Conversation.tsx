@@ -155,7 +155,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   const ecrire = (liste: Question[]) => {
     const l = P.filter(p => liste.includes(p.champ) && (p.mot || (p.champ === ici && !tout)))
     return l.length > 0 && <p>{l.map(p => <span key={p.champ} className={s.phrase} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot
-      ? <a href="#lettre-question" className={p.champ === 'description' ? s.recit : s.mot} data-mot={p.champ === 'description' ? undefined : ''} onClick={vers(p.champ)}>{p.champ === 'description' && p.mot.length > 230 ? p.mot.slice(0, 220).trimEnd() + '…' : p.mot}<span className="vh">, {T.modifier[lang]}</span></a>
+      ? <a href="#lettre-question" className={p.champ === 'description' ? s.recit : s.mot} data-mot={p.champ === 'description' ? undefined : ''} onClick={vers(p.champ)}>{p.champ === 'description' && p.mot.length > 170 ? p.mot.slice(0, 160).replace(/[\s,.;:]*\S*$/, '') + '…' : p.mot}<span className="vh">, {T.modifier[lang]}</span></a>
       : <span className={s.blanc} />}{p.apres} </span>)}</p>
   }
   const lettre = <>

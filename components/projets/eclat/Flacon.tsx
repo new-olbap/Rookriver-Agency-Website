@@ -32,7 +32,7 @@ export type Etat = {
 }
 
 export function Flacon({ etat }: { etat: RefObject<Etat> }) {
-  const { scene } = useGLTF(MODELE), gl = useThree(s => s.gl), taille = useThree(s => s.size), camera = useThree(s => s.camera), reveiller = useThree(s => s.invalidate)
+  const { scene } = useGLTF(MODELE, false, true), gl = useThree(s => s.gl), taille = useThree(s => s.size), camera = useThree(s => s.camera), reveiller = useThree(s => s.invalidate)
   const palier = usePrefs(p => p.palier), tourne = useRef<T.Group>(null), penche = useRef({ x: 0, z: 0, vx: 0, vz: 0, r: 0 })
 
   const o = useMemo(() => {
@@ -135,4 +135,4 @@ function Lampe({ materiau, etat }: { materiau: T.ShaderMaterial; etat: RefObject
   useFrame(() => { m.current!.position.set(etat.current.x, etat.current.y, Z_LAMPE); m.current!.visible = etat.current.feu > .02 })
   return <mesh ref={m} material={materiau} renderOrder={5} frustumCulled={false}><planeGeometry args={[2, 2]} /></mesh>
 }
-useGLTF.preload(MODELE)
+useGLTF.preload(MODELE, false, true)

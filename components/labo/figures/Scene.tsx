@@ -13,7 +13,7 @@ import s from './Scene.module.css'
 const BUDGET = { performance: [60000, 8, 5, 1, 1.3], equilibre: [130000, 14, 8, 2, 1.8], cinema: [250000, 26, 12, 2, 4.2] } as const
 /** les tiges que l'on pose par les réglages, faute de doigt */
 const TIGES: [number, number][] = [[.42, -.36], [-.5, .28], [.22, .66]]
-/** deux octaves moins une quinte, de la3 à mi5 */
+/** une octave et une quinte, de la3 à mi5 */
 const TOUCHES = Array.from({ length: 20 }, (_, i) => { const hz = Math.round(440 * 2 ** (i / 12)), noire = [1, 4, 6, 9, 11].includes(i % 12); return { hz, noire } })
 let blanche = 0
 const CLAVIER = TOUCHES.map(t => ({ ...t, place: t.noire ? blanche : blanche++ })), BLANCHES = blanche
@@ -24,14 +24,14 @@ const NOMS = {
 } as const
 type Tenu = Doigt & { id: number; but: number }
 
-export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
+export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null), voix = useRef<Voix | null>(null)
   const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), son = usePrefs(p => p.son), regler = usePrefs(p => p.regler), reduit = useReduit()
   const [panne, setPanne] = useState(false), [essai, setEssai] = useState(0), [pret, setPret] = useState(0), [lu, setLu] = useState({ hz: 0, eclat: 1 })
   const note = Number(valeurs.note), force = Number(valeurs.force), forme = valeurs.plaque as Forme, grain = valeurs.grain as Grain, nb = Number(valeurs.doigts), ecoute = valeurs.ecoute === 'note'
   const plat = !webgl || panne
   // tout ce qui bouge vit ici, hors de React ; la note part du grave et monte à l'arrivée
-  const e = useRef({ hz: 92, vite: 2, tenus: [] as Tenu[], modes: new Map<Forme, Modes>(), onde: new Float32Array(2 * COTE * COTE), calcul: null as null | { f: Forme; g: Generator<void, Modes> }, cle: '', eclat: 0, souffle: false, cadre: null as Cadre | null, tour: .2, plongee: .84, ech: 1, lent: 0, duree: 0, dit: 0, fond: [0, 0, 0] })
+  const e = useRef({ hz: 92, vite: 2, tenus: [] as Tenu[], modes: new Map<Forme, Modes>(), onde: new Float32Array(2 * COTE * COTE), calcul: null as null | { f: Forme; g: Generator<void, Modes> }, cle: '', eclat: 0, force: .6, souffle: false, cadre: null as Cadre | null, tour: .2, plongee: .84, ech: 1, lent: 0, duree: 0, dit: 0, fond: [0, 0, 0] })
 
   const placer = useCallback((dt: number) => {
     const m = e.current, c = cadre.current!, at = c.closest('section'), b = c.getBoundingClientRect(), L = b.width, H = b.height, large = L > 860
@@ -53,7 +53,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     return { forme, grain, doigts: m.tenus, cadre: m.cadre!, L: c.clientWidth, H: c.clientHeight, tour: m.tour, plongee: m.plongee, onde: reduit ? 0 : .02 * force * Math.min(1, m.eclat) * Math.sin(t * 9), fond: m.fond }
   }
   const taille = (): [number, number] => {
-    const c = cadre.current!, [, , , max, points] = BUDGET[palier], d = Math.max(.5, Math.min(devicePixelRatio, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * e.current.ech)
+    const c = cadre.current!, [, , , max, points] = BUDGET[palier], d = Math.max(.5, Math.min(palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * e.current.ech)
     return [Math.round(c.clientWidth * d), Math.round(c.clientHeight * d)]
   }
 
@@ -68,7 +68,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     if (Math.abs(m.hz - note) < .4) { m.hz = note; m.vite = 9 } else if (m.hz > note * .93 && m.vite < 9) m.vite = suivre(m.vite, 5, 2, dt)
     for (const d of m.tenus) d.s = dt ? Math.min(1, Math.max(0, d.s + Math.sign(d.but - d.s) * Math.min(Math.abs(d.but - d.s), dt * 5))) : d.but
     m.tenus = m.tenus.filter(d => d.but || d.s > .01)
-    const cle = [forme, m.hz.toFixed(2), ...m.tenus.map(d => `${d.x.toFixed(3)},${d.y.toFixed(3)},${d.s.toFixed(2)}`)].join('|')
+    m.force = force; const cle = [forme, force, m.hz.toFixed(2), ...m.tenus.map(d => `${d.x.toFixed(3)},${d.y.toFixed(3)},${d.s.toFixed(2)}`)].join('|')
     if (cle !== m.cle) {
       const mo = m.modes.get(forme)!, r = repondre(mo, forme, m.hz, m.tenus); m.cle = cle; m.eclat = r.eclat; champ(mo, r, m.onde); moteur.current?.onde(m.onde)
       voix.current?.jouer(m.hz, force * (.35 + .65 * Math.min(1, r.eclat)))
@@ -128,12 +128,12 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   // le son : jamais avant un geste, coupé avec le son du site et quand l'onglet se cache
   useEffect(() => {
     if (!ecoute || !son || !actif) return
-    const partir = () => { if (voix.current) return; voix.current = creerVoix(); voix.current.jouer(e.current.hz, force * .6) }
-    const cache = () => { if (document.hidden) voix.current?.taire(); else voix.current?.jouer(e.current.hz, force * .6) }
+    const partir = () => { if (voix.current) return; voix.current = creerVoix(); voix.current.jouer(e.current.hz, e.current.force * .6) }
+    const cache = () => { if (document.hidden) voix.current?.taire(); else voix.current?.jouer(e.current.hz, e.current.force * .6) }
     if (navigator.userActivation?.hasBeenActive) partir(); else { addEventListener('pointerdown', partir, { once: true }); addEventListener('keydown', partir, { once: true }) }
     document.addEventListener('visibilitychange', cache)
     return () => { removeEventListener('pointerdown', partir); removeEventListener('keydown', partir); document.removeEventListener('visibilitychange', cache); voix.current?.fermer(); voix.current = null }
-  }, [ecoute, son, actif, force])
+  }, [ecoute, son, actif])
 
   useImperativeHandle(ref, () => ({
     image: async () => {
@@ -153,11 +153,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const bouge = (p: PointerEvent) => { const d = e.current.tenus.find(d => d.id === p.pointerId && d.but), q = d && ou(p); if (d && q) [d.x, d.y] = q }
   const haut = (p: PointerEvent) => { const d = e.current.tenus.filter(d => d.id === p.pointerId); d.forEach(d => { d.but = 0; d.id = 1e9 }); if (d.length) refaire() }
 
-  // shortcut: l'atelier ne donne pas de quoi changer un réglage depuis la scène, on passe par son curseur ; à remplacer si PropsExperience reçoit « changer »
-  const jouerTouche = (hz: number) => {
-    const i = cadre.current!.closest('section')?.querySelector<HTMLInputElement>('#reglages input[type=range]'); if (!i || Number(i.value) === hz) return
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(i, String(hz)); i.dispatchEvent(new Event('input', { bubbles: true }))
-  }
+  const jouerTouche = (hz: number) => { if (hz !== note) changer('note', hz) }
   const glisser = (p: PointerEvent) => { if (!p.buttons) return; const t = document.elementFromPoint(p.clientX, p.clientY)?.closest<HTMLElement>('[data-hz]'); if (t) jouerTouche(Number(t.dataset.hz)) }
 
   const fr = lang === 'fr', k = fr ? 0 : 1, net = lu.eclat > .55, hz = lu.hz || note
@@ -168,7 +164,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
       : `A ${NOMS[forme][1]} metal plate covered with ${NOMS[grain][1]}, at ${note.toLocaleString(lang)} Hz (${nommer(note, lang)}): ${net ? 'the grains draw a clear figure along the lines that stay still' : 'between two resonances, the figure stays blurred'}${nb ? `, with ${nb} pin${nb > 1 ? 's' : ''} resting on it` : ''}.`} />
     <div className={s.touche} data-curseur={fr ? 'Retenir' : 'Hold'} onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut} />
     <div className={s.bas}>
-      <p className={s.note} aria-hidden><b>{nommer(hz, lang)}</b> {hz.toLocaleString(lang)} Hz, {figure}</p>
+      <p className={s.note} aria-hidden><b>{nommer(hz, lang)}</b> {hz.toLocaleString(lang)} Hz{hz === note && `, ${figure}`}</p>
       {plat && <p>{fr ? 'Sans carte graphique, la figure est calculée mais dessinée à plat.' : 'Without a graphics card, the figure is computed but drawn flat.'}</p>}
       {ecoute && !son && <button className={s.muet} onClick={() => regler({ son: true })}>{fr ? 'Le son du site est coupé. L’activer' : 'Site sound is off. Turn it on'}</button>}
       <div className={s.clavier} role="group" aria-label={fr ? 'Clavier' : 'Keyboard'} style={{ '--n': BLANCHES } as CSSProperties} onPointerDown={p => { (p.target as Element).releasePointerCapture?.(p.pointerId); glisser(p) }} onPointerMove={glisser}>

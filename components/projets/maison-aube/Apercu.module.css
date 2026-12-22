@@ -1,6 +1,6 @@
 .apercu { position: relative; width: 100%; height: 100%; overflow: clip; container-type: size; background: #b9c3da; }
 .apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; transition: opacity .9s; }
 .heure, .nom { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; color: #2b1238; transition: color .9s; }
-.heure { top: 5cqh; font: 420 min(13cqw, 17cqh)/1 var(--kalnia); letter-spacing: -.035em; word-spacing: -.16em; }
-.nom { bottom: 4cqh; font: 440 min(15cqw, 22cqh)/1 var(--kalnia); letter-spacing: -.03em; word-spacing: -.12em; color: #560d26; mix-blend-mode: hard-light; }
-.apercu[data-nuit] .heure { color: #f1e2f4; } .apercu[data-nuit] .nom { color: #eebc9d; }
+.heure { top: 9cqh; font: 420 min(11cqw, 15cqh)/1 var(--kalnia); letter-spacing: -.035em; word-spacing: -.16em; }
+.nom { bottom: 9cqh; font: 440 min(8.4cqw, 18cqh)/1 var(--kalnia); letter-spacing: -.03em; word-spacing: -.12em; color: #560d26; mix-blend-mode: hard-light; }
+.apercu[data-nuit] .heure { color: #f1e2f4; }

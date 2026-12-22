@@ -62,7 +62,7 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
   const P = T.phrase[lang], champ = (c: keyof typeof BORNES) => <Nombre lang={lang} champ={c} nom={T.champs[c][lang]} v={c === 'part' ? Math.round(e.part * 100) : e[c]} changer={v => changer({ [c]: c === 'part' ? v / 100 : v })} />
   return (
     <div className={s.calcul}>
-      <p className={s.phrase}>{P[0]} <span className={s.choix}><select aria-label={T.champs.tache[lang]} value={tache} onChange={x => { const t = x.target.value as Tache; setTache(t); changer(pick(taches[t])) }}>{(Object.keys(taches) as Tache[]).map(t => <option key={t} value={t}>{T.verbes[t][lang]}</option>)}</select><span aria-hidden="true">{T.verbes[tache][lang]}</span></span>{P[1]} {champ('repetitions')} {P[2]} {champ('minutes')} {P[3]} {champ('personnes')} {P[4]} {champ('taux')}{'\u00a0'}{P[5]} {champ('part')} {P[6]}</p>
+      <p className={s.phrase}>{P[0]} <span className={s.choix}><select aria-label={T.champs.tache[lang]} value={tache} onChange={x => { const t = x.target.value as Tache; setTache(t); changer(pick(taches[t])) }}>{(Object.keys(taches) as Tache[]).map(t => <option key={t} value={t}>{T.verbes[t][lang]}</option>)}</select><span aria-hidden="true">{T.verbes[tache][lang]}</span></span>{P[1]} {champ('repetitions')} {P[2]} {champ('minutes')} {P[3]} {champ('personnes')} {P[4]} {champ('taux')}{'\u00a0'}{P[5]} {champ('part')}{fr ? '\u00a0' : ''}{P[6]}</p>
 
       <figure className={s.vases}>
         <figcaption className="vh">{T.figure[lang]}</figcaption>

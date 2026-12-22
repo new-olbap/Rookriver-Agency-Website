@@ -14,7 +14,7 @@ export const REPOS = .26, AIR = .07
 const court: Partial<Record<Id, L>> = {
   'p:site': { fr: 'Site web', en: 'Website' }, 'p:portfolio': { fr: 'Portfolio', en: 'Portfolio' }, 'p:boutique': { fr: 'Boutique', en: 'Shop' }, 'p:application': { fr: 'Application', en: 'Web app' },
   'p:assistant': { fr: 'Assistant IA', en: 'AI assistant' }, 'p:automatisation': { fr: 'Automatisation', en: 'Automation' }, 'p:identite': { fr: 'Identité', en: 'Identity' }, 'p:experience': { fr: 'Expérience', en: 'Experience' },
-  'f:seo': { fr: 'Référencement', en: 'SEO' }, 'f:reservation': { fr: 'Réservation', en: 'Booking' }, 'f:paiement': { fr: 'Paiement', en: 'Payment' }, 'f:cms': { fr: 'Modifiable', en: 'Editable' }, 'f:multilingue': { fr: 'Langues', en: 'Languages' },
+  'f:seo': { fr: 'Référencé', en: 'SEO' }, 'f:reservation': { fr: 'Réservation', en: 'Booking' }, 'f:paiement': { fr: 'Paiement', en: 'Payment' }, 'f:cms': { fr: 'Modifiable', en: 'Editable' }, 'f:multilingue': { fr: 'Langues', en: 'Languages' },
   'f:automatisation': { fr: 'Automatisation', en: 'Automation' }, 'f:comptes': { fr: 'Comptes', en: 'Accounts' }, 'f:tableau': { fr: 'Tableau de bord', en: 'Dashboard' }, 'f:ia': { fr: 'Assistant IA', en: 'AI assistant' }, 'f:animations': { fr: 'Animations', en: 'Motion' }, 'f:troisd': { fr: '3D', en: '3D' },
 }
 
@@ -37,7 +37,8 @@ export function tailler(c: Choix): Bloc[] {
 /** Haut de l'échelle graduée : fixe pour les quatre offres, elle ne double que si le niveau la dépasse. */
 export const echelle = (haut: number) => { let e = 12000; while (haut > e * .97) e *= 2; return e }
 
-const gabarit = (haut: number) => { const l = haut > 6000 ? 5 : [2, 3].find(u => haut * COLS / u <= 3000) ?? 4; return { l, h: haut * COLS / l } }
+/** `min` : largeur la plus étroite permise (3 au téléphone, pour que le nom tienne). `plus` : de quoi élargir un bloc trop haut. */
+export const gabarit = (haut: number, min = 2, plus = 0) => { const l = Math.min(COLS, (haut > 6000 ? 5 : [2, 3].find(u => u >= min && haut * COLS / u <= 3000) ?? 4) + plus); return { l, h: haut * COLS / l } }
 const sommets = (pile: Pose[]) => { const s = Array<number>(COLS).fill(0); for (const p of pile) for (let i = p.col; i < p.col + p.l; i++) s[i] = Math.max(s[i], p.y + p.h); return s }
 
 /** Chaque bloc descend jusqu'à toucher le fond ou un autre bloc. */
@@ -50,8 +51,8 @@ export function retomber(pile: Pose[]): Pose[] {
 /** Haut de l'eau au-dessus du fond, en euros : le zéro de l'échelle a déjà de l'eau sous lui. */
 export const profondeur = (blocs: Bloc[]) => { const haut = blocs.reduce((s, b) => s + b.prix[1], 0); return haut + REPOS * echelle(haut) }
 const sommet = (pile: Pose[]) => Math.max(0, ...sommets(pile))
-function poserSur(pile: Pose[], b: Bloc, eau: number, souhait?: number): Pose[] {
-  const g = gabarit(b.prix[1]), s = sommets(pile)
+function poserSur(pile: Pose[], b: Bloc, eau: number, souhait?: number, min = 2, plus = 0): Pose[] {
+  const g = gabarit(b.prix[1], min, plus), s = sommets(pile)
   const note = (col: number) => { const d = s.slice(col, col + g.l), y = Math.max(...d); return y + g.h + d.reduce((v, x) => v + y - x, 0) * .3 + (souhait === undefined ? 0 : y + g.h > eau ? 1e6 : Math.abs(col - souhait) * 1e4) }
   let col = 0
   for (let i = 1; i <= COLS - g.l; i++) if (note(i) < note(col)) col = i
@@ -59,16 +60,16 @@ function poserSur(pile: Pose[], b: Bloc, eau: number, souhait?: number): Pose[] 
 }
 
 /** Met la pile à jour en dérangeant le moins possible ce qui est déjà posé. `souhait` : le bloc lâché à la main garde sa place s'il y reste sous l'eau.
- *  Un bloc qui dépasse ne déplacerait pas tout son volume, et le niveau mentirait : on glisse alors les blocs du dessus, puis on retasse tout. */
-export function ranger(avant: Pose[], blocs: Bloc[], souhait?: { id: Id; col: number }): Pose[] {
+ *  Un bloc qui dépasse ne déplacerait pas tout son volume, et le niveau mentirait : on glisse alors les blocs du dessus, puis on retasse tout, et en dernier recours on élargit les blocs. */
+export function ranger(avant: Pose[], blocs: Bloc[], souhait?: { id: Id; col: number }, min = 2): Pose[] {
   const vieux = new Map(avant.map(p => [p.id, p])), eau = profondeur(blocs), gros = [...blocs].sort((a, b) => b.prix[1] - a.prix[1])
-  let pile = retomber(blocs.flatMap(b => { const p = vieux.get(b.id), g = gabarit(b.prix[1]); return p && b.id !== souhait?.id ? [{ ...b, ...g, y: p.y, col: Math.min(p.col, COLS - g.l) }] : [] }))
-  for (const b of gros.filter(b => !pile.some(p => p.id === b.id))) pile = poserSur(pile, b, eau, b.id === souhait?.id ? souhait.col : undefined)
+  let pile = retomber(blocs.flatMap(b => { const p = vieux.get(b.id), g = gabarit(b.prix[1], min); return p && b.id !== souhait?.id ? [{ ...b, ...g, y: p.y, col: Math.min(p.col, COLS - g.l) }] : [] }))
+  for (const b of gros.filter(b => !pile.some(p => p.id === b.id))) pile = poserSur(pile, b, eau, b.id === souhait?.id ? souhait.col : undefined, min)
   if (sommet(pile) <= eau) return pile
-  const essais = [1, 2, 3, 4].map(n => { const garde = [...pile].sort((a, b) => a.y + a.h - b.y - b.h).slice(0, -n), ids = new Set(garde.map(p => p.id)); return gros.filter(b => !ids.has(b.id)).reduce((p, b) => poserSur(p, b, eau), retomber(garde)) })
-  const h = (b: Bloc) => gabarit(b.prix[1])
-  for (const tri of [gros, [...gros].sort((a, b) => h(b).l - h(a).l || h(b).h - h(a).h), [...gros].sort((a, b) => h(b).h - h(a).h)]) essais.push(tri.reduce<Pose[]>((p, b) => poserSur(p, b, eau), []))
-  return essais.find(p => sommet(p) <= eau) ?? essais.reduce((a, b) => sommet(b) < sommet(a) ? b : a)
+  const essais = [1, 2, 3, 4].map(n => { const garde = [...pile].sort((a, b) => a.y + a.h - b.y - b.h).slice(0, -n), ids = new Set(garde.map(p => p.id)); return gros.filter(b => !ids.has(b.id)).reduce((p, b) => poserSur(p, b, eau, undefined, min), retomber(garde)) })
+  const h = (b: Bloc) => gabarit(b.prix[1], min)
+  for (const tri of [gros, [...gros].sort((a, b) => h(b).l - h(a).l || h(b).h - h(a).h), [...gros].sort((a, b) => h(b).h - h(a).h)]) for (const plus of [0, 1, 2, 3, 4]) essais.push(tri.reduce<Pose[]>((p, b) => poserSur(p, b, eau, undefined, min, plus), []))
+  return essais.find(p => sommet(p) <= eau)! // des blocs larges comme le bassin tiennent toujours
 }
 
 export const pose = (c: Choix, id: Id) => id === 'pages' ? c.pages > 1 : id === 'style' ? c.direction !== 'minimaliste' : id[0] === 'p' ? c.projets.includes(id.slice(2) as TypeProjet) : c.fonctions.includes(id.slice(2) as IdFonction)

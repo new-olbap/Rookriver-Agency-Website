@@ -62,7 +62,7 @@ export function dessiner(g: CanvasRenderingContext2D, c: Cotes, cam: { x: number
   g.fillStyle = '#d9efe6'; for (const e of eclats) { g.beginPath(); g.arc(e.x, e.y, 3.2, 0, 7); g.fill() }
 
   if (p > 0 && p < FIN) {
-    const { x, y, etire, penche } = goutte(c, p, ondes), r = 19 * (1 - lisser(N + .3, FIN, p))
+    const { x, y, etire, penche } = goutte(c, p, ondes), r = 17 * (1 - lisser(N + .3, FIN, p))
     g.save(); g.translate(x, y); g.rotate(-penche); g.scale(1 - etire * .3, 1 + etire * .6)
     g.beginPath(); g.moveTo(0, -r * 1.7); g.bezierCurveTo(r * .5, -r * .8, r, -r * .4, r, r * .15); g.arc(0, r * .15, r, 0, Math.PI); g.bezierCurveTo(-r, -r * .4, -r * .5, -r * .8, 0, -r * 1.7)
     g.fillStyle = '#f4f8f6'; g.fill(); g.strokeStyle = '#081714'; g.lineWidth = 2.5; g.stroke()

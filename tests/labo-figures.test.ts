@@ -24,10 +24,10 @@ test('la note monte avec le nombre de lignes : m, n lus dans la base cos(m)cos(n
     for (let m = 0; m < 9; m++) for (let n = 0; n <= m; n++) { let s = 0; for (let j = 0; j < COTE; j++) for (let i = 0; i < COTE; i++) s += carree.table[(k * COTE + j) * COTE + i] * (cos[m][i] * cos[n][j]); if (Math.abs(s) > mieux) { mieux = Math.abs(s); cle = `${m},${n}` } }
     notes.set(cle, [...notes.get(cle) ?? [], Math.sqrt(carree.w2[k]) * HERTZ])
   }
-  // cos(m)cos(n) plus et moins cos(n)cos(m) sonnent un peu différemment : on compare leur moyenne
+  // cos(m)cos(n) plus et moins cos(n)cos(m) sonnent un peu différemment : on compare leur moyenne, deux lignes plus loin, à symétrie égale (4,1 est vraiment plus grave que 4,0 sur une plaque libre)
   const note = (c: string) => { const l = notes.get(c)!; return l.reduce((a, b) => a + b) / l.length }
   let vus = 0
-  for (const c of notes.keys()) { const [m, n] = c.split(',').map(Number); for (const v of [`${m + 1},${n}`, `${m},${n + 1}`]) if (notes.has(v)) { vus++; assert.ok(note(v) > note(c), `${v} plus grave que ${c}`) } }
+  for (const c of notes.keys()) { const [m, n] = c.split(',').map(Number); for (const v of [`${m + 2},${n}`, [m, n + 2].sort((a, b) => b - a).join()]) if (notes.has(v)) { vus++; assert.ok(note(v) > note(c), `${v} plus grave que ${c}`) } }
   assert.ok(vus > 12, `${vus} comparaisons`)
 })
 test('un point tenu ne bouge plus, et tenir un point calme ne change rien', () => {

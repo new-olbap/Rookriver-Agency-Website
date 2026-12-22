@@ -17,7 +17,7 @@ const VOIX: [number, L][] = [
 export const voix = (h: number) => VOIX.findLast(v => v[0] <= h)![1]
 
 export const moments: { id: Moment; h: number; nom: L; couleur: L }[] = [
-  { id: 'aube', h: 6.7, nom: { fr: 'L’aube', en: 'Dawn' }, couleur: { fr: 'bleu d’avant le soleil', en: 'blue before sunrise' } },
+  { id: 'aube', h: 6 + 2 / 3, nom: { fr: 'L’aube', en: 'Dawn' }, couleur: { fr: 'bleu d’avant le soleil', en: 'blue before sunrise' } },
   { id: 'matin', h: 8.5, nom: { fr: 'Le matin', en: 'Morning' }, couleur: { fr: 'pêche', en: 'peach' } },
   { id: 'midi', h: 13, nom: { fr: 'Midi', en: 'Midday' }, couleur: { fr: 'abricot', en: 'apricot' } },
   { id: 'soir', h: 19, nom: { fr: 'Le soir', en: 'Evening' }, couleur: { fr: 'lie-de-vin', en: 'wine lees' } },
@@ -26,10 +26,9 @@ export const moments: { id: Moment; h: number; nom: L; couleur: L }[] = [
 
 export const table = {
   genre: { fr: 'Concept studio, restaurant', en: 'Studio concept, restaurant' },
-  consigne: { fr: 'Attrapez l’ombre de la bougie', en: 'Grab the candle’s shadow' },
   tourner: { fr: 'Tourner', en: 'Turn' },
   heure: { fr: 'Heure de la journée', en: 'Time of day' },
-  chezVous: { fr: 'C’est l’heure qu’il est chez vous', en: 'That’s the time where you are' },
+  chezVous: { fr: 'C’est l’heure chez vous. Attrapez l’ombre pour la changer.', en: 'That’s your time right now. Grab the shadow to change it.' },
   revenir: { fr: 'Revenir à maintenant', en: 'Back to right now' },
   lampe: { fr: 'Lampe', en: 'Lamp' }, bougie: { fr: 'Bougie', en: 'Candle' },
   reserver: { fr: ['Réserver', 'cette lumière'], en: ['Book', 'this light'] },
@@ -85,6 +84,7 @@ export const carteTextes = {
 }
 
 export const resa = {
+  nombres: { fr: ['une personne', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit'], en: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'] },
   titre: { fr: 'On réserve une lumière, pas seulement une table', en: 'You’re booking a light, not just a table' },
   chapo: { fr: 'Choisissez un créneau : la photo montre la table telle qu’elle sera à cette heure-là.', en: 'Pick a time and the picture shows your table as it will look at that hour.' },
   jour: { fr: 'Quel jour ?', en: 'Which day?' }, combien: { fr: 'Combien serez-vous ?', en: 'How many of you?' }, quand: { fr: 'À quelle heure ?', en: 'What time?' },
@@ -103,12 +103,12 @@ export const raisons = {
   titre: { fr: 'Pourquoi une bougie, une nappe et deux polices', en: 'Why a candle, a tablecloth and two typefaces' },
   cadran: {
     titre: { fr: 'L’heure est posée sur la table', en: 'The time is lying on the table' },
-    texte: { fr: 'La Terre tourne de 15 degrés par heure. On a brodé un repère tous les 15 degrés autour d’une bougie : son ombre fait l’aiguille. Pas besoin d’expliquer le réglage, on a tous déjà vu une ombre tourner.', en: 'The Earth turns 15 degrees an hour. We embroidered a mark every 15 degrees around a candle, and its shadow became the hand. No instructions needed: everyone has watched a shadow move.' },
+    texte: { fr: 'La Terre tourne de 15 degrés par heure. On a brodé un repère tous les 15 degrés autour d’une bougie : son ombre fait l’aiguille. Pas besoin d’expliquer le réglage, on a tous déjà vu une ombre tourner.', en: 'The Earth turns 15 degrees an hour. We embroidered a mark every 15 degrees around a candle, and its shadow became the hand. No instructions needed: everyone has watched a shadow move.' },
     aveu: { fr: 'Un vrai cadran couché espace ses heures inégalement. Le nôtre triche : notre soleil tourne à vitesse constante, pour que l’ombre tombe pile sur le chiffre.', en: 'A real horizontal sundial spaces its hours unevenly. Ours cheats: our sun turns at a constant speed so the shadow lands right on the number.' },
   },
   lettre: {
     titre: { fr: 'Une lettre qui baisse la voix', en: 'A letter that can lower its voice' },
-    texte: { fr: 'Kalnia peut être fine comme un fil ou pleine comme une enseigne. À 6 h elle chuchote, à 13 h elle parle fort, à 22 h elle redescend. Commissioner, sans effets, tient les prix et les horaires.', en: 'Kalnia can be thin as thread or solid as a shop sign. At 6 it whispers, at 13:00 it speaks up, by 22:00 it has quietened down. Commissioner, plain and steady, handles prices and times.' },
+    texte: { fr: 'Kalnia peut être fine comme un fil ou pleine comme une enseigne. À 6 h elle chuchote, à 13 h elle parle fort, à 22 h elle redescend. Commissioner, sans effets, tient les prix et les horaires.', en: 'Kalnia can be thin as thread or solid as a shop sign. At 6 it whispers, at 13:00 it speaks up, by 22:00 it has quietened down. Commissioner, plain and steady, handles prices and times.' },
     mot: { fr: 'Bonjour', en: 'Good day' },
   },
   couleur: {
@@ -117,21 +117,21 @@ export const raisons = {
   },
   mouvement: {
     titre: { fr: 'Rien ne saute, tout tourne', en: 'Nothing jumps, everything turns' },
-    texte: { fr: 'De 9 h à 21 h, le site ne change pas de décor : il passe par midi. Les ombres font le tour de la table, la lampe s’allume en chemin. Si vous avez demandé moins de mouvement, il arrive directement à l’heure.', en: 'From 9:00 to 21:00 the site doesn’t swap scenes, it goes through noon. Shadows travel round the table and the lamp comes on along the way. If you’ve asked for less motion, it goes straight to the hour.' },
+    texte: { fr: 'De 9 h à 21 h, le site ne change pas de décor : il passe par midi. Les ombres font le tour de la table, la lampe s’allume en chemin. Si vous avez demandé moins de mouvement, il arrive directement à l’heure.', en: 'From 9:00 to 21:00 the site doesn’t swap scenes, it goes through noon. Shadows travel round the table and the lamp comes on along the way. If you’ve asked for less motion, it goes straight to the hour.' },
   },
 }
 
 export const poche = {
   titre: { fr: 'Debout sur le trottoir, l’heure d’abord', en: 'Standing on the pavement, time comes first' },
   texte: { fr: 'Sur un téléphone, on cherche un restaurant pour tout de suite. La table est photographiée à nouveau, de plus haut, pour tenir debout. La carte du moment suit, puis le bouton. Le réglage de l’heure tombe sous le pouce.', en: 'On a phone, people want somewhere to eat right now. So the table was shot again, from higher up, to fit a tall screen. The current menu comes next, then the button. The time control sits under your thumb.' },
-  essai: { fr: 'Ces deux écrans sont de vraies pages : glissez l’heure du premier.', en: 'Both screens are real pages: slide the time on the first one.' },
+  essai: { fr: 'Ces deux écrans ne sont pas des images : glissez l’heure du premier.', en: 'Neither screen is a picture: slide the time on the first one.' },
   ouvert: { fr: 'Ouvert', en: 'Open' }, ferme: { fr: 'Fermé', en: 'Closed' }, jusqua: { fr: 'jusqu’à', en: 'until' }, ouvre: { fr: 'ouvre à', en: 'opens at' },
   reserver: { fr: 'Réserver', en: 'Book' }, carte: { fr: 'La carte de', en: 'The menu at' },
 }
 
 export const capot = {
   titre: { fr: 'Sous la nappe', en: 'Under the tablecloth' },
-  chapo: { fr: 'Il n’y a pas de photo à 8 h 40 ni à 19 h 10. Il y a une photo par source de lumière, et votre écran les additionne. Éteignez-en une pour voir.', en: 'There is no picture for 8:40 or for 19:10. There is one picture per light source, and your screen adds them up. Switch one off and see.' },
+  chapo: { fr: 'Il n’y a pas de photo à 8 h 40 ni à 19 h 10. Il y a une photo par source de lumière, et votre écran les additionne. Éteignez-en une pour voir.', en: 'There is no picture for 8:40 or for 19:10. There is one picture per light source, and your screen adds them up. Switch one off and see.' },
   sources: [
     { id: 'soleil', nom: { fr: 'Le soleil', en: 'The sun' } }, { id: 'ciel', nom: { fr: 'Le ciel', en: 'The sky' } }, { id: 'lampe', nom: { fr: 'La lampe', en: 'The lamp' } }, { id: 'bougie', nom: { fr: 'La bougie', en: 'The candle' } },
   ] as { id: string; nom: L }[],

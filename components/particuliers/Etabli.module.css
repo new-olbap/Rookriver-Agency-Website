@@ -14,7 +14,7 @@
 .resume { font-size: var(--t-corps); text-align: right; text-wrap: balance; }
 
 .table { position: absolute; left: 0; bottom: var(--bande); width: 100%; height: calc(clamp(12rem, 27svh, 19rem) * (1 + var(--s, 0) * .12)); max-width: none; object-fit: cover; object-position: 50% 100%; }
-.rang { --H: min(47svh, 34cqw, 40rem); container-type: inline-size; position: absolute; inset: auto var(--marge) var(--bande); height: 0; }
+.rang { --H: min(100svh - 29rem, 47svh, 34cqw, 40rem); container-type: inline-size; position: absolute; inset: auto var(--marge) var(--bande); height: 0; }
 .rang > li { position: absolute; left: 0; bottom: 0; width: 0; translate: calc(var(--x) * 1cqw) 0; transition: translate .8s calc(var(--ecart) * 28ms) var(--tour); }
 .rang > li[data-choisi] { z-index: 2; }
 /* la prise ne déborde pas sur la voisine, alors que l'image a des bords vides */

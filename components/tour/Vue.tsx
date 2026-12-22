@@ -7,6 +7,7 @@ import { usePrefs, reduit } from '@/lib/prefs'
 import { cadrer, type Plan } from './cadrage'
 import { Ciel } from './Ciel'
 import type { Etat } from './etat'
+import { habiller } from './habiller'
 import { Lac, Rides } from './Lac'
 import { Patine } from './patine'
 import { Tour } from './Tour'
@@ -27,6 +28,7 @@ function Cadreur({ plan, etat, vitesse, image }: { plan: RefObject<Plan>; etat: 
 /** La tour prête à poser dans une page : on modifie `etat` et `plan.current`, la scène suit en douceur. `image` est appelée à chaque image.
  *  À charger avec next/dynamic, ssr: false. */
 export default function Vue({ etat, plan, vitesse = 3, image, lac = true, tactile = true, trame, etiquette, repli, immediat, quandPrete, children }: { etat: Etat; plan: RefObject<Plan>; vitesse?: number; image?: (t: number, dt: number) => void; lac?: boolean; tactile?: boolean; trame?: boolean; etiquette: string; repli?: ReactNode; immediat?: boolean; quandPrete?: () => void; children?: ReactNode }) {
+  habiller(etat)
   const rides = useMemo(() => new Rides(), []), patine = useMemo(() => new Patine(), []), palier = usePrefs(p => p.palier), ombres = palier === 'cinema' ? 2048 : palier === 'equilibre' ? 1024 : 0
   return (
     <Scene etiquette={etiquette} repli={repli} immediat={immediat} toujours quandPrete={quandPrete} shadows={ombres ? { type: 1 } : false}>

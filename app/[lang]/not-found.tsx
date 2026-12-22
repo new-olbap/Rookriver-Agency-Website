@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Cour } from '@/components/cour/Cour'
+import { CourDifferee } from '@/components/cour/CourDifferee'
 import { cour } from '@/content/cour'
 import { estLangue } from '@/lib/i18n'
 
@@ -9,4 +9,4 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return { title: cour.sec[estLangue(lang) ? lang : 'fr'].replace('\n', ' '), robots: { index: false } }
 }
 
-export default function Introuvable() { return <Cour /> }
+export default function Introuvable() { return <CourDifferee /> }

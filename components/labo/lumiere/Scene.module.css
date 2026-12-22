@@ -1,0 +1,13 @@
+.scene { position: absolute; inset: 0; overflow: hidden; background: var(--fond); }
+/* un geste commencé de côté agite l'eau, un geste vertical fait défiler la page */
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+.scene::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; pointer-events: none; transition: opacity .7s; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 82%, transparent) 35%, transparent); }
+:global([data-joue]) .scene::after, :global([data-plein]) .scene::after { opacity: 0; }
+.repli canvas { position: absolute; left: calc(var(--marge) + 1.4rem); top: 44%; translate: 0 -50%; width: min(54%, 80svh); height: auto; box-shadow: 0 0 0 1.4rem var(--creux), 0 0 0 calc(1.4rem + 1px) var(--ligne); }
+.repli::after { content: none; }
+.repli p { position: absolute; top: 6.5rem; left: var(--marge); max-width: 26rem; padding: .7rem 1rem; background: var(--fond); }
+@media (max-width: 860px) {
+  .scene::after { content: none; }
+  .repli canvas { left: 50%; top: 58%; translate: -50% -50%; width: calc(100% - 2 * var(--marge) - 2.8rem); }
+  .repli p { top: auto; bottom: 1rem; right: var(--marge); padding: 0; }
+}

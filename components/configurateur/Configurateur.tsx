@@ -48,6 +48,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
   }, [])
   const aller = useCallback((i: number) => {
     if (i === etapeRef.current) return
+    setNote(n => n?.mienne ? n : null)
     jouer(i === 6 ? 'reussite' : 'pierre')
     history.pushState(null, '', `?etape=${etapes[i]}`); montrer(i)
   }, [montrer])

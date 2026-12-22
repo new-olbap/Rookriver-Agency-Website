@@ -208,7 +208,7 @@ export class Cuve {
   /** Échelle gravée dans le mur, et les deux repères de la fourchette. */
   private graduer(x: CanvasRenderingContext2D) {
     const { x0, x1, haut } = this.g, k = this.k, z = this.zero, [affiche, texte] = this.police, but = echelle(this.devis.cuivre[1]), pas = but / 6, petit = x0 < 100, l = this.lang
-    x.textAlign = 'right'; x.textBaseline = 'middle'; x.font = `500 ${petit ? 14 : 16}px ${texte}`
+    x.textAlign = 'right'; x.textBaseline = 'middle'; x.font = `500 ${petit ? 15 : 16}px ${texte}`
     const oui = this.devis.cuivre[1] > 0, yh = z - this.marques[1] * k, yb = Math.max(yh + 27, z - this.marques[0] * k)
     for (let v = 0; v <= but; v += pas / 4) {
       const y = z - v * k; if (y < haut + 6) break
@@ -217,10 +217,10 @@ export class Cuve {
     }
     if (!oui) return
     for (const [y, yt, v, nom] of [[z - this.marques[0] * k, yb, 0, l === 'fr' ? 'bas' : 'low'], [yh, yh, 1, l === 'fr' ? 'haut' : 'high']] as [number, number, number, string][]) {
-      x.strokeStyle = 'rgb(66 24 10 / .85)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(x0 - 8, yt); x.lineTo(x0, y); x.lineTo(v ? x1 : x0 + 26, y); x.setLineDash(v ? [2, 7] : []); x.stroke(); x.setLineDash([])
+      x.strokeStyle = 'rgb(66 24 10 / .85)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(x0 - 8, yt); x.lineTo(x0, y); x.lineTo(v ? x1 : x0 + (petit ? 5 : 26), y); x.setLineDash(v ? [2, 7] : []); x.stroke(); x.setLineDash([])
       const g = x.createLinearGradient(0, yt - 13, 0, yt + 13); g.addColorStop(0, '#f6c3a4'); g.addColorStop(.5, '#dd8f67'); g.addColorStop(1, '#b0653f')
       x.beginPath(); x.moveTo(petit ? 3 : 8, yt - 13); x.lineTo(x0 - 14, yt - 13); x.lineTo(x0 - 1, yt); x.lineTo(x0 - 14, yt + 13); x.lineTo(petit ? 3 : 8, yt + 13); x.closePath(); x.fillStyle = 'rgb(8 23 20 / .3)'; x.save(); x.translate(1, 2.5); x.fill(); x.restore(); x.fillStyle = g; x.fill()
-      x.fillStyle = '#240c04'; x.font = `400 ${petit ? 12.5 : 14.5}px ${affiche}`; x.fillText(euros(Math.round(this.devis.cuivre[v]), l), x0 - 17, yt + .5, x0 - 24)
+      x.fillStyle = '#240c04'; x.font = petit ? `650 15px ${texte}` : `400 15px ${affiche}`; x.fillText(euros(Math.round(this.devis.cuivre[v]), l), x0 - 17, yt + .5, x0 - 24)
       if (x0 > 150) { x.font = `500 15px ${texte}`; x.textAlign = 'left'; x.fillText(nom, 14, yt + .5); x.textAlign = 'right' }
     }
   }

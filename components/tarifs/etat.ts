@@ -15,9 +15,12 @@ type Bassin = {
   deplacer: (id: Id, col: number) => void
   regler: (c: Partial<Pick<Choix, 'pages' | 'direction'>>) => void
   verser: (c: Choix | null) => void
+  retasser: () => void
 }
 const calculer = (choix: Choix) => ({ choix, devis: chiffrer(choix) })
 const debut = depart('signature')
+/** Au téléphone, deux colonnes de blocs larges : le nom gravé reste lisible. */
+export const largeurMin = () => innerWidth <= 860 ? 3 : 2
 
 export const useBassin = create<Bassin>()((set, get) => ({
   ...calculer(debut), pile: ranger([], tailler(debut)), vague: 0, geste: null,
@@ -25,9 +28,10 @@ export const useBassin = create<Bassin>()((set, get) => ({
     const { choix, pile } = get(), non = refus(choix, id)
     if (non) return set({ geste: { quoi: 'refus', id, pourquoi: non } })
     const n = basculer(choix, id)
-    set({ ...calculer(n), pile: ranger(pile, tailler(n), col === undefined ? undefined : { id, col }), geste: { quoi: !n.projets.length ? 'vide' : pose(n, id) ? 'pose' : 'retire', id } })
+    set({ ...calculer(n), pile: ranger(pile, tailler(n), col === undefined ? undefined : { id, col }, largeurMin()), geste: { quoi: !n.projets.length ? 'vide' : pose(n, id) ? 'pose' : 'retire', id } })
   },
-  deplacer: (id, col) => set({ pile: ranger(get().pile, tailler(get().choix), { id, col }) }),
-  regler: c => { const n = { ...get().choix, ...c }; set({ ...calculer(n), pile: ranger(get().pile, tailler(n)), geste: { quoi: 'regle' } }) },
-  verser: c => { const n = c ?? { ...get().choix, projets: [], fonctions: [], pages: 1, direction: 'minimaliste' as Direction }; set({ ...calculer(n), pile: ranger([], tailler(n)), vague: get().vague + 1, geste: { quoi: c ? 'verse' : 'vide' } }) },
+  deplacer: (id, col) => set({ pile: ranger(get().pile, tailler(get().choix), { id, col }, largeurMin()) }),
+  regler: c => { const n = { ...get().choix, ...c }; set({ ...calculer(n), pile: ranger(get().pile, tailler(n), undefined, largeurMin()), geste: { quoi: 'regle' } }) },
+  verser: c => { const n = c ?? { ...get().choix, projets: [], fonctions: [], pages: 1, direction: 'minimaliste' as Direction }; set({ ...calculer(n), pile: ranger([], tailler(n), undefined, largeurMin()), vague: get().vague + 1, geste: { quoi: c ? 'verse' : 'vide' } }) },
+  retasser: () => set({ pile: ranger([], tailler(get().choix), undefined, largeurMin()) }),
 }))

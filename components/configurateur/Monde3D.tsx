@@ -47,9 +47,10 @@ const Barque = ({ p, k = 1, a = 0, voile }: { p: P3; k?: number; a?: number; voi
 )
 const voileG = (() => { const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute([-.06, 1.62, 0, -.06, .38, 0, .85, .42, .16], 3)); g.computeVertexNormals(); return g })()
 
-function Oiseaux() {
+/** Ils tournent au-dessus de la couronne, à l'écart des prix et des noms d'étages. */
+function Oiseaux({ etat }: { etat: Etat }) {
   const g = useRef<Group>(null)
-  useFrame(s => { const t = reduit() ? 3 : s.clock.elapsedTime; g.current!.children.forEach((o, i) => { const a = t * (.32 + i * .03) + i * 1.4, r = 3 + (i % 3) * .5; o.position.set(Math.cos(a) * r, 7.2 + (i % 4) * .55 + Math.sin(t + i) * .15, Math.sin(a) * r); o.rotation.y = -a; const f = Math.sin(t * 7 + i * 2) * .5 + .15; o.children[0].rotation.z = f; o.children[1].rotation.z = Math.PI - f }) })
+  useFrame(s => { const t = reduit() ? 3 : s.clock.elapsedTime; g.current!.children.forEach((o, i) => { const a = t * (.32 + i * .03) + i * 1.4, r = 1.2 + (i % 3) * .4; o.position.set(Math.cos(a) * r, 9.6 + etat.ouverture[0] + etat.ouverture[1] + (i % 4) * .22 + Math.sin(t + i) * .1, Math.sin(a) * r); o.rotation.y = -a; const f = Math.sin(t * 7 + i * 2) * .5 + .15; o.children[0].rotation.z = f; o.children[1].rotation.z = Math.PI - f }) })
   return <group ref={g}>{[0, 1, 2, 3, 4, 5].map(i => <group key={i}>{[0, 1].map(k => <mesh key={k} geometry={aile} material={matieres.fer} />)}</group>)}</group>
 }
 const aile = (() => { const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute([0, 0, .08, 0, 0, -.08, .36, .02, -.05], 3)); g.setIndex([0, 1, 2, 2, 1, 0]); g.computeVertexNormals(); return g })()
@@ -66,7 +67,7 @@ function Objets({ etat, avec }: { etat: Etat; avec: IdFonction[] }) {
     <Pose ici={a('multilingue')} etat={etat}>{Array.from({ length: 10 }, (_, i) => <Barre key={i} a={corde(i / 10)} b={corde((i + 1) / 10)} r={.014} />)}<Barre a={[-3.6, -.6, 1.8]} b={[-3.6, 1.85, 1.8]} r={.045} />{[.12, .27, .42, .57, .72, .87].map((k, i) => <mesh key={k} geometry={triangle} material={i % 2 ? matieres.clair : matieres.toile} position={corde(k)} rotation-z={.45} />)}</Pose>
     <Pose ici={a('maintenance')} etat={etat}><mesh material={matieres.toile} position={[1.35, 4.3, 1.2]} rotation-y={.8}><boxGeometry args={[.9, .4, .36]} /></mesh><Barre a={[1.02, 4.4, 1.5]} b={[1.02, 5.5, 1.35]} r={.014} /><Barre a={[1.68, 4.4, .9]} b={[1.6, 5.5, .8]} r={.014} /></Pose>
     <Pose ici={a('tableau')} etat={etat}><mesh material={matieres.clair} position={[2.7, 1.1, 2.4]}><boxGeometry args={[.22, 3.2, .06]} /></mesh>{Array.from({ length: 12 }, (_, i) => <mesh key={i} material={matieres.fer} position={[i % 4 ? 2.745 : 2.7, .5 + i * .18, 2.44]}><boxGeometry args={[i % 4 ? .12 : .22, .035, .01]} /></mesh>)}</Pose>
-    <Pose ici={a('animations')} etat={etat}><Oiseaux /></Pose>
+    <Pose ici={a('animations')} etat={etat}><Oiseaux etat={etat} /></Pose>
   </>
 }
 

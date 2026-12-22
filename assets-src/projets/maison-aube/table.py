@@ -3,7 +3,7 @@ La bougie est l'aiguille d'un cadran solaire de 24 heures brodé sur la nappe : 
 Usage (toujours par la file d'attente de Blender) :
   table.py construire                       modèle + simulation des tissus -> TRAVAIL/table.blend
   table.py essai <cadre> <heure> <largeur>  un rendu d'un seul coup, pour juger la composition
-  table.py passe <cadre> <nom> <largeur> <echantillons>   ciel_est, ciel_ouest, lampe, bougie, matiere, profondeur
+  table.py passe <cadre> <nom> <largeur> <echantillons>   ciel_est, ciel_ouest, lampe, bougie, profondeur
   table.py soleil <cadre> <h0> <h1> <pas> <largeur> <echantillons>"""
 import bpy, bmesh, math, os, random, sys, time
 import numpy as np
@@ -555,13 +555,10 @@ def rendre(nom):
     s = bpy.context.scene; i = s.render.image_settings; i.file_format = 'OPEN_EXR'; i.color_depth = '16'; i.color_mode = 'RGBA'; i.exr_codec = 'ZIP'
     s.render.filepath = os.path.join(TRAVAIL, nom + '.exr'); t = time.time(); bpy.ops.render.render(write_still=True); print(nom, round(time.time() - t, 1), 's', flush=True)
 
-def couches(cadre):
-    """matière sans lumière (albédo suivi à travers les reflets) et profondeur, sorties par le compositeur"""
-    s = bpy.context.scene; v = bpy.context.view_layer; v.cycles.denoising_store_passes = True; v.use_pass_z = True; s.cycles.use_denoising = False
-    g = bpy.data.node_groups.new('sorties', 'CompositorNodeTree'); s.compositing_node_group = g; rl = g.nodes.new('CompositorNodeRLayers'); f = g.nodes.new('CompositorNodeOutputFile'); f.directory = TRAVAIL; f.file_name = cadre + '_'
-    f.format.media_type = 'IMAGE'; f.format.file_format = 'OPEN_EXR'; f.format.color_depth = '16'; f.format.color_mode = 'RGBA'
-    for nom, passe in (('matiere', 'Denoising Albedo'), ('profondeur', 'Denoising Depth')): f.file_output_items.new('RGBA' if nom == 'matiere' else 'FLOAT', nom); g.links.new(rl.outputs[passe], f.inputs[nom])
-    print([o.name for o in rl.outputs]); t = time.time(); bpy.ops.render.render(); print('couches', round(time.time() - t, 1), 's', sorted(x for x in os.listdir(TRAVAIL) if x.startswith(cadre + '_')), flush=True)
+def profondeur(cadre, largeur):
+    """distance à la caméra, en mètres : toute la scène repeinte avec une seule matière qui émet sa profondeur"""
+    m = bpy.data.materials.new('_z'); m.use_nodes = True; e = noeud(m, 'Emission', None, Color=noeud(m, 'CameraData').outputs['View Z Depth']); m.node_tree.links.new(e.outputs[0], m.node_tree.nodes['Material Output'].inputs[0])
+    bpy.context.view_layer.material_override = m; bpy.data.objects['vitres'].hide_render = True; bpy.context.scene.cycles.use_denoising = False; allumer(); rendre(f'{cadre}_profondeur_{largeur}'); bpy.context.view_layer.material_override = None
 
 if __name__ == '__main__':
   t0 = time.time()
@@ -580,7 +577,7 @@ if __name__ == '__main__':
         elif a[0] == 'passe':
             for nom in a[2].split(','):
                 reglages(a[1], int(a[3]), int(a[4]))
-                if nom == 'couches': allumer(ciel_est=(1, 1, 1)); couches(a[1])
+                if nom == 'profondeur': profondeur(a[1], a[3])
                 else: allumer(**{nom: (1, 1, 1)}); rendre(f'{a[1]}_{nom}_{a[3]}')
         elif a[0] == 'soleil':
             reglages(a[1], int(a[5]), int(a[6]), 6); allumer(soleil=(1, 1, 1)); t, pas = float(a[2]), float(a[4])

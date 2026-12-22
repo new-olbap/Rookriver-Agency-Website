@@ -25,7 +25,7 @@ export const ouverture = {
 
 export const canal = {
   titre: { fr: 'Une demande arrive.\nVous n’y touchez pas.', en: 'An enquiry comes in.\nYou don’t touch it.' },
-  chapo: { fr: 'Voici une vraie automatisation, en petit. Écrivez une demande, lancez-la, et regardez ce que chaque bassin en fait. Tout se passe dans votre navigateur : aucun message n’est envoyé, rien n’est gardé.', en: 'Here is a real automation, in miniature. Write an enquiry, send it down, and watch what each pool does with it. Everything happens in your browser: no message is sent, nothing is kept.' },
+  chapo: { fr: 'Voici une vraie automatisation, en petit. Écrivez une demande, puis regardez ce que chaque bassin en fait. Tout se passe dans votre navigateur : aucun message n’est envoyé, rien n’est gardé.', en: 'Here is a real automation, in miniature. Write an enquiry, send it down, and watch what each pool does with it. Everything happens in your browser: no message is sent, nothing is kept.' },
   lettre: { fr: 'La demande', en: 'The enquiry' },
   exemple: { fr: 'C’est un exemple. Changez ce que vous voulez.', en: 'This is an example. Change anything you like.' },
   champs: {
@@ -121,7 +121,7 @@ export const calcul = {
   titre: { fr: 'Ce que vous versez.\nCe qui vous revient.', en: 'What you pour in.\nWhat comes back.' },
   chapo: { fr: 'Décrivez une seule tâche, celle qui vous agace. Changez les mots et les nombres soulignés.', en: 'Describe a single task, the one that annoys you. Change the underlined words and numbers.' },
   /** la phrase à trous : les champs se glissent entre les morceaux */
-  phrase: { fr: ['Je dois', '. Cela arrive', 'fois par semaine et prend', 'minutes à chaque fois. Nous sommes', 'à le faire, et une heure de travail coûte', '€. Une machine peut en faire', 'pour cent.'], en: ['My task is', '. It comes up', 'times a week and takes', 'minutes each time. There are', 'of us doing it, and an hour of work costs', '€. A machine can do', 'per cent of it.'] } as L<string[]>,
+  phrase: { fr: ['Je dois', '. Cela arrive', 'fois par semaine et prend', 'minutes à chaque fois. Nous sommes', 'à le faire, et une heure de travail coûte', '€. Une machine peut en faire', '%.'], en: ['My task is', '. It comes up', 'times a week and takes', 'minutes each time. There are', 'of us doing it, and an hour of work costs', '€. A machine can do', '% of it.'] } as L<string[]>,
   champs: { tache: { fr: 'Type de tâche', en: 'Type of task' }, repetitions: { fr: 'Fois par semaine et par personne', en: 'Times a week, per person' }, minutes: { fr: 'Minutes à chaque fois', en: 'Minutes each time' }, personnes: { fr: 'Nombre de personnes', en: 'Number of people' }, taux: { fr: 'Coût d’une heure de travail, en euros', en: 'Cost of an hour of work, in euros' }, part: { fr: 'Part que la machine peut faire, en pour cent', en: 'Share the machine can do, in per cent' } },
   verbes: { factures: { fr: 'saisir des factures', en: 'entering invoices' }, courriels: { fr: 'répondre aux mêmes questions', en: 'answering the same questions' }, rendezvous: { fr: 'caler des rendez-vous', en: 'scheduling appointments' }, relances: { fr: 'relancer des clients', en: 'following up with clients' }, rapports: { fr: 'préparer des rapports', en: 'preparing reports' }, copie: { fr: 'recopier d’un logiciel à l’autre', en: 'copying between two programs' } },
   hypotheses: { fr: 'Trois hypothèses', en: 'Three scenarios' },

@@ -14,9 +14,10 @@ import { Porteur } from './Porteur'
 import { Volant } from './Volant'
 import s from './Ouverture.module.css'
 
-const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false })
 const LARGE = { part: .6, debut: surEtage(0, { z: 11.6, sx: .62, part: .6, tour: .2 }) }
 const ETROIT = { part: .25, debut: surEtage(0, { z: 15, sx: .06, part: .25, tour: .2 }) }
+const IMAGE = <Repli nom="automatisations" part={LARGE.part} partEtroit={ETROIT.part} />
+const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading: () => IMAGE })
 const TOUR = Math.PI * 2.5 // un tour et quart pour ouvrir en grand
 
 /** La vanne règle la machinerie, la conduite et le porteur. En défilant, la caméra descend au ras de l'eau : on la suit jusqu'aux bassins. */
@@ -55,7 +56,7 @@ export function Ouverture({ lang, prix, court }: { lang: Lang; prix: ReactNode; 
   return (
     <section ref={cadre} className={s.ouverture} data-theme="ciel" data-plat={pret && (!webgl || reduit) ? '' : undefined} data-coule={but > .05 || undefined}>
       <div className={s.colle}>
-        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={7} immediat etiquette={T.scene[lang]} repli={<Repli nom="automatisations" part={LARGE.part} partEtroit={ETROIT.part} />} /></div>
+        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={7} immediat etiquette={T.scene[lang]} repli={IMAGE} /></div>
         <h1 className={s.titre}>
           <span className="vh">{[...T.porter[lang], ...T.ouvrir[lang]].join(' ')}</span>
           <span className={s.porter} aria-hidden="true">{T.porter[lang].map(l => <span key={l}>{l}</span>)}</span>
@@ -70,7 +71,7 @@ export function Ouverture({ lang, prix, court }: { lang: Lang; prix: ReactNode; 
           <span className={s.conduite} aria-hidden="true"><i /></span>
           <div ref={roue} className={s.roue} data-libre={touche ? undefined : ''} role="slider" tabIndex={0} aria-label={T.vanne[lang]} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(but * 100)} aria-valuetext={dit} aria-describedby="vanne-aide" data-curseur={T.vanne[lang]}
             onPointerDown={prendre} onPointerMove={tourner} onPointerUp={lacher} onPointerCancel={() => { geste.current.tient = false }} onKeyDown={clavier}><Volant /></div>
-          <p className={s.etat}><strong>{touche ? dit : T.tournez[lang]}</strong><span id="vanne-aide" className={touche ? 'vh' : undefined}>{T.aide[lang]}</span></p>
+          <p className={s.etat}>{touche ? dit : T.tournez[lang]}<span id="vanne-aide" className="vh">{T.aide[lang]}</span></p>
         </div>
         <div className={s.prix}>{prix}</div>
       </div>

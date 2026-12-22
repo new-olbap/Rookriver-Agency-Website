@@ -1,0 +1,14 @@
+.scene { position: absolute; inset: 0; overflow: hidden; background: var(--fond); }
+/* seul le mouvement horizontal tourne le bloc : au doigt, la page défile toujours */
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.scene canvas:active { cursor: grabbing; }
+.note { position: absolute; top: 6.5rem; left: var(--marge); width: max-content; max-width: min(24rem, 100vw - 2 * var(--marge)); padding: .8rem 1.1rem; background: var(--fort); color: var(--fond); clip-path: polygon(0 .7rem, .7rem 0, 100% 0, 100% calc(100% - .7rem), calc(100% - .7rem) 100%, 0 100%); }
+.note:empty { display: none; }
+.repli { display: grid; grid-template-columns: auto auto; place-content: start; gap: 1.5rem 3rem; padding: 6.5rem 24rem 0 var(--marge); background: linear-gradient(var(--fond) 62%, var(--creux) 62%); }
+.repli .note { position: static; order: -1; grid-column: 1 / -1; }
+.repli b { font: 400 clamp(6rem, min(15vw, 26svh), 17rem)/1 var(--affiche); color: var(--accent); }
+.repli b + b { opacity: .55; }
+@media (max-width: 860px) {
+  .note { top: auto; bottom: 1rem; right: var(--marge); }
+  .repli { padding: 14rem var(--marge) 0; }
+}

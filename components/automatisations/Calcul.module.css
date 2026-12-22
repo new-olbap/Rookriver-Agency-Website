@@ -22,7 +22,7 @@
 .pieds p { font-size: var(--t-petit); line-height: 1.35; }
 .pieds b { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; background: #c96b3a; }
 .pieds [data-c='1'] { background: #2fa58c; }
-.pieds strong { display: block; font: 400 clamp(1.8rem, 2.6vw, 3rem)/1.15 var(--affiche); letter-spacing: -.035em; color: var(--ecume); }
+.pieds strong { display: block; margin-top: .3rem; font: 400 clamp(1.8rem, 2.6vw, 3rem)/1.15 var(--affiche); letter-spacing: -.035em; color: var(--ecume); }
 .temps { position: relative; height: 10.5rem; margin-top: 1.6rem; }
 .temps svg { position: absolute; inset: 0 0 2rem; width: 100%; height: calc(100% - 2rem); overflow: visible; fill: none; }
 .temps path { vector-effect: non-scaling-stroke; stroke-width: 2.5; }

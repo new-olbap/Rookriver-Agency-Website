@@ -48,7 +48,7 @@ export function Pied() {
         <div className={`grille ${s.bas}`}>
           <Reglages />
           <Traces />
-          <p>© {studio.annee} Rook &amp; River{studio.courriel && <>, <a href={`mailto:${studio.courriel}`}>{studio.courriel}</a></>}</p>
+          <p>© {studio.annee} Rook &amp; River{studio.courriel && <>, <a href={`mailto:${studio.courriel}`}>{studio.courriel}</a></>}{studio.reseaux.map(r => <span key={r.url}>, <a href={r.url} rel="me noopener">{r.nom}</a></span>)}</p>
         </div>
       </Section>
     </footer>

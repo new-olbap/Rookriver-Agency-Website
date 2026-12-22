@@ -22,7 +22,7 @@
 .courant { overflow: clip; padding: 1.5rem var(--marge) 1rem; }
 .mou { font-size: min(9.2vw, 11rem); line-height: .95; max-width: 9.8em; margin-left: auto; }
 .vie { max-width: 31em; margin: clamp(2.5rem, 5vw, 5rem) var(--marge) 0 calc(var(--marge) + 37.5vw - var(--marge)); }
-.filets { display: grid; grid-template-columns: 5fr 7fr 6fr 8fr; gap: var(--gouttiere); padding: 0 var(--marge); margin-top: clamp(3rem, 6vw, 6rem); }
+.filets { display: grid; grid-template-columns: 7fr 7fr 6fr 8fr; gap: var(--gouttiere); padding: 0 var(--marge); margin-top: clamp(3rem, 6vw, 6rem); }
 /* largeur du filet = part mensuelle : le même débit que dans le bassin */
 .filets li { position: relative; padding-top: clamp(11rem, 20vw, 20rem); }
 .filets li:nth-child(even) { padding-top: clamp(15rem, 27vw, 27rem); }
@@ -30,7 +30,7 @@
 .filets li:nth-child(even) i { height: calc(clamp(15rem, 27vw, 27rem) - 1.4rem); animation-duration: .85s; }
 .filets i::before { content: ''; position: absolute; inset: 0 -.45rem auto; height: 1.1rem; background: linear-gradient(90deg, #7c3c20, #f2bc9d 35%, #c9784f 60%, #6b2f1a); }
 @keyframes couler { to { background-position: 22% 90px, 0 0; } }
-.filets h3 { font-size: var(--t-3); line-height: 1; }
+.filets h3 { font-size: clamp(1.4rem, 2.05vw, 2.3rem); line-height: 1; }
 .combien { margin: .5rem 0 .7rem; font-weight: 650; color: var(--fort); }
 .compte { max-width: 34em; margin: clamp(3rem, 5vw, 5rem) var(--marge) 0; }
 

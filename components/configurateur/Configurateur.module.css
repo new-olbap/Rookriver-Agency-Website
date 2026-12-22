@@ -21,7 +21,7 @@
 .reperes p { position: absolute; left: calc(var(--cx) + 1.62 * var(--u)); right: 0; top: calc((var(--g) - var(--y)) / var(--K) * 100%); padding: 0 0 .3rem calc(1.12 * var(--u)); translate: 0 -100%; font: 400 clamp(1.05rem, 1.55vw, 1.7rem)/1 var(--affiche); letter-spacing: -.03em; color: var(--ciel-lettres); border-bottom: 2px solid; transition: top .9s var(--riviere); pointer-events: none; white-space: nowrap; }
 .reperes small { display: block; font: 400 var(--t-petit)/1.3 var(--texte); letter-spacing: 0; margin-bottom: .35rem; }
 .reperes .bas small { margin: .35rem 0 0; }
-.reperes .bas { translate: 0; padding: .35rem 0 0 calc(1.12 * var(--u)); border-bottom: 0; border-top: 2px solid; display: flex; flex-direction: column-reverse; }
+.reperes .bas { --plus-bas: 10.7rem; translate: 0; top: min((var(--g) - var(--y)) / var(--K) * 100%, 100% - var(--plus-bas)); padding: .35rem 0 0 calc(1.12 * var(--u)); border-bottom: 0; border-top: 2px solid; display: flex; flex-direction: column-reverse; }
 .reperes .votre { padding-bottom: .1rem; border-bottom: 2px dashed; }
 
 .panneau { --fond: var(--plaque); position: relative; z-index: 3; display: flex; flex-direction: column; width: min(calc(var(--marge) + 50vw), 60rem); min-height: 100svh; padding: clamp(5.4rem, 12svh, 7.4rem) 0 0 var(--marge); background: none; outline: none; pointer-events: none; }
@@ -37,8 +37,8 @@
 .actions { display: flex; gap: .4rem; order: -1; }
 .mention { position: absolute; right: var(--marge); bottom: 1.6rem; width: min(23rem, 34vw); padding: .5rem .8rem .6rem; background: color-mix(in srgb, var(--plaque) 88%, transparent); color: var(--ciel-lettres); pointer-events: none; }
 .mentionBas { display: none; }
-.note { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.4rem; padding: .7rem 1.1rem; margin-bottom: 1.2rem; background: var(--ciel-lettres); color: var(--ciel-haut); max-width: 46rem; }
-.note p { flex: 1 1 20rem; }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; padding: .3rem 1.1rem; margin-bottom: 2rem; background: var(--ciel-lettres); color: var(--ciel-haut); max-width: 46rem; }
+.note p { flex: 1 1 10rem; }
 .note button { min-height: 2.75rem; border-bottom: 1.5px solid; line-height: 1; }
 .app[data-etape='0'] .note { margin-top: calc(min(8.3vw, 17svh) * 1.68 + 1.2rem); }
 .app[data-etape='0'] .note ~ .question, .panneau noscript .note { margin-top: 0 !important; }
@@ -46,20 +46,21 @@
 .app[data-fin] .panneau { width: 60vw; background: var(--chaux); --fond: var(--chaux); pointer-events: auto; padding-inline: var(--marge) clamp(1.5rem, 4vw, 5rem); padding-bottom: 0; animation: tiroir .7s var(--tour) both; }
 @keyframes tiroir { from { translate: -100% 0; } }
 
-@media (min-width: 701px) and (max-width: 1199px) {
+@media (min-width: 861px) and (max-width: 1199px) {
   .niveaux button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .niveaux [aria-current] span { position: static; width: auto; height: auto; clip-path: none; }
   .panneau { width: calc(var(--marge) + 45vw); }
   .app[data-fin] .niveaux { display: none; }
   .app[data-fin] .panneau { width: 64vw; }
   .pied { grid-template-columns: 1fr; gap: .4rem; padding-bottom: 1rem; }
+  .reperes .bas { --plus-bas: 12.4rem; }
 }
-@media (max-width: 700px) {
+@media (max-width: 860px) {
   .app { --sol: color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 25%); --K: 11.25; --g: 11.15; --cx: 72%; --u: calc(34svh / 11.25); display: flex; flex-direction: column; background: var(--sol); }
   .h1 { order: 1; } .panneau { order: 2; }
   .scene, .app[data-fin] .scene { align-self: stretch; flex: none; height: 34svh; z-index: 4; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), var(--sol)); }
   .h1 { padding: 1.4rem var(--marge) 0; }
-  .h1 h1 { font-size: 13.6vw; }
+  .h1 h1 { font-size: min(13.6vw, 6.5rem); }
   .reperes p, .reperes .bas { left: var(--marge); right: auto; width: calc(var(--cx) - 1.7 * var(--u) - var(--marge)); padding: 0 0 .15rem; font-size: 1.2rem; }
   .reperes p { top: max(calc((var(--g) - var(--y)) / var(--K) * 100%), 6.9rem); }
   .reperes .bas { padding: .2rem 0 0; top: min(calc((var(--g) - var(--y)) / var(--K) * 100%), 100% - 4.6rem); }
@@ -88,12 +89,13 @@
   .panneau:has(.question) { display: block; padding-bottom: 0; }
   .question > *, .pourquoi { margin-bottom: .95rem; }
   .actions { flex-direction: row-reverse; margin-inline: calc(var(--marge) * -1); padding: 1.2rem var(--marge) calc(4.7rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--sol) 1.4rem); }
-  .actions > :first-child { flex: 1; min-height: 3.3rem; }
+  .actions > :first-child { flex: 1; min-height: 3.3rem; padding-inline: .6rem; font-size: min(4.2vw, 1.2rem); white-space: nowrap; }
 }
 :global([data-heure='nuit']) .niveaux [aria-current]::after { background: var(--cuivre); }
-/* écran bas : le contenu défile sous les boutons sans les brouiller */
-@media (min-width: 701px) and (max-height: 860px) { .pied { padding-top: 1.2rem; } .pied::before { content: ''; position: absolute; z-index: -1; inset: 0 -5rem 0 calc(var(--marge) * -1); background: linear-gradient(transparent, color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 35%) 1.4rem); mask: linear-gradient(90deg, #000 calc(100% - 6rem), transparent); } .question { gap: .8rem; } }
+/* écran bas : le contenu passe sous une assise pleine, qui porte les boutons */
+@media (min-width: 861px) and (max-height: 960px) { .pied { padding-block: .8rem 1rem; } .pied::before { content: ''; position: absolute; z-index: -1; inset: 0 -1.4rem 0 calc(var(--marge) * -1); background: linear-gradient(var(--plaque) 0 0), var(--ciel-horizon); } .question { gap: .8rem; } }
+@media (min-width: 861px) and (max-height: 800px) { .question h2 { font-size: min(2.6vw, 5.2svh); } .app[data-etape='0'] .question h2 { font-size: 1.6rem; } .panneau { padding-top: 5.4rem; } .note { margin-bottom: 1.2rem; } }
 /* le résultat : l'en-tête du site est clair, le ciel derrière lui peut être de nuit ; un linteau de chaux le garde lisible */
-@media (min-width: 701px) { .app[data-fin] .scene::before { content: ''; position: absolute; z-index: 5; inset: 0 0 auto; height: 4.1rem; background: var(--chaux); } }
+@media (min-width: 861px) { .app[data-fin] .scene::before { content: ''; position: absolute; z-index: 5; inset: 0 0 auto; height: 4.1rem; background: var(--chaux); } }
 /* sur téléphone, la tour laisse sa place à la lecture et au formulaire */
-@media (max-width: 700px) { .app[data-fin] .scene { position: relative; } }
+@media (max-width: 860px) { .app[data-fin] .scene { position: relative; } }
