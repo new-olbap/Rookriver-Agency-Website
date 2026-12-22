@@ -28,7 +28,9 @@ export function Dossier({ lang }: { lang: Lang }) {
       const large = innerWidth > 860
       traits.current!.innerHTML = large ? [...P.querySelectorAll('[data-note]')].map((n, i) => {
         const r = n.getBoundingClientRect(), x = dessin.left - o.left + (cibles[i][0] + 6) * k, y = dessin.top - o.top + (cibles[i][1] - 20) * k
-        return `<path d="M${i < 2 ? r.right - o.left : r.left - o.left} ${r.top - o.top + 1.5}H${x}V${y}"/><rect x="${x - 7}" y="${y - 7}" width="14" height="14"/>`
+        // le client entre par le côté : tout droit, le trait rayerait l’enseigne
+        const coude = i === 1 ? `H${(r.right + dessin.left) / 2 - o.left}V${y}H${x}` : `H${x}V${y}`
+        return `<path d="M${i < 2 ? r.right - o.left : r.left - o.left} ${r.top - o.top + 1.5}${coude}"/><rect x="${x - 7}" y="${y - 7}" width="14" height="14"/>`
       }).join('') : ''
     }
     const ro = new ResizeObserver(tracer); ro.observe(P)
@@ -39,7 +41,6 @@ export function Dossier({ lang }: { lang: Lang }) {
     <Section theme="chaux" eau className={s.dossier}>
       <div className={s.titre}><Titre taille={1}>{T.titre[lang].replace('{m}', M.pour[lang])}</Titre></div>
       <div ref={planche} className={s.planche}>
-        <p className={`${s.ombre} par`} style={{ '--p': -.22, '--n': M.enseigne[lang].length } as React.CSSProperties} aria-hidden="true">{M.enseigne[lang]}</p>
         <div className={s.maison}><Devanture id={metier} enseigne={M.enseigne[lang]} ouvert={ouvert} /></div>
         <svg ref={traits} className={s.traits} aria-hidden="true" />
         <div data-note className={`${s.note} ${s.idee}`}><h3>{T.noms.idee[lang]}</h3><p>{M.idee[lang]}</p></div>

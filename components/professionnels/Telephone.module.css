@@ -29,6 +29,7 @@
 .jours button, .heures button, .puces button, .reponses button, .notes button { min-height: 2.85rem; padding: .3rem .2rem; border: 1.5px solid var(--e); line-height: 1.15; }
 .ecran [aria-pressed='true']:not(.salle *) { background: var(--e); color: var(--f); }
 .offres [aria-pressed='true'] { background: none !important; color: inherit !important; }
+.ecran button { text-wrap: balance; }
 .ecran button:disabled { opacity: .42; cursor: not-allowed; }
 .heures button:disabled { text-decoration: line-through; border-style: dashed; }
 .nombre { display: grid; grid-template-columns: 1fr 2.75rem 2.2rem 2.75rem; align-items: center; font-weight: 600; }

@@ -16,7 +16,7 @@ const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading
 const T = coulisses.maree
 /** Au-dessus de cette hauteur la tour est finie ; en dessous, on ne voit que ses triangles. C'est aussi le niveau du lac à marée haute. */
 const LIGNE = 4.55, BASSE = .06
-const LARGE = { z: 23, sx: .46, sy: horizon(.6), tour: .5 }, ETROIT = { z: 38, sx: 0, sy: horizon(.7), tour: .5 }
+const LARGE = { z: 23, sx: .46, sy: horizon(.6), tour: .5 }, ETROIT = { z: 42, sx: 0, sy: horizon(.7), tour: .5 }
 
 /** Le défilement fait descendre le lac. `chiffres` : mesurés sur le fichier de la tour quand le site est construit. */
 export function Maree({ lang, chiffres }: { lang: Lang; chiffres: string[] }) {

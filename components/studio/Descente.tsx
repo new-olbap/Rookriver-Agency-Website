@@ -19,7 +19,8 @@ export function Descente({ lang }: { lang: Lang }) {
     const mesurer = () => {
       const r = el.getBoundingClientRect(), P = [...el.querySelectorAll('[data-passage]')].map(e => { const q = e.getBoundingClientRect(); return [Math.round(q.left + q.width / 2 - r.left), Math.round(q.top + q.height / 2 - r.top)] as [number, number] })
       const v = P.length - 2 // la vanne est à l'avant-dernier passage
-      setT({ w: r.width, h: r.height, haut: cours(P.slice(0, v + 1)), bas: cours(P.slice(v)), vanneY: P[v][1] })
+      const pli = r.width < 860 ? .84 : .52 // au téléphone, elle traverse d’un coup, entre deux textes
+      setT({ w: r.width, h: r.height, haut: cours(P.slice(0, v + 1), pli), bas: cours(P.slice(v), pli), vanneY: P[v][1] })
     }
     mesurer()
     const ro = new ResizeObserver(mesurer); ro.observe(el)
@@ -52,6 +53,7 @@ export function Descente({ lang }: { lang: Lang }) {
       <div ref={tour} className={s.tour}>
         <i className={s.source} data-passage="" />
         <svg className={s.riviere} width={t.w} height={t.h} aria-hidden="true">
+          <path d={t.bas} className={s.lit} />
           <g ref={haut} className={s.haut}><path d={t.haut} pathLength={1} />{[0, 1, 2].map(i => <path key={i} d={t.haut} className={s.filets} />)}</g>
           <g className={s.bas}><path d={t.bas} pathLength={1} />{[0, 1, 2].map(i => <path key={i} d={t.bas} className={s.filets} />)}</g>
         </svg>

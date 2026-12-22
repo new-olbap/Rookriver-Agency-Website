@@ -24,14 +24,18 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       const bosses = NOM.slice(a, z).map((_, k) => (a + k === 7 ? .3 * (1 - A) : 0) + A * 1.15 * Math.exp(-(((a + k - e.q) / .8) ** 2)))
       const cible = e.W * e.l / e.F - fin, us = justifier(e.T.slice(a, z), bosses, cible)
       // deux lettres ne remplissent pas toujours la ligne : le reste va entre elles
-      const jeu = Math.max(0, cible - us.reduce((x, u, k) => x + largeur(e.T[a + k], u), 0)) / (z - a - 1) * e.F
+      const jeu = Math.max(0, cible - us.reduce((x, u, k) => x + largeur(e.T[a + k], u), 0)) / (z - a - 1) * e.F, taille = e.debout ? 16 : borner(innerWidth * .0132, 16, 19)
+      let x = 0, bout = 0
       us.forEach((u, k) => {
-        const i = a + k, f = axes(u) + (jeu > 1 ? jeu.toFixed(0) : ''), el = L[i], g = blanc(NOM[i], u) * e.F
+        const i = a + k, el = L[i], col = largeur(e.T[i], u) * e.F, long = mots[i].length * .53 * taille
+        // le mot du dessous prend la largeur de sa colonne ; trop long, il pousse le suivant
+        const m = borner((col + (i === 9 ? fin * e.F : 0)) * .94 / long, .82, 1.15), pousse = Math.max(0, bout - x), g = blanc(NOM[i], u) * e.F + pousse
+        bout = x + pousse + long * m + taille * .3; x += col + (jeu > 1 ? jeu : 0)
+        const f = axes(u) + jeu.toFixed(0) + '/' + pousse.toFixed(0)
         if (e.vu[i] === f) return
         e.vu[i] = f; el.style.fontVariationSettings = axes(u); el.style.marginLeft = (k ? jeu > 1 ? jeu : 0 : -g) + 'px'
         el.style.setProperty('--g', g.toFixed(1) + 'px')
-        // le mot du dessous prend la largeur de sa colonne
-        el.style.setProperty('--m', (100 * borner((largeur(e.T[i], u) + (i === 9 ? fin : 0)) * e.F * .94 / (mots[i].length * .53 * (e.debout ? 16 : borner(innerWidth * .0132, 16, 19))), .64, 1.15)).toFixed(0))
+        el.style.setProperty('--m', (100 * m).toFixed(0))
       })
     })
   }, [mots])

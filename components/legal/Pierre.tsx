@@ -21,12 +21,14 @@ export function Pierre({ titre, children }: { titre: string; children: ReactNode
       g.tailler(Math.min(1.5, devicePixelRatio) * (l > 1500 || palier === 'performance' ? .7 : 1))
       const k = Math.min(1, 1100 / l), M = document.createElement('canvas'); M.width = Math.round(l * k); M.height = Math.round(h * k)
       const x = M.getContext('2d', { willReadFrequently: true })!, b = m.getBoundingClientRect(); x.scale(k, k); x.textBaseline = 'alphabetic'
+      // de petites lettres ont des traits fins : on creuse d'autant plus pour que la peinture tienne au fond
+      const creuser = 4 * Math.max(1, 120 / parseFloat(getComputedStyle(m.querySelector('h1')!).fontSize)) / k
       m.querySelectorAll<HTMLElement>('h1 span').forEach(e => {
         const st = getComputedStyle(e), r = e.getBoundingClientRect(); x.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; x.letterSpacing = st.letterSpacing
         const t = x.measureText(e.textContent!); x.fillText(e.textContent!, r.left - b.left, r.top - b.top + (r.height + t.fontBoundingBoxAscent - t.fontBoundingBoxDescent) / 2)
       })
       const I = x.getImageData(0, 0, M.width, M.height), D = distances(Uint8Array.from({ length: M.width * M.height }, (_, i) => I.data[i * 4 + 3] > 127 ? 1 : 0), M.width, M.height)
-      for (let i = 0; i < D.length; i++) { I.data[i * 4] = Math.min(255, D[i] / k * 4); I.data[i * 4 + 3] = 255 }
+      for (let i = 0; i < D.length; i++) { I.data[i * 4] = Math.min(255, D[i] * creuser); I.data[i * 4 + 3] = 255 }
       x.putImageData(I, 0, 0); tex.current = g.texture(M, tex.current); pret.current = true; m.dataset.grave = ''
     }
     const ro = new ResizeObserver(graver); document.fonts.ready.then(() => ro.observe(m))

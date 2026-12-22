@@ -1,6 +1,6 @@
 .monde { --encre: #1a120a; --blanc: #fbfaf7; --vert: #0b6b34; --rouge: #b3261e; --kraft: #c89a63; --texte: var(--lisible), 'Trebuchet MS', sans-serif; --affiche: var(--epaules), Impact, sans-serif; --accent: var(--vert); font-family: var(--texte); font-feature-settings: normal; }
 .monde section { position: relative; isolation: isolate; --avant: var(--encre); --fort: var(--encre); --accent: var(--vert); --ligne: rgb(26 18 10 / .3); overflow: clip; }
-.monde :is(h2, h3) { font-family: var(--epaules); font-weight: 900; line-height: .92; letter-spacing: 0; text-transform: uppercase; font-variation-settings: normal; hyphens: manual; }
+.monde :is(h2, h3) { font-family: var(--epaules); font-weight: 900; line-height: 1.02; letter-spacing: 0; text-transform: uppercase; font-variation-settings: normal; hyphens: manual; }
 .monde h2 { font-size: clamp(2.6rem, 5.6vw, 6.4rem); }
 .monde h3 { font-size: clamp(1.9rem, 2.8vw, 3rem); }
 .kraft { --fond: var(--kraft); background: var(--kraft) url(/img/projets/majstock/kraft.webp) 0 0 / 640px; }
@@ -57,7 +57,7 @@
 .choix figcaption { max-width: 30em; margin-top: 1.1rem; }
 .lettres { grid-column: 1 / 7; } .pochoirs { grid-column: 7 / 13; } .encres { grid-column: 1 / 8; } .gestes { grid-column: 8 / 13; }
 .lettres > span { display: block; font: 700 clamp(4.5rem, 11.2vw, 13rem)/1.05 var(--lisible); letter-spacing: -.045em; white-space: nowrap; } .lettres i { font-style: normal; font-weight: 250; }
-.pochoirs > span { display: block; font: 900 clamp(5rem, 16.5vw, 19rem)/.72 var(--pochoir); -webkit-mask: url(/img/projets/majstock/encre.webp) 0 0 / 380px; mask: url(/img/projets/majstock/encre.webp) 0 0 / 380px; }
+.pochoirs > span { display: block; font: 900 clamp(5rem, 16.5vw, 19rem)/.72 var(--pochoir); padding-top: .06em; -webkit-mask: url(/img/projets/majstock/encre.webp) 0 0 / 380px; mask: url(/img/projets/majstock/encre.webp) 0 0 / 380px; }
 .encres > span { display: grid; grid-template-columns: 5fr 3fr 2fr .35fr; height: clamp(9rem, 21vw, 23rem); }
 .encres i:nth-child(1) { background: #a8773e; } .encres i:nth-child(2) { background: var(--encre); } .encres i:nth-child(3) { background: var(--vert); } .encres i:nth-child(4) { background: var(--rouge); }
 .gestes > span { display: block; position: relative; height: clamp(12rem, 21vw, 23rem); overflow: hidden; }
@@ -87,15 +87,15 @@
   .ecrans { grid-template-columns: minmax(0, 1fr); justify-items: center; } .bureau { width: 100%; } .mobile { width: min(390px, 100%); }
 }
 @media (max-width: 860px) {
-  .entree { --u: 7.1rem; --ox: 60%; --oy: 63%; min-height: 40rem; }
-  .nom.nom { font-size: min(38.5vw, 30svh); line-height: .77; top: 4.9rem; } .nom span { display: block; }
+  .entree { --u: min(6.5rem, 13.5svh); --ox: 60%; --oy: 65%; min-height: 40rem; }
+  .nom.nom { font-size: min(38.5vw, 25svh); line-height: .84; top: 4.7rem; } .nom span { display: block; }
   .bordereau { left: var(--marge); right: var(--marge); bottom: 6rem; width: auto; } .bordereau svg { display: none; }
   .duo, .arrivage, .absents, .capot { grid-template-columns: minmax(0, 1fr); }
   .classeur table { white-space: normal; } .classeur :is(td, th) { padding: .5rem .5rem; } .classeur td:first-child { width: 2rem; } .classeur td:nth-child(2) { white-space: pre; } .classeur tr:not(.perdu) > :nth-child(3) { display: none; }
   .cel { display: block; } .note { display: block; text-align: left; }
   .rayon { font-size: min(26vw, 9rem); height: 3.3em; } .origineRayon { left: .55em; }
   .bureau { display: none; } .mobile { height: 42rem; }
-  .choix > * { grid-column: 1 / -1; } .choix { row-gap: 3.2rem; }
+  .choix > *, .choix h2 { grid-column: 1 / -1; } .choix { row-gap: 3.2rem; }
   .ouvert { --o: min(44vw, 15rem); height: 3.2em; margin-top: -.1em; } .origineOuvert { left: .62em; } .feuille table { font-size: .064em; }
   .emporter { left: .9em; top: -3.7em; font-size: .15em; }
 }

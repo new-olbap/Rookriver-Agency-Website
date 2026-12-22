@@ -15,4 +15,6 @@
 .merci { display: grid; gap: .9rem; } .merci p:first-child { font: 400 1.3rem/1.15 var(--affiche); }
 /* les images ont des bords vides : on les agrandit depuis le sol, elles peuvent se chevaucher */
 @media (min-width: 861px) { .rayon img { scale: 1.42; transform-origin: 40% 82%; } .rayon li:nth-child(1) img { scale: 1.36; transform-origin: 30% 82%; } }
+/* cadre étroit : le panier passe sous l’étagère au lieu de cacher le troisième objet */
+@container (max-width: 700px) { .cadre header, .rayon, .panier { grid-column: 1 / -1; } .rayon { margin-top: 2.5rem; } .panier { grid-row: 3; min-height: 11rem; margin-top: 1.4rem; } }
 @media (max-width: 860px) { .cadre { grid-template-columns: 1fr; } .panier { grid-area: auto; min-height: 14rem; margin-top: 2rem; } .rayon { grid-template-columns: 1fr .9fr; row-gap: 1.5rem; } .rayon li:nth-child(1) { grid-column: 1 / -1; margin: 0; } .rayon li:nth-child(1) p { margin: 0; } .rayon p { min-height: 0; } }

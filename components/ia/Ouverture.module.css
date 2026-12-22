@@ -13,7 +13,7 @@
 .h1 span { display: block; }
 .chapo { margin-top: 1.2rem; max-width: 33em; font-size: var(--t-4); line-height: 1.4; }
 .guichet { margin-top: 1.4rem; }
-.guichet label { font: 400 var(--t-4)/1.2 var(--affiche); letter-spacing: -.02em; }
+.guichet label { display: block; text-wrap: balance; font: 400 var(--t-4)/1.2 var(--affiche); letter-spacing: -.02em; }
 .champ { display: flex; margin-top: .7rem; background: var(--ecume); color: var(--encre); }
 .champ input { flex: 1; min-width: 0; min-height: 3.5rem; padding: 0 1.1rem; background: none; border: 0; font-size: 1.1rem; }
 .champ input::placeholder { color: #47605a; opacity: 1; }

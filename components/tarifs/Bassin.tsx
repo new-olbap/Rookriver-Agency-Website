@@ -78,7 +78,7 @@ export function Bassin({ lang }: { lang: Lang }) {
     addEventListener('pointermove', bouge, { passive: false }); addEventListener('pointerup', lache); addEventListener('pointercancel', annule)
   }
 
-  const prix = (f: F) => f[1] > 0 ? fourchette(f, lang).replace(/ (à|to) /, ' $1\u00a0') : null
+  const prix = (f: F) => f[1] > 0 ? fourchette(f, lang) : null
   const lingot = (id: Id, cout: F, note?: string) => {
     const oui = pose(choix, id), non = refus(choix, id)
     return (

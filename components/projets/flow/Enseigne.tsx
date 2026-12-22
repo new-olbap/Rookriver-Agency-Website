@@ -109,9 +109,10 @@ export default function Enseigne({ lang }: { lang: Lang }) {
     FEUILLES.forEach((f, i) => {
       const el = papiers.current!.children[i] as HTMLElement, cycle = reduit ? .16 + f.ph * .5 : (t * (.052 + .03 * debit) + f.ph) % 1, p = cycle < .78 ? cycle / .78 : 1, chute = lisser(.62, 1, p)
       const rx = boite.width * (.34 + .74 * (1 - p) + .1 * Math.sin(f.a * 40 + p * 7)), ry = boite.height * (.2 * f.a - .02) + Math.sin(p * 9 + f.a * 20) * boite.height * .08
-      const x = rx + (fx - rx) * chute + Math.sin(chute * Math.PI) * 60 * u, y = ry + (fy + 26 * u - ry) * chute ** 2 - Math.sin(chute * Math.PI) * 120 * u
-      const vent = pointeur.actif && !reduit ? Math.exp(-(((pointeur.x - boite.left - x) / 130) ** 2 + ((pointeur.y - boite.top - y) / 130) ** 2)) : 0
+      const x = rx + (fx - rx) * chute + Math.sin(chute * Math.PI) * 60 * u, vol = ry + (fy + 26 * u - ry) * chute ** 2 - Math.sin(chute * Math.PI) * 120 * u
       const taille = f.w * Math.max(.46, Math.min(1, boite.width / 1300)) / 100 * (1 - .72 * lisser(.8, 1, p)), op = lisser(0, .06, p) * (1 - lisser(.95, 1, p))
+      const y = Math.max(vol, 88 + 74 * taille - boite.top - scrollY) // sous l'en-tête, jamais dedans
+      const vent = pointeur.actif && !reduit ? Math.exp(-(((pointeur.x - boite.left - x) / 130) ** 2 + ((pointeur.y - boite.top - y) / 130) ** 2)) : 0
       el.style.transform = `translate3d(${(x + vent * pointeur.vx * 4).toFixed(1)}px, ${(y + vent * pointeur.vy * 4).toFixed(1)}px, 0) rotate3d(${(.4 + f.a).toFixed(2)}, 1, ${(.3 - f.a).toFixed(2)}, ${(reduit ? 24 + f.a * 30 : t * (38 + f.a * 34) + f.a * 360).toFixed(1)}deg) scale(${taille.toFixed(3)})`
       el.style.opacity = op.toFixed(2)
       if (p > .97 && k.pas[i] <= .97 && !reduit) k.surf.toucher(.35 + f.a * .3, 2.2, .12)

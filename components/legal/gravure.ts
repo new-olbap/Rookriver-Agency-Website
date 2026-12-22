@@ -39,5 +39,6 @@ void main(){
   float peint=smoothstep(.3,2.2,creux-1.4*bruit(p*.11))*(.86+.14*bruit(p*.5));
   vec3 base=mix(uPierre*(.94+.1*bruit(p*.006)),uPeinture,peint);
   vec3 c=base*(uAmbiance+uFeu*dif*att);
-  o=vec4(min(c,1.)*mix(1.,.93,smoothstep(.75,1.2,max(c.r,c.g))),1.);
+  /* sous la lampe, la pierre pâlit sans jamais devenir blanche */
+  o=vec4(min(c,.7)+.2*(1.-exp(-max(c-.7,0.)/.3)),1.);
 }`

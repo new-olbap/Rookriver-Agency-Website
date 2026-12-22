@@ -5,6 +5,8 @@
 .bobines li:nth-child(3) { margin-top: clamp(1rem, 2.5vw, 3rem); }
 .bobines li:nth-child(4) { margin-top: clamp(5rem, 11vw, 12rem); }
 .bobines img { width: 116%; max-width: none; height: auto; margin-left: -12%; }
+/* l'ombre portée s'éteint avant le bord de l'image */
+.bobines img { mask: linear-gradient(90deg, #000 78%, transparent 97%), linear-gradient(transparent 3%, #000 10% 86%, transparent 97%), linear-gradient(90deg, transparent 3%, #000 16%); mask-composite: intersect; }
 .bobines h3 { width: fit-content; font: 600 clamp(1.9rem, 3.1vw, 3.3rem)/1.1 var(--penelope-titre); letter-spacing: 0; color: inherit; padding-bottom: .1em; margin-top: clamp(2rem, 4vw, 4.5rem); }
 .bobines p { margin-top: 1.5rem; max-width: 17em; }
 @media (max-width: 860px) {

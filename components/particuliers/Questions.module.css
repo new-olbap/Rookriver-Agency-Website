@@ -1,5 +1,6 @@
 .questions { padding-block: clamp(6rem, 11vw, 12rem); }
 .titre { grid-column: 1 / 4; align-self: start; position: sticky; top: 7rem; }
+.questions .titre { font-size: clamp(2rem, 3.55vw, 4.4rem); }
 .liste { grid-column: 4 / -1; interpolate-size: allow-keywords; }
 .liste summary { list-style: none; cursor: pointer; padding-block: .55rem; min-height: 2.75rem; }
 .liste summary::-webkit-details-marker { display: none; }

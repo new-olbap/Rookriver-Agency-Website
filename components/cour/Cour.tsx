@@ -108,7 +108,7 @@ export function Cour() {
             <button className={s.ligne} aria-label={T.annuler[lang]} data-curseur={T.annuler[lang]} data-indice={!chemin || undefined} disabled={pos.length < 2} onClick={() => { setIndice(null); setPos(p => p.slice(0, -1)) }}><Icone nom="rejouer" /></button>
             <button className={s.ligne} aria-label={T.indice[lang]} data-curseur={T.indice[lang]} disabled={!chemin} onClick={() => setIndice(chemin![0])}><Icone nom="loupe" /></button>
           </div>
-          <p role="status">{!chemin ? T.impasse[lang] : indice !== null ? essayez[lang](T.sens[indice][lang]) : pos.length > 1 ? position[lang](nom(ou), pos.length - 1) : T.aide[lang]}</p>
+          <p role="status">{!chemin ? T.impasse[lang] : indice !== null ? essayez[lang](T.sens[indice][lang]) : pos.length > 1 ? position[lang](nom(ou), pos.length - 1) : <><span className={s.souris}>{T.aide[lang]}</span><span className={s.doigt}>{T.doigt[lang]}</span></>}</p>
         </div>}
         <p className={s.liens}><span>{T.sinon[lang]}</span> {!arrive && <Lien vers="accueil">{nomsRoutes.accueil[lang]}</Lien>} <Lien vers="creations">{nomsRoutes.creations[lang]}</Lien> <Lien vers="contact">{nomsRoutes.contact[lang]}</Lien> <button onClick={() => dispatchEvent(new Event('rr-chercher'))}>{T.chercher[lang]}</button></p>
       </div>

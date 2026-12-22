@@ -1,6 +1,6 @@
 'use client'
+import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react'
-import { Scene } from '@/components/scene/Scene'
 import { ui } from '@/content/interface'
 import { projets } from '@/content/projets'
 import type { Lang } from '@/lib/i18n'
@@ -8,15 +8,15 @@ import { borner, progression, suivre } from '@/lib/mouvement'
 import { heureLocale, usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { encre } from './encre'
-import { Flacon, type Etat } from './Flacon'
+import type { Etat } from './Flacon'
 import { tailler } from './lentille'
 import { motValable, useMaison } from './magasin'
 import { notes, tailleSelon } from './notes'
 import { cadrer, versEcran, versMonde, Z_LAMPE, Z_MUR, type Cadre } from './optique'
-import { Repli } from './Repli'
 import { banc as t, indication } from './textes'
 import s from './Banc.module.css'
 
+const Toile = dynamic(() => import('./Toile'))
 const projet = projets.find(p => p.slug === 'eclat')!
 const PAN = -Math.PI / 3 // chaque note occupe un des trois dos du flacon
 
@@ -126,7 +126,7 @@ export function Banc({ lang }: { lang: Lang }) {
     <section ref={section} className={s.banc} data-theme="ambre-banc" onPointerMove={e => { if (e.pointerType === 'mouse' && vivante && surLeMur(e)) suivrePointeur(e) }}>
       <div ref={plateau} className={s.plateau} onClick={e => { if (vivante && surLeMur(e as unknown as PointerEvent)) suivrePointeur(e as unknown as PointerEvent) }}>
         <h1 ref={titre} className={s.titre} data-mot="ÉCLAT" style={{ viewTransitionName: 'projet' }}><span className="vh">ÉCLAT</span><span aria-hidden="true">{[...'ÉCLAT'].map((c, i) => <i key={i}>{c}</i>)}</span></h1>
-        <Scene immediat className={s.toile} etiquette={t.scene[lang]} repli={<Repli lang={lang} />}><Flacon etat={etat} /></Scene>
+        <Toile lang={lang} etat={etat} />
         {vivante && (
           <div className={s.lampe} data-curseur="" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); glissiere.current!.focus({ preventScroll: true }) }}
             onPointerMove={e => { if (e.pointerType !== 'mouse' && e.currentTarget.hasPointerCapture(e.pointerId)) suivrePointeur(e, -44) /* la lampe se tient au-dessus du pouce */ }}>

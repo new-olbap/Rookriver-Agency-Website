@@ -14,7 +14,7 @@
 .rook, .river, .ensemble { position: absolute; font-size: min(10.3vw, 18.5svh); line-height: .86; }
 .rook { left: calc(var(--marge) - .05em); top: clamp(5.6rem, 14.5svh, 10rem); translate: calc(var(--sortie) * -110vw) 0; }
 .river { left: 53.5vw; top: 37svh; translate: 0 calc(var(--sortie) * 90svh); }
-.ensemble { left: var(--marge); bottom: 14.5svh; font-size: calc((100vw - 2 * var(--marge)) / 23.4); line-height: 1; translate: calc(var(--sortie) * -110vw) 0; }
+.ensemble { letter-spacing: -.052em; left: var(--marge); bottom: 14.5svh; font-size: calc((100vw - 2 * var(--marge)) / 23.4); line-height: 1; translate: calc(var(--sortie) * -110vw) 0; }
 .ensemble .ligne { display: inline; }
 .ensemble .ligne + .ligne::before { content: ' '; }
 .chapo { position: absolute; left: var(--marge); top: calc(clamp(5.6rem, 14.5svh, 10rem) + min(17.7vw, 31.8svh) + 2.6svh); width: min(27rem, 34vw); font-size: var(--t-4); line-height: 1.42; opacity: calc(1 - var(--sortie) * 2.4); pointer-events: auto; }
@@ -96,7 +96,7 @@
   .barre p { font-size: 1rem; background: none; padding: 0; margin: 0 0 .5rem; }
   .berge:not([data-etape='0']) .barre p { display: none; }
   .barre div { width: 100%; }
-  .barre button { flex: 1; padding-inline: .2rem; font-size: .84rem; white-space: nowrap; }
+  .barre button { flex: auto; padding-inline: .2rem; font-size: .84rem; white-space: nowrap; }
 }
 /* sans JavaScript, chaque paire se lit à la suite */
 :global(html:not(.js)) .berge, :global(html:not(.js)) .colle { height: auto; position: static; }

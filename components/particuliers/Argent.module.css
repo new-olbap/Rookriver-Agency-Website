@@ -8,11 +8,11 @@
 .jauge { position: relative; display: flex; justify-content: space-between; padding-top: 2.2rem; margin-top: 1.4rem; border-top: 2px solid var(--fort); }
 .jauge b { position: absolute; top: -.95rem; left: calc(var(--part) * 1%); width: 1.9rem; height: 1.9rem; margin-left: -.95rem; background: var(--fort); clip-path: polygon(0 0, 22% 0, 22% 22%, 39% 22%, 39% 0, 61% 0, 61% 22%, 78% 22%, 78% 0, 100% 0, 100% 42%, 84% 54%, 84% 100%, 16% 100%, 16% 54%, 0 42%); transition: left .7s var(--tour); }
 .etat { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 3rem; margin-top: 1.6rem; font-size: var(--t-4); color: var(--fort); min-height: 3em; }
-.etat > :first-child { max-width: 34em; } .etat > :last-child { max-width: 30em; }
+.etat > :first-child { max-width: 34em; } .etat > :last-child { max-width: 37em; }
 
 .leviers { grid-column: 1 / 5; padding-bottom: clamp(5rem, 9vw, 9rem); }
 .levier { display: grid; gap: .4rem; padding-block: 1.5rem 1.7rem; border-top: 2px solid var(--fort); }
-.levier h3, .nom { font: 400 clamp(1.35rem, 2vw, 2.1rem)/1.05 var(--affiche); letter-spacing: -.025em; color: var(--fort); }
+.levier h3, .nom { font: 400 clamp(1.35rem, 2vw, 2.1rem)/1.05 var(--affiche); letter-spacing: -.025em; color: var(--fort); text-wrap: balance; }
 .pages { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem auto; align-items: center; gap: .8rem; margin-top: .6rem; }
 .pages button { height: 2.75rem; background: var(--fort); color: var(--fond); font: 400 1.5rem/1 var(--affiche); }
 .pages button:disabled { opacity: .35; cursor: not-allowed; }
@@ -28,7 +28,7 @@
 .bascule input:checked { background: var(--fort); } .bascule input:checked::before { background: var(--fond); translate: 1.95rem; }
 
 .tour { grid-column: 6 / -1; align-self: end; display: grid; }
-.tour figcaption { order: -1; margin-bottom: 1.4rem; text-align: center; }
+.tour figcaption { order: -1; margin-bottom: 1.4rem; text-align: center; text-wrap: balance; }
 .pile { display: grid; justify-items: center; grid-auto-rows: auto; }
 .pile > div { height: 0; width: 58%; translate: 60vw 0; overflow: hidden; background: var(--fort); color: #f0b996; display: grid; place-items: center; font-size: .98rem; line-height: 1.1; text-align: center; padding-inline: .5rem; transition: height .5s var(--tour), translate .6s var(--tour), margin .5s var(--tour); }
 .pile > div[data-la] { height: var(--h); translate: 0; margin-top: 3px; }

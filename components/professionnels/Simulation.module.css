@@ -1,7 +1,8 @@
 /* la nuit monte par l'eau, pendant que la rue est encore là */
 .simu { position: relative; z-index: 1; margin-top: -74svh; padding: clamp(3rem, 7vh, 6rem) var(--marge) clamp(5rem, 9vw, 9rem); }
-.tete { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 24rem auto; gap: 1rem clamp(1.5rem, 4vw, 5rem); align-items: end; margin-bottom: clamp(1.6rem, 4vh, 3rem); }
-.tete h2 { font-size: clamp(2.6rem, 6.1vw, 7rem); }
+.tete { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 24rem) auto; gap: 1rem clamp(1.5rem, 4vw, 5rem); align-items: end; margin-bottom: clamp(1.6rem, 4vh, 3rem); }
+.tete h2 { font-size: clamp(2.6rem, 5.5vw, 7rem); }
+@media (min-width: 861px) { .tete h2 { white-space: nowrap; } }
 .tete p { font-size: 1.03rem; line-height: 1.45; }
 .tete p i { font-style: normal; } .tete p i + i { display: none; }
 .tete p span { opacity: .8; }

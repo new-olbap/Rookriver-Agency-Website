@@ -226,17 +226,19 @@ function Maquette({ etat }: { etat: RefObject<Etat> }) {
 
     // les deux lames : on garde ce qui est sous l'une et derrière l'autre
     lames[0].constant = q.haut; port ? lames[1].normal.set(-1, 0, 0) : lames[1].normal.set(0, 1, 0); lames[1].constant = port ? q.lame : -q.lame
-    U.uLame.value.set(...lames[1].normal.toArray(), lames[1].constant + .25); U.uHaut.value = q.haut
+    U.uLame.value.set(...lames[1].normal.toArray(), lames[1].constant + .25); if (port && q.t < 110) U.uLame.value.set(0, 1, 0, 1.9 + 60 * lisser(60, 110, q.t)) // sur le plan, personne à cheval sur le bord gauche
+    U.uHaut.value = q.haut
     for (const o of m.plate) o.visible = q.haut < 7
     for (const o of m.droite) o.visible = port ? q.lame < 58 : q.lame > -24
     const [A, B] = m.plans; A.position.z = q.haut; B.position.set(port ? q.lame : 0, port ? 0 : q.lame, 0); B.rotation.set(port ? 0 : Math.PI / 2, port ? Math.PI / 2 : 0, 0)
     m.portrait.visible = port; m.paysage.visible = !port; m.paysage.position.z = m.portrait.position.z = -vue.lettres
 
     // caméra : un seul objectif, du géométral (0,6 degré) au regard (56 degrés)
-    const cam = f.camera as PerspectiveCamera, ratio = f.size.width / f.size.height, H = Math.max(vue.h, vue.l / ratio), d = H / 2 / Math.tan(vue.fov * rad / 2)
+    const cam = f.camera as PerspectiveCamera, ratio = f.size.width / f.size.height, cadre = port ? 0 : 1 - lisser(30, 95, q.t), H = Math.max(vue.h * melanger(1, f.size.height / (f.size.height - 226), cadre), vue.l / ratio), d = H / 2 / Math.tan(vue.fov * rad / 2)
     const az = (vue.az + q.az) * rad, el = (et === 2 ? borner(vue.el + q.el, 8, 80) : vue.el + q.el) * rad
     r.set(Math.cos(az), Math.sin(az), 0); c.set(Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)); u.crossVectors(c, r)
     centre.set(vue.x, vue.y, vue.z); if (et === 1) port ? centre.x += q.lame - vue.lame : centre.y += q.lame - vue.lame
+    centre.addScaledVector(u, -41 / f.size.height * H * cadre) // le plan tient entre l'en-tête et le cartouche (voir --m)
     if (port) centre.addScaledVector(u, -(H - vue.h) / 2 * vue.ancre); else centre.addScaledVector(r, (H * ratio - vue.l) / 2 * vue.ancre)
     // le pointeur penche la feuille : on découvre que le plan a une épaisseur. Au doigt, elle se balance un peu d'elle-même.
     const amp = e.direct ? 0 : [.15, .05, .05, .16][et], mou = pointeur.actif && !petit

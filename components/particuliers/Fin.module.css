@@ -1,6 +1,6 @@
 .fin { position: relative; min-height: min(100svh, 60rem); overflow: clip; padding: clamp(5rem, 9vw, 9rem) var(--marge) 17rem; }
 .texte { position: relative; z-index: 2; display: grid; gap: 1.8rem; justify-items: start; max-width: 58%; }
-.texte h2 { font-size: clamp(2.6rem, 5.4vw, 7rem); }
+.texte h2 { font-size: clamp(2.6rem, 5vw, 7rem); }
 .texte .chapo { max-width: 27em; }
 .retour { min-height: 4.5rem; width: 100%; color: var(--fort); }
 .retour input { display: block; width: min(100%, 32rem); min-height: 2.75rem; margin-top: .4rem; padding: .4rem .7rem; background: var(--ecume); color: var(--encre); border: 0; border-bottom: 2px solid; }
@@ -9,7 +9,7 @@
 @media (max-width: 1100px) { .texte { max-width: 60%; } .tour { height: auto; width: 56vw; right: -9vw; } }
 @media (max-width: 860px) {
   .fin { padding: 4rem var(--marge) 27rem; min-height: 0; }
-  .texte { max-width: none; } .texte h2 { font-size: 10.4vw; }
+  .texte { max-width: none; } .texte h2 { font-size: 8.7vw; }
   .retour { min-height: 3rem; }
   .tour { width: 96vw; right: -8vw; bottom: 1rem; } .table { height: 11rem; bottom: -1rem; }
 }

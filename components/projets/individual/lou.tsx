@@ -25,11 +25,12 @@ export function P({ id, mot, n = 1, l, children }: { id: string; mot: string; n?
   const { ouverts, changer } = use(Lou), { uid, fige } = use(Ici)
   const o = ouverts.includes(id), [g, d] = n === 1 ? '()' : '[]'
   if (fige) return <>{mot}{o && <> <b className={s.fort}>{g}</b>{children}<b className={s.fort}>{d}</b></>}</>
+  // U+2060 : ni la virgule ni la parenthèse fermante ne passent seules à la ligne
   return <>
     <button type="button" className={`${s.mot} ${s.fort}`} aria-expanded={o} aria-controls={uid + id} onClick={() => changer(o ? sans(ouverts, id) : [...ouverts, id])}>
       {l ? <R l={l}>{mot}</R> : mot}{!o && <span className={s.signe} aria-hidden="true">{'\u00a0'}<i data-k={id + g}>{g}</i>…<i data-k={id + d}>{d}</i></span>}
-    </button>
-    <span id={uid + id} data-frag={id} data-ferme={o ? undefined : ''} className={s.frag}> <i className={s.fort} data-k={id + g}>{g}</i>{children}<i className={s.fort} data-k={id + d}>{d}</i></span>
+    </button>{'\u2060'}
+    <span id={uid + id} data-frag={id} data-ferme={o ? undefined : ''} className={s.frag}> <i className={s.fort} data-k={id + g}>{g}</i>{children}{'\u2060'}<i className={s.fort} data-k={id + d}>{d}</i></span>
   </>
 }
 

@@ -11,9 +11,9 @@ import { contraste } from './trace'
 import regle from './Trait.module.css'
 import s from './Patine.module.css'
 
-/** Une tôle brossée qui s'oxyde. L'âge local dépend du temps, du grain du métal et de l'eau qu'on y a passée. */
+/** Une tôle brossée qui s'oxyde. `etale` : sans mouvement, tous les âges se lisent d'un coup, du neuf à gauche à l'ancien à droite. L'âge local dépend du temps, du grain du métal et de l'eau qu'on y a passée. */
 const FRAG = /* glsl */ `
-uniform sampler2D eau; uniform vec2 taille, lum; uniform float age;
+uniform sampler2D eau; uniform vec2 taille, lum; uniform float temps, etale;
 float rnd(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float b2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*b2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.;a*=.5;}return s;}
@@ -22,6 +22,7 @@ vec3 rampe(float a){
   c=mix(c,vec3(.486,.235,.125),smoothstep(.06,.24,a));c=mix(c,vec3(.075,.095,.080),smoothstep(.28,.42,a));
   c=mix(c,vec3(.122,.388,.333),smoothstep(.46,.60,a));c=mix(c,vec3(.561,.765,.694),smoothstep(.62,.78,a));return mix(c,vec3(.87,.92,.90),smoothstep(.86,1.04,a));}
 float local(vec2 p){
+  float age=temps*mix(1.,.08+.94*p.x*taille.y/taille.x,etale);
   float n=fbm(p*2.1+3.),coul=fbm(vec2(p.x*9.,p.y*.8)),fin=fbm(p*14.);
   return age*1.12+(n-.5)*.62*sin(3.14*clamp(age*1.05+.04,0.,1.))+(coul-.5)*.26*age+(fin-.5)*.20*smoothstep(.1,.5,age)+textureLod(eau,p/vec2(taille.x/taille.y,1.),0.).r*(.34+.3*age)*(1.-age*.7);}
 void main(){
@@ -60,10 +61,10 @@ export function Patine({ lang }: { lang: Lang }) {
     e.age = reduit || Math.abs(but.current - e.age) < .0004 ? but.current : suivre(e.age, but.current, 3.2, dt)
     const r = boite.current!.getBoundingClientRect(), lx = reduit || !pointeur.actif ? .3 : borner((pointeur.x - r.left) / r.width), ly = reduit || !pointeur.actif ? .7 : borner(1 - (pointeur.y - r.top) / r.height)
     e.lx = suivre(e.lx, lx, 3, dt); e.ly = suivre(e.ly, ly, 3, dt)
-    const taille = e.m.tailler(Math.min(devicePixelRatio, usePrefs.getState().palier === 'performance' ? .8 : 1.35)), vu = [e.age.toFixed(4), e.lx.toFixed(3), e.ly.toFixed(3), ...taille].join()
+    const taille = e.m.tailler(Math.min(devicePixelRatio, usePrefs.getState().palier === 'performance' ? .8 : 1.35)), vu = [reduit, e.age.toFixed(4), e.lx.toFixed(3), e.ly.toFixed(3), ...taille].join()
     if (vu === e.vu && !e.sale) return // une plaque qui ne change pas ne se redessine pas
     e.vu = vu; if (e.sale) { e.m.texture(e.eau.canvas, e.tex); e.sale = false }
-    e.m.dessiner({ eau: e.tex, taille, lum: [e.lx, e.ly], age: e.age })
+    e.m.dessiner({ eau: e.tex, taille, lum: [e.lx, e.ly], temps: e.age, etale: +reduit })
   })
   // à la première rencontre, la plaque sort neuve de l'atelier et vieillit toute seule ; toucher la réglette l'arrête
   const stop = useRef<(() => void) | null>(null)

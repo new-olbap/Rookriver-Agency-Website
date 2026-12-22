@@ -15,5 +15,5 @@
 @media (max-width: 860px) {
   .jours, [data-range] .jours { grid-template-columns: 1fr; min-height: 0; } .jours > li, .jours > li:first-child { display: grid; grid-template-columns: 6.2rem 1fr; padding: .6rem 0; border: 0; border-bottom: 1px solid #f4f8f644; min-height: 3.4rem; align-items: start; } .jours h4 { margin: .4rem 0 0; } .jours p { margin-top: .3rem; }
   .ajout { grid-template-columns: 1fr 1fr; } .ajout > :first-child { grid-column: 1 / -1; } .ajout button { grid-column: 1 / -1; }
-  .pied { order: -1; } .pied p { min-height: 4.6em; }
+  .pied { order: -1; } .pied p { min-height: 4.6em; } .pied p:empty { display: none; }
 }

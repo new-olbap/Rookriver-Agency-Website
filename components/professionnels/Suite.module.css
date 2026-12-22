@@ -15,8 +15,8 @@
   @keyframes descendre { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
 } }
 .rives li { position: relative; display: grid; grid-template-columns: calc(var(--x) - var(--large) / 2) var(--large) minmax(0, 1fr); align-items: center; min-height: clamp(12rem, 18.5vw, 21rem); font-size: var(--t-4); line-height: 1.4; }
-.rives h3 { grid-area: 1 / 2; font-size: clamp(1.2rem, 2vw, 2.4rem); line-height: .96; text-align: center; color: var(--ecume); }
-.rives li p { max-width: 24em; }
+.rives h3 { grid-area: 1 / 2; font-size: clamp(1.05rem, 1.6vw, 2.1rem); line-height: .96; text-align: center; color: var(--ecume); }
+.rives li p { max-width: 24em; } .rives li .nous { max-width: 30em; }
 .rives strong { display: none; }
 .vous { grid-area: 1 / 1; justify-self: end; text-align: right; padding: 0 clamp(1.6rem, 3vw, 3.5rem) 0 var(--marge); }
 .nous { grid-area: 1 / 3; padding: 0 var(--marge) 0 clamp(1.6rem, 3vw, 3.5rem); }
@@ -43,7 +43,7 @@
 .rempart button::before { content: ''; position: absolute; inset: 0 14% 0 0; background: var(--nuit); clip-path: inset(56% 0 0 0); transition: clip-path .55s var(--tour); }
 .rempart button::after { content: ''; position: absolute; inset: auto 0 0; height: 3.6rem; background: var(--nuit); }
 .rempart [data-la] button::before { clip-path: inset(0); }
-.rempart button span { position: relative; z-index: 1; padding: 0 1.1rem 1rem; max-width: 86%; font: 400 clamp(1.1rem, 1.5vw, 1.7rem)/1 var(--affiche); letter-spacing: -.025em; color: #f0b189; transition: translate .55s var(--tour), color .3s; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; text-decoration-color: transparent; }
+.rempart button span { position: relative; z-index: 1; padding: 0 1.1rem 1rem; max-width: 86%; font: 400 clamp(1.1rem, 1.5vw, 1.7rem)/1.2 var(--affiche); letter-spacing: -.025em; color: #f0b189; transition: translate .55s var(--tour), color .3s; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; text-decoration-color: transparent; }
 .rempart button[aria-pressed='false'] span { color: #a9cdc0; text-decoration-color: currentColor; text-decoration-style: dashed; }
 .rempart [data-la] button span { translate: 0 -7.4rem; }
 .rempart p { padding: 1.2rem 1.6rem 0 0; font-size: 1.03rem; line-height: 1.45; }
@@ -64,7 +64,7 @@
   .rives li { display: block; min-height: 0; padding-bottom: 2.4rem; font-size: var(--t-corps); }
   .rives h3 { color: var(--fort); text-align: left; padding: 0 0 .5rem; font-size: 2rem; }
   .rives strong { display: block; font: 400 1.05rem/1.2 var(--affiche); color: var(--accent); }
-  .vous, .nous { text-align: left; padding: .4rem 0; }
+  .vous, .nous { justify-self: auto; text-align: left; padding: .4rem 0; }
   .questions > div, .fin { display: block; }
   .questions > div h3, .questions > div:nth-child(2) h3 { text-align: left; font-size: 2.2rem; margin-bottom: .8rem; }
   .questions > div:nth-child(2) > div { columns: 1; } .questions > div:nth-child(2) p + p { margin-top: 1rem; }

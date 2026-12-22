@@ -61,6 +61,8 @@
   .titre, .texte, .chercher { grid-column: 1 / -1; padding-right: 2.6rem; }
   .contenu { width: auto; margin-right: 3.4rem; }
   .potence { --l: 6.2rem; left: calc(100% - 25px - var(--l) * 44 / 170); top: 4.2rem; }
+  .chercher input { font-size: 1.3rem; }
+  .nom { justify-content: space-between; }
   .question summary { grid-template-columns: 1.6rem 1fr; gap: .8rem; }
   .question i { width: 1.6rem; height: 1.6rem; }
   .reponse { padding-left: 2.4rem; }

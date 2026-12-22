@@ -29,7 +29,7 @@ export function tailler(c: Choix): Bloc[] {
     blocs.push({ id: `p:${l.id as TypeProjet}`, nom: court[`p:${l.id as TypeProjet}`] ?? l.nom, prix: a })
     for (const k of [0, 1]) { pages[k] += b[k] - a[k]; style[k] += l.cuivre[k] - b[k] }
   })
-  if (pages[1] > 0) blocs.push({ id: 'pages', nom: { fr: `${c.pages - 1} page${c.pages > 2 ? 's' : ''} de plus`, en: `${c.pages - 1} more page${c.pages > 2 ? 's' : ''}` }, prix: pages, plaques: c.pages - 1 })
+  if (pages[1] > 0) blocs.push({ id: 'pages', nom: { fr: `${c.pages - 1} page${c.pages > 2 ? 's' : ''} de plus`, en: `${c.pages - 1} more page${c.pages > 2 ? 's' : ''}` }, prix: pages, plaques: c.pages - 1 })
   if (style[1] > 0) blocs.push({ id: 'style', nom: { fr: `Style ${directions[c.direction].nom.fr.toLowerCase()}`, en: `${directions[c.direction].nom.en} style` }, prix: style })
   return blocs
 }

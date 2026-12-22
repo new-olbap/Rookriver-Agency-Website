@@ -1,8 +1,8 @@
 /* La table occupe le bas de l'écran ; tout se mesure depuis son chant. */
 .etabli { --bande: 5.6rem; position: relative; height: 100svh; min-height: 43rem; max-height: 78rem; overflow: clip; background: linear-gradient(#e9efec, var(--chaux) 45%, #d9e3dd); }
 .haut { position: relative; padding: clamp(5.8rem, 12svh, 8.5rem) var(--marge) 0; translate: 0 calc(var(--s, 0) * 14svh); }
-.h1 { font-size: min(5.95vw, 13svh); line-height: .93; max-width: 13em; }
-.chapo { position: absolute; top: clamp(6.1rem, 12.6svh, 8.9rem); right: var(--marge); width: min(35vw, 40rem); font-size: clamp(1.0625rem, 1.3vw, 1.4rem); line-height: 1.42; }
+.h1 { font-size: min(5.5vw, 13svh); line-height: .93; max-width: 13em; }
+.chapo { position: absolute; top: clamp(6.1rem, 12.6svh, 8.9rem); right: var(--marge); width: min(27vw, 40rem); font-size: clamp(1.0625rem, 1.3vw, 1.4rem); line-height: 1.42; text-wrap: balance; }
 
 /* le jour qui entre par une fenêtre, hors champ à gauche */
 .jour { position: absolute; inset: -10% 0 20% 0; overflow: hidden; pointer-events: none; translate: calc(var(--mx, 0) * 10px) calc(var(--s, 0) * 9svh); mask: linear-gradient(#000 70%, transparent); }
@@ -18,13 +18,13 @@
 .rang > li { position: absolute; left: 0; bottom: 0; width: 0; translate: calc(var(--x) * 1cqw) 0; transition: translate .8s calc(var(--ecart) * 28ms) var(--tour); }
 .rang > li[data-choisi] { z-index: 2; }
 /* la prise ne déborde pas sur la voisine, alors que l'image a des bords vides */
-.tour { --base: 6.6rem; position: absolute; left: -5.6cqw; bottom: 0; width: 11.2cqw; height: calc(var(--H) * .62 + 6rem); translate: calc(var(--mx, 0) * var(--loin) * -16px) calc(var(--s, 0) * (1 - var(--loin)) * 10svh); -webkit-user-drag: none; }
+.tour { --base: 6.6rem; position: absolute; left: -5.6cqw; bottom: 0; width: 11.2cqw; height: calc(var(--H) * .62 + 6rem); translate: calc(var(--mx, 0) * var(--loin) * -16px) calc(var(--s, 0) * (1 - var(--loin)) * 4svh); -webkit-user-drag: none; }
 [data-choisi] .tour { --base: 4.9rem; left: -13cqw; width: 26cqw; height: calc(var(--H) + 5rem); }
 .tour img { position: absolute; bottom: var(--base); left: 50%; width: calc(var(--H) * .935); height: var(--H); max-width: none; transform-origin: 44% 95%; margin-left: calc(var(--H) * -.411); translate: 0 5%; scale: .62; pointer-events: none; transition: scale .8s calc(var(--ecart) * 28ms) var(--tour), bottom .8s calc(var(--ecart) * 28ms) var(--tour); }
 [data-choisi] .tour img { scale: 1; }
 /* un chevalet de papier devant chaque tour */
-.carte { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--base) - 4.4rem); width: 11.2cqw; min-height: 3.5rem; display: grid; place-items: center; padding: .35rem .5rem .45rem; background: linear-gradient(#fff 12%, #f3f0e7); color: var(--encre); font: 400 clamp(.9375rem, 1.12vw, 1.15rem)/1.15 var(--texte); text-align: center; text-wrap: balance; box-shadow: 0 1px 0 #fff inset, .3rem .5rem .8rem -.2rem rgb(60 34 12 / .45); transition: background .2s, font-size .5s var(--tour), width .8s var(--tour); }
-[data-choisi] .carte { width: 19cqw; background: var(--encre); color: var(--ecume); font: 400 clamp(1.05rem, 1.5vw, 1.6rem)/1.05 var(--affiche); }
+.carte { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--base) - 4.4rem); width: 10.7cqw; min-height: 3.5rem; display: grid; place-items: center; padding: .35rem .5rem .45rem; background: linear-gradient(#fff 12%, #f3f0e7); color: var(--encre); font: 400 clamp(.9375rem, 1.12vw, 1.15rem)/1.15 var(--texte); text-align: center; text-wrap: balance; box-shadow: 0 1px 0 #fff inset, .3rem .5rem .8rem -.2rem rgb(60 34 12 / .45); transition: background .2s, font-size .5s var(--tour), width .8s var(--tour); }
+[data-choisi] .carte { width: 19cqw; padding-block: .75rem .4rem; background: var(--encre); color: var(--ecume); font: 400 clamp(1.05rem, 1.5vw, 1.6rem)/1.05 var(--affiche); }
 .tour:focus-visible { outline: none; }
 .tour:focus-visible .carte { outline: 3px solid var(--encre); outline-offset: 4px; }
 @media (hover: hover) {
@@ -48,6 +48,8 @@
   .etabli { --bande: 7rem; }
   .bande { gap: .8rem; } .bande label { white-space: normal; width: 7.5em; line-height: 1.25; } .bande input { flex-basis: 13rem; }
 }
+/* le titre anglais est plus long : il ne doit pas entrer dans le chapô */
+@media (min-width: 861px) { .h1:lang(en) { font-size: min(4.95vw, 12svh); } }
 /* mobile : une seule tour à la fois, au milieu ; on fait glisser la table */
 @media (max-width: 860px) {
   .etabli { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding-bottom: 0; }
@@ -57,12 +59,13 @@
   .chapo { position: static; width: auto; margin-top: 1rem; font-size: 1.0625rem; }
   /* le prix passe sous les tours : on choisit d'abord, on lit ensuite */
   .ligne { display: contents; }
-  .question { position: relative; font-size: 1.5rem; margin: 1.4rem var(--marge) 0; }
+  .question { position: relative; font-size: min(1.5rem, 6vw); margin: 1.4rem var(--marge) 0; }
   .resume { order: 3; margin: 1.3rem var(--marge) 0; text-align: left; }
   .resume a { display: inline-block; padding-block: .55rem; }
   .jour i { left: 8%; width: 90%; top: 20%; height: 60%; }
   .table { order: 2; position: relative; inset: auto; flex: none; margin: -8.8rem 0 .3rem; height: 8.5rem; object-position: 50% 100%; }
-  .rang { --H: min(96vw, 29rem); order: 1; z-index: 1; flex: none; position: relative; inset: auto; display: flex; height: min(107vw, 34rem); overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-top: .2rem; }
+  /* la rangée laisse le prix au-dessus de la barre fixe */
+  .rang { --R: max(17.5rem, min(107vw, 34rem, 100svh - 33rem)); --H: calc(var(--R) * .85); order: 1; z-index: 1; flex: none; position: relative; inset: auto; display: flex; height: var(--R); overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-top: .2rem; }
   .rang::before, .rang::after { content: ''; flex: 0 0 17vw; }
   .rang > li { position: relative; flex: 0 0 66vw; width: auto; height: 100%; translate: none; scroll-snap-align: center; scroll-snap-stop: always; }
   .tour, [data-choisi] .tour { --base: 4.7rem; position: absolute; inset: 0; width: auto; height: auto; translate: none; }

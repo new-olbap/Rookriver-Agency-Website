@@ -1,6 +1,6 @@
 .ouverture { --horizon: 60%; --p: 0; --v: 0; --k: 1; --t: calc(var(--k) * clamp(3rem, min(7.6vw, 11.9svh), 11.5rem)); --r: clamp(11rem, min(17.5vw, 30svh), 22rem); height: 175svh; background: none; }
 /* l'anglais est plus long */
-.ouverture:lang(en) { --k: .87; }
+.ouverture:lang(en) { --k: .8; }
 .ouverture[data-plat] { height: 100svh; min-height: 40rem; }
 .colle { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: clip; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 55%) calc(var(--horizon) + 14%), var(--ciel-haut)); }
 .monde { position: absolute; inset: 0; isolation: isolate; }

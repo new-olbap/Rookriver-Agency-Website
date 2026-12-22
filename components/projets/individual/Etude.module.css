@@ -34,4 +34,4 @@
   :global(html:not([data-reduit])) .raisons dt { animation: ouvrir linear both; animation-timeline: view(); }
 }
 @keyframes ouvrir { 0%, 12% { font-stretch: 50%; } 45%, 60% { font-stretch: 128%; } 95%, 100% { font-stretch: 50%; } }
-@media (max-width: 860px) { .raisons dd { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .raisons dd { grid-column: 1 / -1; } .raisons dt { font-size: 8.2vw; } }

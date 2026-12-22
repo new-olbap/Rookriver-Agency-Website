@@ -17,7 +17,7 @@ export function Choix({ lang }: { lang: Lang }) {
       <h3>{T.titre[lang]}</h3>
       <p>{T.aide[lang]}</p>
       <div className={s.jauge}>
-        <span aria-hidden="true">{T.solide[lang]}</span><span aria-hidden="true">{T.courant[lang]}</span>
+        {[T.solide[lang], T.courant[lang]].map(m => <span key={m} aria-hidden="true" style={{ '--n': m.length, '--m': Math.max(...m.split(' ').map(x => x.length)) } as CSSProperties}><b>{m}</b></span>)}
         <input type="range" min={0} max={1} step={.01} value={v} onChange={e => setV(+e.target.value)} aria-label={T.nom[lang]} aria-valuetext={r.t[lang]} data-curseur="" />
       </div>
       <div className={s.reponse}>

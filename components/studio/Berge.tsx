@@ -24,7 +24,7 @@ export function Berge({ lang }: { lang: Lang }) {
   const cadre = useRef<HTMLElement>(null), colle = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null)
   const { reduit, webgl, pret } = usePrefs()
   const [but, setBut] = useState(.5), [etape, setEtape] = useState(0), [grave, setGrave] = useState(false), [touche, setTouche] = useState(false)
-  const k = useRef({ but: .5, b: .5, tient: false, onde: null as Onde | null, vu: '', h: new Array<number>(N).fill(0), L: [] as Lettre[] })
+  const k = useRef({ but: .5, b: .5, tient: false, onde: null as Onde | null, vu: '', h: new Array<number>(N).fill(0), L: [] as Lettre[], poli: [0, 0, 0, 0] })
   const moteur = useRef<Moteur>(null)
 
   useEffect(() => {
@@ -77,8 +77,10 @@ export function Berge({ lang }: { lang: Lang }) {
     e.vu = vu
     const T1 = t % 1000, px = pointeur.x / H, py = (pointeur.y - Math.max(0, r.top)) / H
     if (pointeur.actif && !reduit && (axe ? py : pointeur.x / W) > e.b && py > 0 && py < 1 && Math.hypot(px - g.dx, py - g.dy) > .1) { g.rides.set([px, py, T1, Math.min(.8, Math.hypot(px - g.dx, py - g.dy) * 3)], g.k * 4); g.k = (g.k + 1) % 6; g.dx = px; g.dy = py }
+    const P = colle.current!.querySelectorAll<HTMLElement>(`.${s.chapo}, .${s.pierre} p`)[n], O = n ? P.offsetParent as HTMLElement : null
+    ;[P.offsetLeft + (O?.offsetLeft ?? 0), P.offsetTop + (O?.offsetTop ?? 0), P.offsetWidth, P.offsetHeight].forEach((v, i) => { e.poli[i] = reduit || !e.poli[2] ? v / H : suivre(e.poli[i], v / H, 7, dt) })
     const taille = g.m.tailler(Math.min(devicePixelRatio, usePrefs.getState().palier === 'performance' ? .8 : 1.35))
-    g.m.dessiner({ mot: g.tex, taille, t: reduit ? 12 : T1, b: e.b, axe, h: e.h, pages: -r.top / H * .5, encre: 1 - lisser(.5, 1, sortie), ds: [-sortie * 1.1, 0], de: [0, -sortie * .9], main_: reduit ? [0, 0] : [pointeur.nx, pointeur.ny], rides: g.rides })
+    g.m.dessiner({ mot: g.tex, taille, t: reduit ? 12 : T1, b: e.b, axe, h: e.h, pages: -r.top / H * .5, encre: 1 - lisser(.5, 1, sortie), ds: [-sortie * 1.1, 0], de: [0, -sortie * .9], main_: reduit ? [0, 0] : [pointeur.nx, pointeur.ny], rides: g.rides, poli: e.poli })
   })
 
   const placer = (b: number, le = .5) => {

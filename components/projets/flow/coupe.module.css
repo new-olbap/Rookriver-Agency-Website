@@ -87,17 +87,18 @@
   .objets ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .etiquette, .objets li:last-child .etiquette { flex-direction: column; gap: .15rem; min-height: 60px; padding: .3rem 0; border: 0; color: var(--papier); font-size: 1.05rem; text-align: center; }
   .etiquette:hover, .etiquette[aria-pressed='true'] { padding: .3rem 0; background: var(--eau-6); }
-  .scene > section { top: auto; bottom: 1.5rem; right: var(--marge); }
+  /* dans la case du dessin, jamais sur les commandes */
+  .scene > section { grid-area: 1 / 1; top: auto; bottom: 1rem; right: var(--marge); max-height: calc(100% - 6rem); overflow-y: auto; }
 }
 @media (max-width: 860px) {
   .terre { grid-template-columns: auto minmax(0, 1fr); padding: .7rem var(--marge) 5.4rem; gap: .35rem 1rem; }
-  .recit { display: block; min-height: 2.4em; margin: 0; font-size: 1.3rem; }
+  .recit { display: block; min-height: 2.4em; margin: 0 0 .6rem; font-size: 1.3rem; }
   .heure { min-width: 0; margin-right: .5em; }
   .levier { grid-template-columns: auto 4.4rem auto; padding: 0; font-size: 1.25rem; gap: .35rem; } .levier svg { width: 4.4rem; } .levier span { padding-bottom: .2rem; }
   .cadran { grid-column: 2; } .cadran span:first-child { font-size: 1rem; } .exemple { display: none; } .rouleau { font-size: 1.7rem; }
   .graduations b:nth-child(even) { display: none; }
   .etiquette svg { width: 30px; height: 34px; }
-  .scene > section { bottom: 5.4rem; left: var(--marge); width: auto; }
+  .scene > section { left: var(--marge); width: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .courant { animation: none; } }
 :global([data-reduit]) .courant { animation: none; }

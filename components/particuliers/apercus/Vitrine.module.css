@@ -12,5 +12,5 @@
 .telephone { align-self: end; min-height: 22rem; padding: 2.2rem .9rem 1.4rem; background: #17231f; color: #e8efeb; border: .5rem solid #050d0b; border-bottom-width: .5rem; box-shadow: 1rem 1.4rem 2rem -.6rem rgb(40 30 10 / .55); display: grid; align-content: start; gap: 1rem; font-size: 1rem; }
 .attente { color: #b5c6be; } .avis { display: grid; gap: .5rem; padding: 1rem; background: #f4f8f6; color: #0b2320; animation: tombe .45s var(--tour) both; overflow-wrap: anywhere; } .avis span { color: #4a5f58; } .avis q { quotes: none; } .avis button { min-height: 2.75rem; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
 @keyframes tombe { from { translate: 0 -5rem; opacity: 0; } to { translate: 0; } }
-@container (max-width: 700px) { .vitre { grid-template-columns: 1fr; } .vitre form { grid-area: auto; } }
+@container (max-width: 700px) { .enseigne { --large: 36cqw; } .vitre { grid-template-columns: 1fr; } .vitre form { grid-area: auto; } }
 @media (max-width: 860px) { .enseigne { --large: 82cqw; } .cadre { grid-template-columns: 1fr; grid-template-rows: none; } .telephone { min-height: 15rem; width: min(100%, 17rem); justify-self: center; } .store { margin-inline: -.6rem; } }

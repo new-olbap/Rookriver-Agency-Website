@@ -6,7 +6,7 @@ import { avantApres, bornes, duree, useCalcul, type Cle } from './compte'
 import s from './compteur.module.css'
 
 const T = {
-  fr: { titre: 'Combien de temps passez-vous à recopier ?', note: 'Ces nombres sont un exemple. Remplacez-les par les vôtres.', aujourdhui: 'Aujourd’hui', apres: 'Avec Flow', moins: 'Un de moins', plus: 'Un de plus', heures: 'heures', minutes: 'minutes', compteur: 'par jour à recopier',
+  fr: { titre: 'Combien de temps passez-⁠vous à recopier ?', note: 'Ces nombres sont un exemple. Remplacez-les par les vôtres.', aujourdhui: 'Aujourd’hui', apres: 'Avec Flow', moins: 'Un de moins', plus: 'Un de plus', heures: 'heures', minutes: 'minutes', compteur: 'par jour à recopier',
     mots: { velos: ['vélos par jour', 'vélo par jour'], copies: ['recopies pour chacun', 'recopie pour chacun'], minutes: ['minutes à chaque fois', 'minute à chaque fois'], vannes: ['vannes à relire et à ouvrir', 'vanne à relire et à ouvrir'], relire: ['minutes par vanne', 'minute par vanne'] } as Record<Cle, [string, string]>,
     reste: (a: string, b: string) => `Il reste ${a} par jour, à relire avant d’envoyer. ${b} reviennent à l’atelier chaque semaine de cinq jours.`, pire: (a: string) => `Il reste ${a} par jour. Dans ce cas, Flow ne vous fait rien gagner : gardez vos papiers.` },
   en: { titre: 'How long do you spend copying things out?', note: 'These numbers are an example. Put your own in.', aujourdhui: 'Today', apres: 'With Flow', moins: 'One less', plus: 'One more', heures: 'hours', minutes: 'minutes', compteur: 'a day spent copying',

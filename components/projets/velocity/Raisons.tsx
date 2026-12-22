@@ -28,9 +28,9 @@ export function Raisons({ lang }: { lang: Lang }) {
     </section>
     <section className={s.ciels} data-theme="chaux" aria-labelledby="v-ciels">
       <div className={s.propos}><h2 id="v-ciels">{t.ciels.titre}</h2><p>{t.ciels.texte}</p></div>
-      <div className={s.colonnesCiel}>{moments.map((m, i) => {
+      <div className={s.colonnesCiel}>{moments.map(m => {
         const a = ambiance(m.h)
-        return <button key={m.h} type="button" aria-pressed={h === m.h} onClick={() => { setH(m.h); piste.hCible = m.h }} style={{ '--zen': a.zen, '--mi': a.mi, '--hor': a.hor, '--sel': a.sel, '--mont': a.mont, '--encre-ciel': a.nuit > .5 || i === 3 ? '#fff4ea' : '#2b0b08' } as CSSProperties}>
+        return <button key={m.h} type="button" aria-pressed={h === m.h} onClick={() => { setH(m.h); piste.hCible = m.h }} style={{ '--zen': a.zen, '--mi': a.mi, '--hor': a.hor, '--sel': a.sel, '--mont': a.mont, '--encre-ciel': a.nuit > .5 ? '#fff4ea' : '#2b0b08' } as CSSProperties}>
           <span>{m.nom[lang]}</span><span>{heureTexte(m.h, lang)}</span>
         </button>
       })}</div>
@@ -53,7 +53,7 @@ export function Nuit({ lang }: { lang: Lang }) {
       <div>
         <i className={s.nuitLoin} /><i className={s.nuitPres} />
         <p>{mots}</p><p className={s.allumee} aria-hidden="true">{mots}</p>
-        <span className={s.passage}><img src="/img/projets/velocity/nuit.webp" width={1600} height={330} alt="" loading="lazy" /></span>
+        <span className={s.passage}><Profil /></span>
         <i className={s.sol} />
       </div>
     </section>

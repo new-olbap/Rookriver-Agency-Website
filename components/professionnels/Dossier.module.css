@@ -2,8 +2,6 @@
 .titre { position: relative; z-index: 1; padding-inline: var(--marge); pointer-events: none; }
 .titre h2 { max-width: 12.5em; }
 .planche { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: clamp(2.5rem, 5vw, 6rem); padding-inline: var(--marge); margin-top: clamp(2rem, 4vw, 4rem); }
-/* le mot tient toujours dans la page, quelle que soit sa longueur */
-.ombre { position: absolute; inset: 3vw 0 auto; font: 400 min(24vw, calc(142vw / var(--n)))/.8 var(--affiche); letter-spacing: -.05em; white-space: nowrap; text-align: center; color: var(--creux); pointer-events: none; }
 .maison { grid-area: 1 / 2 / 4; position: relative; align-self: end; }
 .maison svg { width: 100%; }
 .note { position: relative; z-index: 1; align-self: start; padding-top: .8rem; border-top: 3px solid var(--fort); font-size: 1.03rem; line-height: 1.45; }
@@ -39,10 +37,11 @@
 @media (max-width: 1100px) and (min-width: 861px) { .planche { column-gap: 1.6rem; } .note { font-size: 1rem; line-height: 1.4; } }
 @media (max-width: 860px) {
   .planche { display: block; }
-  .ombre { inset: -2vw 0 auto; }
+  .titre h2 { font-size: min(7.8vw, 4.4rem); }
   .maison { margin-inline: -.4rem; }
   .note { margin-top: 1.8rem; }
   .comptes { grid-template-columns: minmax(0, 1fr); }
   .gros { margin-top: 0; }
+  .prix a { padding-inline: 1rem; }
 }
 .temps .lien { padding-block: .55rem; }

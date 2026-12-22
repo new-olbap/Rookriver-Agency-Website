@@ -53,7 +53,7 @@ const visite = (f: number, plonge = 0): [number, Partial<Vue>][] => [
 ]
 
 export const PAYSAGE = enchainer(
-  [0, { x: 14.5, y: -.35, z: 0, az: 0, el: 90, l: 60, h: 37.5, fov: .6, ancre: 1, haut: 1.2, lame: -70, platre: 0, site: 1, trait: 1, lettres: 0, brume: 0, expo: 1, heure: 8 }],
+  [0, { x: 14.5, y: 1.1, z: 0, az: 0, el: 90, l: 60, h: 29.8, fov: .6, ancre: 1, haut: 1.2, lame: -70, platre: 0, site: 1, trait: 1, lettres: 0, brume: 0, expo: 1, heure: 8 }],
   [30, {}],
   [95, { x: 13, y: -1, z: -2, az: 24, el: 46, l: 66, h: 42, ancre: 0 }],
   [140, { x: 15, y: -2, z: -2.5, az: 10, el: 22, l: 62, h: 38, haut: 8, lame: -15 }],

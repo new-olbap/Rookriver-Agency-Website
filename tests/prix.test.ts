@@ -51,5 +51,5 @@ test('l’adresse de partage fait l’aller-retour et refuse le n’importe quoi
   assert.deepEqual([y.pages, y.direction, y.fonctions, y.budget, y.delai], [30, 'minimaliste', ['seo'], null, 'normal'])
 })
 test('arrondis et écriture', () => {
-  assert.deepEqual(arrondir([693, 1101]), [690, 1150]); assert.equal(fourchette([0, 0], 'fr'), euros(0, 'fr')); assert.match(fourchette([910, 1500], 'fr'), /^de 910\s€ à 1\s500\s€$/); assert.equal(fourchette([910, 1500], 'en'), '€910 to €1,500')
+  assert.deepEqual(arrondir([693, 1101]), [690, 1150]); assert.equal(fourchette([0, 0], 'fr'), euros(0, 'fr')); assert.match(fourchette([910, 1500], 'fr'), /^de 910\s€ à\s1\s500\s€$/); assert.equal(fourchette([910, 1500], 'en'), '€910 to\u00a0€1,500')
 })

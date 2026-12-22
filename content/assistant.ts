@@ -5,7 +5,7 @@ export const commerce = { nom: 'L’Atelier du Pont', genre: { fr: 'réparation 
 export type Piece = { id: string; titre: L; phrases: L[] }
 export const dossier: Piece[] = [
   { id: 'horaires', titre: { fr: 'Horaires et accès', en: 'Opening hours and access' }, phrases: [
-    { fr: 'L’atelier est ouvert du mardi au samedi, de 9 h à 12 h 30 et de 14 h à 18 h 30.', en: 'The workshop is open Tuesday to Saturday, 9 am to 12:30 pm and 2 pm to 6:30 pm.' },
+    { fr: 'L’atelier est ouvert du mardi au samedi, de 9 h à 12 h 30 et de 14 h à 18 h 30.', en: 'The workshop is open Tuesday to Saturday, 9 am to 12:30 pm and 2 pm to 6:30 pm.' },
     { fr: 'Il est fermé le dimanche, le lundi et les jours fériés.', en: 'It is closed on Sundays, Mondays and public holidays.' },
     { fr: 'On entre par la cour, au 12 quai du Pont ; un anneau permet d’attacher son vélo devant la porte.', en: 'Come in through the courtyard, 12 quai du Pont; there is a ring to lock your bike by the door.' },
     { fr: 'Le parking le plus proche est celui des Halles, à trois minutes à pied.', en: 'The nearest car park is Les Halles, a three-minute walk away.' },

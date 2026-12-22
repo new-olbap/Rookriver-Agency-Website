@@ -8,7 +8,7 @@
 .piste { height: 230svh; }
 .piste[data-theme='nuit'] { background: #06131d; }
 .ancre { position: absolute; top: 105svh; }
-.scene { --zen: #e8a0a6; --mi: #f5bfb6; --hor: #ffe6d2; --sel: #f8ddd5; --mont: #d99ca0; --astre: #fff3dc; --lettres: #d3260c; --hz: 50svh; --wdth: 50; --corps: 40vw; --tasse: 1; --nx: 0px; position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: clip; background: var(--zen); color: var(--encre); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.scene { --zen: #e8a0a6; --mi: #f5bfb6; --hor: #ffe6d2; --sel: #f8ddd5; --mont: #d99ca0; --astre: #fff3dc; --lettres: #d3260c; --hz: 45svh; --wdth: 50; --corps: 17.8vw; --tasse: 1.7; --nx: 0px; position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: clip; background: var(--zen); color: var(--encre); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .piste[data-theme='nuit'] .scene { color: #fff1e6; }
 .scene[data-prise] { cursor: grabbing; }
 .ciel { position: absolute; inset: 0 0 auto; height: var(--hz); overflow: clip; background: linear-gradient(var(--zen), var(--mi) 60%, var(--hor)); }
@@ -19,13 +19,15 @@
 .montsPres { height: 52px; mask-image: url(/img/projets/velocity/monts-pres.svg); mask-position-x: var(--pres, 0); opacity: .85; }
 .nom { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; white-space: nowrap; font: 800 var(--corps)/.675 var(--anybody), sans-serif; font-variation-settings: 'wdth' var(--wdth), 'wght' 800; font-kerning: none; letter-spacing: 0; color: var(--lettres); transform: translate(var(--nx), .06em) scaleY(var(--tasse)); transform-origin: 50% 91%; transition: opacity .5s; }
 .scene:is([data-vue='laque'], [data-vue='jantes'], [data-vue='verre'], [data-vue='feux']) .nom { opacity: 0; }
+/* avant l'eau, pas de reflet net : on lirait le nom deux fois, dont une à l'envers */
+.miroir .nom { transition: opacity 1s; } .scene:not([data-eau], :has(.repli)) .miroir .nom { opacity: .12; }
 .toile { position: absolute; inset: 0; }
 .repli { position: absolute; inset: 0; background: linear-gradient(transparent var(--hz), color-mix(in srgb, var(--hor) 62%, transparent) var(--hz), color-mix(in srgb, var(--sel) 90%, transparent) calc(var(--hz) + 22svh)); }
 .repli > span { position: absolute; left: 50%; top: calc(var(--hz) + 15svh); width: min(84vw, 82rem); translate: -50% -100%; }
 .fil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .fil path { stroke: currentColor; stroke-width: 1.5; fill: none; }
 .fil, .pied { transition: opacity .4s; }
-.scene:not([data-vue='piste'], [data-vue='heure']) :is(.fil, .pied) { opacity: 0; visibility: hidden; }
+:is(.scene:not([data-eau]), .scene:not([data-vue='piste'], [data-vue='heure'])) :is(.fil, .pied) { opacity: 0; visibility: hidden; }
 .pied { position: absolute; left: 0; top: 0; }
 .compteur { position: absolute; translate: -50% 0; display: flex; align-items: baseline; gap: .15em; padding: .5rem 1.1rem 1.4rem; cursor: ew-resize; touch-action: none; font-size: clamp(3.4rem, 6vw, 6.4rem); line-height: .9; font-variation-settings: 'wdth' calc(56 + var(--v) * 80), 'wght' 720; white-space: nowrap; }
 .compteur small { font-size: 1.15rem; font-variation-settings: 'wdth' 90, 'wght' 560; }
@@ -123,7 +125,7 @@
 .nuitPres { height: 7vh; background: #0a1c25; mask-image: url(/img/projets/velocity/monts-pres.svg); mask-position-x: calc(var(--p) * -60vw); }
 .nuit p { position: absolute; inset: 11% var(--marge) auto; padding-block: .3em; font-size: clamp(2.8rem, 9.4vw, 10.5rem); line-height: .92; font-variation-settings: 'wdth' 74, 'wght' 780; max-width: 10em; text-wrap: balance; }
 .nuit .allumee { color: #fff3df; mask: linear-gradient(90deg, #000 calc(100% - 26vw), transparent) no-repeat 0 0 / calc(var(--phare) * 100% + 26vw) 100%; }
-.passage img { width: 100%; height: auto; max-width: none; display: block; }
+.passage > span { width: 94.6%; margin-left: 1.35%; filter: brightness(.66) saturate(1.15); }
 .passage::after { content: ''; position: absolute; left: 91%; bottom: -21%; width: 90vw; height: 150%; background: radial-gradient(ellipse 100% 60% at 0 62%, rgb(255 240 212 / .5), rgb(255 240 212 / .1) 55%, transparent); clip-path: polygon(0 63%, 100% 0, 100% 100%, 0 65%); }
 .passage::before { content: ''; position: absolute; inset: 88% 2% -12% 0; background: radial-gradient(closest-side, rgb(0 6 10 / .8), transparent); z-index: -1; }
 .passage { position: absolute; bottom: 21%; left: 0; width: max(74vw, 40rem); transform: translateX(calc(-100% + var(--p) * (100% + 100vw))); }
@@ -183,9 +185,17 @@
 @media (max-width: 860px) {
   .regle { bottom: 5.4rem; } .entree, .panneau { bottom: 9.9rem; }
   .entree { grid-template-columns: 1fr; gap: .7rem; } .entree .bouton { grid-row: auto; grid-column: auto; justify-self: start; } .geste { display: none; }
-  .onglets { gap: 0 1.1rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); } .onglets button { flex: none; font-size: 1.2rem; }
-  .choix { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); } .heure div { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: calc(100vw - 2 * var(--marge)); } .heure button { flex: none; } .options { min-height: 5.2rem; align-items: start; }
-  .compteur { font-size: 3.2rem; flex-direction: column; gap: .2rem; padding-top: 0; }
+  .scene { --hz: 31svh; --tasse: 3.4; }
+  .onglets { justify-content: space-between; gap: 0; } .onglets button { font-size: 1.15rem; min-width: 2.75rem; } .onglets button[aria-pressed='true'] { font-variation-settings: 'wdth' 86, 'wght' 760; }
+  /* les échantillons tiennent sur une ligne, le nom de celui qu'on a choisi se lit dessous */
+  .options { min-height: 5.8rem; align-items: start; }
+  .choix { position: relative; flex-wrap: nowrap; gap: 1.1rem; padding-bottom: 2.2rem; } .choix label { position: static; } .choix input { inset: auto; width: 3.2rem; height: 3.2rem; } .choix label::after { display: none; }
+  .choix label > :is(i, svg) { outline: 2.5px solid transparent; outline-offset: 5px; } .choix :checked ~ :is(i, svg) { outline-color: currentColor; }
+  .choix span { position: absolute; left: 0; bottom: 0; opacity: 0; font-variation-settings: 'wdth' 100, 'wght' 640; } .choix :checked ~ span { opacity: 1; }
+  .pastille { width: 2.9rem; } .bulle, .lame { width: 3rem; }
+  .scene[data-vue='heure'] :is(.fil, .pied) { opacity: 0; visibility: hidden; }
+  .heure, .heure label { width: 100%; } .heure { gap: 0; } .heure input { flex: 1; min-width: 0; } .heure div { width: 100%; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; } .heure button { text-align: left; }
+  .compteur { font-size: 3.2rem; padding-block: 0 .4rem; }
   .colonnes, .fiche, .poche { grid-template-columns: minmax(0, 1fr); }
   .colonnesCiel { flex-direction: column; height: auto; } .colonnesCiel button { flex: none; height: 4.6rem; flex-direction: row; align-items: start; padding-block: .6rem; transition: height .8s var(--riviere); } .colonnesCiel button[aria-pressed='true'] { height: 11rem; }
   .ecran { aspect-ratio: 10 / 8; border-radius: 24% 24% 40% 40% / 16% 16% 30% 30%; } .heureBord { left: 10%; top: 9%; } .reste { right: 10%; top: 9%; } .allure { font-size: 27vw; bottom: 11%; } .ecran svg { top: 34%; height: 66%; }

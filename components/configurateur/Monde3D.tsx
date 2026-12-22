@@ -50,7 +50,7 @@ const voileG = (() => { const g = new BufferGeometry(); g.setAttribute('position
 /** Ils tournent au-dessus de la couronne, à l'écart des prix et des noms d'étages. */
 function Oiseaux({ etat }: { etat: Etat }) {
   const g = useRef<Group>(null)
-  useFrame(s => { const t = reduit() ? 3 : s.clock.elapsedTime; g.current!.children.forEach((o, i) => { const a = t * (.32 + i * .03) + i * 1.4, r = 1.2 + (i % 3) * .4; o.position.set(Math.cos(a) * r, 9.6 + etat.ouverture[0] + etat.ouverture[1] + (i % 4) * .22 + Math.sin(t + i) * .1, Math.sin(a) * r); o.rotation.y = -a; const f = Math.sin(t * 7 + i * 2) * .5 + .15; o.children[0].rotation.z = f; o.children[1].rotation.z = Math.PI - f }) })
+  useFrame(s => { const t = reduit() ? 3 : s.clock.elapsedTime; g.current!.children.forEach((o, i) => { const a = t * (.32 + i * .03) + i * 1.4, r = 1.2 + (i % 3) * .4; o.position.set(Math.cos(a) * r, 9.4 + etat.ouverture[0] + etat.ouverture[1] + (i % 4) * .16 + Math.sin(t + i) * .1, Math.sin(a) * r); o.rotation.y = -a; const f = Math.sin(t * 7 + i * 2) * .5 + .15; o.children[0].rotation.z = f; o.children[1].rotation.z = Math.PI - f }) })
   return <group ref={g}>{[0, 1, 2, 3, 4, 5].map(i => <group key={i}>{[0, 1].map(k => <mesh key={k} geometry={aile} material={matieres.fer} />)}</group>)}</group>
 }
 const aile = (() => { const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute([0, 0, .08, 0, 0, -.08, .36, .02, -.05], 3)); g.setIndex([0, 1, 2, 2, 1, 0]); g.computeVertexNormals(); return g })()

@@ -5,7 +5,8 @@
 .corps { position: relative; min-height: calc(var(--pas) * 15); }
 .phrase { font-weight: 420; line-height: var(--pas); text-wrap: wrap; hyphens: manual; }
 .fort { font-weight: 680; color: var(--bleu); font-style: normal; }
-.mot { display: inline-block; font: inherit; font-weight: 680; line-height: var(--pas); text-align: inherit; touch-action: manipulation; }
+.mot::after { content: ''; position: absolute; inset: calc((var(--pas) - 2.75rem) / 2) 0; } /* 44 px sous le doigt */
+.mot { position: relative; display: inline-block; font: inherit; font-weight: 680; line-height: var(--pas); text-align: inherit; touch-action: manipulation; }
 .mot i { display: inline-block; font-style: normal; transition: translate .3s cubic-bezier(.2, .9, .3, 1); }
 @media (hover: hover) { .mot:hover i:first-child { translate: -.09em 0; } .mot:hover i:last-child { translate: .12em 0; } .mot[aria-expanded='true']:hover { text-decoration: line-through .07em; } }
 .mot:focus-visible, .idee:focus-visible, .point:focus-visible { outline: 3px solid var(--point); outline-offset: 1px; }

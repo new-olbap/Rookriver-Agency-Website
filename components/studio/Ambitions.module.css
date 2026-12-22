@@ -16,9 +16,11 @@
 .choix h3 { font-size: clamp(2.6rem, 6.3vw, 7rem); line-height: .96; max-width: 11em; }
 .choix > p { margin-top: 1rem; font-size: var(--t-chapo); }
 .jauge { position: relative; height: clamp(8rem, 13vw, 13rem); margin: 2.4rem calc(var(--marge) * -1) 0; overflow: clip; }
-.jauge span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 var(--marge) .1em; font: 400 clamp(2.4rem, 6.3vw, 7.4rem)/1 var(--affiche); letter-spacing: -.045em; white-space: nowrap; pointer-events: none; }
-.jauge span:first-child { background: var(--chaux); color: var(--encre); clip-path: inset(0 calc(100% - var(--v) * 100%) 0 0); }
-.jauge span:nth-child(2) { justify-content: flex-end; background: var(--oxyde); color: var(--ecume); clip-path: inset(0 0 0 calc(var(--v) * 100%)); font-variation-settings: 'EROS' 100; }
+.jauge span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 var(--marge) .1em; font: 400 min(clamp(2.4rem, 6.3vw, 7.4rem), calc((var(--part) * 100vw - var(--marge) - 1.4rem) / (var(--n) * .72)))/1 var(--affiche); letter-spacing: -.045em; white-space: nowrap; pointer-events: none; }
+.jauge b { font-weight: 400; }
+/* le mot a la taille de la place qu'on lui laisse : il rétrécit, il n'est jamais coupé */
+.jauge span:first-child { --part: var(--v); background: var(--chaux); color: var(--encre); clip-path: inset(0 calc(100% - var(--v) * 100%) 0 0); }
+.jauge span:nth-child(2) { --part: calc(1 - var(--v)); text-align: right; justify-content: flex-end; background: var(--oxyde); color: var(--ecume); clip-path: inset(0 0 0 calc(var(--v) * 100%)); font-variation-settings: 'EROS' 100; }
 .jauge input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
 .jauge input::-webkit-slider-thumb { appearance: none; width: 3rem; height: clamp(8rem, 13vw, 13rem); background: linear-gradient(90deg, transparent calc(50% - 4px), var(--encre) 0 calc(50% + 4px), transparent 0); }
 .jauge input::-moz-range-thumb { width: 3rem; height: 100%; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent calc(50% - 4px), var(--encre) 0 calc(50% + 4px), transparent 0); }
@@ -37,9 +39,9 @@
   .souhaits li::after { display: none; }
   .aujourdhui { max-width: 74%; }
   .jauge { height: 7.5rem; }
-  .jauge span { font-size: 12vw; }
+  .jauge span { font-size: min(13vw, calc((var(--part) * 100vw - var(--marge) - 1rem) / (var(--m) * .72))); }
+  .jauge b { width: min-content; white-space: normal; }
   .jauge input::-webkit-slider-thumb { height: 7.5rem; }
-  .jauge span:first-child { align-items: flex-start; padding-top: .5rem; }
   .reponse { grid-template-columns: 1fr; }
   .reponse svg { display: none; }
 }

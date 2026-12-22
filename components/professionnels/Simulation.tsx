@@ -73,7 +73,7 @@ function Scene({ m, lang }: { m: IdMetier; lang: Lang }) {
         <button onClick={() => sauter(4, { presence: '', note: 0 })}>{T.tel[r.presence === 'non' ? 'autreOui' : 'autre'][lang]}</button>
         <button onClick={() => defilerVers('#prix')}>{T.tel.voir[lang]}</button>
       </div>} /></div>
-      <svg className={s.filet} viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 330C110 330 60 150 210 150" /><path key={etape} className={s.flot} pathLength={1} d="M-10 330C110 330 60 150 210 150" /></svg>
+      <svg className={s.filet} viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 330C100 330 50 150 176 150" /><path key={etape} className={s.flot} pathLength={1} d="M-10 330C100 330 50 150 176 150" /></svg>
       <div className={s.droite}>
         <div className={s.horloge}><p className={s.heure}>{heure(t.h, t.min, lang)}</p><p className={s.jour}>{t.jour}</p><p className={s.etat}>{T.etat[lang][etape]}</p></div>
         <div className={s.maison}><Devanture id={m} enseigne="" vue="coupe" ouvert={etape > 2} vide={etape !== 5 || r.presence === 'non'} eteint={etape < 4} /></div>

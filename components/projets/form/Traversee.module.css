@@ -1,15 +1,17 @@
 .traversee { position: relative; }
-.colle { position: sticky; top: 0; height: 100svh; overflow: clip; container-type: size; --m: min(100cqh / 37.5, 100cqw / 60); }
+.colle { position: sticky; top: 0; height: 100svh; overflow: clip; container-type: size; --m: min((100cqh - 226px) / 29.8, 100cqw / 60); }
+/* le haut de la feuille : l'en-tête du site s'y lit, puis la bande part avec le défilement */
+.colle::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 4.5rem; background: var(--papier); border-bottom: 1px solid; pointer-events: none; translate: 0 calc(var(--t, 0) * -1svh); }
 
-/* le même cadrage que la caméra : --m est la taille d'un mètre à l'écran */
+/* le même cadrage que la caméra : --m est la taille d'un mètre à l'écran ; 226 px restent à l'en-tête (72) et au cartouche (154) */
 .repli { position: absolute; inset: 0; transition: opacity .7s; }
-.repli > img { position: absolute; left: 0; top: 0; width: calc(120 * var(--m)); height: calc(90 * var(--m)); max-width: none; translate: calc(-24.5 * var(--m)) calc(50cqh - 45.35 * var(--m)); }
+.repli > img { position: absolute; left: 0; top: 0; width: calc(120 * var(--m)); height: calc(90 * var(--m)); max-width: none; translate: calc(-24.5 * var(--m)) calc(50cqh - 41px - 43.9 * var(--m)); }
 .repli > .vue { inset: 0; width: 100%; height: 100%; object-fit: cover; translate: none; opacity: 0; transition: opacity .4s; }
 .traversee[data-etape='1'] [data-vue='1'], .traversee[data-etape='2'] [data-vue='2'], .traversee[data-etape='3'] [data-vue='3'] { opacity: 1; }
 .traversee[data-prete] .repli { opacity: 0; }
 .toile { position: absolute; inset: 0; }
 
-.nom { position: absolute; left: calc(1.2186 * var(--m)); top: calc(50cqh + .276 * var(--m)); font: 400 calc(15 * var(--m)) / 1 var(--plaster); letter-spacing: 0; color: var(--bleu); white-space: nowrap; pointer-events: none; transition: color .7s; }
+.nom { position: absolute; left: calc(1.2186 * var(--m)); top: calc(50cqh - 41px + 1.726 * var(--m)); font: 400 calc(15 * var(--m)) / 1 var(--plaster); letter-spacing: 0; color: var(--bleu); white-space: nowrap; pointer-events: none; transition: color .7s; }
 .nom::selection, .nom *::selection { background: none; }
 .traversee[data-prete] .nom, .traversee:not([data-etape='0']) .nom { color: transparent; }
 
@@ -26,7 +28,7 @@
 
 /* cartouche : le texte à gauche, la réglette à droite, toujours au même endroit */
 .cartouche { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2rem, 6vw, 7rem); align-items: end; padding: 0 var(--marge) 1.35rem; pointer-events: none; transition: color .35s; }
-.traversee[data-etape='1'] .cartouche { color: #fff; }
+.traversee[data-etape='1'] .cartouche { --fond: var(--bleu); color: #fff; }
 .traversee[data-theme='nuit'] .cartouche { color: var(--avant); }
 .textes { display: grid; }
 .volet { grid-area: 1 / 1; align-self: end; justify-self: start; clip-path: inset(-1rem 100% -1rem 0); transition: clip-path .4s var(--tour), visibility 0s .4s; visibility: hidden; }
@@ -36,8 +38,8 @@
 .volet p + p { margin-top: .5em; }
 .volet :global(.chapo) { font-size: clamp(1.15rem, 1.4vw, 1.5rem); line-height: 1.32; }
 .concept { font-weight: 600; }
-/* hors de la coupe, le texte est une étiquette de papier posée sur l'image, comme les annotations */
-.traversee:not([data-etape='1']) :is(.volet, .commandes) { background: var(--fond); box-shadow: 0 0 0 .55rem var(--fond); }
+/* le texte est une étiquette posée sur l'image, comme les annotations : papier, ou bleu dans la coupe */
+:is(.volet, .commandes) { background: var(--fond); box-shadow: 0 0 0 .55rem var(--fond); }
 
 .commandes { pointer-events: auto; }
 .commandes nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
@@ -62,6 +64,7 @@
 @container (max-aspect-ratio: 1 / 1) {
   .repli > img { transform-origin: 0 0; translate: none; transform: translate(50cqw, 0) rotate(90deg) translate(calc(-19.15 * var(--mp)), calc(-38 * var(--mp))); width: calc(120 * var(--mp)); height: calc(90 * var(--mp)); }
   .repli > .vue { transform: none; width: 100%; height: 100%; }
+  .repli > img:nth-child(2) { clip-path: inset(0 0 47.9%); } /* sans les passants que le bord de l'écran couperait */
 }
 .colle { --mp: min(100cqh / 34, 100cqw / 19); }
 @media (max-aspect-ratio: 1 / 1) {
@@ -72,7 +75,7 @@
 @media (max-width: 860px) {
   .cartouche { display: block; padding: .9rem var(--marge) calc(5.2rem + env(safe-area-inset-bottom)); }
   /* 99 % : un panneau opaque fait disparaître le haut de la toile 3D dans certaines versions de Chrome */
-  .traversee:not([data-etape='1']) .cartouche { background: color-mix(in srgb, var(--fond) 99%, transparent); border-top: 1px solid currentColor; }
+  .cartouche { background: color-mix(in srgb, var(--fond) 99%, transparent); border-top: 1px solid currentColor; }
   .volet h2 { font-size: 2.5rem; }
   .volet:not([data-la]) { display: none; }
   .regle { grid-template-columns: 1fr auto; } .echelle { grid-area: 2 / 1 / 3 / 3; }

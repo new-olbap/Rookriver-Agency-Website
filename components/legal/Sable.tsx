@@ -19,7 +19,7 @@ function empreinte(taille: number) {
 
 /** La grève : chaque pas laisse une trace, chaque vague l'efface. */
 export function Sable() {
-  const ref = useRef<HTMLCanvasElement>(null), M = useRef<{ sol: HTMLCanvasElement; pas: HTMLCanvasElement; pied: HTMLCanvasElement; mouille: number; d: number; l: number; h: number } | null>(null)
+  const ref = useRef<HTMLCanvasElement>(null), M = useRef<{ sol: HTMLCanvasElement; pas: HTMLCanvasElement; pied: HTMLCanvasElement; mouille: number; d: number; l: number; h: number; k: number } | null>(null)
   const marche = useRef({ x: 0, y: 0, cote: 1, auto: 0, ax: 0, ay: 0 })
   const reduit = useReduit()
 
@@ -38,7 +38,7 @@ export function Sable() {
       for (let k = 0, n = l * h / 160; k < n; k++) { const v = r(); g.fillStyle = v < .5 ? 'rgb(92 82 58 / .22)' : v < .8 ? 'rgb(255 254 247 / .5)' : 'rgb(124 60 32 / .2)'; const t = .5 + r() * 1.1; g.fillRect(r() * l, r() * h, t, t) }
       for (let k = 0; k < l / 34; k++) { const x = r() * l, y = h * (.12 + .8 * r()), t = 2 + r() ** 4 * 15, a = r() * 3; g.fillStyle = 'rgb(70 62 44 / .26)'; g.beginPath(); g.ellipse(x + t * .22, y + t * .34, t, t * .62, a, 0, 7); g.fill(); const v = r(); g.fillStyle = v < .5 ? '#a9b7ae' : v < .8 ? '#c7c3b6' : '#8f8f80'; g.beginPath(); g.ellipse(x, y, t, t * .62, a, 0, 7); g.fill(); g.fillStyle = 'rgb(255 255 255 / .35)'; g.beginPath(); g.ellipse(x - t * .2, y - t * .18, t * .5, t * .2, a, 0, 7); g.fill() }
       const vieux = M.current?.pas, pas = toile(c.width, c.height); if (vieux) pas.getContext('2d')!.drawImage(vieux, 0, 0)
-      M.current = { sol, pas, pied: empreinte(Math.round((l < 700 ? 26 : 38) * d)), mouille: 0, d, l, h }
+      M.current = { sol, pas, pied: empreinte(Math.round((l < 700 ? 26 : 38) * d)), mouille: 0, d, l, h, k: borner((.86 - (c.parentElement!.querySelector('p')!.getBoundingClientRect().bottom - c.getBoundingClientRect().top) / h) / .62, .25) } // k : la vague s'arrête sous le texte
       if (reduit) { // image fixe : quelques pas, l'eau au repos
         const G = c.getContext('2d')!; G.drawImage(sol, 0, 0); for (let k = 0; k < 9; k++) poser(G, l * (.5 + k * .055), h * (.2 + .05 * Math.sin(k)), 1.35, k % 2 ? 1 : -1, 1 - k * .07); eau(G, () => h * .8, l, h, d, 0)
       }
@@ -63,7 +63,7 @@ export function Sable() {
     const m = M.current; if (!m) return
     const g = ref.current!.getContext('2d')!, p = m.pas.getContext('2d')!, { l, h, d } = m, b = ref.current!.getBoundingClientRect(), W = marche.current
     // la vague monte vite, redescend lentement ; une sur trois va plus loin
-    const T = 8.4, u = (t % T) / T, n = Math.floor(t / T), v = u < .3 ? lisser(0, .3, u) : 1 - lisser(.3, 1, u), loin = [.44, .62, .28][n % 3], recul = u < .3 ? 0 : lisser(.3, .7, u)
+    const T = 8.4, u = (t % T) / T, n = Math.floor(t / T), v = u < .3 ? lisser(0, .3, u) : 1 - lisser(.3, 1, u), loin = [.44, .62, .28][n % 3] * m.k, recul = u < .3 ? 0 : lisser(.3, .7, u)
     const bord = (x: number) => h * (.97 - loin * v) + Math.sin(x * .0052 + n * 2.1 + t * .15) * h * .055 * (.4 + v) + Math.sin(x * .017 - t * .5 + n) * 7 * (.3 + v) + Math.sin(x * .05 + n * 5) * 2.5
     const pas = (x: number, y: number) => {
       const dx = x - W.x, dy = y - W.y, D = Math.hypot(dx, dy), e = l < 700 ? 42 : 60; if (D > 400) { W.x = x; W.y = y; return } if (D < e) return

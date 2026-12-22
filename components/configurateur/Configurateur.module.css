@@ -89,6 +89,7 @@
   .panneau:has(.question) { display: block; padding-bottom: 0; }
   .question > *, .pourquoi { margin-bottom: .95rem; }
   .actions { flex-direction: row-reverse; margin-inline: calc(var(--marge) * -1); padding: 1.2rem var(--marge) calc(4.7rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--sol) 1.4rem); }
+  .note p { flex-basis: 14rem; }
   .actions > :first-child { flex: 1; min-height: 3.3rem; padding-inline: .6rem; font-size: min(4.2vw, 1.2rem); white-space: nowrap; }
 }
 :global([data-heure='nuit']) .niveaux [aria-current]::after { background: var(--cuivre); }

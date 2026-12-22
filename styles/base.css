@@ -15,7 +15,8 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 :where(h1, h2, h3, h4) { font: 400 var(--t-2)/.98 var(--affiche); letter-spacing: -.035em; color: var(--fort); text-wrap: balance; font-variation-settings: 'EROS' 0; }
 
-[data-theme] { background: var(--fond); color: var(--avant); }
+/* :where : la classe d’une section l’emporte toujours, quel que soit l’ordre des feuilles */
+:where([data-theme]) { background: var(--fond); color: var(--avant); }
 .grille { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); padding-inline: var(--marge); }
 .chapo { font-size: var(--t-chapo); line-height: 1.42; }
 .petit { font-size: var(--t-petit); line-height: 1.5; }

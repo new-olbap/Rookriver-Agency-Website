@@ -1,7 +1,6 @@
 'use client'
+import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
-import * as THREE from 'three'
-import { Scene } from '@/components/scene/Scene'
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
 import { borner, lisser, melanger, progression, useImage } from '@/lib/mouvement'
@@ -9,13 +8,14 @@ import { usePrefs } from '@/lib/prefs'
 import { autonomie } from './autonomie'
 import { ambiance, capAstre, piste, sombre } from './monde'
 import { feux, heureTexte, jantes, laques, moments, verres, type Config } from './options'
-import { CAPITALE, largeurNom } from './police'
+import { anybody, CAPITALE, largeurNom } from './police'
 import { Profil } from './Profil'
 import { allure, Reglette, touche } from './Reglette'
 import { textes } from './textes'
-import { Bord, Regie, Sol, Voiture, type NomVue } from './Voiture'
+import type { NomVue } from './Voiture'
 import s from './velocity.module.css'
 
+const Toile = dynamic(() => import('./Toile'))
 const VUES: NomVue[] = ['piste', 'laque', 'jantes', 'verre', 'feux', 'heure']
 /** Roue dessinée au trait, une par jante */
 const Rayons = ({ id }: { id: string }) => <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="none" stroke="currentColor" strokeWidth="2" /><circle r="1.6" fill="currentColor" />
@@ -24,10 +24,12 @@ const Rayons = ({ id }: { id: string }) => <svg viewBox="-12 -12 24 24" aria-hid
 export function Piste({ lang, config, choisir }: { lang: Lang; config: Config; choisir: (c: Partial<Config>) => void }) {
   const t = textes[lang], sec = useRef<HTMLElement>(null), scene = useRef<HTMLDivElement>(null), fil = useRef<SVGPathElement>(null), pied = useRef<HTMLDivElement>(null), nombre = useRef<HTMLSpanElement>(null), km = useRef<HTMLSpanElement>(null), horloge = useRef<HTMLOutputElement>(null), champH = useRef<HTMLInputElement>(null)
   const [vue, setVue] = useState<NomVue>('piste'), [regle, setRegle] = useState(false), [nuit, setNuit] = useState(false), webgl = usePrefs(p => p.webgl)
-  const prise = useRef<{ laque: boolean; x: number; de: number; id: number } | null>(null), lance = useRef(false)
+  const prise = useRef<{ laque: boolean; x: number; de: number; id: number } | null>(null), lance = useRef(false), police = useRef(false), entree = useRef<HTMLDivElement>(null), panneau = useRef<HTMLDivElement>(null)
   const partir = () => { if (!lance.current) { lance.current = true; if (!piste.cible) piste.cible = .43 } }
 
   useEffect(() => { const id = setTimeout(partir, 6000); return () => clearTimeout(id) }, [])
+  // tant qu'elle n'est pas là, le nom s'écrit dans la police de secours, étroite et haute comme il faut
+  useEffect(() => { document.fonts.load(`800 1em ${anybody.style.fontFamily}`).then(f => { police.current = f.length > 0 }, () => {}) }, [])
   // les flèches conduisent tant que rien d'autre n'a le focus
   useEffect(() => {
     const f = (e: globalThis.KeyboardEvent) => { if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !document.activeElement?.closest('input, button, a, select, textarea, dialog') && progression(sec.current!, 'collant') < 1) touche(e) }
@@ -36,9 +38,11 @@ export function Piste({ lang, config, choisir }: { lang: Lang; config: Config; c
 
   const cache = useRef({ h: -1, w: 0, v: -1 })
   useImage(sec, () => {
-    const el = scene.current!, W = el.clientWidth, H = el.clientHeight; if (!webgl) piste.horizon = W < H ? .36 : .45
+    const el = scene.current!, W = el.clientWidth, H = el.clientHeight; if (!webgl || !('eau' in el.dataset)) piste.horizon = W < H ? webgl ? .31 : .36 : .45
+    const p = progression(sec.current!, 'collant')
+    const bas = (p > .34 ? panneau : entree).current!.offsetTop - (pied.current?.firstElementChild as HTMLElement | null ?? el).offsetHeight // le compteur reste au-dessus du texte
     const hz = Math.round(piste.horizon * H), st = el.style, c = cache.current, foc = piste.focale
-    const p = progression(sec.current!, 'collant'); if (p > .34 !== regle) setRegle(p > .34)
+    if (p > .34 !== regle) setRegle(p > .34)
     if (c.h !== piste.h) {
       c.h = piste.h; const a = ambiance(piste.h)
       for (const k of ['zen', 'mi', 'hor', 'sel', 'mont', 'astre', 'lettres'] as const) st.setProperty('--' + k, a[k])
@@ -47,7 +51,7 @@ export function Piste({ lang, config, choisir }: { lang: Lang; config: Config; c
       if (champH.current) champH.current.value = String(piste.hCible)
     }
     // le nom tient toujours la largeur : ce que la police gagne en largeur, elle le perd en hauteur
-    const wdth = 50 + 100 * lisser(0, 1, piste.v), marge = W < 700 ? 16 : W * .036, corps = (W - marge * 2) / largeurNom(wdth), haut = Math.min(corps * (W < 700 ? melanger(1.75, 1.1, piste.v) : 1), (hz - 104) / CAPITALE)
+    const wdth = 50 + 100 * lisser(0, 1, piste.v), marge = W < 700 ? 16 : W * .036, plein = (W - marge * 2) / largeurNom(wdth), corps = police.current ? plein : (W - marge * 2) / 5.2, haut = Math.min(plein * (W < 700 ? melanger(1.75, 1.1, piste.v) : 1), (hz - 104) / CAPITALE)
     st.setProperty('--hz', hz + 'px'); st.setProperty('--wdth', wdth.toFixed(1)); st.setProperty('--corps', corps.toFixed(1) + 'px'); st.setProperty('--tasse', (haut / corps).toFixed(3))
     st.setProperty('--nx', (piste.az * foc * -.3).toFixed(1) + 'px')
     const lacet = -(piste.cap + piste.az) * foc
@@ -56,7 +60,7 @@ export function Piste({ lang, config, choisir }: { lang: Lang; config: Config; c
     if (nombre.current) nombre.current.textContent = String(allure())
     if (km.current) km.current.textContent = Math.round(autonomie(allure()).km).toLocaleString(lang)
     if (fil.current && pied.current) {
-      const f = piste.front, q = piste.pied; fil.current.setAttribute('d', `M${f.x.toFixed(1)} ${f.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`)
+      const f = piste.front, q = { x: piste.pied.x, y: Math.min(piste.pied.y, bas) }; fil.current.setAttribute('d', `M${f.x.toFixed(1)} ${f.y.toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`)
       pied.current.style.transform = `translate(${borner(q.x, 96, W - 96).toFixed(1)}px, ${q.y.toFixed(1)}px)`
     }
   })
@@ -99,20 +103,17 @@ export function Piste({ lang, config, choisir }: { lang: Lang; config: Config; c
     <section ref={sec} className={s.piste} data-theme={nuit ? 'nuit' : 'chaux'} aria-label={t.piste.label}>
       <div ref={scene} className={s.scene} data-regle={regle || undefined} data-vue={regle ? vue : 'piste'} onPointerDown={saisir} onPointerMove={tirer} onPointerUp={lacher} onPointerCancel={lacher} data-curseur={t.piste.curseur}>
         {ciel()}{ciel(true)}
-        <Scene immediat toujours quandPrete={partir} className={s.toile} etiquette={t.piste.description} gl={{ toneMapping: THREE.NeutralToneMapping }} camera={{ position: [6, .6, 15], fov: 21 }}
-          repli={webgl ? null : <div className={s.repli}><Profil eager /></div>}>
-          <Regie config={config} vue={regle ? vue : 'piste'} /><Sol /><Bord /><Voiture config={config} />
-        </Scene>
+        <Toile config={config} vue={regle ? vue : 'piste'} etiquette={t.piste.description} quandPrete={() => { scene.current!.dataset.eau = ''; partir() }} repli={webgl ? null : <div className={s.repli}><Profil eager /></div>} />
         {webgl && <>
           <svg className={s.fil} aria-hidden="true"><path ref={fil} /></svg>
           <div ref={pied} className={s.pied} aria-hidden="true"><div className={s.compteur} data-poignee data-curseur={t.piste.tirer}><span ref={nombre}>0</span><small>km/h</small></div></div>
         </>}
-        <div className={s.entree} inert={regle}>
+        <div ref={entree} className={s.entree} inert={regle}>
           <div><p className={s.mention}>{ui.marqueConcept[lang]}</p><p>{t.piste.quoi}</p></div>
           <p className={s.geste}>{t.piste.geste}</p>
           <button type="button" className={s.bouton} onClick={() => document.getElementById('reglages')!.scrollIntoView({ behavior: 'smooth' })}>{t.piste.configurer}</button>
         </div>
-        <div className={s.panneau} inert={!regle}>
+        <div ref={panneau} className={s.panneau} inert={!regle}>
           <div className={s.onglets} role="group" aria-label={t.piste.onglets}>{VUES.map(v => <button key={v} type="button" aria-pressed={vue === v} onClick={() => voir(v)}>{t.vues[v]}</button>)}</div>
           <div className={s.options}>
             {vue === 'piste' && <p className={s.conduite}>{t.piste.conduite[0]} <strong><span ref={km}>0</span> km</strong> {t.piste.conduite[1]}</p>}

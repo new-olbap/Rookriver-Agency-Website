@@ -11,6 +11,8 @@ import { carton, percer, TEINTES as T, tisser } from './tissu'
 import s from './Heros.module.css'
 
 const BANDES: [string, number][] = [[T.prix, 14], [T.client, 9], [T.prix, 5], [T.article, 12], [T.quantite, 2], [T.prix, 13], [T.client, 5]]
+/** les rayures partent du haut des capitales ; au-dessus, les accents sont d'une seule teinte */
+const bandes = (haut: number) => (r: number) => r < haut ? T.client : bande(r - haut)
 const bande = (r: number) => { let k = r % BANDES.reduce((a, b) => a + b[1], 0); for (const [c, n] of BANDES) { if (k < n) return c; k -= n } return T.prix }
 
 /** la police seule : charger aussi son substitut local échoue quand la machine ne l'a pas */
@@ -26,16 +28,16 @@ export function Heros({ lang }: { lang: Lang }) {
   const monter = useCallback(() => {
     const b = boite.current; if (!b) return
     const w = b.clientWidth, h = b.clientHeight, haut = w < 700, pas = haut ? 2.9 : Math.max(4, w / 345), L = Math.ceil(w / pas), fam = famille(b)
-    const tissu = Math.round(h * (haut ? .6 : .64) / pas), H = Math.round(h * (haut ? .7 : .76) / pas), police = `900 120px ${fam}`
+    const tissu = Math.round(h * (haut ? .6 : .64) / pas), H = Math.round(h * (haut ? .67 : .76) / pas), police = `900 120px ${fam}`
     const c = carton(L, H, T.gaude, c => {
       const raie = (y: number, n: number, k: string) => { c.fillStyle = k; c.fillRect(0, Math.round(y), L, n) }
       if (haut) {
         const m = Math.round(L * .06), hl = Math.round(tissu * .31), y0 = Math.round(tissu * .2)
-        percer(c, 'PÉNÉ', police, m, y0, L - 2 * m, hl + 6, bande); percer(c, 'LOPE', police, m, y0 + hl + 12, L - 2 * m, hl, bande)
+        percer(c, 'PÉNÉ', police, m, y0, L - 2 * m, hl + 6, bandes(y0 + Math.round(hl * .25))); percer(c, 'LOPE', police, m, y0 + hl + 12, L - 2 * m, hl, bandes(y0 + hl + 12))
         raie(tissu - 14, 2, T.client); raie(tissu - 10, 1, T.prix); raie(tissu - 7, 3, T.article)
       } else {
         const m = Math.round(L * .032), y0 = Math.round(tissu * .24), hl = Math.round(tissu * .56)
-        percer(c, 'PÉNÉLOPE', police, m, y0, L - 2 * m, hl, bande)
+        percer(c, 'PÉNÉLOPE', police, m, y0, L - 2 * m, hl, bandes(y0 + Math.round(hl * .25)))
         const y = y0 + hl + Math.round(tissu * .06); raie(y, 1, T.prix); raie(y + 4, 6, T.client); raie(y + 12, 2, T.lin); raie(y + 17, 3, T.quantite); raie(y + 22, 7, T.article); raie(y + 32, 1, T.prix)
       }
     }, e.current.carton ?? undefined)

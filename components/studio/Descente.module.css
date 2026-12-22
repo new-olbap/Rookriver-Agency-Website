@@ -10,6 +10,8 @@
 .haut > :first-child { stroke-dasharray: 1; stroke-dashoffset: var(--p, 1); }
 .bas > :first-child { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1s var(--tour), opacity .1s .9s; }
 [data-ouverte] .bas > :first-child { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 2.8s var(--riviere); }
+/* le lit à sec, sous la vanne fermée */
+.lit { stroke: rgb(8 23 20 / .1); }
 /* filets : l'eau avance même quand on ne défile plus */
 .filets { stroke: #a9d0c1; stroke-width: calc(var(--large) * .05); stroke-dasharray: 90 160; animation: filer 2.3s linear infinite; opacity: 0; }
 .filets:nth-child(3) { stroke: #c4e0d5; stroke-width: calc(var(--large) * .12); stroke-dasharray: 210 290; animation-duration: 3.4s; translate: calc(var(--large) * -.27) 0; }
@@ -74,5 +76,7 @@
 }
 /* « Ouvrir la vanne » est long : il prend toute la largeur */
 .etage:nth-child(4) .nous { grid-column: 1 / 9; }
+.etage:nth-child(4) .nous p { max-width: 21em; }
 .etage:nth-child(4) h3 { font-size: clamp(3.1rem, 10.6vw, 13rem); }
-@media (max-width: 860px) { .etage:nth-child(4) h3 { font-size: 15vw; } }
+/* deux étages sans objet : la rivière traverse dans le vide laissé entre les textes */
+@media (max-width: 860px) { .etage:nth-child(4) h3 { font-size: 15vw; } .etage:nth-child(n + 4) .vous { margin-top: 10.5rem; } .etage:nth-child(4) { padding-bottom: 2.6rem; } }

@@ -134,7 +134,7 @@ export function Devanture({ id, enseigne, vue = 'entiere', ouvert, vide, eteint,
     {!vide && <g className={s.client}><Pion x={d.pion} k={1.22} c="c" /></g>}
     <P c="ds" d="M14 300h372v220h-14v-208h-344v208h-14z" /><path className={s.hachure} d={serie(11, i => `M14 ${318 + i * 19}l14-10M372 ${318 + i * 19}l14-10`) + serie(24, i => `M${20 + i * 15} 312l9-12`)} />
     {vue !== 'coupe' && <><clipPath id={cle + '-c'}><path d="M0 300h400v221h-400z" /></clipPath><g clipPath={`url(#${cle}-c)`}><g className={s.front}>{d.devant}</g></g>
-      <P c="dg" d={b(4, 270, 392, 32)} /><text x="200" y="292.500" className={s.enseigne}>{enseigne}</text></>}
+      <P c="dg" d={b(4, 270, 392, 32)} /><text x="200" y="292.500" className={s.enseigne} style={{ fontSize: Math.min(22, 345 / enseigne.length) }}>{enseigne}</text></>}
   </g>
   return (
     <svg viewBox={{ entiere: '-6 20 412 584', coupe: '8 294 384 300', rue: '0 0 400 690' }[vue]} className={`${s.maison} ${ouvert ? s.ouvert : ''} ${eteint ? s.eteint : ''}`} style={{ '--m': m, '--n': n, '--a': a } as React.CSSProperties} aria-hidden="true">

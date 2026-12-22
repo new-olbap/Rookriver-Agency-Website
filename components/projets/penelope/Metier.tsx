@@ -48,7 +48,7 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
   marques.sort((a, b) => a.e[0] - b.e[0])
   const cle = liens.map(l => l.id + +l.noue).join() + texte + reste + fini + lecture.genre + (piece?.code ?? '')
 
-  const e = useRef({ brins: [] as Brin[], morts: [] as Brin[], front: 0, vise: 0, w: 0, h: 0, haut: 0, bas: 0, pas: 4, carton: null as HTMLCanvasElement | null, sale: true, tors: 0, survol: '', dernier: null as Corde | null, prise: null as null | [number, number], /** du doigt au bout du fil, pour que la navette ne saute pas */ ecart: [0, 0], auto: 0, eveil: 1 })
+  const e = useRef({ brins: [] as Brin[], morts: [] as Brin[], front: 0, vise: 0, w: 0, h: 0, haut: 0, bas: 0, pas: 4, carton: null as HTMLCanvasElement | null, /** partout sauf les champs et les boutons */ hors: null as Path2D | null, sale: true, tors: 0, survol: '', dernier: null as Corde | null, prise: null as null | [number, number], /** du doigt au bout du fil, pour que la navette ne saute pas */ ecart: [0, 0], auto: 0, eveil: 1 })
 
   const placer = useCallback((L: LienFil[]) => {
     const x = e.current, b = boite.current!, r = b.getBoundingClientRect(), t = toile.current!.getBoundingClientRect(), etroit = r.width < 620
@@ -69,7 +69,9 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
       return [{ ...l, c: k, ne: reduit ? 1 : -.12 * i, coud: reduit ? 1 : 0, serre: l.noue ? 1 : 0, mot: m, but: [...A, ...B], case: c, chute: 0 } satisfies Brin]
     })
     // le carton : lisières et rayures suivent les lignes du devis
-    const C = contenu.current!, l = Math.ceil(t.width / x.pas), H = Math.ceil(t.height / x.pas)
+    const C = contenu.current!; x.hors = new Path2D(); x.hors.rect(0, 0, x.w, x.h)
+    for (const k of C.querySelectorAll('button, input')) { const [g, h, d, b] = rel(k.getBoundingClientRect()); x.hors.rect(g, h, d - g, b - h) }
+    const l = Math.ceil(t.width / x.pas), H = Math.ceil(t.height / x.pas)
     x.bas = C.offsetHeight; x.vise = Math.round(x.bas / x.pas); x.sale = true
     x.carton = carton(l, H, T.lin, c => {
       for (const li of C.querySelectorAll<HTMLElement>('[data-rang]')) {
@@ -139,7 +141,7 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
       g.globalAlpha = 1
       if (b.coud) {
         // sous la toile, le fil se devine ; il ressort en points sous la valeur
-        g.save(); g.globalAlpha = .14 * b.coud * (x.survol === b.id ? 4 : pale); g.setLineDash([9, 7]); g.lineWidth = 2; g.strokeStyle = T[b.fil]; g.beginPath(); g.moveTo(b.but[2], b.but[3]); g.lineTo(b.but[2], by); g.stroke(); g.restore()
+        g.save(); if (x.hors) g.clip(x.hors, 'evenodd'); g.globalAlpha = .14 * b.coud * (x.survol === b.id ? 4 : pale); g.setLineDash([9, 7]); g.lineWidth = 2; g.strokeStyle = T[b.fil]; g.beginPath(); g.moveTo(b.but[2], b.but[3]); g.lineTo(b.but[2], by); g.stroke(); g.restore()
         g.save(); g.globalAlpha = pale; faufiler(g, [cx, by], [Math.max(cx2, cx + 26), by], l * .8, T[b.fil], b.coud); g.restore()
       }
       if (b.fil !== 'prix') peindre(g, [[b.mot[0], b.mot[3] + 4], [(b.mot[0] + b.mot[2]) / 2, b.mot[3] + 5], [b.mot[2], b.mot[3] + 4]], l, T[b.fil], { hauteur: 2, alpha: pale })

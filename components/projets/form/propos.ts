@@ -30,7 +30,7 @@ export const P = {
     traits: { fr: ['fort', 'moyen', 'fin'], en: ['heavy', 'medium', 'light'] } satisfies L<string[]>,
   },
   sol: {
-    titre: { fr: 'Tous les projets, à la même échelle', en: 'Every project, at the same scale' },
+    titre: { fr: 'Tous les projets, à la même échelle', en: 'Every project, at the same scale' },
     texte: {
       fr: 'Le reste du site n’est pas une galerie, c’est une ligne de sol. L’affût du guetteur paraît minuscule près de la halle, parce qu’il l’est. Approchez-vous : le dessin gagne des détails, comme lorsqu’on change de planche.',
       en: 'The rest of the site is not a gallery, it is a ground line. The lookout hut seems tiny next to the market hall because it is. Move closer and the drawing gains detail, as if you had pulled out a larger sheet.',
@@ -71,15 +71,15 @@ export const P = {
     poids: { fr: 'Poids mesuré', en: 'Measured weight' },
     colonnes: { fr: ['Ordinateur', 'Téléphone'], en: ['Computer', 'Phone'] } satisfies L<string[]>,
     pesees: [
-      { l: { fr: 'Modèle, traits compris', en: 'Model, lines included' }, ko: [803, 803] },
+      { l: { fr: 'Modèle, traits compris', en: 'Model, lines included' }, ko: [375, 375] },
       { l: { fr: 'Lumière', en: 'Light' }, ko: [157, 75] },
-      { l: { fr: 'Dessins vectoriels', en: 'Vector drawings' }, ko: [206, 206] },
+      { l: { fr: 'Dessins vectoriels', en: 'Vector drawings' }, ko: [57, 57] },
       { l: { fr: 'Code et textes', en: 'Code and copy' }, ko: [70, 70] },
       { l: { fr: 'Deux polices', en: 'Two typefaces' }, ko: [35, 35] },
     ] as { l: L; ko: [number, number] }[],
     total: { fr: 'Total', en: 'Total' },
     ko: { fr: 'ko', en: 'KB' },
-    note: { fr: 'Fichiers propres au projet, avant compression par le serveur. Le moteur 3D, partagé avec le reste du site, n’est pas compté.', en: 'Files specific to this project, before server compression. The 3D engine, shared with the rest of the site, is not counted.' },
+    note: { fr: 'Fichiers propres au projet, tels qu’ils voyagent : le serveur compresse le modèle et les dessins. Le code est compté avant compression. Le moteur 3D, partagé avec le reste du site, n’est pas compté.', en: 'Files specific to this project, as they travel: the server compresses the model and the drawings. Code is counted before compression. The 3D engine, shared with the rest of the site, is not counted.' },
     emporter: { fr: 'Emporter le plan (SVG)', en: 'Take the plan with you (SVG)' },
     remonter: { fr: 'Remonter au plan', en: 'Back up to the plan' },
   },

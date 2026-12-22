@@ -68,8 +68,8 @@ export const devisOffre = (id: IdOffre) => { const e = offres[id].exemple; retur
 export const devisProjet = (id: TypeProjet, pages = 1) => chiffrer({ ...choixVide, projets: [id], pages })
 
 export const euros = (n: number, lang: Lang) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
-export const fourchette = ([a, b]: F, lang: Lang) => a === b ? euros(a, lang) : lang === 'fr' ? `de ${euros(a, lang)} à ${euros(b, lang)}` : `${euros(a, lang)} to ${euros(b, lang)}`
-export const duree = ([a, b]: F, lang: Lang) => { const s = (n: number) => lang === 'fr' ? `semaine${n > 1 ? 's' : ''}` : `week${n > 1 ? 's' : ''}`; return a === b ? `${a} ${s(a)}` : lang === 'fr' ? `${a} à ${b} ${s(b)}` : `${a} to ${b} ${s(b)}` }
+export const fourchette = ([a, b]: F, lang: Lang) => a === b ? euros(a, lang) : lang === 'fr' ? `de ${euros(a, lang)} à\u00a0${euros(b, lang)}` : `${euros(a, lang)} to\u00a0${euros(b, lang)}`
+export const duree = ([a, b]: F, lang: Lang) => { const s = (n: number) => lang === 'fr' ? `semaine${n > 1 ? 's' : ''}` : `week${n > 1 ? 's' : ''}`; return a === b ? `${a}\u00a0${s(a)}` : lang === 'fr' ? `${a}\u00a0à\u00a0${b}\u00a0${s(b)}` : `${a}\u00a0to\u00a0${b}\u00a0${s(b)}` }
 
 /** L'estimation tient dans une adresse : on la partage, on la rouvre ailleurs, elle survit au ménage du navigateur. */
 const cles = { p: Object.keys(projets), f: Object.keys(fonctions), d: Object.keys(directions), t: Object.keys(delais) }

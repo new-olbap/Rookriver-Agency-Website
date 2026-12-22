@@ -11,7 +11,7 @@
 .boite::after { content: ''; position: absolute; inset: 0; opacity: .25; background: repeating-linear-gradient(0deg, #0003 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, #fff2 0 1px, transparent 1px 3px); pointer-events: none; }
 [data-etat]:not([data-etat='boite']) .boite { translate: -50% -190%; rotate: -14deg; opacity: 0; pointer-events: none; }
 .etiquette { display: grid; gap: .2rem; padding: .9rem 1.1rem; background: #f3eee1; font-size: 1rem; line-height: 1.25; text-align: center; margin-top: 12%; }
-.etiquette b { font: 400 clamp(1.1rem, 2.5cqw, 1.7rem)/1.05 var(--affiche); }
+.etiquette b { font: 400 clamp(1.1rem, 2.5cqw, 1.7rem)/1.05 var(--affiche); text-wrap: balance; }
 .ouvre { position: relative; z-index: 1; padding: .8rem 1.4rem .9rem; background: #dd8f67; color: #1a0903; font: 400 1.1rem/1 var(--affiche); }
 .legende { position: absolute; left: 57%; top: 13%; right: 5%; z-index: 4; pointer-events: none; }
 .legende h3 { font-size: clamp(1.8rem, 4.6cqw, 4rem); line-height: .95; color: #f4f8f6; margin-bottom: .9rem; }

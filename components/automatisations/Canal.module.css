@@ -8,15 +8,15 @@
 .bassin, .mer { position: absolute; top: calc(var(--y0) + var(--i) * var(--pas)); left: calc(var(--l) + var(--i) * var(--w)); width: var(--w); height: var(--d); }
 .bassin:nth-child(1) { --i: 0; } .bassin:nth-child(2) { --i: 1; } .bassin:nth-child(3) { --i: 2; } .bassin:nth-child(4) { --i: 3; } .bassin:nth-child(5) { --i: 4; } .bassin:nth-child(6) { --i: 5; } .bassin:nth-child(7) { --i: 6; } .bassin:nth-child(8) { --i: 7; }
 .mer { --i: 8; width: var(--mer); }
-.bassin h3 { position: absolute; left: 3.4rem; right: 1.6rem; bottom: calc(100% + 2.5rem); font-size: 1.24rem; line-height: 1.04; letter-spacing: -.025em; }
+.bassin h3 { position: absolute; left: 4.2rem; right: 1.6rem; bottom: calc(100% + 2.5rem); font-size: 1.24rem; line-height: 1.04; letter-spacing: -.025em; }
 .bassin h3 button { text-align: left; font: inherit; letter-spacing: inherit; color: var(--fort); }
 /* tout le bassin se touche, pas seulement son nom */
-.bassin h3 button::after { content: ''; position: absolute; inset: -.6rem -1.6rem calc(-1 * var(--d) - 2.5rem) -3.4rem; }
+.bassin h3 button::after { content: ''; position: absolute; inset: -.6rem -1.6rem calc(-1 * var(--d) - 2.5rem) -4.2rem; }
 .bassin h3 button:focus-visible { outline: 0; }
 .bassin h3 button:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -6px; }
 .bassin[data-vu] h3 button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .but, .eau { position: absolute; inset: 0 1.375rem 0 0; padding: 2.5rem 1.2rem 1rem 3.4rem; pointer-events: none; }
-.but { padding-top: 1.4rem; font-size: 1.02rem; line-height: 1.42; color: var(--fort); clip-path: inset(0 0 calc(var(--n, 0) * 100%) 0); }
+.but { padding: 1.4rem 1.2rem 1rem 4.2rem; font-size: 1.02rem; line-height: 1.42; color: var(--fort); clip-path: inset(0 0 calc(var(--n, 0) * 100%) 0); }
 /* sous l'eau : le résultat apparaît avec le niveau */
 .eau { padding-left: 1.6rem; color: var(--ecume); font-size: var(--t-petit); line-height: 1.42; clip-path: inset(calc((1 - var(--n, 0)) * 100%) 0 0 0); }
 .eau p + p { margin-top: .3rem; }
@@ -108,7 +108,7 @@ p.marque { margin-top: .7rem; }
   .scene { height: 33.5rem; }
   .lettre { width: calc(100vw - var(--marge) * 2 - 1.2rem); top: .6rem; }
   .lettre textarea { height: 7.4rem; }
-  .bassin h3 { left: 3rem; font-size: 1.4rem; }
+  .bassin h3 { font-size: 1.25rem; }
   .barre { gap: .7rem .6rem; padding-block: 1rem .4rem; }
   .principal { flex: 1 1 100%; order: -2; min-height: 3.5rem; }
   .cuves { order: -1; flex: 1 1 100%; max-width: none; }

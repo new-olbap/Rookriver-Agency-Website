@@ -10,7 +10,7 @@ export const REPERES: { etape: number; p: P; portrait?: P; l: L; cote?: boolean;
   { etape: 0, p: [12, 1.2, 0], portrait: [10.6, 2.2, 0], l: { fr: 'Ascenseur incliné', en: 'Inclined lift' } },
   { etape: 0, p: [30.4, 10.7, 0], l: { fr: 'Salon de thé', en: 'Tea room' }, grand: true },
   { etape: 0, p: [41.8, 9.6, 0], l: { fr: 'Rivière', en: 'River' }, grand: true },
-  { etape: 0, p: [17.2, 15.5, 0], l: { fr: '34,40', en: '34.40' }, cote: true, grand: true },
+  { etape: 0, p: [17.2, 14.9, 0], l: { fr: '34,40', en: '34.40' }, cote: true, grand: true },
   { etape: 0, p: [-1.9, 11.4, 0], l: { fr: '14,00', en: '14.00' }, cote: true, grand: true },
   { etape: 1, p: [-9, 0, 0], portrait: [0, -1.2, 0], suitLame: true, l: { fr: 'Rue, ± 0,00', en: 'Street, ± 0.00' }, grand: true },
   { etape: 1, p: [42.6, 0, -4.6], suitLame: true, l: { fr: 'Rivière, − 5,32', en: 'River, − 5.32' }, grand: true },
@@ -23,7 +23,7 @@ export const REPERES: { etape: number; p: P; portrait?: P; l: L; cote?: boolean;
 
 /** Lignes de cote tracées dans la scène, en mètres. */
 export const COTES: { etape: number; a: P; b: P }[] = [
-  { etape: 0, a: [0, 15.5, 0], b: [34.4, 15.5, 0] }, { etape: 0, a: [-1.9, 0, 0], b: [-1.9, 14, 0] },
+  { etape: 0, a: [0, 14.9, 0], b: [34.4, 14.9, 0] }, { etape: 0, a: [-1.9, 0, 0], b: [-1.9, 14, 0] },
   { etape: 1, a: [3.05, 3.6, 0], b: [3.05, 3.6, 3.2] }, { etape: 1, a: [33.1, 3.6, -4.5], b: [33.1, 3.6, 3.2] },
 ]
 

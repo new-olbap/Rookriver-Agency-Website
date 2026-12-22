@@ -3,7 +3,17 @@ import { routes } from './content/routes'
 
 const paires = Object.values(routes).filter(r => r.fr)
 
+// Rien ne se charge depuis un autre site, sauf l'outil de mesure s'il est branché. « wasm » : décodeur des modèles 3D ; « unsafe-eval » : rechargement à chaud, en développement seulement.
+const dev = process.env.NODE_ENV === 'development', mesure = process.env.NEXT_PUBLIC_MESURE_SCRIPT ? new URL(process.env.NEXT_PUBLIC_MESURE_SCRIPT).origin : ''
+const securite = [
+  "default-src 'self'", `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${mesure} ${dev ? "'unsafe-eval'" : ''}`, "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:", `connect-src 'self' data: blob: ${mesure} ${dev ? 'ws:' : ''}`, "worker-src 'self' blob:",
+  "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'",
+].map(r => r.trim()).join('; ')
+
 export default {
+  // chaque page ne charge que ses styles : 9 à 26 ko au lieu de 30 à 47 (mesuré)
+  experimental: { cssChunking: 'graph' },
   // un second serveur de développement peut tourner à côté : RR_DIST=.next-b
   distDir: process.env.RR_DIST || '.next',
   poweredByHeader: false,
@@ -27,6 +37,7 @@ export default {
     {
       source: '/:p*',
       headers: [
+        { key: 'Content-Security-Policy', value: securite },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
