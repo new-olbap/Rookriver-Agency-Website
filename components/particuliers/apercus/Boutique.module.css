@@ -1,4 +1,4 @@
-.cadre { --fond: #f2ead9; --encre: #22160c; --vif: #7c3c20; display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 18.5rem); grid-template-rows: auto 1fr; gap: 0 clamp(1rem, 3cqw, 3rem); }
+.cadre { --fond: #f2ead9; --encre: #22160c; --vif: #7c3c20; min-height: clamp(30rem, 39vw, 41rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 18.5rem); grid-template-rows: auto 1fr; gap: 0 clamp(1rem, 3cqw, 3rem); }
 .cadre header { grid-column: 1; } .cadre h3 { font-size: clamp(2rem, 6.4cqw, 5rem); line-height: .9; }
 .cadre header p { margin-top: .7rem; }
 /* trois objets posés sur la même planche, du plus grand au plus petit */

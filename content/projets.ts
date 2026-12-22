@@ -51,7 +51,7 @@ export const projets: Projet[] = [
   {
     slug: 'maison-aube', nom: 'MAISON AUBE',
     genre: { fr: 'restaurant', en: 'restaurant' },
-    resume: { fr: 'Le site suit la journée du restaurant : il change de lumière, de carte et de voix avec l’heure.', en: 'The site follows the restaurant’s day: its light, menu and voice change with the hour.' },
+    resume: { fr: 'Le site suit la journée du restaurant : il change de lumière, de carte et de voix avec l’heure.', en: 'The site follows the restaurant’s day: its light, menu and voice change with the hour.' },
     liquide: { fr: 'huile d’olive', en: 'olive oil' }, fond: '#f3c9a5', texte: '#3a1a22', accent: '#8a1f3d',
     services: [{ fr: 'Site de restaurant', en: 'Restaurant website' }, { fr: 'Réservation', en: 'Booking' }, { fr: 'Carte vivante', en: 'Living menu' }],
   },
@@ -65,14 +65,14 @@ export const projets: Projet[] = [
   {
     slug: 'velocity', nom: 'VELOCITY',
     genre: { fr: 'véhicule électrique', en: 'electric vehicle' },
-    resume: { fr: 'Un configurateur qui se conduit : la peinture, la route et la lumière réagissent à la vitesse.', en: 'A configurator you can drive: paint, road and light all react to speed.' },
+    resume: { fr: 'Un configurateur qui se conduit : la peinture, la route et la lumière réagissent à la vitesse.', en: 'A configurator you can drive: paint, road and light all react to speed.' },
     liquide: { fr: 'laque', en: 'lacquer' }, fond: '#f3b6ae', texte: '#3a0d08', accent: '#b41c06',
     services: [{ fr: 'Configurateur 3D', en: '3D configurator' }, { fr: 'Temps réel', en: 'Real time' }, { fr: 'Lancement de produit', en: 'Product launch' }],
   },
   {
     slug: 'flow', nom: 'FLOW',
     genre: { fr: 'automatisation d’atelier', en: 'workshop automation' },
-    resume: { fr: 'La journée d’un petit atelier, avant et après : mêmes gens, mêmes clients, moins de recopie.', en: 'A small workshop’s day, before and after: same people, same customers, less copying.' },
+    resume: { fr: 'La journée d’un petit atelier, avant et après : mêmes gens, mêmes clients, moins de recopie.', en: 'A small workshop’s day, before and after: same people, same customers, less copying.' },
     liquide: { fr: 'eau claire', en: 'clear water' }, fond: '#cfe9f1', texte: '#0d2f3d', accent: '#0f7fa8',
     services: [{ fr: 'Automatisation', en: 'Automation' }, { fr: 'Intégrations', en: 'Integrations' }, { fr: 'Outil interne', en: 'Internal tool' }],
   },

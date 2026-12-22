@@ -5,6 +5,7 @@ import { studio } from '@/content/studio'
 import { useIci } from '@/lib/contexte'
 import { Bouton } from './Bouton'
 import { Section } from './Eau'
+import { Estimer } from './Estimer'
 import { Lien } from './Lien'
 import { LitRiviere } from './LitRiviere'
 import { Reglages } from './Reglages'
@@ -30,7 +31,7 @@ export function Pied() {
             <Titre taille={1}>{lang === 'fr' ? 'C’est votre tour.' : 'Your move.'}</Titre>
             <div className={s.boutons}>
               <p className="chapo">{lang === 'fr' ? 'Une idée floue suffit pour commencer. Le configurateur donne une première fourchette en deux minutes, sans compte ni engagement.' : 'A vague idea is enough to start. The configurator gives you a first price range in two minutes, with no account and no commitment.'}</p>
-              <Bouton vers="configurateur" grand>{ui.estimer[lang]}</Bouton>
+              <Estimer grand />
               <Bouton vers="contact" genre="ligne" grand>{ui.ecrire[lang]}</Bouton>
             </div>
           </div>
@@ -47,7 +48,7 @@ export function Pied() {
         <div className={`grille ${s.bas}`}>
           <Reglages />
           <Traces />
-          <p className={s.legal}>© {studio.annee} Rook &amp; River{studio.courriel && <>, <a href={`mailto:${studio.courriel}`}>{studio.courriel}</a></>}</p>
+          <p>© {studio.annee} Rook &amp; River{studio.courriel && <>, <a href={`mailto:${studio.courriel}`}>{studio.courriel}</a></>}</p>
         </div>
       </Section>
     </footer>

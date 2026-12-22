@@ -119,7 +119,7 @@ export function Depot({ lang }: { lang: Lang }) {
   const tenir = (id: string) => (el: HTMLElement | null) => { if (el) els.current.set(id, el); else els.current.delete(id) }
   const depart = (id: string) => { const b = buts.get(id)!; return { transform: poser(corps.current.get(id)?.p ?? b.p), zIndex: b.z } }
   return <div className={s.camera} data-lenis-prevent-touch="">
-    <div ref={scene} className={s.scene} role="group" aria-label={fr ? 'Le dépôt : un carton par ligne du fichier. Les flèches changent de carton.' : 'The depot: one box per row of the file. Arrow keys move between boxes.'} onKeyDown={clavier}>
+    <div ref={scene} className={s.scene} role="group" aria-label={fr ? 'Le dépôt : un carton par ligne du fichier. Les flèches changent de carton.' : 'The depot: one box per row of the file. Arrow keys move between boxes.'} onKeyDown={clavier}>
       <div className={s.origine}>
         <Peint sol en={[-1.1, 2.75, 0]} className={s.sol}>{fr ? 'Boutique' : 'Shop'}</Peint>
         <Peint sol en={[-3.9, 2.75, 0]} className={`${s.sol} ${s.etroit}`}>{fr ? 'Mis de côté' : 'Set aside'}</Peint>

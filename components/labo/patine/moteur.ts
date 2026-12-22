@@ -22,18 +22,22 @@ function sigle(n: number) {
 }
 
 /** Rend null si la carte graphique ne sait pas écrire dans des textures à virgule. */
-export function creer(canvas: HTMLCanvasElement, o: { cote: number; parImage: number; telephone: boolean; titre: number; gestes: Geste[]; fond: number[] }) {
+export function creer(canvas: HTMLCanvasElement, o: { cote: number; parImage: number; telephone: boolean; titre: number; entete: number; approche: number; gestes: Geste[]; fond: number[] }) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' })
   if (!gl || !(gl.getExtension('EXT_color_buffer_float') ?? gl.getExtension('EXT_color_buffer_half_float'))) return null
   const W = canvas.clientWidth || 1, H = canvas.clientHeight || 1, min = Math.min(W, H), ecran = [W / min, H / min], dim = ecran.map(v => v * 1.07)
 
-  // composition : la tôle s'arrête au-dessus du titre (ordinateur) ou commence dessous (téléphone)
+  // composition : la tôle est posée entre la navigation et le titre (ordinateur), ou sous le titre (téléphone)
   const px = (y: number) => dim[1] / 2 - ecran[1] / 2 + y / min
   const titre = Math.min(o.titre, H * .5)
-  const bas = o.telephone ? -9 : px(titre), haut = o.telephone ? px(H - titre) : 9
-  const libre = o.telephone ? W : W - 380, hTole = H - titre - (o.telephone ? 34 : 118)
+  const bas = o.telephone ? -9 : px(titre), haut = px(H - (o.telephone ? titre : o.entete))
+  const libre = o.telephone ? W : W - 380, hTole = H - titre - (o.telephone ? 34 : o.entete + 26)
   const marque = Math.min(hTole, libre * .8) / min * 1.12
-  const centre = [dim[0] / 2 + (libre / 2 - W / 2) / min, o.telephone ? px((H - titre) / 2) : px(titre + 26 + hTole / 2)]
+  const centre = [dim[0] / 2 + (libre / 2 - W / 2) / min, o.telephone ? px((H - titre) / 2) : px((titre + 16 + H - o.entete) / 2)]
+
+  // une fois le titre parti, l'appareil s'approche : la tôle prend sa place sans que son bord de référence bouge
+  const vise = Math.min(1.55, Math.max(1, o.telephone ? (H - o.approche) / (H - titre) : (H - o.entete - o.approche) / (H - o.entete - titre)))
+  const cam = [centre[0] - dim[0] / 2, o.telephone ? -ecran[1] / 2 : haut - dim[1] / 2, 1]
 
   const progs: WebGLProgram[] = [], textures: WebGLTexture[] = [], tampons: WebGLFramebuffer[] = []
   const programme = (v: string, f: string) => {
@@ -125,7 +129,7 @@ export function creer(canvas: HTMLCanvasElement, o: { cote: number; parImage: nu
   /** un quart d'année : la pluie tombée, puis la chimie */
   const vieillir = () => {
     const r = hasard(graine + pas * 7919), n = Math.round(reg.pluie * 26)
-    for (let i = 0; i < n; i++) couler({ x: r() * dim[0], y: Math.min(haut, bas > 0 ? bas + (dim[1] - bas) * Math.sqrt(r()) : r() * dim[1]), vx: 0, vy: 0, m: .3 + r() * r() * .95, compte: .16 }, R, traits)
+    for (let i = 0; i < n; i++) couler({ x: r() * dim[0], y: bas > 0 ? bas + (haut - bas) * Math.sqrt(r()) : Math.min(haut, r() * dim[1]), vx: 0, vy: 0, m: .3 + r() * r() * .95, compte: .16 }, R, traits)
     // l'ourlet rassemble l'eau et la lâche toujours aux mêmes endroits : le mur se tache là
     if (bas > 0) for (let i = 0; i < n * .7; i++) { const k = hasard(graine + Math.floor(r() ** 1.5 * 19) * 31), x = k() * dim[0], fort = k(); couler({ x: x + (r() - .5) * .05 * k(), y: bas - .004, vx: 0, vy: 0, m: .16 + r() * r() * fort * .8, compte: 0 }, R, traits) }
     deposer(); chimie(1 / PAR_AN, 0); pas++
@@ -155,7 +159,7 @@ export function creer(canvas: HTMLCanvasElement, o: { cote: number; parImage: nu
   /** l'eau d'aujourd'hui, en temps réel */
   const couleEau = (dt: number) => {
     pluieDue += dt * reg.pluie * reg.pluie * 60 * dim[0]
-    for (; pluieDue > 1; pluieDue--) if (gouttes.length < 160) gouttes.push({ x: Math.random() * dim[0], y: bas > 0 ? bas + .02 + Math.random() * (dim[1] - bas) : Math.random() * haut, vx: 0, vy: 0, m: .25 + Math.random() ** 2 * .9, compte: 0 })
+    for (; pluieDue > 1; pluieDue--) if (gouttes.length < 160) gouttes.push({ x: Math.random() * dim[0], y: bas > 0 ? bas + .02 + Math.random() * (haut - bas - .02) : Math.random() * haut, vx: 0, vy: 0, m: .25 + Math.random() ** 2 * .9, compte: 0 })
     gouttes = gouttes.filter(g => glisser(g, R, Math.min(dt, .034), traits)); deposer()
     const g = file[0]
     if (g) { const lot = g.segs.splice(0, 32); chimie(0, dt, { ...g, segs: lot }); if (!g.segs.length) file.shift() } else chimie(0, dt)
@@ -164,15 +168,15 @@ export function creer(canvas: HTMLCanvasElement, o: { cote: number; parImage: nu
   const lum = [-.75, .5, .62], vue = [0, 0]
   const dessiner = () => {
     const e = cache && montre ? montre : cur
-    pRendu({ uA: e.a, uB: e.b, uR: relief, uTx: tx, uDim: dim, uPlaque: tole, uEcran: ecran, uVue: vue, uLum: lum, uFond: o.fond, uAn: pas / PAR_AN }); passe(null, canvas.width, canvas.height)
+    pRendu({ uA: e.a, uB: e.b, uR: relief, uTx: tx, uDim: dim, uPlaque: tole, uEcran: ecran, uVue: vue, uLum: lum, uFond: o.fond, uCam: cam, uAn: pas / PAR_AN }); passe(null, canvas.width, canvas.height)
   }
 
   return {
-    ratio: W / H, lum, vue, dessiner,
+    ratio: W / H, cam, vise, lum, vue, dessiner,
     tailler(dpr: number) { const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), y = Math.max(1, Math.round(canvas.clientHeight * dpr)); if (canvas.width !== w || canvas.height !== y) { canvas.width = w; canvas.height = y } },
     regler(r: Reglages) { if (r.pluie !== reg.pluie || r.sel !== reg.sel) refaire = pas > 0; reg = r; cible = Math.round(r.annees * PAR_AN) },
     /** point du cadre (pixels) vers la tôle, compté depuis le centre du sujet */
-    viser(x: number, y: number) { const s = [(x - W / 2) / min, (H / 2 - y) / min], k = 1 / (1 - vue[0] * s[0] - vue[1] * s[1]); return [s[0] * k + dim[0] / 2 - centre[0], s[1] * k + dim[1] / 2 - centre[1]] },
+    viser(x: number, y: number) { const s = [(x - W / 2) / min, (H / 2 - y) / min], k = 1 / (1 - vue[0] * s[0] - vue[1] * s[1]); return s.map((v, i) => (v * k - cam[i]) / cam[2] + cam[i] + dim[i] / 2 - centre[i]) },
     commencer(outil: Outil, p: number[]) { oublier(pas); gestes.push({ pas, outil, seg: [...p], graine: (Math.random() * 1e9) | 0 }); if (gestes.length > 400) gestes.shift() }, // shortcut: 400 gestes gardés, à compresser si quelqu'un grave un roman
     /** prolonge le geste en cours jusqu'à p */
     prolonger(p: number[]) {

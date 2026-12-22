@@ -13,6 +13,7 @@ const reseau = (statut: (url: string) => number) => { const vus: { url: string; 
 test('une demande correcte passe, nettoyée', () => { const v = verifier(bon); assert.ok(v.ok && v.demande.nom === 'Camille' && v.demande.reponse === 'courriel') })
 test('chaque champ faux donne son code', () => {
   const v = verifier({ sujet: 'x', nom: '', courriel: 'camille@', description: 'court', date: '2001-01-01', reponse: 'telephone' })
+  assert.ok(!v.ok && v.champs.telephone === 'telephone', 'le numéro manquant est signalé en même temps que le reste')
   assert.ok(!v.ok); assert.deepEqual([v.champs.sujet, v.champs.nom, v.champs.courriel, v.champs.description, v.champs.date], ['sujet', 'nom', 'courriel', 'description', 'passe'])
   const t = verifier({ ...bon, reponse: 'telephone', telephone: '06' }); assert.ok(!t.ok && t.champs.telephone === 'telephone')
 })

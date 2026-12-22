@@ -8,8 +8,8 @@ import { creerMoteur, depart, lineaire, viser, type Impact, type Moteur, type Vu
 import { regime, type Liquide } from './physique'
 import s from './Scene.module.css'
 
-/** définition au plus, étapes et rebonds par rayon */
-const BUDGET = { performance: [1, 56, 4], equilibre: [1.25, 80, 5], cinema: [2, 110, 6] } as const
+/** définition au plus, millions de points au plus, étapes et rebonds par rayon */
+const BUDGET = { performance: [1, 1.3, 56, 4], equilibre: [2, 1.6, 80, 5], cinema: [2, 3.4, 110, 6] } as const
 const NOMS = { eau: ['d’eau', 'Water'], lait: ['de lait', 'Milk'], encre: ['d’encre', 'Ink'], cuivre: ['de cuivre fondu', 'Molten copper'] } as const
 
 export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
@@ -26,11 +26,14 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     const m = e.current, c = cadre.current!, atelier = c.closest('section')
     if (!couleurs.current) { const css = getComputedStyle(c), l = (n: string) => lineaire(css.getPropertyValue(n).trim()); couleurs.current = { fond: l('--fond'), halo: l('--vert'), accent: l('--accent') } }
     // le panneau de réglages couvre la droite tant qu'il est ouvert
-    const panneau = c.clientWidth > 860 && !atelier?.querySelector('[data-ferme]') ? Math.min(360, c.clientWidth * .3) : 0
-    const [, pas, rebonds] = BUDGET[palier]
+    const panneau = c.clientWidth > 860 && !atelier?.querySelector('[data-ferme]') ? 360 : 0
+    const [, , pas, rebonds] = BUDGET[palier]
     return { regime: r, liquide, impacts: m.impacts, tour: valeurs.tour as number + m.tour, plongee: borner(valeurs.plongee as number + m.plongee, 4, 42), panneau, pas, rebonds, couleurs: couleurs.current }
   }, [palier, r, liquide, valeurs.tour, valeurs.plongee])
-  const definition = () => Math.min(devicePixelRatio || 1, 2) >= 1 ? Math.max(.5, Math.min(palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio, BUDGET[palier][0]) * e.current.ech) : 1
+  const definition = () => {
+    const c = cadre.current!, [max, points] = BUDGET[palier], net = palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio
+    return Math.max(.5, Math.min(net, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * e.current.ech)
+  }
   const peindre = useCallback((v: Vue) => { if (toile.current?.clientWidth) moteur.current?.dessiner(v, definition()) }, [palier]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -106,6 +109,6 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const n = (x: number) => x.toLocaleString(lang), pointes = r.eclat < .3 ? (lang === 'fr' ? 'lèvre ronde sans pointes' : 'smooth rim, no points') : lang === 'fr' ? `${r.N} pointes` : `${r.N} points`
   return <div ref={cadre} className={s.scene}>
     <canvas ref={toile} role="img" data-curseur={lang === 'fr' ? 'Lâcher' : 'Drop'} onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={() => { e.current.geste = null }}
-      aria-label={lang === 'fr' ? `Éclaboussure ${NOMS[liquide][0]} dans un studio sombre : une goutte de ${n(taille)} mm tombée de ${n(hauteur)} m dresse une couronne, ${pointes}, haute de ${n(Math.round(r.hMax * 1000))} mm. ${temps && !reduit ? `Le temps passe à ${n(temps)} % du réel.` : 'Le temps est arrêté.'}` : `${NOMS[liquide][1]} splash in a dark studio: a ${n(taille)} mm drop falling from ${n(hauteur)} m raises a crown, ${pointes}, ${n(Math.round(r.hMax * 1000))} mm high. ${temps && !reduit ? `Time runs at ${n(temps)}% of real speed.` : 'Time is stopped.'}`} />
+      aria-label={lang === 'fr' ? `Éclaboussure ${NOMS[liquide][0]} dans un studio sombre : une goutte de ${n(taille)} mm tombée de ${n(hauteur)} m dresse une couronne, ${pointes}, haute de ${n(Math.round(r.hMax * 1000))} mm. ${temps && !reduit ? `Le temps passe à ${n(temps)} % du réel.` : 'Le temps est arrêté.'}` : `${NOMS[liquide][1]} splash in a dark studio: a ${n(taille)} mm drop falling from ${n(hauteur)} m raises a crown, ${pointes}, ${n(Math.round(r.hMax * 1000))} mm high. ${temps && !reduit ? `Time runs at ${n(temps)}% of real speed.` : 'Time is stopped.'}`} />
   </div>
 }

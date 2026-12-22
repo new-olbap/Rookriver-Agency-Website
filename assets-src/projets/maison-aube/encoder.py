@@ -7,7 +7,7 @@ def lire(f):
     im = bpy.data.images.load(f); w, h = im.size; a = np.empty(w * h * im.channels, 'f'); im.pixels.foreach_get(a); bpy.data.images.remove(im); return a.reshape(h, w, -1)[::-1]
 def ecrire(a, nom): Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('u1')).save(os.path.join(D, nom + '.png'))
 fait = lambda n: os.path.exists(os.path.join(D, n + '.png'))
-for c, k, L, l, zn in (('l', 'large', 1400, 1200, 1.70), ('h', 'haut', 800, 660, 2.03)):
+for c, k, L, l, zn in (('l', 'large', 1400, 900, 1.70), ('h', 'haut', 800, 540, 2.03)):
     for passe, (nom, e) in ECHELLES.items():
         f = f'{T}/{k}_{passe}_{L}.exr'
         if os.path.exists(f) and not fait(f'{c}-{nom}'): ecrire(np.clip(lire(f)[..., :3] / e, 0, 1) ** (1 / 2.2), f'{c}-{nom}')
@@ -20,6 +20,6 @@ for c, k, L, l, zn in (('l', 'large', 1400, 1200, 1.70), ('h', 'haut', 800, 660,
         if z: p = lire(z[0])[..., 0]; g = np.asarray(Image.fromarray(np.clip(.5 + (zn - np.where(p <= 0, 3.4, p)) * .34, 0, 1).astype('f')).resize(al.shape[::-1]).filter(ImageFilter.GaussianBlur(5)))
         ecrire(np.stack([al, g, g], 2), f'{c}-plan')
 # les quatre lumières séparées de la section « sous la nappe », en fin d'après-midi
-for nom, passe, teinte in (('soleil', 's1100_1200', (4.2, 2.4, 1.2)), ('ciel', 'ciel_ouest_1400', (.36, .34, .44)), ('lampe', 'lampe_1400', (1.5, .8, .36)), ('bougie', 'bougie_1400', (55, 26, 9))):
+for nom, passe, teinte in (('soleil', 's1100_900', (4.2, 2.4, 1.2)), ('ciel', 'ciel_ouest_1400', (.36, .34, .44)), ('lampe', 'lampe_1400', (1.5, .8, .36)), ('bougie', 'bougie_1400', (55, 26, 9))):
     f = f'{T}/large_{passe}.exr'
     if os.path.exists(f) and not fait('c-' + nom): ecrire((1 - np.exp(-lire(f)[..., :3] * np.array(teinte))) ** (1 / 2.2), 'c-' + nom)

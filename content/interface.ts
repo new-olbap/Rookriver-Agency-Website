@@ -7,10 +7,11 @@ export const ui = {
   menu: { fr: 'Menu', en: 'Menu' },
   fermer: { fr: 'Fermer', en: 'Close' },
   estimer: { fr: 'Estimer mon projet', en: 'Estimate my project' },
+  reprendre: { fr: 'Reprendre mon estimation', en: 'Resume my estimate' },
   ecrire: { fr: 'Nous écrire', en: 'Write to us' },
   autreLangue: { fr: 'Read this page in English', en: 'Lire cette page en français' },
   chercher: { fr: 'Chercher une page ou une action', en: 'Search for a page or an action' },
-  rienTrouve: { fr: 'Rien ne correspond. Essayez « tarifs », « restaurant » ou « nuit ».', en: 'Nothing matches. Try “pricing”, “restaurant” or “night”.' },
+  rienTrouve: { fr: 'Rien ne correspond. Essayez « tarifs », « restaurant » ou « nuit ».', en: 'Nothing matches. Try “pricing”, “restaurant” or “night”.' },
   sonOn: { fr: 'Activer le son', en: 'Turn sound on' },
   sonOff: { fr: 'Couper le son', en: 'Turn sound off' },
   reglages: { fr: 'Réglages d’affichage', en: 'Display settings' },
@@ -60,3 +61,12 @@ export const etages = [
   { nom: { fr: 'La porte', en: 'The door' }, z: 1.6, liens: ['particuliers', 'professionnels'] },
   { nom: { fr: 'La rive', en: 'The shore' }, z: .4, liens: ['studio', 'tarifs', 'configurateur', 'faq', 'contact'] },
 ] as const
+
+/** Quand une page plante chez le visiteur. */
+export const panne = {
+  titre: { fr: 'On monte\nau créneau.', en: 'A piece fell\noff the tower.' },
+  texte: { fr: 'Une pièce de cette page est tombée, et vous n’y êtes pour rien. Réessayez : la plupart du temps, elle se remet en place.', en: 'A piece of this page has come loose, and it is not your fault. Try again: most of the time, it goes back into place.' },
+  encore: { fr: 'Remettre la pièce', en: 'Put it back' },
+  dire: { fr: 'Nous prévenir', en: 'Let us know' },
+  accueil: { fr: 'Aller à l’accueil', en: 'Go to the home page' },
+}

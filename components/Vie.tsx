@@ -32,7 +32,8 @@ export function Vie() {
     return () => mq.removeEventListener('change', f)
   }, [mouvement])
   useEffect(() => {
-    const d = document.documentElement
+    // lu dans le magasin : au montage, les deux effets du dessus viennent de le mettre à jour, pas encore les variables du rendu
+    const d = document.documentElement, { reduit, palier } = usePrefs.getState()
     d.toggleAttribute('data-reduit', reduit); d.dataset.palier = palier; d.dataset.heure = heure === 'auto' ? heureLocale() : heure; d.toggleAttribute('data-creatif', creatif)
   }, [reduit, palier, heure, creatif])
 

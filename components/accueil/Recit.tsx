@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { LigneEau } from '@/components/Eau'
+import { Estimer } from '@/components/Estimer'
 import { Lien } from '@/components/Lien'
 import { Repli } from '@/components/tour/Repli'
 import { actifsTour, precharger } from '@/components/tour/actifs'
@@ -20,7 +21,7 @@ import s from './Recit.module.css'
 
 const Monde = dynamic(() => import('./Monde'), { ssr: false })
 const T = {
-  projet: { fr: 'Estimer mon projet', en: 'Estimate my project' }, voir: { fr: 'Voir ce qu’il me faut', en: 'Show me what I need' },
+  voir: { fr: 'Voir ce qu’il me faut', en: 'Show me what I need' },
   passer: { fr: 'Passer l’ouverture', en: 'Skip the opening' }, charge: { fr: 'Chargement de la scène', en: 'Loading the scene' },
   mois: { fr: 'par mois', en: 'a month' }, puis: { fr: 'puis', en: 'then' }, estimer: { fr: 'Estimer', en: 'Estimate' },
 }
@@ -103,7 +104,7 @@ export function Recit({ lang }: { lang: Lang }) {
       <div className={s.devant}>
         <div className={s.haut}>
           <p className={s.metiers}>{accroche.metiers[lang].map(x => <span key={x}>{x} </span>)}</p>
-          <div className={s.actions}><Bouton vers="configurateur">{T.projet[lang]}</Bouton><a className={s.second} href="#besoin" onClick={e => { e.preventDefault(); viser(0) }}>{T.voir[lang]}</a></div>
+          <div className={s.actions}><Estimer /><a className={s.second} href="#besoin" onClick={e => { e.preventDefault(); viser(0) }}>{T.voir[lang]}</a></div>
         </div>
         <section id="besoin" className={s.besoin} aria-labelledby="besoin-titre">
           <div className={s.colle}>
@@ -116,7 +117,7 @@ export function Recit({ lang }: { lang: Lang }) {
                   const devis = p.projet && devisProjet(p.projet)
                   return (
                     <li key={p.dit.fr} data-actif={actif === i || undefined}>
-                      <button className={s.dit} aria-expanded={actif === i} aria-controls={`besoin-${i}`} onClick={() => viser(i)}>{lang === 'fr' ? `« ${p.dit.fr} »` : `“${p.dit.en}”`}</button>
+                      <button className={s.dit} aria-expanded={actif === i} aria-controls={`besoin-${i}`} onClick={() => viser(i)}>{lang === 'fr' ? `« ${p.dit.fr} »` : `“${p.dit.en}”`}</button>
                       <div id={`besoin-${i}`} className={s.detail}><div>
                         <p className={s.reponse}>{p.titre[lang]}</p>
                         <ul className={s.choses}>{p.choses.map(c => <li key={c.fr}>{c[lang]}</li>)}</ul>

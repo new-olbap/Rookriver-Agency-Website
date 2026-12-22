@@ -9,8 +9,8 @@ import s from './poche.module.css'
 
 const SUITE = ['devis', 'commande', 'rappel', 'facture'] as const
 const T = {
-  fr: { titre: 'La vanne tient sous le pouce', texte: 'Sami a les mains prises. Sur son téléphone, il n’y a qu’une chose à la fois : ce qui attend d’être relu, et un tuyau à ouvrir. Glissez le volant vers la droite, ou servez-vous des flèches du clavier.',
-    coupe: 'La coupe change aussi de métier', coupeTexte: 'À 390 pixels, on ne réduit pas le bâtiment, on s’en approche. La caméra suit la personne qui travaille, un doigt posé sur le dessin permet de regarder ailleurs, et toutes les commandes descendent à portée de pouce.', derriere: 'Derrière : une capture de cette page, à 390 pixels.',
+  fr: { titre: 'La vanne tient sous le pouce', texte: 'Sami a les mains prises. Sur son téléphone, il n’y a qu’une chose à la fois : ce qui attend d’être relu, et un tuyau à ouvrir. Glissez le volant vers la droite, ou servez-vous des flèches du clavier.',
+    coupe: 'La coupe change aussi de métier', coupeTexte: 'À 390 pixels, on ne réduit pas le bâtiment, on s’en approche. La caméra suit la personne qui travaille, un doigt posé sur le dessin permet de regarder ailleurs, et toutes les commandes descendent à portée de pouce.', derriere: 'Derrière : une capture de cette page, à 390 pixels.',
     encore: (n: number) => n > 1 ? `Encore ${n} à relire` : 'Le dernier à relire', glisser: 'Glissez pour ouvrir', curseur: (o: string) => `Ouvrir la vanne, ${o}`, parti: 'C’est parti', fin: 'Plus rien à relire', finTexte: 'Quatre vannes ouvertes, aucune ligne recopiée.', refaire: 'Recommencer', exemple: 'Exemple' },
   en: { titre: 'The valve fits under your thumb', texte: 'Sami’s hands are busy. His phone shows one thing at a time: whatever is waiting to be checked, and a pipe to open. Slide the wheel to the right, or use the arrow keys.',
     coupe: 'The cutaway changes too', coupeTexte: 'At 390 pixels we don’t shrink the building, we step closer. The camera follows whoever is working, a finger on the drawing lets you look elsewhere, and every control moves down to where your thumb is.', derriere: 'Behind: a capture of this page at 390 pixels.',

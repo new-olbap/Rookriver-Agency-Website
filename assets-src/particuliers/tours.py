@@ -124,7 +124,7 @@ def tasse(M, r=.5, h=.52, m=None, anse=0., dedans=True):
     m = m or mat('email', 'eef1ea', .22, 'e2e7df', 6, .03, vernis=.6); e = r * .09
     tour(m, [(r * .8, 0), (r * .84, .015), (r * .9, .04), (r * .985, h * .3), (r, h * .97), (r - e * .3, h), (r - e * .8, h), (r - e, h * .97), (r - e * 1.05, h * .3), (r * .72, .05)], 80, M=M)
     tour(mat('lisere', '1f6355', .3, vernis=.5), [(r - e * .1, h * .965), (r + .006, h * .975), (r - e * .2, h + .008), (r - e * .8, h + .008), (r - e * 1.02, h * .975), (r - e * .9, h * .965)], 80, M=M, bouts=False)
-    if dedans: tour(mat('cafe', '7a4526', .12), [(.01, h * .74), (r - e, h * .74)], 60, M=M)
+    if dedans: tour(mat('cafe', '7a4526', .12), [(r - e, h * .74), (.01, h * .74)], 60, M=M, bouts=False)
     c = bpy.data.curves.new('a', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r * .085; c.bevel_resolution = 5; s = c.splines.new('NURBS'); P = [(.93, .8), (1.25, .86), (1.56, .72), (1.5, .4), (1.2, .2), (.9, .24)]; s.points.add(len(P) - 1)
     for p, (x, z) in zip(s.points, P): p.co = (x * r, 0, z * h, 1)
     s.order_u = 4; s.use_endpoint_u = True; s.resolution_u = 10; o = bpy.data.objects.new('a', c); scene.collection.objects.link(o); c.materials.append(m); o.matrix_world = M @ RZ(anse)

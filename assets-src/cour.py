@@ -2,11 +2,10 @@
 Demi-largeur de l'image : 1,74 unité pour la tour, 0,8 pour les pierres et la source, reprise dans components/cour/peindre.ts.
 Usage : python cour.py <dossier> [largeur=520] [echantillons=48]"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-dossier = sys.argv[1]; larg = int(sys.argv[2]) if len(sys.argv) > 2 else 520; spp = int(sys.argv[3]) if len(sys.argv) > 3 else 48
-sys.argv = ['margelles.py', dossier, 'aucun', '8', '1'] # on reprend les outils des couronnes sans relancer leurs rendus
+ARGS = sys.argv[1:]; sys.argv = ['margelles.py', ARGS[0], 'aucun'] # on reprend les outils des couronnes sans relancer leurs rendus
 import random
-import margelles
 from margelles import *
+dossier = ARGS[0]; larg = int(ARGS[1]) if len(ARGS) > 1 else 520; spp = int(ARGS[2]) if len(ARGS) > 2 else 48
 
 def calcaire(nom, c='#d8d2c2', relief=.55): return mat(nom, hexa(c), .85, 0, relief, 7, 0, .12)[0]
 def tour():
@@ -32,5 +31,5 @@ def source():
     for k in range(8): o = rond('boulon', bronze, .45 * math.cos(k * math.pi / 4), .45 * math.sin(k * math.pi / 4), .035, .028, .03, 6, 'Z', .004)
 random.seed(4)
 for nom, f, demi in [('tour', tour, 1.74)] + [(f'pierre-{i}', lambda i=i: pierre(i), .8) for i in range(4)] + [('source', source, .8)]:
-    TOUS['aucun'] = f; margelles.DEMI = demi
-    rendu('aucun', dossier, larg if nom == 'tour' else larg * 2 // 3, spp, demi); os.replace(os.path.join(dossier, 'aucun.png'), os.path.join(dossier, nom + '.png')); print('fait', nom, flush=True)
+    TOUS['aucun'] = f
+    rendu('aucun', dossier, larg if nom == 'tour' else larg * 2 // 3, spp, demi, False); os.replace(os.path.join(dossier, 'aucun.png'), os.path.join(dossier, nom + '.png')); print('fait', nom, flush=True)

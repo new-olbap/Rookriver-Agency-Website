@@ -29,14 +29,14 @@ export const COTES: { etape: number; a: P; b: P }[] = [
 
 export const T = {
   genre: { fr: 'Site d’une agence d’architecture', en: 'Website for an architecture practice' },
-  amorce: { fr: 'Ceci est un plan. Descendez : il se lève, on le coupe, on y entre.', en: 'This is a plan. Scroll down: it stands up, gets sliced, and lets you in.' },
+  amorce: { fr: 'Ceci est un plan. Descendez : il se lève, on le coupe, on y entre.', en: 'This is a plan. Scroll down: it stands up, gets sliced, and lets you in.' },
   dessins: { fr: ['Plan', 'Coupe', 'Maquette', 'Visite'], en: ['Plan', 'Section', 'Model', 'Visit'] },
   etapes: [
-    { fr: ['La coupe', 'Une lame traverse la bibliothèque. Ce qu’elle touche devient bleu, le reste attend derrière.', 'Le toit reste de niveau, le sol descend vers la rivière : 3,20 m sous plafond à la porte, 7,70 m au bord de l’eau.'],
+    { fr: ['La coupe', 'Une lame traverse la bibliothèque. Ce qu’elle touche devient bleu, le reste attend derrière.', 'Le toit reste de niveau, le sol descend vers la rivière : 3,20 m sous plafond à la porte, 7,70 m au bord de l’eau.'],
       en: ['The section', 'A blade runs through the library. Whatever it touches turns blue, the rest waits behind it.', 'The roof stays level while the floor steps down to the river: 3.20 m of headroom at the door, 7.70 m by the water.'] },
     { fr: ['La maquette', 'La lame se retire. Le trait prend l’épaisseur du plâtre et l’ombre d’un soleil d’équinoxe.', 'Tournez le plateau, changez l’heure. À la nuit tombée, les lampes s’allument.'],
       en: ['The model', 'The blade withdraws. Lines gain the thickness of plaster and the shadow of an equinox sun.', 'Turn the board, change the hour. After dark, the lamps come on.'] },
-    { fr: ['La visite', 'En descendant, on voit l’eau. Au bout, on se retourne : tous les livres étaient derrière nous.', ''],
+    { fr: ['La visite', 'En descendant, on voit l’eau. Au bout, on se retourne : tous les livres étaient derrière nous.', ''],
       en: ['The visit', 'On the way down, you see the water. At the end you turn around: the books were behind you all along.', ''] },
   ] satisfies L<string[]>[],
   reglette: [
@@ -46,7 +46,7 @@ export const T = {
     { fr: ['Niveau du sol', 'Regarder'], en: ['Floor level', 'Look around'] },
   ] satisfies L<string[]>[],
   scene: {
-    fr: 'Bibliothèque en pente, modèle en trois dimensions. Flèches gauche et droite : bouger la lame, tourner la maquette ou regarder autour de soi.',
+    fr: 'Bibliothèque en pente, modèle en trois dimensions. Flèches gauche et droite : bouger la lame, tourner la maquette ou regarder autour de soi.',
     en: 'Library on a slope, three-dimensional model. Left and right arrows: move the blade, turn the model or look around.',
   },
   lieux: { fr: ['Rue', 'Gradins', 'Rivière', 'Retour'], en: ['Street', 'Tiers', 'River', 'Return'] },

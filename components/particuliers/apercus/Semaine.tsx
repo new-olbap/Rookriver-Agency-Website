@@ -36,7 +36,7 @@ export default function Semaine({ lang }: { lang: Lang }) {
       <ol className={s.jours}>{jours.map((J, d) => <li key={d}><h4>{T.jours[lang][d]}</h4><ul>{J.map(papier)}</ul>{range && !J.length && <p>{T.libre[lang]}</p>}</li>)}</ol>
       <div className={s.pied}>
         <button type="button" className={c.bouton} disabled={!taches.length} onClick={() => { jouer('pierre'); bouger(() => setRange(r => !r)) }}>{range ? T.melanger[lang] : T.ranger[lang]}</button>
-        <p aria-live="polite">{range && (reste.length ? (reste.length > 1 ? T.restes : T.reste)[lang].replace('{n}', reste.length > 1 ? String(reste.length) : lang === 'fr' ? `« ${reste[0].t} »` : `“${reste[0].t}”`) : T.range[lang])}</p>
+        <p aria-live="polite">{range && (reste.length ? (reste.length > 1 ? T.restes : T.reste)[lang].replace('{n}', reste.length > 1 ? String(reste.length) : lang === 'fr' ? `« ${reste[0].t} »` : `“${reste[0].t}”`) : T.range[lang])}</p>
       </div>
       <form className={s.ajout} onSubmit={ajouter} noValidate>
         <label className={c.champ}>{T.tache[lang]}<input value={t} maxLength={40} placeholder={T.tacheVide[lang]} onChange={e => { setT(e.target.value); setErr(false) }} aria-invalid={err} aria-describedby="semaine-err" autoComplete="off" /></label>

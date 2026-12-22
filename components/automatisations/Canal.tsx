@@ -9,7 +9,7 @@ import { Onde } from '@/lib/onde'
 import { euros } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import { Bassin, donnees, raconter } from './Bassin'
-import { dessiner, FIN, goutte, largeur, N, plein, surface, TRAVAIL, type Cotes, type Eclat } from './canal'
+import { dessiner, FIN, goutte, largeur, N, plein, surface, TRAVAIL, type Cotes, type Eclat } from './debit'
 import { traiter, type Resultat } from './traiter'
 import s from './Canal.module.css'
 

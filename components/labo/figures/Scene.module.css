@@ -1,0 +1,25 @@
+.scene { position: absolute; inset: 0; overflow: hidden; background: var(--fond); }
+.scene canvas { display: block; width: 100%; height: 100%; }
+/* la zone où l'on pose les doigts ; sur téléphone elle laisse des bords pour faire défiler la page */
+.touche { position: absolute; inset: 0; touch-action: none; }
+.bas { position: absolute; left: var(--marge); bottom: var(--b, 11rem); display: grid; gap: .7rem; justify-items: start; opacity: 0; visibility: hidden; transition: opacity .6s .15s, visibility 0s .75s; pointer-events: none; }
+:global([data-joue]) .bas { opacity: 1; visibility: visible; transition: opacity .6s .15s, visibility 0s; pointer-events: auto; }
+.note { font-size: 1rem; text-shadow: 0 0 .7rem var(--fond), 0 0 .3rem var(--fond); font-variant-numeric: tabular-nums; }
+.note b { display: inline-block; min-width: 3.2ch; font: 400 var(--t-3)/1 var(--affiche); letter-spacing: -.02em; color: var(--fort); }
+.muet { min-height: 2.75rem; padding: 0 1rem; background: var(--fort); color: var(--fond); }
+.clavier { position: relative; width: calc(var(--n) * 2.75rem); height: 4rem; touch-action: none; user-select: none; }
+.clavier button { position: absolute; left: calc(var(--i) * 100% / var(--n)); width: calc(100% / var(--n)); height: 100%; background: color-mix(in srgb, var(--fort) 92%, var(--fond)); border: 1px solid var(--fond); border-width: 0 1px; transition: background .2s, translate .25s var(--tour); }
+.clavier [data-noire] { z-index: 1; width: calc(66% / var(--n)); height: 58%; translate: -50% 0; background: var(--creux); box-shadow: 0 0 0 1px var(--ligne); }
+.clavier button:hover { background: var(--vert); }
+.clavier [aria-pressed='true'] { background: var(--accent); }
+.clavier button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 2; }
+@media (max-width: 860px) {
+  .touche { inset: 0 1.5rem; }
+  .bas, :global([data-joue]) .bas { left: 0; right: 0; bottom: 0; justify-items: stretch; gap: .5rem; opacity: 1; visibility: visible; pointer-events: none; }
+  .bas > * { pointer-events: auto; }
+  .note, .muet { margin-inline: var(--marge); }
+  .clavier { width: auto; height: 3.4rem; margin-inline: 1.5rem; --n: 8 !important; }
+  .clavier [data-grave] { display: none; }
+  .clavier button { left: calc((var(--i) - 4) * 100% / var(--n)); }
+}
+@media (prefers-reduced-motion: reduce) { .clavier button { transition: none; } }

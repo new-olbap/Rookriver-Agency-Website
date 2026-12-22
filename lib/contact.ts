@@ -20,6 +20,7 @@ export type Reponse = keyof typeof reponses
 export const FICHIERS = { nombre: 3, octets: 4 * 1024 * 1024, types: ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'docx', 'txt'] }
 
 const demain = () => new Date(Date.now() - 864e5).toISOString().slice(0, 10)
+const sansNumero = (t: unknown) => String(t ?? '').replace(/\D/g, '').length < 8
 /** Les messages d'erreur sont des codes, traduits par `erreurs`. */
 export const schema = z.object({
   sujet: z.enum(Object.keys(sujets) as [Sujet, ...Sujet[]], 'sujet'),
@@ -34,20 +35,20 @@ export const schema = z.object({
   /** récapitulatif du configurateur, joint tel quel */
   estimation: z.string().max(8000, 'long').default(''),
   langue: z.enum(['fr', 'en']).default('fr'),
-}).refine(d => d.reponse !== 'telephone' || d.telephone.replace(/\D/g, '').length >= 8, { path: ['telephone'], message: 'telephone' })
+}).refine(d => d.reponse !== 'telephone' || !sansNumero(d.telephone), { path: ['telephone'], message: 'telephone' })
 export type Demande = z.infer<typeof schema>
 export type Champ = keyof Demande
 
 const erreurs: Record<string, L> = {
   sujet: { fr: 'Dites-nous de quoi il s’agit.', en: 'Tell us what this is about.' },
   nom: { fr: 'Il nous manque votre nom.', en: 'We need your name.' },
-  courriel: { fr: 'Cette adresse ne semble pas complète. Exemple : camille@exemple.fr', en: 'This address looks incomplete. Example: camille@example.com' },
+  courriel: { fr: 'Cette adresse ne semble pas complète. Exemple : camille@exemple.fr', en: 'This address looks incomplete. Example: camille@example.com' },
   description: { fr: 'Une phrase de plus nous aiderait (15 caractères au moins).', en: 'One more sentence would help (at least 15 characters).' },
   date: { fr: 'Cette date n’est pas lisible.', en: 'We cannot read this date.' },
   passe: { fr: 'Cette date est déjà passée.', en: 'This date has already passed.' },
   telephone: { fr: 'Pour vous rappeler, il nous faut un numéro.', en: 'We need a number to call you back.' },
   long: { fr: 'C’est un peu long pour ce champ.', en: 'That is a bit long for this field.' },
-  fichiers: { fr: 'Trois fichiers au plus, 4 Mo en tout : PDF, image, DOCX ou TXT.', en: 'Up to three files, 4 MB in total: PDF, image, DOCX or TXT.' },
+  fichiers: { fr: 'Trois fichiers au plus, 4 Mo en tout : PDF, image, DOCX ou TXT.', en: 'Up to three files, 4 MB in total: PDF, image, DOCX or TXT.' },
 }
 export const erreur = (code: string, lang: Lang) => (erreurs[code] ?? { fr: 'Ce champ est à revoir.', en: 'Please check this field.' })[lang]
 
@@ -57,6 +58,9 @@ export function verifier(brut: unknown): { ok: true; demande: Demande } | { ok: 
   if (r.success) return { ok: true, demande: r.data }
   const champs: Partial<Record<Champ, string>> = {}
   for (const i of r.error.issues) champs[i.path[0] as Champ] ??= i.message
+  // zod ne regarde le lien « rappel → numéro » que si tout le reste est juste ; on le dit dès le premier envoi
+  const b = Object(brut)
+  if (b.reponse === 'telephone' && sansNumero(b.telephone)) champs.telephone ??= 'telephone'
   return { ok: false, champs }
 }
 

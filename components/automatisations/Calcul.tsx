@@ -8,7 +8,7 @@ import { Onde } from '@/lib/onde'
 import { usePrefs } from '@/lib/prefs'
 import { euros, type F } from '@/lib/prix'
 import { SEMAINES, taches, type Tache } from '@/lib/roi'
-import { DUREE, heures, plafond, supposer, type Hypothese, type Saisie } from './calcul'
+import { DUREE, heures, plafond, supposer, type Hypothese, type Saisie } from './heures'
 import { useMesure } from './mesure'
 import s from './Calcul.module.css'
 

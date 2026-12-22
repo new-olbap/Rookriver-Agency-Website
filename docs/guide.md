@@ -22,7 +22,7 @@ Ce qui est taillé s'use au contact de l'eau : c'est l'axe `EROS` de la police, 
 - Pas de sphères flottantes ni de particules sans fonction. Pas d'emoji. Pas de photo de stock.
 - Aucune phrase creuse. Une phrase dit ce que l'objet fait, avec des mots de tous les jours. Le bouton dit ce qui va se passer.
 - Aucun client, avis, chiffre de résultat ou membre d'équipe inventé. Un projet fictif porte « Concept studio ». Une donnée d'exemple est annoncée comme telle. Un prix est une estimation et vient de `content/tarifs.ts`.
-- Français : apostrophe typographique ’, guillemets « », espace insécable avant : ; ? !. L'anglais est réécrit, pas traduit mot à mot.
+- Français : apostrophe typographique ’, guillemets « », espace insécable avant : ; ? ! (posée par `npm run typo`). L'anglais est réécrit, pas traduit mot à mot.
 
 ## Organisation
 
@@ -52,6 +52,11 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 - `lib/onde.ts` : ligne d'eau physique. `lib/gl.ts` : effet 2D plein cadre en WebGL2 sans three.js. `lib/son.ts` : `jouer('pierre' | 'goutte' | 'vague' | 'cuivre' | 'reussite' | 'erreur')`, muet par défaut.
 - `components/scene/Scene.tsx` : toile R3F avec repli, chargement à l'approche, suspension hors écran et réglage automatique. Toujours lui donner un `repli` soigné et une `etiquette`.
 - Le pied de page porte déjà un grand appel (« C'est votre tour. », estimer, écrire) sur toutes les pages sauf contact et configurateur : ne pas le répéter juste au-dessus. Une page se termine sur son propre geste, lié à ce que le visiteur vient de manipuler.
+- `lib/navigation.tsx` : `nommer(el)` désigne la pièce qui voyage d'une page à l'autre (`passage="projet"`), `inonder(cadre, changer)` recouvre un cadre d'une vague pendant que son contenu change.
+- `<Temoin slug="penelope" titre={…} />` : bandeau de preuve tiré d'un projet réel, posé sur la page IA (Pénélope) et la page Automatisations (MajStock).
+- En-tête : la seconde ligne sous la marque (« & Tarifs ») vient de `suites` dans `content/interface.ts`. Prévoir 7 rem libres en haut d'une page.
+- Barre fixe du téléphone : son texte prend la vraie couleur de fond de la section. Une section au fond clair ne doit donc jamais porter `data-theme="nuit"`.
+- `lib/hasard.ts` : hasard reproductible, pour qu'un dessin soit le même sur le serveur et dans le navigateur.
 - `usePrefs` : `palier` (performance, equilibre, cinema), `reduit`, `heure`, `son`. `useIci()` : `lang`, `route`, `slug`.
 
 ## Moteurs partagés
@@ -63,7 +68,14 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 - **Assistant** : `content/assistant.ts` (dossier d'exemple), `lib/repondre.ts` (recherche locale sans IA), `/api/assistant` (GET dit si une vraie IA est branchée, POST répond ligne par ligne en JSON).
 - **La tour en 3D** : `components/tour/Vue.tsx`, à charger avec `dynamic(() => import('@/components/tour/Vue'), { ssr: false })`. On crée `const etat = useMemo(creerEtat, [])` (`components/tour/etat.ts`) et `const plan = useRef<Plan>({ x: 0, h: 1.35, z: 25, fov: 30, sx: .4, sy: horizon(.66), tour: .12, niveau: .35 })` (`components/tour/cadrage.ts`), puis on modifie ces objets : la scène suit en douceur. Repères : la tour monte de 0 à 9,2 ; planchers à 2,2 / 3,9 / 5,6 / 7,3. `etat.ouverture[i]` écarte un étage (0 fermé, 1.7 ouvert) et découvre son mécanisme : 0 machinerie (automatisations), 1 archives (assistants IA), 2 atelier (sites), 3 balancier à médaille (identités). `etat.vanne` règle le débit de la machinerie, `etat.archives = { angle, ouvre, leve }` commande le fichier, `etat.u.uFront.value` (0 à 9.2, 99 = terminée) et `etat.u.uChaud.value` coulent la tour comme du métal en fusion, `uNu` / `uBrun` / `uPoli` / `uAge` changent la matière, `uNuit` allume les fenêtres. La toile est transparente : la section porte `data-theme="ciel"` et un fond `linear-gradient(var(--ciel-haut), var(--ciel-horizon) 66%, …)` dont l'horizon tombe au même endroit que `sy`.
 
-  Plan serré sur un étage : `surEtage(i, { z: 9, sx: .4, part: .5, tour: .2 })`. Image de repli obligatoire : `repli={<Repli nom="automatisations" part={.5} />}` (`components/tour/Repli.tsx`), rendue aux quatre lumières par `node scripts/replis.mjs /automatisations automatisations` quand le cadrage est définitif. `sx` décentre la tour (0 au milieu, .5 à droite, négatif à gauche). Sous un format portrait, prévoir un autre plan : la tour en haut, le texte en bas.
+  Plan serré sur un étage : `surEtage(i, { z: 9, sx: .4, part: .5, tour: .2 })`. Image de repli obligatoire : `repli={<Repli nom="automatisations" part={.5} />}` (`components/tour/Repli.tsx`), rendue aux quatre lumières par `node scripts/replis.mjs /automatisations automatisations` quand le cadrage est définitif. `trame` dessine les triangles sous la hauteur `etat.u.uCoupe` (page Coulisses). `REDUIT=1` devant la commande photographie l'arrêt en mouvement réduit, `SANS='h1 [aria-hidden]'` retire un texte que la scène dessine elle-même (accueil), et un quatrième argument fait défiler la page de tant de hauteurs d'écran avant la prise. `sx` décentre la tour (0 au milieu, .5 à droite, négatif à gauche). Sous un format portrait, prévoir un autre plan : la tour en haut, le texte en bas.
+
+## Adresses, erreurs, partage
+
+- `content/routes.ts` : le français sans préfixe, l'anglais sous `/en` avec ses propres mots. `href(lang, route, slug)` écrit une adresse, `lire(chemin)` la relit. Une nouvelle page s'ajoute là, dans `app/[lang]/`, puis dans `nomsRoutes`.
+- `proxy.ts` envoie toute adresse inconnue vers le jeu 404 (`app/[lang]/not-found.tsx`), avec le bon statut et un texte lisible sans JavaScript.
+- `app/[lang]/error.tsx` : une page qui plante garde l'en-tête et le pied, et propose de recommencer.
+- `public/img/partage-{fr,en}.jpg` : images de partage, prises sur la vraie scène par `node scripts/partage.mjs`. Un projet a la sienne : `public/img/projets/<slug>/partage.jpg`.
 
 ## Règles techniques
 

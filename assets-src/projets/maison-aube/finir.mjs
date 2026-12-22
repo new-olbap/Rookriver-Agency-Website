@@ -7,7 +7,8 @@ const Q = { est: 68, ouest: 68, lampe: 62, bougie: 66, plan: 70 }
 for (const f of readdirSync(D)) {
   const n = f.slice(0, -4), s = join(D, f), [c, k] = n.split('-'), sortie = join(P, n + '.avif')
   if (existsSync(sortie) && statSync(sortie).mtimeMs > statSync(s).mtimeMs) continue
-  if (/^[lhc]$/.test(c)) await sharp(s).resize(c === 'c' ? 800 : k === 'plan' ? (c === 'l' ? 1000 : 600) : undefined).avif({ quality: c === 'c' ? 50 : Q[k] ?? (k[0] === 's' ? 56 : 62), effort: 5, chromaSubsampling: '4:2:0' }).toFile(sortie)
+  // sous la nappe haute, le bord de la table : hors cadre
+  if (/^[lhc]$/.test(c)) await sharp(c === 'h' && /^\d/.test(k) ? await sharp(s).extract({ left: 0, top: 0, width: 480, height: 752 }).toBuffer() : s).resize(c === 'c' ? 800 : k === 'plan' ? (c === 'l' ? 1000 : 600) : undefined).avif({ quality: c === 'c' ? 50 : Q[k] ?? (k[0] === 's' ? 56 : 62), effort: 5, chromaSubsampling: '4:2:0' }).toFile(sortie)
 }
 for (const [n, h] of [['pain', '8.6'], ['couvert', '17'], ['branche', '7.6']]) { const f = join(T, `essai_${n}_${h}.png`); if (existsSync(f)) await sharp(f).resize(1000).avif({ quality: 54, effort: 5 }).toFile(join(P, `d-${n}.avif`)) }
 if (process.argv.includes('--poses')) for (const v of ['0390', '0540', '0780', '1050', '1185', '1290']) await sharp(join(D, `l-${v}.png`)).resize(800).avif({ quality: 50, effort: 5 }).toFile(join(P, `v-${v}.avif`))

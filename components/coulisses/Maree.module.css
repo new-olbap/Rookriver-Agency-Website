@@ -1,0 +1,40 @@
+.maree { position: relative; }
+/* sans mouvement : la marée est déjà basse, la tour reste à l'écran et les trois chiffres passent à côté d'elle */
+.colle { display: grid; grid-template-columns: minmax(0, 1fr); }
+.monde { grid-area: 1 / 1 / 3 / 2; position: sticky; top: 0; height: 100svh; }
+.tete { grid-area: 1 / 1; position: relative; z-index: 1; display: grid; gap: 1.4rem; align-content: start; padding: 8.5rem var(--marge) 0; pointer-events: none; }
+.tete h1 { max-width: 50vw; }
+.tete p { max-width: 27em; }
+.faits { grid-area: 2 / 1; position: relative; z-index: 1; display: grid; gap: clamp(4rem, 14svh, 9rem); max-width: 50vw; padding: clamp(3rem, 9svh, 7rem) var(--marge) 9rem; color: var(--fort); list-style: none; pointer-events: none; }
+.faits strong { display: block; margin-left: -.05em; font: 400 clamp(4.6rem, 12.4vw, 15rem)/.82 var(--affiche); letter-spacing: -.045em; white-space: nowrap; }
+.maree[data-plat] .faits strong { font-size: clamp(4.6rem, 10vw, 12rem); }
+.faits b { display: block; margin-top: .5rem; font: 400 var(--t-2)/1 var(--affiche); }
+.faits p { margin-top: .7rem; max-width: 25em; }
+/* la mer se retire : le titre s'en va avec elle, puis les trois chiffres passent l'un après l'autre */
+:global(html.js:not([data-reduit])) .maree:not([data-plat]) {
+  height: 380svh;
+  & .colle { position: sticky; top: 0; overflow: clip; height: 100svh; }
+  & .monde, & .faits { grid-area: auto; }
+  & .monde { position: absolute; inset: 0; height: auto; }
+  & .tete h1 { max-width: none; }
+  & .tete { opacity: clamp(0, calc(2.4 - var(--q, 0) * 9), 1); translate: 0 calc(var(--q, 0) * -42svh); }
+  & .faits { position: absolute; inset: 0 auto 0 0; padding: 0; width: 100%; max-width: none; }
+  & .faits li { --a: calc(.24 + var(--i) * .25); --t: calc((var(--q, 0) - var(--a)) / .25); position: absolute; left: var(--marge); bottom: clamp(3rem, 12svh, 8rem); max-width: 31rem;
+    opacity: clamp(0, calc(min(var(--t) * 6, (1.02 - var(--t)) * 6)), 1); translate: 0 calc((.5 - var(--t)) * 14svh); }
+  & .faits li:last-child { opacity: clamp(0, calc(var(--t) * 6), 1); translate: 0 calc(max(0, .5 - var(--t)) * 14svh); }
+}
+@media (max-aspect-ratio: 17/20) {
+  .tete { padding-top: 6.2rem; gap: 1rem; } .tete h1 { max-width: none; }
+  /* au téléphone, l'image a sa place à elle ; les chiffres suivent, sur l'eau profonde */
+  .monde { grid-area: 2 / 1; position: relative; height: 150vw; margin-top: -2rem; }
+  .monde::after { content: ''; position: absolute; inset: 74% 0 0; background: linear-gradient(transparent, var(--eau-fond)); pointer-events: none; }
+  .faits { grid-area: 3 / 1; max-width: none; padding-block: 1rem 8rem; gap: 3.4rem; background: var(--eau-fond); color: var(--ecume); }
+  .maree[data-plat] .faits strong, .faits strong { font-size: 19.5vw; }
+  :global(html.js:not([data-reduit])) .maree:not([data-plat]) {
+    & .monde, & .faits { grid-area: auto; } & .monde { position: absolute; height: auto; margin: 0; } & .monde::after { content: none; }
+    & .faits { background: none; color: var(--fort); }
+    & .faits li { top: 6.4rem; bottom: auto; right: var(--marge); translate: 0 calc((.5 - var(--t)) * 5svh); }
+    & .faits li:last-child { translate: 0 calc(max(0, .5 - var(--t)) * 5svh); }
+    & .faits strong { font-size: 19.5vw; }
+  }
+}

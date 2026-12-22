@@ -1,3 +1,4 @@
+.preuve { padding-bottom: 5.5rem; }
 .tete { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.6rem var(--gouttiere); align-items: end; padding-inline: var(--marge); }
 .tete p { max-width: 27em; }
 /* deux conduites de trois compteurs, d'un bord à l'autre de l'écran : l'image se raccorde à gauche et à droite */

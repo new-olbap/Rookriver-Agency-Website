@@ -9,10 +9,10 @@ export const pose = (h: number, cadre: 'l' | 'h' = 'l') => `/img/projets/maison-
 
 /** La table à l'heure la plus proche ; l'image précédente reste dessous le temps du fondu. */
 export function Fige({ h, cadre = 'l', lang, priorite }: { h: number; cadre?: 'l' | 'h' | 'auto'; lang: Lang; priorite?: boolean }) {
-  const n = proche(h), [w, k] = cadre === 'h' ? [480, 800] : [1200, 750]
+  const n = proche(h), [w, k] = cadre === 'h' ? [480, 752] : [1200, 750]
   return (
     <picture key={n} className={s.fige}>
-      {cadre === 'auto' && <source media="(max-aspect-ratio: 1/1)" srcSet={pose(n, 'h')} width={480} height={800} />}
+      {cadre === 'auto' && <source media="(max-aspect-ratio: 1/1)" srcSet={pose(n, 'h')} width={480} height={752} />}
       <img src={pose(n, cadre === 'h' ? 'h' : 'l')} width={w} height={k} alt={table.scene[lang]} fetchPriority={priorite ? 'high' : undefined} loading={priorite ? undefined : 'lazy'} />
     </picture>
   )

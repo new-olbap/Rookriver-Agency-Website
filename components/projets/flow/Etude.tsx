@@ -10,8 +10,8 @@ import Poche from './Poche'
 import Raisons from './Raisons'
 import s from './flow.module.css'
 
-const flux = localFont({ src: '../../../public/fonts/projets/flow/afacad-flux.woff2', variable: '--flux', weight: '400 900', display: 'swap' })
-const main = localFont({ src: '../../../public/fonts/projets/flow/shantell.woff2', variable: '--main', weight: '500', display: 'swap' })
+const flux = localFont({ preload: false, src: '../../../public/fonts/projets/flow/afacad-flux.woff2', variable: '--flux', weight: '400 900', display: 'swap' })
+const main = localFont({ preload: false, src: '../../../public/fonts/projets/flow/shantell.woff2', variable: '--main', weight: '500', display: 'swap' })
 
 /** surface de l'eau, entre la terre et le bassin */
 const Surface = () => <svg className={s.surface} viewBox="0 0 1600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30Q100-6 200 30T400 30T600 30T800 30T1000 30T1200 30T1400 30T1600 30V60Z" fill="var(--fond)" /><path d="M0 30Q100-6 200 30T400 30T600 30T800 30T1000 30T1200 30T1400 30T1600 30" fill="none" stroke="var(--papier)" strokeWidth={6} vectorEffect="non-scaling-stroke" /></svg>

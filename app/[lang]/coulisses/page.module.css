@@ -1,0 +1,16 @@
+/* la section de l'eau finit sur l'établi, qui a son propre fond */
+.vague { padding-bottom: 0; }
+.vague > div:last-child { padding-bottom: 0; }
+/* ce qui est de nous est composé dans notre police, ce qui est des autres dans la leur */
+.mains { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(2.4rem, 5vw, 5rem) 6vw; padding-inline: var(--marge); }
+.images { align-self: end; }
+.images strong { font: 400 var(--t-1)/.85 var(--affiche); font-variant-numeric: tabular-nums; }
+.images p { max-width: 20em; margin-top: .8rem; }
+.mains ul { display: grid; gap: 1.5rem; padding: 0; list-style: none; }
+.mains h3 { margin-bottom: 1.8rem; font: italic 400 var(--t-4)/1 var(--texte); }
+.nous li { font: 400 var(--t-3)/1.14 var(--affiche); text-wrap: balance; }
+.autres li { font: 400 var(--t-4)/1.45 var(--texte); }
+.autres a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.2rem; text-decoration: underline; text-underline-offset: .3em; }
+.fin { display: grid; gap: 2rem; padding-inline: var(--marge); }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; }
+@media (max-width: 860px) { .mains { grid-template-columns: minmax(0, 1fr); } }

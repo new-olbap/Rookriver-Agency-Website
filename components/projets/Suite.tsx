@@ -16,9 +16,9 @@ export function Suite({ lang, slug }: { lang: Lang; slug: string }) {
     <Section theme="chaux" eau>
       <div className={`grille ${s.pour}`}>
         <div className={s.texte}>
-          <Titre taille={2}>{fr ? 'Et si c’était le vôtre ?' : 'What if it were yours?'}</Titre>
+          <Titre taille={2}>{fr ? 'Et si c’était le vôtre ?' : 'What if it were yours?'}</Titre>
           <p className="chapo">{marqueLongue(p)[lang]}</p>
-          <p>{fr ? 'Pour un projet de cette famille, nous mobiliserions : ' : 'For a project in this family, we would bring together: '}{p.services.map(x => x[lang].replace(/^\p{Lu}(?=\p{Ll})/u, c => c.toLowerCase())).join(', ')}.</p>
+          <p>{fr ? 'Pour un projet de cette famille, nous mobiliserions : ' : 'For a project in this family, we would bring together: '}{p.services.map(x => x[lang].replace(/^\p{Lu}(?=\p{Ll})/u, c => c.toLowerCase())).join(', ')}.</p>
         </div>
         <div className={s.actions}>
           <Bouton vers="configurateur" suite={`?depuis=${slug}`} grand>{fr ? 'Estimer un projet comme celui-ci' : 'Estimate a project like this one'}</Bouton>

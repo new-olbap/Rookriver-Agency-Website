@@ -71,12 +71,12 @@ export function Table({ lang }: { lang: Lang }) {
   const lampe = lampeOn(temps), bougie = bougieOn(temps), jourDebut = (v: number) => `${(v - DEBUT) / 24 * 100}%`
 
   return (
-    <section className={s.table} data-theme="maison" aria-labelledby="aube-nom">
+    <section className={s.table} data-theme="maison-vitre" aria-labelledby="aube-nom">
       <div ref={scene} className={s.scene}>
         <div ref={plan} className={s.plan}>
           <Fige h={h} cadre="auto" lang={lang} priorite />
           <canvas ref={toile} className={s.toile} data-vue={vue || undefined} aria-hidden="true" />
-          <h1 id="aube-nom" className={s.nom} style={{ viewTransitionName: 'projet' }}>Maison Aube</h1>
+          <h1 id="aube-nom" className={s.nom} data-pale={!lampe && (h < 5.7 || h > 20.5) || undefined} style={{ viewTransitionName: 'projet' }}>Maison Aube</h1>
           <div className={s.cadran} data-curseur={T.tourner[lang]} aria-hidden="true" onPointerDown={saisir} onPointerMove={ev => { if (prise) viser(ev.clientX, ev.clientY) }} onPointerUp={() => setPrise(false)} onPointerCancel={() => setPrise(false)} />
           <button className={s.surLampe} aria-hidden="true" tabIndex={-1} onClick={() => { useTemps.setState({ lampe: !lampe }); jouer('cuivre') }} />
           <button className={s.surBougie} aria-hidden="true" tabIndex={-1} onClick={() => { useTemps.setState({ bougie: !bougie }); jouer('goutte') }} />
@@ -85,7 +85,7 @@ export function Table({ lang }: { lang: Lang }) {
         <p className={s.heure} aria-hidden="true"><span ref={heure}>{dire(h, lang)}</span></p>
         <p key={voix(h).fr} className={s.voix} aria-live="polite">{voix(h)[lang]}</p>
       </div>
-      <div className={s.ourlet}>
+      <div className={s.ourlet} data-theme="maison">
         <p className={s.note}>{direct ? T.chezVous[lang] : <button onClick={() => { e.tour = false; aller(maintenant(), true) }}>{T.revenir[lang]}</button>}</p>
         <div className={s.piste}>
           <input type="range" min={DEBUT} max={FIN - 1 / 6} step={1 / 6} value={h} aria-label={T.heure[lang]} aria-valuetext={`${dire(h, lang)}. ${voix(h)[lang]}`} onChange={ev => regler(+ev.target.value)} style={{ '--v': (h - DEBUT) / (FIN - 1 / 6 - DEBUT) } as CSSProperties} />
@@ -94,7 +94,7 @@ export function Table({ lang }: { lang: Lang }) {
         <div className={s.gestes}>
           <button aria-pressed={lampe} onClick={() => { useTemps.setState({ lampe: !lampe }); jouer('cuivre') }}>{T.lampe[lang]}</button>
           <button aria-pressed={bougie} onClick={() => { useTemps.setState({ bougie: !bougie }); jouer('goutte') }}>{T.bougie[lang]}</button>
-          <a href="#table-pour">{T.reserver[lang]}</a>
+          <a href="#table-pour">{T.reserver[lang][0]}<span>&nbsp;{T.reserver[lang][1]}</span></a>
         </div>
       </div>
     </section>

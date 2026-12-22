@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { heures, plafond, supposer } from '../components/automatisations/calcul.ts'
+import { heures, plafond, supposer } from '../components/automatisations/heures.ts'
 import { creneaux, extraire, lireDate, lireMontant, traiter, trier } from '../components/automatisations/traiter.ts'
 import { modeles, reglagesDepart as R } from '../content/automatisations.ts'
 import { devisProjet } from '../lib/prix.ts'

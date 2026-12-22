@@ -122,7 +122,7 @@ export const projets: Record<IdProjet, Projet> = {
     reponse: { fr: 'Une idée différente', en: 'Something else' },
     alt: { fr: 'Une tour d’échecs à peine dégrossie dans un bloc d’argile', en: 'A chess rook roughly shaped from a block of clay' },
     titre: { fr: 'Ça n’a pas de nom ?\nDessinez-le.', en: 'No name for it?\nDraw it.' },
-    objet: { fr: 'Une première page', en: 'A first page' },
+    objet: { fr: 'Une première version', en: 'A first version' },
     fabrique: { fr: 'Un jeu pour vos petits-enfants, un arbre généalogique, une demande en mariage, un musée de timbres. On part de votre croquis, on pose dix questions, et on vous dit si c’est faisable avant de parler d’argent.', en: 'A game for your grandchildren, a family tree, a marriage proposal, a museum of stamps. We start from your sketch, ask ten questions, and tell you whether it can be done before we talk about money.' },
     precise: { fr: 'Ce serait plutôt…', en: 'It would be more like…' },
     cas: [

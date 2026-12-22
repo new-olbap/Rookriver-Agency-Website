@@ -18,11 +18,11 @@ const verdicts = {
 function Poste({ lang }: { lang: Lang }) {
   const { lignes, r, refuses, choisi: i, corriger, choisir, basculer } = useDouane(), fr = lang === 'fr'
   const l = lignes[i], t = r.sorts[i], refusee = estRefuse(t, refuses), route = refusee ? 'cote' : t.route, n = lignes.length
-  const suite = t.route === 'boutique' && !refusee ? (t.c.alerte ? { fr: 'Très grosse variation : à vérifier avant d’accepter.', en: 'Very large change: check it before you accept.' } : t.c.nature === 'rupture' ? { fr: 'L’article passe à zéro parce que le fournisseur l’a écrit, pas parce qu’il l’a oublié.', en: 'The item goes to zero because the supplier wrote it, not because they left it out.' } : { fr: 'La nouvelle quantité partira dans le fichier d’import.', en: 'The new quantity will go into the import file.' })[lang]
+  const suite = t.route === 'boutique' && !refusee ? (t.c.alerte ? { fr: 'Très grosse variation : à vérifier avant d’accepter.', en: 'Very large change: check it before you accept.' } : t.c.nature === 'rupture' ? { fr: 'L’article passe à zéro parce que le fournisseur l’a écrit, pas parce qu’il l’a oublié.', en: 'The item goes to zero because the supplier wrote it, not because they left it out.' } : { fr: 'La nouvelle quantité partira dans le fichier d’import.', en: 'The new quantity will go into the import file.' })[lang]
     : t.route === 'cote' && !refusee ? { fr: 'Le stock de la boutique ne bouge pas tant que la ligne n’est pas claire.', en: 'The shop’s stock does not move until the row is clear.' }[lang]
     : t.route === 'inconnu' ? { fr: 'Aucun article de la boutique ne porte cette référence.', en: 'No item in the shop carries this reference.' }[lang] : refusee ? { fr: 'Vous avez décoché cette ligne.', en: 'You unticked this row.' }[lang] : { fr: 'La boutique affiche déjà cette quantité.', en: 'The shop already shows this quantity.' }[lang]
   const jumelle = lignes[i === 3 ? 0 : 3].ref
-  const essais: [string, Partial<typeof l>][] = [['sur commande', { qte: 'sur commande' }], ['0', { qte: '0' }], ['1 200', { qte: '1 200' }], ['4,5', { qte: '4,5' }], [fr ? `en double : ${propre(jumelle)}` : `duplicate: ${propre(jumelle)}`, { ref: jumelle }]]
+  const essais: [string, Partial<typeof l>][] = [['sur commande', { qte: 'sur commande' }], ['0', { qte: '0' }], ['1 200', { qte: '1 200' }], ['4,5', { qte: '4,5' }], [fr ? `en double : ${propre(jumelle)}` : `duplicate: ${propre(jumelle)}`, { ref: jumelle }]]
   return <div className={s.poste}>
     <div className={s.gros}>
       <div className={s.origineGros}>
@@ -47,7 +47,7 @@ function Poste({ lang }: { lang: Lang }) {
         <p>{suite}</p>
       </div>
       <fieldset className={s.essais}>
-        <legend>{fr ? 'Écrivez sur l’étiquette, ou essayez :' : 'Write on the label, or try:'}</legend>
+        <legend>{fr ? 'Écrivez sur l’étiquette, ou essayez :' : 'Write on the label, or try:'}</legend>
         {essais.map(([t, m]) => <button key={t} type="button" onClick={() => corriger(i, m)}>{t}</button>)}
         {l.ref !== fournisseur[i].ref || l.qte !== fournisseur[i].qte ? <button type="button" className={s.sobre} onClick={() => corriger(i, fournisseur[i])}>{fr ? 'Remettre l’étiquette d’origine' : 'Put the original label back'}</button>
           : t.route === 'boutique' && <button type="button" className={s.sobre} onClick={() => basculer(t.c.sku)}>{refusee ? (fr ? 'Accepter cette ligne' : 'Accept this row') : (fr ? 'Refuser cette ligne' : 'Decline this row')}</button>}
@@ -62,7 +62,7 @@ function Registre({ lang }: { lang: Lang }) {
   return <div className={s.registre}>
     <div className={s.tete}>
       <h3>{fr ? 'Le registre' : 'The register'}</h3>
-      <p>{fr ? `${r.changements.length} mises à jour, ${r.inchanges} inchangés, ${r.exclus.length} exclus, ${r.absents.length} absents, ${r.inconnus.length} inconnus. Les mêmes cartons, en lignes : tout s’y corrige aussi.` : `${r.changements.length} updates, ${r.inchanges} unchanged, ${r.exclus.length} excluded, ${r.absents.length} missing, ${r.inconnus.length} unknown. The same boxes, as rows: you can correct everything here too.`}</p>
+      <p>{fr ? `${r.changements.length} mises à jour, ${r.inchanges} inchangés, ${r.exclus.length} exclus, ${r.absents.length} absents, ${r.inconnus.length} inconnus. Les mêmes cartons, en lignes : tout s’y corrige aussi.` : `${r.changements.length} updates, ${r.inchanges} unchanged, ${r.exclus.length} excluded, ${r.absents.length} missing, ${r.inconnus.length} unknown. The same boxes, as rows: you can correct everything here too.`}</p>
       <label className={s.case}><input type="checkbox" checked={e.urgents} onChange={x => e.seulementUrgents(x.target.checked)} /><span>{fr ? `Seulement les ruptures et les retours en stock (${urgents})` : `Only items sold out or back in stock (${urgents})`}</span></label>
     </div>
     <div className={s.tableau} tabIndex={0} role="region" aria-label={fr ? 'Registre des lignes, à faire défiler' : 'Register of rows, scrollable'} data-lenis-prevent="">
@@ -78,7 +78,7 @@ function Registre({ lang }: { lang: Lang }) {
               <td>{phrase(t, lang, refusee)}</td>
             </tr> })}
           {r.absents.map(sku => { const a = boutique.find(b => b.sku === sku)!
-            return <tr key={sku} data-route="absent"><td /><td>{sku}</td><td>{a.titre}</td><td>{a.stock}</td><td>{fr ? 'Absent du fichier fournisseur : stock laissé tel quel' : 'Missing from the supplier’s file: stock left as it is'}</td></tr> })}
+            return <tr key={sku} data-route="absent"><td /><td>{sku}</td><td>{a.titre}</td><td>{a.stock}</td><td>{fr ? 'Absent du fichier fournisseur : stock laissé tel quel' : 'Missing from the supplier’s file: stock left as it is'}</td></tr> })}
         </tbody>
       </table>
     </div>
@@ -99,6 +99,6 @@ export function Douane({ lang }: { lang: Lang }) {
     </div>
     <div className={s.douane}><Depot lang={lang} /><Poste lang={lang} /></div>
     <Registre lang={lang} />
-    <p className={s.vrai}>{fr ? 'Cette page n’est pas l’outil : c’est sa démonstration. Elle applique les mêmes règles à un fichier d’exemple déjà chargé. Dans le vrai, vous déposez votre propre fichier Excel ou CSV et l’export de votre boutique, vous vérifiez l’onglet et les colonnes, et vous repartez aussi avec un rapport Excel.' : 'This page is not the tool: it is a demonstration of it. It applies the same rules to a sample file that is already loaded. In the real one, you drop in your own Excel or CSV file and your shop’s export, check the sheet and the columns, and also leave with an Excel report.'}</p>
+    <p className={s.vrai}>{fr ? 'Cette page n’est pas l’outil : c’est sa démonstration. Elle applique les mêmes règles à un fichier d’exemple déjà chargé. Dans le vrai, vous déposez votre propre fichier Excel ou CSV et l’export de votre boutique, vous vérifiez l’onglet et les colonnes, et vous repartez aussi avec un rapport Excel.' : 'This page is not the tool: it is a demonstration of it. It applies the same rules to a sample file that is already loaded. In the real one, you drop in your own Excel or CSV file and your shop’s export, check the sheet and the columns, and also leave with an Excel report.'}</p>
   </>
 }

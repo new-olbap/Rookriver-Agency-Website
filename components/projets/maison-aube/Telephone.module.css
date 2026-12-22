@@ -5,9 +5,9 @@
 .a { translate: 0 -2.5rem; background: #b9c3da; } .b { translate: 0 2.5rem; }
 .ecran :global(picture) { position: absolute; inset: 0; } .ecran img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .a::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(255 236 220 / .5), transparent 34%); transition: opacity 1s; }
-:global(body):has([data-moment='nuit']) .a::before { background: none; }
+:global(body):has([data-dehors='noir']) .a::before { background: none; }
 .heure, .voix { position: relative; z-index: 2; text-align: center; color: #2b1238; }
-:global(body):has([data-moment='nuit']) :is(.heure, .voix) { color: #f1e2f4; }
+:global(body):has([data-dehors='noir']) :is(.heure, .voix) { color: #f1e2f4; }
 .heure { margin-top: 9cqw; font: var(--graisse) 22cqw/1 var(--kalnia); letter-spacing: -.04em; word-spacing: -.16em; white-space: nowrap; }
 .voix { margin: 2cqw auto 0; width: 84cqw; font: var(--graisse) max(1rem, 6.2cqw)/1.2 var(--kalnia); text-wrap: balance; }
 .pouce { position: absolute; z-index: 2; inset: auto 0 0; padding: 4cqw 6cqw 5cqw; background: var(--fond); color: var(--avant); font-size: 1rem; transition: background-color 1.2s, color 1.2s; }

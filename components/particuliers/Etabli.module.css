@@ -50,17 +50,19 @@
 }
 /* mobile : une seule tour à la fois, au milieu ; on fait glisser la table */
 @media (max-width: 860px) {
-  .etabli { height: auto; min-height: 0; max-height: none; padding-bottom: 0; }
+  .etabli { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding-bottom: 0; }
+  .haut, .ligne { translate: none; }
   .haut { padding-top: 5.2rem; }
   .h1 { font-size: 9.7vw; line-height: .97; }
   .chapo { position: static; width: auto; margin-top: 1rem; font-size: 1.0625rem; }
-  .ligne { display: block; margin-top: 1.4rem; }
-  .question { font-size: 1.5rem; }
-  .resume { position: absolute; top: calc(100% + min(107vw, 34rem)); left: 0; right: 0; text-align: left; }
+  /* le prix passe sous les tours : on choisit d'abord, on lit ensuite */
+  .ligne { display: contents; }
+  .question { position: relative; font-size: 1.5rem; margin: 1.4rem var(--marge) 0; }
+  .resume { order: 3; margin: 1.3rem var(--marge) 0; text-align: left; }
   .resume a { display: inline-block; padding-block: .55rem; }
   .jour i { left: 8%; width: 90%; top: 20%; height: 60%; }
-  .table { bottom: auto; top: auto; position: absolute; bottom: 19.6rem; height: 8.5rem; object-position: 50% 100%; }
-  .rang { --H: min(96vw, 29rem); position: relative; inset: auto; display: flex; height: min(107vw, 34rem); overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-top: .2rem; }
+  .table { order: 2; position: relative; inset: auto; flex: none; margin: -8.8rem 0 .3rem; height: 8.5rem; object-position: 50% 100%; }
+  .rang { --H: min(96vw, 29rem); order: 1; z-index: 1; flex: none; position: relative; inset: auto; display: flex; height: min(107vw, 34rem); overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-top: .2rem; }
   .rang::before, .rang::after { content: ''; flex: 0 0 17vw; }
   .rang > li { position: relative; flex: 0 0 66vw; width: auto; height: 100%; translate: none; scroll-snap-align: center; scroll-snap-stop: always; }
   .tour, [data-choisi] .tour { --base: 4.7rem; position: absolute; inset: 0; width: auto; height: auto; translate: none; }
@@ -70,7 +72,8 @@
     .tour img, [data-choisi] .tour img { animation: avance linear both; animation-timeline: view(inline); }
     @keyframes avance { 0% { scale: .55; } 50% { scale: 1; } 100% { scale: .55; } }
   }
-  .bande { position: relative; height: auto; display: grid; grid-template-columns: 1fr auto; gap: .5rem .6rem; padding-block: 7.6rem 1.6rem; }
+  .bande { order: 4; position: relative; height: auto; display: grid; grid-template-columns: 1fr auto; gap: .5rem .6rem; padding-block: 1.2rem 1.6rem; }
+  .bande input, .bande > button { grid-column: 1 / -1; }
   .bande label, .reponse { grid-column: 1 / -1; }
   .bande input { font-size: 1.0625rem; }
 }

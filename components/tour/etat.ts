@@ -6,6 +6,7 @@ export const creerEtat = () => {
     uT: { value: 0 },
     uNiveau: { value: .35 },          // hauteur du lac
     uFront: { value: 99 },            // au-dessus de cette hauteur, la tour n'est pas encore coulée
+    uCoupe: { value: -99 },           // sous cette hauteur, la matière s'efface et ne laisse que les triangles (page Coulisses)
     uChaud: { value: 0 },             // éclat du cuivre en fusion sur le front
     uTrouble: { value: .75 },         // opacité de l'eau profonde
     uMouille: { value: 0 },           // ruissellement général après la sortie de l'eau

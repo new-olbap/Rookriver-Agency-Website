@@ -11,7 +11,7 @@ import s from './fiche.module.css'
 
 const SUITE = ['devis', 'commande', 'rappel', 'facture'] as const
 const T = {
-  fr: { titre: 'Écrivez la demande vous-même', intro: 'Voici l’écran du comptoir. Changez un mot de la demande : les autres documents se corrigent pendant que vous écrivez. Rien ne part tant que personne n’a ouvert la vanne.', demande: 'La demande', exemple: 'Demande d’exemple',
+  fr: { titre: 'Écrivez la demande vous-même', intro: 'Voici l’écran du comptoir. Changez un mot de la demande : les autres documents se corrigent pendant que vous écrivez. Rien ne part tant que personne n’a ouvert la vanne.', demande: 'La demande', exemple: 'Demande d’exemple',
     avant: { devis: 'Paule relit, puis ouvre.', commande: 'Sami relit, puis ouvre.', rappel: 'Sami ouvre quand le vélo est prêt.', facture: 'Paule relit, puis ouvre.' },
     apres: { devis: (p: string) => `Parti chez ${p} et à l’atelier.`, commande: () => 'Partie chez le fournisseur.', rappel: (p: string) => `Parti sur le téléphone de ${p}.`, facture: (p: string) => `Partie chez ${p}, et rangée.` },
     ouvrir: 'Ouvrir la vanne', bilan: 'Quatre réponses écrites, neuf lignes remplies.' },

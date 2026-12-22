@@ -9,8 +9,8 @@ import { Volant } from './volant'
 import s from './enseigne.module.css'
 
 const T = {
-  fr: { titre: 'Écrit une fois.\nL’eau fait le reste.', texte: 'Une journée dans un petit atelier de vélos, vécue deux fois : d’abord avec des papiers, puis avec de l’eau.', ouvrir: 'Ouvrir la vanne', fermer: 'Fermer la vanne', geste: 'Tourner', grave: 'OUVRIR',
-    h2: 'Voici l’atelier', intro: 'Inès tient le comptoir, Paule le bureau, Sami l’atelier. Camille apporte un vélo dont la roue est voilée. D’abord la journée telle qu’elle se passe : suivez les papiers. Ensuite la même, avec de l’eau dans les tuyaux.' },
+  fr: { titre: 'Écrit une fois.\nL’eau fait le reste.', texte: 'Une journée dans un petit atelier de vélos, vécue deux fois : d’abord avec des papiers, puis avec de l’eau.', ouvrir: 'Ouvrir la vanne', fermer: 'Fermer la vanne', geste: 'Tourner', grave: 'OUVRIR',
+    h2: 'Voici l’atelier', intro: 'Inès tient le comptoir, Paule le bureau, Sami l’atelier. Camille apporte un vélo dont la roue est voilée. D’abord la journée telle qu’elle se passe : suivez les papiers. Ensuite la même, avec de l’eau dans les tuyaux.' },
   en: { titre: 'Written once.\nWater does the rest.', texte: 'One day in a small bicycle workshop, lived twice: first with paper, then with water.', ouvrir: 'Open the valve', fermer: 'Close the valve', geste: 'Turn', grave: 'OPEN',
     h2: 'Here is the workshop', intro: 'Inès runs the counter, Paule the office, Sami the workshop. Camille brings in a bike with a buckled wheel. First, the day as it usually goes: follow the papers. Then the same day, with water in the pipes.' },
 }

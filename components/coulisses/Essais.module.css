@@ -1,0 +1,29 @@
+.essais { padding-inline: var(--marge); }
+.tete { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.4rem 5vw; align-items: end; margin-bottom: clamp(2.6rem, 5vw, 5rem); }
+/* une seule plaque de fer court à gauche, cinq positions dessus */
+.tableau { --plaque: clamp(9.5rem, 17vw, 15rem); position: relative; display: grid; padding: 0; list-style: none; }
+.tableau::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--plaque); background: linear-gradient(90deg, #10201d, #1b322d 12% 88%, #0d1a18); clip-path: polygon(1.2rem 0, calc(100% - 1.2rem) 0, 100% 1.2rem, 100% calc(100% - 1.2rem), calc(100% - 1.2rem) 100%, 1.2rem 100%, 0 calc(100% - 1.2rem), 0 1.2rem); }
+.tableau li { position: relative; display: grid; grid-template-columns: var(--plaque) minmax(0, 1fr); gap: 0 5vw; padding-block: clamp(1.6rem, 2.6vw, 2.8rem); }
+.tableau li + li::before { content: ''; position: absolute; top: 0; left: 1.2rem; width: calc(var(--plaque) - 2.4rem); height: 2px; background: #081110; box-shadow: 0 1px #35564e; }
+.tableau h3 { font: 400 var(--t-2)/1.05 var(--affiche); }
+.tableau p { max-width: 34em; margin-top: 1rem; }
+.levier { display: grid; justify-items: center; align-content: start; gap: .9rem; padding: 0 .6rem; color: var(--ecume); cursor: pointer; }
+.levier span { font: 400 .95rem/1.2 var(--affiche); text-wrap: balance; }
+/* la fente, puis la poignée qui bascule */
+.levier i { position: relative; width: 3.4rem; height: 6.4rem; background: #050b0a; clip-path: polygon(.6rem 0, calc(100% - .6rem) 0, 100% .6rem, 100% calc(100% - .6rem), calc(100% - .6rem) 100%, .6rem 100%, 0 calc(100% - .6rem), 0 .6rem); }
+.levier i::before { content: ''; position: absolute; left: 50%; top: 50%; width: .8rem; height: 2.6rem; margin: -2.6rem 0 0 -.4rem; background: linear-gradient(90deg, #7d8f89, #dfe8e4 40%, #6a7b76); transform-origin: 50% 100%; transition: transform .28s cubic-bezier(.5, 0, .3, 1.5); }
+.levier i::after { content: ''; position: absolute; left: .45rem; right: .45rem; top: .45rem; height: 1.9rem; background: linear-gradient(#f0a884, #b75f3a); clip-path: polygon(.4rem 0, calc(100% - .4rem) 0, 100% .4rem, 100% 100%, 0 100%, 0 .4rem); transition: transform .28s cubic-bezier(.5, 0, .3, 1.5), filter .28s; }
+li[data-coupe] .levier i::before { transform: scaleY(-1); }
+li[data-coupe] .levier i::after { transform: translateY(3.6rem) scaleY(-1); filter: grayscale(.85) brightness(.72); }
+.levier:hover i::after { filter: brightness(1.12); }
+.touche { justify-self: center; align-self: start; display: grid; place-items: center; width: 6.4rem; height: 4.2rem; font: 400 1.15rem/1 var(--affiche); color: #0d1a18; background: #dfe8e4; border-radius: .5rem; box-shadow: 0 .55rem 0 #7d8f89, 0 .55rem 0 1px #050b0a; transition: translate .08s, box-shadow .08s; }
+.touche[data-bas] { translate: 0 .45rem; box-shadow: 0 .1rem 0 #7d8f89, 0 .1rem 0 1px #050b0a; background: var(--menthe, #8fc3b1); }
+.nu { display: block; width: 100%; height: min(70svh, 40rem); margin-top: 1.6rem; border: 0; background: var(--ecume); }
+.bilan { display: flex; flex-wrap: wrap; gap: 1.4rem 3rem; align-items: center; justify-content: space-between; margin-top: clamp(2.4rem, 4vw, 4rem); }
+.bilan p { font: 400 var(--t-3)/1.1 var(--affiche); }
+@media (max-width: 860px) {
+  .tete { grid-template-columns: minmax(0, 1fr); }
+  .tableau { --plaque: 6.6rem; } .tableau li { gap: 0 1.2rem; }
+  .levier { padding: 0 .3rem; } .levier span { font-size: .84rem; } .levier i { width: 3rem; } .touche { width: 4.8rem; height: 3.6rem; }
+  .nu { width: calc(100% + 7.8rem); margin-left: -7.8rem; position: relative; }
+}

@@ -122,11 +122,11 @@ def individual():
         for i in range(10): place(bloc(pap[1] if i % 3 == 1 and i < 9 else pap[c], .66 + random.uniform(-.03, .03), .42 + random.uniform(-.02, .02), .036, .002), k, z=i * .041, tourne=random.uniform(-.09, .09))
 TOUS = {'majstock': majstock, 'penelope': penelope, 'eclat': eclat, 'orbit': orbit, 'maison-aube': aube, 'form': form, 'velocity': velocity, 'flow': flow, 'individual': individual}
 
-def rendu(slug, sortie, larg, spp, demi=1.74):
+def rendu(slug, sortie, larg, spp, demi=1.74, eau=True):
     for d in (bpy.data.objects, bpy.data.meshes, bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.worlds): [d.remove(x) for x in list(d)]
     random.seed(slug); TOUS[slug]()
     # l'eau n'est pas dessinée : elle ne garde que l'ombre de la couronne, posée ensuite par la page sur l'aperçu du projet
-    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=48, radius=INT + .2); o = mesh('eau', bm, mat('eau', (.7, .7, .7), .9)[0]); o.location.z = -.5; o.is_shadow_catcher = True
+    if eau: bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=48, radius=INT + .2); o = mesh('eau', bm, mat('eau', (.7, .7, .7), .9)[0]); o.location.z = -.5; o.is_shadow_catcher = True
     soleil((.62, -.5, -1), 4.2, .12, (1, .94, .85)); soleil((-.5, .6, -.8), .7, 1.2, (.66, .86, .82)); monde((.62, .74, .72), .75)
     c = bpy.data.cameras.new('c'); c.lens = 78.6; co = bpy.data.objects.new('c', c); co.location = (0, 0, 7.6 * demi / 1.74); scene.collection.objects.link(co); scene.camera = co
     r = scene.render; r.engine = 'CYCLES'; r.resolution_x = r.resolution_y = larg; r.film_transparent = True; r.filepath = os.path.join(sortie, slug + '.png'); r.image_settings.color_mode = 'RGBA'

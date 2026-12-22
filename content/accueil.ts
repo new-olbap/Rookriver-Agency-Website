@@ -18,7 +18,7 @@ export const mots: { mot: string; titre: L; texte: L }[] = [
 type Phrase = { dit: L; titre: L; choses: L[]; projet?: TypeProjet; vers: { route: Route; nom: L }; /** adresse du configurateur déjà rempli */ quoi?: string }
 /** On entre par le problème, pas par le nom du service. L'ordre est celui des étages de la tour, de bas en haut. */
 export const besoin = {
-  titre: { fr: 'Où est-ce que ça coince ?', en: 'Where does it get stuck?' } as L,
+  titre: { fr: 'Où est-ce que ça coince ?', en: 'Where does it get stuck?' } as L,
   aide: { fr: 'Choisissez la phrase que vous pourriez dire.', en: 'Pick the sentence you could have said.' } as L,
   phrases: [
     { dit: { fr: 'Je recopie des factures le dimanche.', en: 'I copy out invoices on Sundays.' }, titre: { fr: 'On installe la machine qui recopie à votre place.', en: 'We install the machine that does the copying for you.' },
@@ -33,7 +33,7 @@ export const besoin = {
     { dit: { fr: 'Personne ne retient mon nom.', en: 'Nobody remembers my name.' }, titre: { fr: 'On dessine un signe qu’on reconnaît de loin, même petit, même sans le nom.', en: 'We draw a mark people know from afar, even small, even without the name.' },
       choses: [{ fr: 'Logo et monogramme', en: 'Logo and monogram' }, { fr: 'Lettres, couleurs, icônes', en: 'Lettering, colours, icons' }, { fr: 'Un mode d’emploi pour s’en servir', en: 'A guide so you can use it' }],
       projet: 'identite', vers: { route: 'identite', nom: { fr: 'Voir comment la nôtre est faite', en: 'See how ours is made' } } },
-    { dit: { fr: 'Je ne sais pas par où commencer.', en: 'I don’t know where to start.' }, titre: { fr: 'Alors on commence par des questions. Il y en a sept, et aucune n’est technique.', en: 'Then we start with questions. There are seven, and none of them are technical.' },
+    { dit: { fr: 'Je ne sais pas par où commencer.', en: 'I don’t know where to start.' }, titre: { fr: 'Alors on commence par des questions. Il y en a six, et aucune n’est technique.', en: 'Then we start with questions. There are six, and none of them are technical.' },
       choses: [{ fr: 'Vous repartez avec une fourchette de prix', en: 'You leave with a price range' }, { fr: 'Sans compte, sans e-mail à donner', en: 'No account, no email to hand over' }, { fr: 'Vous pouvez l’enregistrer et revenir', en: 'You can save it and come back' }],
       vers: { route: 'configurateur', nom: { fr: 'Commencer par la première', en: 'Start with the first one' } } },
   ] satisfies Phrase[] as Phrase[],
@@ -55,10 +55,10 @@ export const portes = {
   titre: { fr: ['Deux\nportes,', 'la même\neau.'], en: ['Two\ngates,', 'one\nriver.'] },
   cotes: [
     { route: 'particuliers', cle: 'projet', titre: { fr: 'Pour moi', en: 'For myself' }, texte: { fr: 'Un petit projet se traite comme un grand. Il est seulement plus court.', en: 'A small project gets the same care as a big one. It is just shorter.' }, liste: [
-      ['travail', { fr: 'Présenter mon travail', en: 'Show my work' }], ['emploi', { fr: 'Chercher un emploi', en: 'Look for a job' }], ['evenement', { fr: 'Préparer un événement', en: 'Plan an event' }], ['activite', { fr: 'Lancer mon activité', en: 'Start my business' }], ['vendre', { fr: 'Vendre en ligne', en: 'Sell online' }], ['temps', { fr: 'Gagner du temps', en: 'Save time' }], ['idee', { fr: 'Une idée différente', en: 'Something else entirely' }],
+      ['travail', { fr: 'Présenter mon travail', en: 'Show my work' }], ['emploi', { fr: 'Chercher un emploi', en: 'Look for a job' }], ['evenement', { fr: 'Préparer un événement', en: 'Plan an event' }], ['activite', { fr: 'Lancer mon activité', en: 'Start my business' }], ['vente', { fr: 'Vendre en ligne', en: 'Sell online' }], ['temps', { fr: 'Gagner du temps', en: 'Save time' }], ['idee', { fr: 'Une idée différente', en: 'Something else entirely' }],
     ] },
-    { route: 'professionnels', cle: 'metier', titre: { fr: 'Pour mon activité', en: 'For my business' }, texte: { fr: 'Choisissez votre métier : on vous montre une journée où l’eau coule toute seule.', en: 'Pick your trade: we show you a day when the water runs by itself.' }, liste: [
-      ['restaurant', { fr: 'Restaurant', en: 'Restaurant' }], ['immobilier', { fr: 'Agence immobilière', en: 'Estate agency' }], ['hotel', { fr: 'Hôtel', en: 'Hotel' }], ['commerce', { fr: 'Commerce', en: 'Shop' }], ['artisan', { fr: 'Artisan', en: 'Tradesperson' }], ['consultant', { fr: 'Consultant', en: 'Consultant' }], ['coach', { fr: 'Coach', en: 'Coach' }], ['medical', { fr: 'Cabinet médical', en: 'Medical practice' }], ['agence', { fr: 'Agence créative', en: 'Creative agency' }], ['ecommerce', { fr: 'E-commerce', en: 'Online retail' }], ['startup', { fr: 'Startup', en: 'Startup' }], ['independant', { fr: 'Indépendant', en: 'Freelancer' }],
+    { route: 'professionnels', cle: 'metier', titre: { fr: 'Pour mon activité', en: 'For my business' }, texte: { fr: 'Choisissez votre métier : on vous montre une journée où l’eau coule toute seule.', en: 'Pick your trade: we show you a day when the water runs by itself.' }, liste: [
+      ['restaurant', { fr: 'Restaurant', en: 'Restaurant' }], ['immobilier', { fr: 'Agence immobilière', en: 'Estate agency' }], ['hotel', { fr: 'Hôtel', en: 'Hotel' }], ['commerce', { fr: 'Commerce', en: 'Shop' }], ['artisan', { fr: 'Artisan', en: 'Tradesperson' }], ['consultant', { fr: 'Consultant', en: 'Consultant' }], ['coach', { fr: 'Coach', en: 'Coach' }], ['medical', { fr: 'Cabinet médical', en: 'Medical practice' }], ['creative', { fr: 'Agence créative', en: 'Creative agency' }], ['ecommerce', { fr: 'E-commerce', en: 'Online retail' }], ['startup', { fr: 'Startup', en: 'Startup' }], ['independant', { fr: 'Indépendant', en: 'Freelancer' }],
     ] },
   ],
 } satisfies { titre: Record<'fr' | 'en', [string, string]>; cotes: { route: Route; cle: string; titre: L; texte: L; liste: [string, L][] }[] }

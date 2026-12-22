@@ -1,0 +1,25 @@
+.scene { position: absolute; inset: 0; overflow: hidden; background: var(--fond); }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+/* le titre et la consigne restent lisibles sur la carte ; le voile part au premier geste */
+.scene::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; pointer-events: none; transition: opacity .7s; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 92%, transparent) 32%, transparent); }
+.scene::before { content: ''; position: absolute; inset: auto 0 0; height: 24%; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 82%, transparent) 30%, transparent); }
+:global([data-joue]) .scene::after, :global([data-plein]) .scene::before { opacity: 0; }
+.bord { display: none; }
+.releve, .releve dl { display: flex; align-items: end; gap: 1.8rem; margin: 0; }
+.releve { position: absolute; top: 6.6rem; left: var(--marge); pointer-events: none; color: var(--fort); }
+.releve div { display: flex; flex-direction: column-reverse; gap: .25rem; }
+.releve dd { margin: 0; font: 400 var(--t-3)/1 var(--affiche); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.releve dt { font-size: 1rem; line-height: 1.2; }
+.releve button { pointer-events: auto; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; background: var(--fond); box-shadow: inset 0 0 0 1px var(--ligne); transition: background .3s, color .3s; }
+.releve button:hover { background: var(--fort); color: var(--fond); }
+.repli img { width: 100%; height: 100%; object-fit: cover; }
+.repli p { position: absolute; top: 6.5rem; left: var(--marge); max-width: 20rem; padding: .8rem 1.1rem; background: var(--fond); }
+@media (max-width: 860px) {
+  .scene::before, .scene::after { content: none; }
+  /* deux bords laissés au défilement de la page */
+  .bord { display: block; position: absolute; inset: 0 auto 0 0; width: 1.5rem; touch-action: pan-y; }
+  .bord + .bord { inset: 0 0 0 auto; }
+  .releve, .releve dl { display: flex; align-items: end; gap: 1.8rem; margin: 0; }
+.releve { top: auto; bottom: 1rem; right: var(--marge); justify-content: flex-start; }
+  .releve button { margin-left: auto; }
+  .repli p { top: auto; bottom: 1rem; } }

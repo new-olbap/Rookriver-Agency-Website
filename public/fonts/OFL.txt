@@ -6,6 +6,78 @@ Modified for Rook & River: faceted outlines, EROS variation axis, heavier signs,
 Literata
 Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
 
+Fonts used by the projects and samples, subset to the characters needed
+
+Afacad Flux (flow)
+Copyright 2023 The Afacad Project Authors (https://github.com/Dicotype/Afacad)
+
+Anybody (individual, velocity)
+Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+
+Atkinson Hyperlegible Next (majstock, penelope)
+Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
+
+Big Shoulders (majstock)
+Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
+
+Big Shoulders Stencil (majstock)
+Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
+
+Climate Crisis (style samples on the Websites page)
+Copyright 2020 The Climate Crisis Project Authors (https://github.com/dancoull/ClimateCrisis)
+
+Commissioner (maison aube)
+Copyright 2019 The Commissioner Project Authors (github.com/kosbarts/Commissioner)
+
+Gabarit (form)
+Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com) with Reserved Font Name "Plaster"
+Subset and renamed: the original name is reserved.
+
+Grenze (penelope)
+Copyright 2019, The Grenze Project Authors (https://github.com/Omnibus-Type/Grenze)
+
+Handjet (style samples on the Websites page)
+Copyright 2018 The Handjet Project Authors (https://github.com/rosettatype/Handjet/)
+
+Imbue (style samples on the Websites page)
+Copyright 2020 The Imbue Project Authors (https://github.com/Etcetera-Type-Co/Imbue)
+
+Instrument Sans (style samples on the Websites page)
+Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
+Jost (form)
+Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+
+Kalnia (maison aube)
+Copyright 2022 The Kalnia Project Authors (https://github.com/fridamedrano/Kalnia-Typeface.git)
+
+League Gothic (style samples on the Websites page)
+Copyright 2020 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)
+
+Newsreader (style samples on the Websites page)
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+
+Sansita Swashed (style samples on the Websites page)
+Copyright 2020 The Sansita Swashed Project Authors (https://github.com/Omnibus-Type/Sansita-Swashed)
+
+Schibsted Grotesk (style samples on the Websites page)
+Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+
+Shantell Sans (flow)
+Copyright 2022 The Shantell Sans Project Authors (https://github.com/arrowtype/shantell-sans)
+
+Tektur (style samples on the Websites page)
+Copyright 2023 The Tektur Project Authors (https://www.github.com/hyvyys/Tektur)
+
+Unbounded (style samples on the Websites page)
+Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+
+Ysabeau (eclat)
+Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)
+
+Zalando Sans (orbit)
+Copyright 2025 The Zalando Sans Project Authors (https://github.com/zalando/sans)
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL

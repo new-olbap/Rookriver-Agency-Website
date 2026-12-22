@@ -4,10 +4,12 @@ cd "$(dirname "$0")"
 B() { $BLENDER table.py "$@" 2>&1 | grep -E " s$|RESTE|FINI|Error|pleine"; }
 [ -f "$TRAVAIL/large_ciel_est_1400.exr" ] || { [ -f "$TRAVAIL/pret" ] || { B construire; touch "$TRAVAIL/pret"; }; B passe large ciel_est 1400 40; }
 for p in ciel_ouest lampe bougie; do until [ -f "$TRAVAIL/large_${p}_1400.exr" ]; do B passe large $p 1400 40; done; done
-serie() { until B soleil $1 6.33333 19.68 0.33333333 $2 $3 | tee /dev/stderr | grep -q FINI; do sleep 1; done; }
-serie large 1200 32
+serie() { until B soleil $1 6.33333 19.68 $4 $2 $3 | tee /dev/stderr | grep -q FINI; do sleep 1; done; }
+serie large 900 12 1.33333333
 for p in ciel_est ciel_ouest lampe bougie; do until [ -f "$TRAVAIL/haut_${p}_800.exr" ]; do B passe haut $p 800 40; done; done
-serie haut 660 32
+serie haut 540 12 1.33333333
+serie large 900 12 0.33333333
+serie haut 540 12 0.33333333
 B passe large couches 800 16; B passe haut couches 480 16
 # détails, à une heure précise ; la vitre reste transparente
-for d in "pain 8.6" "citron 10.5" "couvert 17" "branche 7.6" "tranche 9.4"; do set -- $d; [ -f "$TRAVAIL/essai_$1_$2.png" ] && [ "$(identify -format %w "$TRAVAIL/essai_$1_$2.png")" = 1000 ] || B essai $1 $2 1000 40; done
+for d in "pain 8.6" "couvert 17" "branche 7.6"; do set -- $d; [ -f "$TRAVAIL/essai_$1_$2.png" ] && [ "$(identify -format %w "$TRAVAIL/essai_$1_$2.png")" = 1000 ] || B essai $1 $2 1000 40; done

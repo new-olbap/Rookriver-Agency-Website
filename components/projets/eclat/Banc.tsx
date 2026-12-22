@@ -65,7 +65,7 @@ export function Banc({ lang }: { lang: Lang }) {
     if (!b.dit && b.repos > .7) { // le geste est fini : on dit où en est le visiteur
       b.dit = true
       if (loin > .5) setMessage(indication(lx - b.rx, ly - b.ry, fr))
-      else { const mot = mots.current[e.note]; setMessage(`${mot}. ${n.nom[lang]}${fr ? ' : ' : ': '}${n.matieres[lang]}, ${n.quand[lang]}.`); setLus(l => l.with(e.note, mot)); jouer('cuivre', borner(e.x / 9, -1, 1)) }
+      else { const mot = mots.current[e.note]; setMessage(`${mot}. ${n.nom[lang]}${fr ? ' : ' : ': '}${n.matieres[lang]}, ${n.quand[lang]}.`); setLus(l => l.with(e.note, mot)); jouer('cuivre', borner(e.x / 9, -1, 1)) }
     }
     const k = cadrer(k0.w, k0.h, k0.cx, e.plonge), z0 = k0.f / (k0.z - Z_MUR), z = k.f / (k.z - Z_MUR), [px, py] = versEcran(k, e.x, e.y, Z_LAMPE), [tx, ty] = versEcran(k, -k0.cx / z0, 0, Z_MUR), [ax, ay] = versEcran(k0, e.x, e.y, Z_LAMPE)
     st.setProperty('--lx', px.toFixed(1) + 'px'); st.setProperty('--ly', py.toFixed(1) + 'px'); st.setProperty('--cm', z.toFixed(2) + 'px'); section.current!.style.setProperty('--q', e.plonge.toFixed(3))

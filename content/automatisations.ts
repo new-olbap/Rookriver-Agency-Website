@@ -60,13 +60,13 @@ export type Demande = { nom: string; message: string; budget: string; date: stri
 /** Numéros et adresses réservés aux exemples : ils n’appartiennent à personne. */
 export const modeles: { nom: L; demande: L<Demande> }[] = [
   { nom: { fr: 'une demande de prix', en: 'a price request' }, demande: {
-    fr: { nom: 'Claire Martin', message: 'Bonjour, je refais ma terrasse, 24 m² en bois. Pouvez-vous passer voir et me donner un prix ? J’aimerais que ce soit fini pour le 20 juin. Je suis au 06 39 98 12 34 ou claire@example.com.', budget: '3 500 €', date: '' },
+    fr: { nom: 'Claire Martin', message: 'Bonjour, je refais ma terrasse, 24 m² en bois. Pouvez-vous passer voir et me donner un prix ? J’aimerais que ce soit fini pour le 20 juin. Je suis au 06 39 98 12 34 ou claire@example.com.', budget: '3 500 €', date: '' },
     en: { nom: 'Claire Martin', message: 'Hello, I am redoing my deck, 24 m² in timber. Could you come and have a look and give me a price? I would like it finished by 20 June. I am on 07700 900123 or claire@example.com.', budget: '€3,500', date: '' } } },
   { nom: { fr: 'une urgence', en: 'an emergency' }, demande: {
     fr: { nom: 'Karim', message: 'Urgent, la chaudière est en panne depuis ce matin et on a un bébé. Il faudrait passer demain. Appelez-moi au 06 39 98 56 78.', budget: '', date: '' },
     en: { nom: 'Karim', message: 'Urgent, the boiler broke down this morning and we have a baby. Someone needs to come tomorrow. Call me on 07700 900456.', budget: '', date: '' } } },
   { nom: { fr: 'un message flou', en: 'a vague message' }, demande: {
-    fr: { nom: '', message: 'Bonjour, je vous écris suite à notre discussion de l’autre jour. Dites-moi. Merci !', budget: '', date: '' },
+    fr: { nom: '', message: 'Bonjour, je vous écris suite à notre discussion de l’autre jour. Dites-moi. Merci !', budget: '', date: '' },
     en: { nom: '', message: 'Hi, just writing after our chat the other day. Let me know. Thanks!', budget: '', date: '' } } },
 ]
 

@@ -1,4 +1,4 @@
-.table { height: 100svh; min-height: 36rem; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: clip; }
+.table { height: 100svh; min-height: 36rem; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); overflow: clip; }
 .scene { position: relative; overflow: clip; container-type: size; background: #b9c3da; }
 /* la photo couvre la scène ; elle est calée en bas, là où est brodé le nom */
 .plan { position: absolute; bottom: 0; left: 50%; translate: -50% 0; aspect-ratio: 1.6; --l: max(100cqw, 160cqh); width: var(--l); }
@@ -12,6 +12,7 @@
 /* Le nom est brodé dans le plan de la nappe : même caméra que Blender (focale 40, inclinée de 27,8 degrés), 1 m = --l */
 .nom { position: absolute; left: 50%; top: 50%; width: max-content; margin: 0; font: 400 calc(var(--l) * .15)/1 var(--kalnia); font-stretch: 112%; font-weight: var(--graisse-nom); letter-spacing: -.02em; word-spacing: -.12em; color: var(--fil); mix-blend-mode: hard-light; pointer-events: none; transition: font-weight 1.6s var(--riviere), color 1.2s;
   transform: translate(-50%, -50%) perspective(calc(var(--l) * 1.1111)) translate3d(0, calc(var(--l) * .3804), calc(var(--l) * -.57)) rotateX(62.2deg); backface-visibility: hidden; }
+.nom[data-pale] { color: #d59a80; }
 .cadran { position: absolute; left: 26%; right: 26%; top: 45%; height: 35%; border-radius: 50%; touch-action: none; cursor: grab; }
 .cadran:active { cursor: grabbing; }
 .surLampe { position: absolute; left: 64.5%; top: 27%; width: 10%; height: 21%; }
@@ -19,8 +20,8 @@
 
 /* écrit sur les carreaux de la fenêtre */
 .genre, .heure, .voix { position: absolute; color: var(--vitre); pointer-events: none; transition: color 1.2s; }
-.heure { top: 5.1rem; left: 50%; translate: -50% 0; font: var(--graisse) min(8cqw, 14cqh)/1 var(--kalnia); letter-spacing: -.035em; word-spacing: -.16em; white-space: nowrap; font-feature-settings: 'lnum', 'tnum'; transition: font-weight 1.6s var(--riviere), color 1.2s; }
-.voix { word-spacing: -.06em; top: 5.6rem; left: 66cqw; width: 23cqw; font: var(--graisse) clamp(1.2rem, 1.85cqw, 2.1rem)/1.18 var(--kalnia); text-wrap: balance; animation: voix 1.1s both; }
+.heure { top: 4.9rem; left: 50%; translate: -50% 0; font: var(--graisse) min(8cqw, 14cqh)/1 var(--kalnia); letter-spacing: -.035em; word-spacing: -.08em; white-space: nowrap; font-feature-settings: 'lnum', 'tnum'; transition: font-weight 1.6s var(--riviere), color 1.2s; }
+.voix { word-spacing: -.06em; top: 5.6rem; left: 65.5cqw; width: 25.5cqw; font: var(--graisse) clamp(1.15rem, 1.7cqw, 2rem)/1.18 var(--kalnia); text-wrap: balance; animation: voix 1.1s both; }
 @keyframes voix { from { opacity: 0; filter: blur(5px); } }
 .genre { top: 5.9rem; left: var(--marge); width: 18cqw; font: 500 1.05rem/1.3 var(--commissioner); }
 
@@ -48,19 +49,20 @@
   .ourlet { grid-template-columns: 1fr auto; } .piste { grid-column: 1 / -1; grid-row: 1; }
 }
 @media (max-aspect-ratio: 1/1) {
-  .plan { aspect-ratio: .6; --l: max(100cqw, 60cqh); }
+  .plan { aspect-ratio: .6; bottom: -5.5cqh; --l: max(100cqw, 64cqh); }
   .nom { --m: calc(var(--l) * 1.9444); font-size: calc(var(--m) * .116); font-stretch: 100%;
     transform: translate(-50%, -50%) perspective(var(--m)) translate3d(0, calc(var(--m) * .311), calc(var(--m) * -.729)) rotateX(51.15deg); }
   .cadran { left: 14%; right: 14%; top: 43%; height: 23%; }
   .surLampe { left: 73%; top: 31%; width: 18%; height: 15%; } .surBougie { left: 44%; top: 35%; width: 12%; height: 18%; }
-  .heure { top: 4.2rem; font-size: 21cqw; }
-  .voix { top: calc(4.2rem + 21cqw); left: 50%; translate: -50% 0; width: 82cqw; text-align: center; font-size: 1.22rem; }
-  .genre { top: auto; bottom: .8rem; left: 0; width: 100%; text-align: center; color: var(--fil-clair); }
+  .heure { top: 4.9rem; font-size: 20cqw; }
+  .voix { top: auto; bottom: 2.6rem; left: 50%; translate: -50% 0; width: 78cqw; text-align: center; font-size: 1.3rem; color: var(--fil); }
+  .genre { top: auto; bottom: .8rem; left: 0; width: 100%; text-align: center; color: var(--fil); }
+  .plan:has([data-pale]) ~ :is(.genre, .voix) { color: #eab596; }
 }
 @media (max-width: 860px) {
   .table { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); background: var(--fond); }
   .ourlet { grid-template-columns: 1fr; gap: .5rem; padding-block: .3rem .3rem; }
   .piste { padding: 0; } .repas { display: none; }
-  .note { display: none; }
+  .note, .gestes a span { display: none; }
   .gestes { display: grid; grid-template-columns: auto auto 1fr; } .gestes > * { justify-content: center; padding: 0 .8rem; }
 }

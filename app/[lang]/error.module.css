@@ -1,0 +1,10 @@
+.panne { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 3rem 4vw; align-items: end; min-height: 100svh; padding: 9rem var(--marge) 6rem; background: var(--fond); }
+.panne > div { display: grid; gap: 1.8rem; align-self: center; }
+.panne > svg { width: min(100%, 38rem); justify-self: end; overflow: visible; fill: var(--fort); }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+/* le merlon est tombé au pied de la tour ; viser le bouton le fait remonter à sa place */
+.piece { transform-box: fill-box; transform-origin: 50% 50%; transform: translate(26px, 71.2px) rotate(28deg); transition: transform .7s var(--remous); fill: var(--accent); }
+.panne:has(button:hover, button:focus-visible) .piece { transform: none; }
+:global(html.js:not([data-reduit])) .piece { animation: tombe .9s .35s cubic-bezier(.6, 0, .9, .6) backwards; }
+@keyframes tombe { from { transform: none; } 70% { transform: translate(24px, 71.2px) rotate(118deg); } 85% { transform: translate(27px, 62px) rotate(80deg); } }
+@media (max-width: 860px) { .panne { grid-template-columns: minmax(0, 1fr); padding-top: 7rem; } .panne > svg { width: 15rem; justify-self: start; } }

@@ -112,7 +112,7 @@ export function Atelier({ lang }: { lang: Lang }) {
       </div>
       <div className={`grille ${s.appel}`}>
         <Titre taille={2}>{T.appel[lang]}</Titre>
-        <div><p className="chapo">{T.appelTexte[lang]}</p><Bouton vers="contact" suite="?sujet=projet" grand>{T.parler[lang]}</Bouton></div>
+        <div><p className="chapo">{T.appelTexte[lang]}</p><Bouton vers="contact" suite={`?sujet=projet&depuis=${slug}`} grand>{T.parler[lang]}</Bouton></div>
       </div>
     </Section>
   </>

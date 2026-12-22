@@ -22,13 +22,14 @@ export default async function Page({ params }: PageProps<'/[lang]/confidentialit
   if (!estLangue(lang)) notFound()
   // la page dit la vérité du moment : elle lit les intégrations réellement branchées
   const branches = canaux.filter(c => c.besoin.every(n => process.env[n]?.trim())), liste = new Intl.ListFormat(lang, { type: 'conjunction' }).format(branches.map(c => c.nom))
+  const mesure = !!process.env.NEXT_PUBLIC_MESURE_SCRIPT
   const ia = !!(process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_MODEL)
   return <>
     <Section theme="ciel" className={s.plage}>
       <Sable />
       <div className="grille">
         <Titre niveau={1} className={s.titre}>{T.titre[lang]}</Titre>
-        <p className={`chapo ${s.texte}`}>{T.texte[lang]}</p>
+        <p className={`chapo ${s.texte}`}>{(mesure ? T.texteMesure : T.texte)[lang]}</p>
       </div>
       <p className={s.geste}>{T.geste[lang]}</p>
     </Section>
@@ -50,6 +51,7 @@ export default async function Page({ params }: PageProps<'/[lang]/confidentialit
       <div className={s.paires}>
         <section aria-labelledby="recoit"><h2 id="recoit">{T.recoit[lang]}</h2><p>{branches.length ? T.recoitTexte[lang].replace('{liste}', liste) : T.recoitPersonne[lang]}</p></section>
         <section aria-labelledby="ia"><h2 id="ia">{T.ia[lang]}</h2><p>{(ia ? T.iaActif : T.iaInactif)[lang]}</p></section>
+        {mesure && <section aria-labelledby="mesure"><h2 id="mesure">{T.mesure[lang]}</h2><p>{T.mesureTexte[lang]}</p></section>}
         <section aria-labelledby="droits"><h2 id="droits">{T.droits[lang]}</h2><p>{T.droitsTexte[lang]}</p>
           <p>{T.cnil[lang]} <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">cnil.fr</a></p>
           <p className={s.gestes}><Bouton vers="contact" suite="?sujet=question">{T.ecrire[lang]}</Bouton></p></section>

@@ -20,7 +20,7 @@ export function Depart({ lang }: { lang: Lang }) {
         <b>inventaire_a_importer.csv</b>
         <table aria-label={fr ? 'Contenu du fichier' : 'File contents'}><thead><tr><th scope="col">SKU</th><th scope="col">On hand (current)</th><th scope="col">On hand (new)</th></tr></thead>
           <tbody>{l.map(c => <tr key={c.sku}><td>{boutique[c.article].sku}</td><td>{c.actuel}</td><td>{c.nouveau}</td></tr>)}</tbody></table>
-        {!l.length && <em>{fr ? 'Vous avez tout refusé : le fichier serait vide.' : 'You declined everything: the file would be empty.'}</em>}
+        {!l.length && <em>{fr ? 'Vous avez tout refusé : le fichier serait vide.' : 'You declined everything: the file would be empty.'}</em>}
       </span></span></span>
       <Piece nom="ouvert-devant" />
       <button type="button" className={s.emporter} style={{ transform: FACE }} disabled={!l.length} onClick={telecharger}>{fr ? 'Emporter le fichier' : 'Take the file'}</button>

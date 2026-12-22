@@ -14,7 +14,7 @@ test('le jeu de démonstration donne le résultat de l’outil réel', () => {
   assert.deepEqual(r.changements.filter(c => c.nature).map(c => [c.sku, c.nature]), [['MN-8206-RO', 'rupture'], ['MN-8206-VE', 'retour']])
 })
 test('les phrases sont celles de l’outil', () => {
-  assert.equal(phrase(r.sorts[8], 'fr'), 'Quantité invalide « sur commande » (nombre entier positif attendu)')
+  assert.equal(phrase(r.sorts[8], 'fr'), 'Quantité invalide «\u00a0sur commande\u00a0» (nombre entier positif attendu)')
   assert.equal(phrase(r.sorts[9], 'fr'), 'Référence en double dans le fichier fournisseur (lignes 11, 16)')
 })
 test('quantités, natures et alertes', () => {

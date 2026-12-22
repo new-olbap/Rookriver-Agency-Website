@@ -26,13 +26,13 @@ function Cadreur({ plan, etat, vitesse, image }: { plan: RefObject<Plan>; etat: 
 
 /** La tour prête à poser dans une page : on modifie `etat` et `plan.current`, la scène suit en douceur. `image` est appelée à chaque image.
  *  À charger avec next/dynamic, ssr: false. */
-export default function Vue({ etat, plan, vitesse = 3, image, lac = true, tactile = true, etiquette, repli, immediat, quandPrete, children }: { etat: Etat; plan: RefObject<Plan>; vitesse?: number; image?: (t: number, dt: number) => void; lac?: boolean; tactile?: boolean; etiquette: string; repli?: ReactNode; immediat?: boolean; quandPrete?: () => void; children?: ReactNode }) {
+export default function Vue({ etat, plan, vitesse = 3, image, lac = true, tactile = true, trame, etiquette, repli, immediat, quandPrete, children }: { etat: Etat; plan: RefObject<Plan>; vitesse?: number; image?: (t: number, dt: number) => void; lac?: boolean; tactile?: boolean; trame?: boolean; etiquette: string; repli?: ReactNode; immediat?: boolean; quandPrete?: () => void; children?: ReactNode }) {
   const rides = useMemo(() => new Rides(), []), patine = useMemo(() => new Patine(), []), palier = usePrefs(p => p.palier), ombres = palier === 'cinema' ? 2048 : palier === 'equilibre' ? 1024 : 0
   return (
     <Scene etiquette={etiquette} repli={repli} immediat={immediat} toujours quandPrete={quandPrete} shadows={ombres ? { type: 1 } : false}>
       <Cadreur {...{ plan, etat, vitesse, image }} />
       <Ciel etat={etat} ombres={ombres} />
-      <Tour etat={etat} patine={patine} ombres={ombres > 0} tactile={tactile} />
+      <Tour etat={etat} patine={patine} ombres={ombres > 0} tactile={tactile} trame={trame} />
       {lac && <Lac etat={etat} rides={rides} reflet={palier === 'cinema' ? .75 : palier === 'equilibre' ? .5 : .3} />}
       {children}
     </Scene>

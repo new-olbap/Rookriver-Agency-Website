@@ -53,7 +53,7 @@ vec2 carte(vec3 p){
         vec4 a=texelFetch(uDoigts,ivec2(col*4,i),0),e=texelFetch(uDoigts,ivec2(col*4+1,i),0),f=texelFetch(uDoigts,ivec2(col*4+2,i),0),l=texelFetch(uDoigts,ivec2(col*4+3,i),0);
         float du=u-n-a.x,an=du*TAU/C.y;vec2 cs=vec2(cos(an),sin(an))*r,m=vec2(cs.x,q.y);
         bosse+=exp(-du*du*13.)*a.w;
-        doigt=min(doigt,cone(m,cs.y,vec2(B.y,B.z*g),a.yz,e.x,e.y));
+        doigt=min(doigt,cone(m,cs.y,vec2(B.y,B.z*g*(.84+.16*a.w)),a.yz,e.x,e.y));
         libre=min(libre,min(boule(m,cs.y,e.zw,f.x),boule(m,cs.y,f.yz,f.w)));
         if(l.z>0.){float a3=an-l.w*TAU/C.y;libre=min(libre,boule(vec2(r*cos(a3),q.y),r*sin(a3),l.xy,l.z));}
       }
@@ -179,14 +179,14 @@ vec3 suivre(vec3 o,vec3 d,float grain){
       if(uLiquide<1.5){
         // lait : lumière principale rasante, son ombre, puis ce qui traverse les bords minces
         vec3 L=normalize(vec3(-.8,.46,.10));float om=1.,oc=0.,tr=0.;vec2 w=volume(p,L);
-        if(w.y>w.x){float s=max(w.x,.03);for(int j=0;j<14;j++){float e=carte(p+N*.012+L*s).x;om=min(om,.5+.5*e/(.035+.10*s));s+=clamp(e,.03,.35);if(om<.02||s>w.y)break;}}
+        if(w.y>w.x){float s=max(w.x,.03)+grain*.05;for(int j=0;j<14;j++){float e=carte(p+N*.012+L*s).x;om=min(om,.5+.5*e/(.012+.10*s));s+=clamp(e,.03,.35);if(om<.02||s>w.y)break;}}
         om=smoothstep(0.,1.,om);
         if(!plat)for(int j=1;j<3;j++){float h=.07*float(j*j);oc+=max(0.,h-carte(p+N*h).x*1.22)/h/float(j+1);tr+=smoothstep(-.06*float(j),.07,carte(p-N*.04*float(j)+L*.06*float(j)).x)*.5;}
         float dif=max(0.,(dot(N,L)+.28)/1.28);dif=dif*dif*.4+dif*.6;
         vec3 am=uHalo*(.34+.26*N.y)+vec3(.10,.085,.075)*(.5+.5*dot(N,normalize(vec3(.8,.3,.5))));
-        lum=vec3(.95,.93,.875)*(vec3(1.,.97,.92)*1.02*dif*mix(om,1.,.05)+am*(1.-.62*clamp(oc,0.,1.)))+vec3(1.,.86,.72)*.34*tr*(1.-bassin)*(.4+.6*max(0.,dot(d,L)))*mix(om,1.,.5);
+        lum=vec3(.95,.93,.875)*(vec3(1.,.97,.92)*.84*dif*mix(om,1.,.05)+am*(1.-.62*clamp(oc,0.,1.)))+vec3(1.,.86,.72)*.34*tr*(1.-bassin)*(.4+.6*max(0.,dot(d,L)))*mix(om,1.,.5);
         lum*=mix(.035,1.,exp(-dot(p.xz,p.xz)/(uBord*uBord*.2)));
-        F=vec3(.014+.6*k);flou=.09;
+        F=vec3(.008+.6*k);flou=.09;
       }else if(uLiquide<2.5){lum=corps(p.xz,.6);F=vec3(.045+.955*k);}
       else{
         // le bassin a formé une peau ; la gerbe sort brûlante et s'éteint en vieillissant
@@ -229,7 +229,7 @@ void main(){
   }
   float n=log2(uTaille.y/900.);vec3 h=vec3(0);
   for(int i=0;i<3;i++){float l=3.+float(i)+n;vec2 r=p*exp2(l)*.5;for(int j=0;j<4;j++){vec3 x=textureLod(uImage,u+r*vec2(j&1,j>>1)*2.-r,l).rgb;h+=max(x-.62,0.)*x;}}
-  m+=h*.05;
+  m+=h*.028;
   float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+uGrain)*43758.5453)-.5;
   m+=g*(.016*(1.-m)+.004);
   o=vec4(m,1.);

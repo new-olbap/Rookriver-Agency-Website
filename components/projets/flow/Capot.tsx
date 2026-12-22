@@ -8,8 +8,8 @@ const nb = (n: number, lang: Lang) => n.toLocaleString(lang === 'fr' ? 'fr-FR' :
 const T = {
   fr: { titre: 'Sous le plancher', chapo: 'La page n’utilise ni vidéo, ni 3D. L’atelier est un dessin vectoriel tracé par du code. Il reste net sur n’importe quel écran.',
     faits: [
-      ['L’heure commande tout', 'La journée est une liste d’horaires : qui est où, avec quoi en main. À chaque image, le programme demande où en est tout le monde à 11 h 40. C’est pour cela que l’on peut revenir en arrière.'],
-      ['La profondeur tient en deux nombres', 'Bougez le pointeur : le point de fuite se déplace et chaque plan glisse selon sa distance. Le navigateur ne recalcule aucun contour.'],
+      ['L’heure commande tout', 'La journée est une liste d’horaires : qui est où, avec quoi en main. À chaque image, le programme demande où en est tout le monde à 11 h 40. C’est pour cela que l’on peut revenir en arrière.'],
+      ['La profondeur tient en deux nombres', 'Bougez le pointeur : le point de fuite se déplace et chaque plan glisse selon sa distance. Le navigateur ne recalcule aucun contour.'],
       ['Tout se fait au clavier', 'Le volant, l’interrupteur, l’heure, les vannes et les nombres sont de vrais boutons et de vrais champs. Si vous avez demandé moins de mouvement, chaque geste montre directement son résultat.'],
       ['Ce que cette page ne fait pas', 'Aucun devis ne part. L’atelier, ses gens et ses chiffres sont inventés. Pour un vrai atelier, il faudrait relier sa messagerie, son agenda et son logiciel de factures, puis choisir avec lui où placer les vannes.'],
     ], poids: 'Ce que pèse le projet', ko: 'ko', noms: { code: 'Dessin, journée et commandes', afacad: 'Police de l’eau', shantell: 'Police de la main', capture: 'Capture du téléphone' }, note: 'Code minifié et compressé (gzip), sans compter ce que le reste du site charge déjà. Polices et image telles qu’elles sont envoyées.' },
@@ -29,7 +29,7 @@ export default function Capot({ lang }: { lang: Lang }) {
       <div className={s.haut}><header><h2>{F.titre}</h2><p>{F.chapo}</p></header>
       <dl className={s.faits}>{F.faits.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
       <div className={s.poids}>
-        <h3>{F.poids}{lang === 'fr' ? ' : ' : ': '}{nb(total, lang)} {F.ko}</h3>
+        <h3>{F.poids}{lang === 'fr' ? ' : ' : ': '}{nb(total, lang)} {F.ko}</h3>
         <dl>{(Object.keys(POIDS) as (keyof typeof POIDS)[]).map(k => <div key={k} style={{ '--l': POIDS[k] / max } as CSSProperties}><dt>{F.noms[k]}</dt><dd>{nb(POIDS[k], lang)} {F.ko}</dd></div>)}</dl>
         <p>{F.note}</p>
       </div>

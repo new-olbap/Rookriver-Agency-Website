@@ -1,0 +1,26 @@
+.pesee { padding-inline: var(--marge); display: grid; gap: clamp(2.4rem, 5vw, 5rem); }
+.tete { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.4rem 5vw; align-items: end; }
+/* chaque lot est une assise : une seule teinte, la longueur dit le poids, le chiffre est écrit au bout */
+.table { width: 100%; border-collapse: collapse; }
+.table th { width: clamp(9.5rem, 26vw, 24rem); padding: .35rem 1.4rem .35rem 0; text-align: left; font: 400 var(--t-4)/1.15 var(--affiche); vertical-align: middle; }
+.table small { margin-left: .4em; font: 400 var(--t-petit)/1 var(--texte); opacity: .75; }
+.table td { padding: .12rem 0; }
+.table tbody td { display: flex; align-items: center; gap: .9rem; }
+.table i { flex: 0 1 auto; width: calc(var(--l) * (100% - 7.5rem)); min-width: 2px; height: clamp(2.2rem, 4.6vw, 4rem); background: var(--cuivre); clip-path: polygon(0 0, calc(100% - .5rem) 0, 100% .5rem, 100% 100%, 0 100%); transform-origin: 0 50%; }
+.table b { font: 400 var(--t-4)/1 var(--affiche); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table tfoot th, .table tfoot td { padding-top: 1.6rem; vertical-align: top; }
+.table tfoot b { font-size: var(--t-2); }
+.table tfoot p { max-width: 26em; margin-top: .6rem; }
+.faits { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem 4vw; }
+.faits div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .7rem; }
+.faits dd { font: 400 var(--t-1)/.9 var(--affiche); font-variant-numeric: tabular-nums; }
+.faits dt { max-width: 19em; }
+.attente { font-style: italic; }
+:global(html.js:not([data-reduit])) .table i { animation: assise .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 90ms) both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+@supports not (animation-timeline: view()) { :global(html.js:not([data-reduit])) .table i { animation: none; } }
+@keyframes assise { from { transform: scaleX(0); } }
+@media (max-width: 860px) {
+  .tete, .faits { grid-template-columns: minmax(0, 1fr); }
+  .table th { width: 7rem; padding-right: .8rem; font-size: .92rem; } .table small { margin-left: .2em; }
+  .table i { width: calc(var(--l) * (100% - 5.6rem)); height: 2.4rem; } .table tbody b { font-size: .92rem; }
+}
