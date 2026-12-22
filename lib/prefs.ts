@@ -20,6 +20,8 @@ type Prefs = {
   webgl: boolean
   reduit: boolean
   pret: boolean
+  /** un dialogue couvre la page : les scènes derrière lui s'arrêtent */
+  couvert: boolean
   regler: (p: Partial<Prefs>) => void
 }
 
@@ -30,7 +32,7 @@ export const usePrefs = create<Prefs>()(
   persist(
     set => ({
       ...neuf,
-      palier: 'equilibre', palierAuto: 'equilibre', webgl: true, reduit: false, pret: false,
+      palier: 'equilibre', palierAuto: 'equilibre', webgl: true, reduit: false, pret: false, couvert: false,
       regler: p => set(s => { const n = { ...s, ...p }; return { ...p, palier: n.qualite === 'auto' ? n.palierAuto : n.qualite } }),
     }),
     {

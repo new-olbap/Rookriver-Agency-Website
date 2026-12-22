@@ -45,7 +45,7 @@ export function Pied() {
           </div>
         )}
         <LitRiviere />
-        <nav className={`grille ${s.plan}`} aria-label={lang === 'fr' ? 'Plan du site' : 'Site map'}>
+        <nav id="plan" className={`grille ${s.plan}`} aria-label={lang === 'fr' ? 'Plan du site' : 'Site map'}>
           {colonnes.map(c => (
             <div key={c.t.fr}>
               <h2 className={s.tete}>{c.t[lang]}</h2>

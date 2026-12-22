@@ -8,7 +8,7 @@ import { Ouverture } from '@/components/automatisations/Ouverture'
 import { Garder, Methode, Souvent } from '@/components/automatisations/Suite'
 import s from '@/components/automatisations/page.module.css'
 import { calcul, canal, garder, ouverture, page, souvent } from '@/content/automatisations'
-import { mention, provisoire, valide } from '@/content/tarifs'
+import { courte, mention, provisoire, valide } from '@/content/tarifs'
 import { estLangue } from '@/lib/i18n'
 import { devisProjet, duree, euros, fourchette } from '@/lib/prix'
 import { jsonLd, meta, service } from '@/lib/seo'
@@ -34,7 +34,7 @@ export default async function Automatisations({ params }: PageProps<'/[lang]/aut
     </Section>
     <Section theme="nuit" eau id="calcul">
       <div className={s.teteCalcul}><Titre taille="geant">{calcul.titre[lang]}</Titre><p className="chapo">{calcul.chapo[lang]}</p></div>
-      <Calcul lang={lang} devis={{ cuivre: d.cuivre, eau: d.eau }} mention={dit} lien={lang === 'fr' ? 'Voir tous les tarifs' : 'See all prices'} />
+      <Calcul lang={lang} devis={{ cuivre: d.cuivre, eau: d.eau }} mention={courte[lang]} lien={lang === 'fr' ? 'Voir tous les tarifs' : 'See all prices'} />
     </Section>
     <Section theme="vert" eau className={s.souvent}>
       <div className={s.teteSouvent}><Titre taille={1}>{souvent.titre[lang]}</Titre><p className="chapo">{souvent.chapo[lang]}</p></div>
@@ -46,6 +46,6 @@ export default async function Automatisations({ params }: PageProps<'/[lang]/aut
       <div className={s.teteGarder}><Titre taille="geant">{garder.titre[lang]}</Titre><p className="chapo">{garder.chapo[lang]}</p></div>
       <Garder lang={lang} />
     </Section>
-    <Section theme="vert" eau className={s.methode}><Methode lang={lang} duree={duree(d.semaines, lang)} mention={dit} /></Section>
+    <Section theme="vert" eau className={s.methode}><Methode lang={lang} duree={duree(d.semaines, lang)} mention={courte[lang]} /></Section>
   </>
 }

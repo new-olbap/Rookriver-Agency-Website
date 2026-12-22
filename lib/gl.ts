@@ -1,9 +1,21 @@
+import { usePrefs } from './prefs'
+
+/** La carte graphique peut reprendre un contexte puis le rendre vide, sans ses textures ni ses programmes : tout ce qui dépend de `webgl` est alors remonté à neuf. */
+export function surveiller(canvas: HTMLCanvasElement) {
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault())
+  canvas.addEventListener('webglcontextrestored', () => {
+    const { webgl, regler } = usePrefs.getState()
+    if (webgl && canvas.isConnected) { regler({ webgl: false }); setTimeout(() => regler({ webgl: true })) }
+  })
+}
+
 /** Petit moteur plein cadre pour les effets 2D : un triangle, un fragment shader WebGL2, des uniformes. Sans three.js. */
 /** nombre, vecteur (tableau de 2 à 4), tableau de vec4 (Float32Array) ou texture */
 export type Uniforme = number | number[] | Float32Array | WebGLTexture
 export function plein(canvas: HTMLCanvasElement, frag: string, o: { alpha?: boolean; garder?: boolean } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: o.alpha ?? true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: o.garder ?? false, powerPreference: 'high-performance' })
   if (!gl) return null
+  surveiller(canvas)
   const sh = (t: number, src: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(x) ?? 'shader'); return x }
   const prog = (f: string) => {
     const p = gl.createProgram()!

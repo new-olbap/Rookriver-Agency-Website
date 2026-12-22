@@ -25,6 +25,7 @@ p { text-wrap: pretty; }
 .petit { font-size: var(--t-petit); line-height: 1.5; }
 .lecture { max-width: 34em; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sansjs { padding: .6rem var(--marge); font-size: var(--t-petit); background: var(--encre); color: var(--chaux); }
 .evitement { position: fixed; z-index: 999; top: 0; left: 0; padding: 1rem 1.4rem; background: var(--ecume); color: var(--encre); translate: 0 -110%; }
 .evitement:focus { translate: 0; }
 

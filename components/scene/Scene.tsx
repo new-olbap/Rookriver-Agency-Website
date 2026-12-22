@@ -2,6 +2,7 @@
 import { Canvas, useFrame, useThree, type CanvasProps } from '@react-three/fiber'
 import { NeutralToneMapping } from 'three'
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { surveiller } from '@/lib/gl'
 import { usePrefs, type Palier } from '@/lib/prefs'
 import s from './Scene.module.css'
 
@@ -61,8 +62,8 @@ type Props = Omit<CanvasProps, 'children' | 'frameloop' | 'dpr'> & {
 /** Toile 3D : chargée à l'approche, suspendue hors écran, réglée selon la machine, avec repli. Une seule par écran autant que possible. */
 export function Scene({ children, repli, etiquette, immediat, toujours, quandPrete, className = '', gl, ...p }: Props) {
   const boite = useRef<HTMLDivElement>(null)
-  const { webgl, palier, reduit, pret } = usePrefs()
-  const [proche, setProche] = useState(!!immediat), [visible, setVisible] = useState(false), [prete, setPrete] = useState(false)
+  const { webgl, palier, reduit, pret, couvert } = usePrefs(), toile = palier === 'performance' ? 'a' : 'b' // une toile neuve par type d'antialias
+  const [proche, setProche] = useState(!!immediat), [visible, setVisible] = useState(false), [prete, setPrete] = useState('')
   useEffect(() => {
     const a = new IntersectionObserver(([e]) => { if (e.isIntersecting) setProche(true) }, { rootMargin: '80%' })
     const b = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '5%' })
@@ -72,18 +73,18 @@ export function Scene({ children, repli, etiquette, immediat, toujours, quandPre
   const active = pret && webgl && proche
   return (
     <div ref={boite} className={`${s.scene} ${className}`} {...(etiquette ? { role: 'img', 'aria-label': etiquette } : { 'aria-hidden': true })}>
-      {repli && <div className={s.repli} data-cache={active && prete ? '' : undefined}>{repli}</div>}
+      {repli && <div className={s.repli} data-cache={active && prete === toile ? '' : undefined}>{repli}</div>}
       {active && (
-        <Garde echec={() => setPrete(false)}>
-          <Canvas key={palier === 'performance' ? 'a' : 'b'} frameloop={!visible ? 'never' : reduit && !toujours ? 'demand' : 'always'} dpr={DPR[palier][1]} onCreated={({ gl }) => {
+        <Garde echec={() => setPrete('')}>
+          <Canvas key={toile} frameloop={!visible || couvert ? 'never' : reduit && !toujours ? 'demand' : 'always'} dpr={DPR[palier][1]} onCreated={({ gl }) => {
               gl.toneMapping = NeutralToneMapping
               // la carte graphique peut reprendre son contexte à tout moment : l'image de repli revient le temps qu'il faut
-              gl.domElement.addEventListener('webglcontextlost', () => setPrete(false)); gl.domElement.addEventListener('webglcontextrestored', () => setPrete(true))
+              const c = gl.domElement; surveiller(c); c.addEventListener('webglcontextlost', () => { if (c.isConnected) { c.style.visibility = 'hidden'; setPrete('') } })
             }}
             gl={{ antialias: palier !== 'performance', alpha: true, powerPreference: 'high-performance', stencil: false, ...(typeof gl === 'object' ? gl : {}) }} {...p}>
             <Suspense fallback={null}>
               {children}
-              <Premiere pret={() => { setPrete(true); quandPrete?.() }} />
+              <Premiere pret={() => { setPrete(toile); quandPrete?.() }} />
             </Suspense>
             <Gouverneur />
           </Canvas>

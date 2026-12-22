@@ -2,15 +2,16 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
-import { animer } from '@/lib/mouvement'
+import { animer, reveiller } from '@/lib/mouvement'
 import { ArriveePage } from '@/lib/navigation'
 import { detecter, heureLocale, usePrefs } from '@/lib/prefs'
 import { reglerSon } from '@/lib/son'
 
 let lenis: Lenis | null = null
 /** Bloque ou libère le défilement derrière un dialogue. */
-export const figer = (oui: boolean) => { document.documentElement.style.overflow = oui && !lenis ? 'hidden' : ''; if (oui) lenis?.stop(); else lenis?.start() }
+export const figer = (oui: boolean) => { document.documentElement.style.overflow = oui && !lenis ? 'hidden' : ''; if (oui) lenis?.stop(); else lenis?.start(); usePrefs.getState().regler({ couvert: oui }) }
 export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?: boolean; decalage?: number } = {}) => {
+  reveiller()
   if (lenis) return lenis.scrollTo(cible, { immediate: o.immediat, offset: o.decalage })
   const el = typeof cible === 'string' ? document.querySelector(cible) : cible
   if (el === null) return
@@ -52,7 +53,12 @@ export function Vie() {
   useEffect(() => {
     if (reduit || matchMedia('(pointer: coarse)').matches) return // au doigt, le défilement natif reste le meilleur
     lenis = new Lenis({ lerp: .115, wheelMultiplier: 1, anchors: { offset: -80 } })
-    const stop = animer(t => lenis?.raf(t * 1000))
+    const stop = animer(t => {
+      if (!lenis) return false
+      if (lenis.isScrolling !== 'smooth') lenis.time = t * 1000 - 16 // la boucle a pu dormir : le prochain départ ne saute pas à l'arrivée
+      lenis.raf(t * 1000)
+      return lenis.isScrolling === 'smooth'
+    })
     return () => { stop(); lenis?.destroy(); lenis = null }
   }, [reduit])
   // nouvelle page : on part du haut, et le clavier repart du contenu. Au retour arrière, le navigateur rend la position lui-même.

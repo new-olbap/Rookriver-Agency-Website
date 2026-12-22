@@ -107,6 +107,7 @@
 :global(html:not(.js)) :is(.question, .puits, .autres, .eau) { display: none; }
 .sans { grid-area: 1 / 5 / 4 / 9; padding-left: 2.5rem; }
 .secours { display: grid; gap: 1.4rem; }
+.secours h2 { margin-bottom: .7rem; }
 .envoi { justify-self: start; min-height: 3.5rem; padding: .8rem 1.8rem; background: var(--ecume); color: var(--encre); font: 400 1.15rem/1 var(--affiche); }
 .piege { position: absolute; left: -200vw; width: 1px; height: 1px; opacity: 0; }
 

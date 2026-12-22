@@ -51,6 +51,7 @@ export default async function MiseEnPage({ children, params }: LayoutProps<'/[la
         })} />
         <Contexte lang={lang}>
           <a href="#contenu" className="evitement">{ui.evitement[lang]}</a>
+          <noscript><p className="sansjs">{ui.sansJs[lang]}</p></noscript>
           <Entete />
           <main id="contenu" tabIndex={-1}>{children}</main>
           <Pied />

@@ -23,22 +23,24 @@ export function Titre({ children, niveau = 2, taille, className = '', id, base =
   useEffect(() => {
     const el = ref.current
     if (!el || fixe) return
-    let L: Lettre[] = [], stop: (() => void) | null = null
+    let L: Lettre[] = [], rayon = 120, stop: (() => void) | null = null
     const mesurer = () => {
-      const dy = scrollY
+      const dy = scrollY; rayon = Math.max(120, (el.querySelector('i')?.offsetHeight ?? 60) * 1.35)
       L = [...el.querySelectorAll<HTMLElement>('i')].map((l, k) => { const r = l.getBoundingClientRect(); return { el: l, x: r.left + r.width / 2, y: r.top + r.height / 2 + dy, e: L[k]?.e ?? base, vu: -1 } })
     }
     const pas = (_: number, dt: number) => {
-      const vh = innerHeight, sy = scrollY, rayon = Math.max(120, (L[0]?.el.offsetHeight ?? 60) * 1.35)
+      const vh = innerHeight, sy = scrollY; let bouge = false
       for (const l of L) {
         const y = l.y - sy, dx = l.x - pointeur.x, dy = y - pointeur.y
         const courant = pointeur.actif ? 1 - lisser(rayon * .25, rayon, Math.hypot(dx, dy)) : 0
         const eau = sortie && l.y > vh * .8 ? lisser(vh * .78, vh * 1.02, y) : 0 // un titre visible dès l'arrivée n'émerge pas
         const but = base + (1 - 2 * base / 100) * 100 * Math.max(courant, eau)
         l.e = suivre(l.e, but, Math.abs(but - base) > Math.abs(l.e - base) ? 11 : 1.5, dt)
+        bouge ||= Math.abs(but - l.e) > 1
         const q = Math.round(l.e / 4) * 4
         if (q !== l.vu) { l.vu = q; l.el.style.fontVariationSettings = `'EROS' ${q}` }
       }
+      return bouge
     }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { mesurer(); stop ??= animer(pas) } else { stop?.(); stop = null } }, { rootMargin: '6%' })
     io.observe(el)

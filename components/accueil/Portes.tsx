@@ -21,7 +21,7 @@ export function Portes({ lang }: { lang: Lang }) {
   useImage(bloc, (t, dt) => {
     const e = eau.current!, c = toile.current!, l = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio)
     if (c.width !== Math.round(l * d) || c.height !== Math.round(h * d)) { c.width = Math.round(l * d); c.height = Math.round(h * d) }
-    const p = progression(bloc.current!, 'collant'), but = .07 + .15 * lisser(.02, .28, p) - (l < h ? .16 : .1) * lisser(.4, .75, p) - .14 * lisser(.86, 1, p), o = lisser(.22, .82, p)
+    const p = progression(bloc.current!, 'collant'), but = .07 + .15 * lisser(0, .16, p) - (l < h ? .16 : .1) * lisser(.26, .56, p) - .14 * lisser(.86, 1, p), o = lisser(.08, .6, p)
     if (e.ouv < .02 && o >= .02) jouer('pierre')
     e.ouv = o; bloc.current!.style.setProperty('--o', o.toFixed(4)); quais.current!.style.pointerEvents = o > .3 ? '' : 'none'
     const flux = borner((but - e.n) * 14); e.n = suivre(e.n, but, 1.6, dt)
@@ -59,7 +59,7 @@ export function Portes({ lang }: { lang: Lang }) {
   }, !reduit)
 
   /** au clavier, les portes s'ouvrent devant le lien visé */
-  const ouvrir = (e: React.FocusEvent) => { const b = bloc.current!; if (!reduit && e.target.matches(':focus-visible') && progression(b, 'collant') < .8) defilerVers(b.offsetTop + (b.offsetHeight - innerHeight) * .84) }
+  const ouvrir = (e: React.FocusEvent) => { const b = bloc.current!; if (!reduit && e.target.matches(':focus-visible') && progression(b, 'collant') < .6) defilerVers(b.offsetTop + (b.offsetHeight - innerHeight) * .64) }
 
   return (
     <section key={String(reduit)} ref={bloc} className={s.portes} data-theme="chaux" aria-labelledby="portes-titre">

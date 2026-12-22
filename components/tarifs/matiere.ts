@@ -21,10 +21,10 @@ function cellules(n: number, k: number, g: number) {
   return (x: number, y: number) => {
     const ci = Math.floor(x / m), cj = Math.floor(y / m); let a = 1e9, b = 1e9, dx = 0, dy = 0
     for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
-      const p = P[((j + k) % k) * k + (i + k) % k], u = x - (i + p[0]) * m, v = y - (j + p[1]) * m, d = Math.hypot(u, v)
+      const p = P[((j + k) % k) * k + (i + k) % k], u = x - (i + p[0]) * m, v = y - (j + p[1]) * m, d = u * u + v * v // au carré : une racine par case coûterait trois fois plus
       if (d < a) { b = a; a = d; dx = u; dy = v } else if (d < b) b = d
     }
-    return { a: a / m, b: b / m, dx: dx / m, dy: dy / m }
+    return { a: Math.sqrt(a) / m, b: Math.sqrt(b) / m, dx: dx / m, dy: dy / m }
   }
 }
 const RAMPE = [[70, 27, 14], [138, 68, 40], [196, 112, 76], [226, 152, 114], [250, 206, 178], [255, 238, 222]]
@@ -77,7 +77,8 @@ export function sculpter(b: Bloc, l: number, h: number, dpr: number, lang: Lang,
   x.fillStyle = v; x.fillRect(0, 0, l, h)
   const biais = x.createLinearGradient(l * .1, 0, l * .1 + h * .9 + l * .35, h); biais.addColorStop(0, 'rgb(255 240 226 / 0)'); biais.addColorStop(.42, 'rgb(255 240 226 / .34)'); biais.addColorStop(.55, 'rgb(255 240 226 / .05)'); biais.addColorStop(.7, 'rgb(255 240 226 / .18)'); biais.addColorStop(1, 'rgb(255 240 226 / 0)'); x.fillStyle = biais; x.fillRect(0, 0, l, h) // reflet du ciel sur le métal
   for (let i = 0; i < 3; i++) { const px = r() * l, py = h * (.85 + r() * .3), ra = (24 + r() * 50), t = x.createRadialGradient(px, py, 0, px, py, ra); t.addColorStop(0, 'rgb(120 178 156 / .5)'); t.addColorStop(1, 'rgb(120 178 156 / 0)'); x.fillStyle = t; x.fillRect(px - ra, py - ra, ra * 2, ra * 2) }
-  if (b.plaques) for (let i = 1; i < b.plaques; i++) { const y = h * i / b.plaques; x.fillStyle = 'rgb(40 14 5 / .75)'; x.fillRect(0, y - 1, l, 1.6); x.fillStyle = 'rgb(255 228 206 / .7)'; x.fillRect(0, y + .6, l, 1) }
+  // une dalle par page : le joint s'arrête aux bords, sinon il barrerait le nom gravé (sous 18 px, pas de nom)
+  if (b.plaques) for (let i = 1, n = h < 18 ? l / 2 : Math.min(8, l * .04); i < b.plaques; i++) for (const px of [0, l - n]) { const y = h * i / b.plaques; x.fillStyle = 'rgb(40 14 5 / .75)'; x.fillRect(px, y - 1, n, 1.6); x.fillStyle = 'rgb(255 228 206 / .7)'; x.fillRect(px, y + .6, n, 1) }
   x.lineJoin = 'bevel'
   for (const [m, w, clair, sombre] of [[1.5, 3, 'rgb(255 236 222 / .85)', 'rgb(48 17 7 / .7)'], [5, 1.2, 'rgb(48 17 7 / .35)', 'rgb(255 226 204 / .4)']] as const) {
     x.lineWidth = w; x.save(); x.beginPath(); x.moveTo(0, 0); x.lineTo(l, 0); x.lineTo(l - h * .5, h * .5); x.lineTo(h * .5, h * .5); x.lineTo(0, h); x.closePath(); x.clip(); chemin(x, l, h, coin, m); x.strokeStyle = clair; x.stroke(); x.restore()

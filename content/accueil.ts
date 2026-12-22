@@ -6,7 +6,7 @@ import type { Route } from './routes'
 /** « \n » : retour à la ligne partout. « | » : au mobile seulement. « ~ » : sur grand écran seulement. */
 export const accroche = {
   /** juste au-dessus du titre : c'est ce que « les » désigne */
-  quoi: { fr: ['Sites internet, assistants IA,', 'automatisations, identités.'], en: ['Websites, AI assistants,', 'automation, identities.'] },
+  quoi: { fr: ['Sites internet, assistants IA,', 'automatisations, identités.'], en: ['Websites, AI assistants,', 'automation, brand identities.'] },
   debout: { fr: 'On les|bâtit\nune fois.', en: 'We build\nthem|once.' },
   eau: { fr: 'Ensuite,~|ça coule|de source.', en: 'After that,~|they run|like water.' },
   /** entre crochets : des liens, dans l'ordre de « vers » */

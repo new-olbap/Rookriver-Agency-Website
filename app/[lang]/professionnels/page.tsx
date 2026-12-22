@@ -6,7 +6,7 @@ import { Simulation } from '@/components/professionnels/Simulation'
 import { Dirigeant } from '@/components/professionnels/Suite'
 import { Liste } from '@/components/professionnels/Liste'
 import { page } from '@/content/professionnels'
-import { mention, provisoire, valide } from '@/content/tarifs'
+import { courte, mention, provisoire, valide } from '@/content/tarifs'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
 
@@ -24,7 +24,7 @@ export default async function Professionnels({ params }: PageProps<'/[lang]/prof
     <Liste lang={lang} />
     <Simulation lang={lang} />
     <Dossier lang={lang} />
-    <Comptes lang={lang} dit={dit} />
+    <Comptes lang={lang} dit={courte[lang]} />
     <Dirigeant lang={lang} />
     <Equipe lang={lang} />
   </>

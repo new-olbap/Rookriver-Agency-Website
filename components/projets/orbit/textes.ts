@@ -36,10 +36,12 @@ export const fiches: Record<Id, Fiche> = {
   chargement: { nom: { fr: 'Temps de chargement', en: 'Loading time' }, bref: { fr: 'Chargement', en: 'Loading' }, sujet: { fr: 'le temps de chargement', en: 'loading time' }, pronom: { fr: 'il', en: 'it' }, decimales: 1, unite: { fr: ['', ' s'], en: ['', ' s'] } },
 }
 
+const formats: Record<string, Intl.NumberFormat> = {} // en créer un coûte bien plus que s'en servir
 /** Nombre écrit selon la langue, avec un vrai signe moins et des espaces que la police contient. */
 export const nombre = (v: number, lang: Lang, decimales = 0, signe = false) => {
   const zero = Math.abs(v) < .5 / 10 ** decimales
-  return new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: decimales, maximumFractionDigits: decimales, signDisplay: signe && !zero ? 'always' : 'auto' }).format(zero ? 0 : v).replace(/\u202f/g, '\u00a0').replace('-', '−')
+  const signDisplay = signe && !zero ? 'always' : 'auto'
+  return (formats[lang + decimales + signDisplay] ??= new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { minimumFractionDigits: decimales, maximumFractionDigits: decimales, signDisplay })).format(zero ? 0 : v).replace(/\u202f/g, '\u00a0').replace('-', '−')
 }
 export const valeur = (id: Id, v: number, lang: Lang) => { const f = fiches[id], [a, b] = f.unite[lang]; return a + nombre(v, lang, f.decimales) + b.replace(' ', '\u00a0') }
 /** valeur courte, sans « par semaine » : tableau, courbes, anneaux */

@@ -134,6 +134,7 @@ export function Entete() {
           <div ref={pouce} className={s.pouce} data-theme={premierTheme(route, slug)}>
             {route !== 'configurateur' && route !== 'contact' && <span className={s.cta}><Bouton vers="configurateur">{ui.estimer[lang]}</Bouton></span>}
             <button className={s.menu} onClick={() => setOuvert(true)} aria-haspopup="dialog" aria-expanded={ouvert}><span>{ui.menu[lang]}</span><Icone nom="menu" /></button>
+            <noscript><a className={s.menu} href="#plan"><span>{ui.menu[lang]}</span><Icone nom="menu" /></a></noscript>
           </div>
         </div>
       </header>

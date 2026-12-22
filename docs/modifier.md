@@ -48,7 +48,7 @@ export const equipe: Membre[] = [
 1. Dans `content/projets.ts`, une entrée de plus. Un vrai projet porte `reel: true` ; sans cette ligne, il est annoncé comme un concept du studio.
 2. Dans `components/projets/<nom>/`, sa page (`Etude.tsx`) et sa vignette animée (`Apercu.tsx`), à déclarer dans `components/projets/index.ts`.
 3. Dans `app/[lang]/creations/<nom>/page.tsx`, une copie du fichier d'un autre projet avec le nouveau nom. Un projet a sa propre page pour que son code ne ralentisse pas les autres.
-4. Son image de partage (1200 × 630) dans `public/img/projets/<nom>/partage.jpg`.
+4. Son image de partage (1200 × 630) dans `public/img/projets/<nom>/partage.jpg`. Si elle montre une phrase, ajoutez `partage-en.jpg` et le nom du projet à la liste `partage` de `app/[lang]/creations/projet.tsx`.
 
 Ne citez une entreprise qu'avec son accord écrit.
 

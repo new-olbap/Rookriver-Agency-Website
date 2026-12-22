@@ -9,6 +9,8 @@
 /* sans JavaScript, rien ne dit la couleur du dessous : le bandeau est plein, et posé au-dessus de la page */
 :global(html:not(.js)) .entete { position: relative; }
 :global(html:not(.js)) .entete::before { translate: 0; }
+/* sans JavaScript, le son n'existe pas et « Menu » mène au plan du site, en bas de page */
+:global(html:not(.js)) .entete button { display: none; }
 .marque { display: flex; align-items: center; gap: .7rem; font-size: min(1.55rem, 2.9vw); min-height: 2.75rem; }
 .marque svg { height: 2.15rem; }
 .marque { position: relative; }

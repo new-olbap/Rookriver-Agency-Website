@@ -31,6 +31,8 @@ function demarrer() {
   addEventListener('pointermove', e => placer(e.clientX / innerWidth * 1.6 - .8), { passive: true })
   addEventListener('scroll', () => { const v = Math.min(1, Math.abs(scrollY - y) / 90); y = scrollY; debit(.5 + v * .7) }, { passive: true })
   addEventListener('scrollend', () => debit(.5))
+  // un onglet caché se tait
+  document.addEventListener('visibilitychange', () => { if (document.hidden) void ctx!.suspend(); else if (usePrefs.getState().son) void ctx!.resume() })
   riviere = { gain, pan }
   return ctx
 }

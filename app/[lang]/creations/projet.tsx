@@ -12,11 +12,13 @@ import { jsonLd, meta, SITE } from '@/lib/seo'
 /** Chaque projet a sa propre page (un dossier par projet) : le navigateur ne reçoit que le code de celui qu'il ouvre. */
 type Props = { params: Promise<{ lang: string }> }
 const trouver = (slug: string) => projets.find(p => p.slug === slug)!
+/** Quatre images de partage montrent du texte : elles existent aussi en anglais. */
+const partage = (slug: string, lang: Lang) => `/img/projets/${slug}/partage${lang === 'en' && ['eclat', 'orbit', 'flow', 'individual'].includes(slug) ? '-en' : ''}.jpg`
 
 export const metaProjet = (slug: string) => async ({ params }: Props): Promise<Metadata> => {
-  const p = trouver(slug)
-  return meta((await params).lang as Lang, 'creations', { fr: `${p.nom}, ${p.genre.fr}, ${marque(p).fr.toLowerCase()}`, en: `${p.nom}, ${p.genre.en}, ${marque(p).en.toLowerCase()}` },
-    p.reel ? p.resume : { fr: `${p.resume.fr} ${marque(p).fr}, ${p.genre.fr}.`, en: `${p.resume.en} ${marque(p).en}, ${p.genre.en}.` }, { slug, absolu: true, image: `/img/projets/${slug}/partage.jpg` })
+  const p = trouver(slug), lang = (await params).lang as Lang
+  return meta(lang, 'creations', { fr: `${p.nom}, ${p.genre.fr}, ${marque(p).fr.toLowerCase()}`, en: `${p.nom}, ${p.genre.en}, ${marque(p).en.toLowerCase()}` },
+    p.reel ? p.resume : { fr: `${p.resume.fr} ${marque(p).fr}, ${p.genre.fr}.`, en: `${p.resume.en} ${marque(p).en}, ${p.genre.en}.` }, { slug, absolu: true, image: partage(slug, lang) })
 }
 
 export const pageProjet = (slug: string, Etude: ComponentType<{ lang: Lang; prix: string; pages: number }>) => async function PageProjet({ params }: Props) {
@@ -25,7 +27,7 @@ export const pageProjet = (slug: string, Etude: ComponentType<{ lang: Lang; prix
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
       '@type': 'CreativeWork', name: p.nom, headline: `${p.nom}, ${p.genre[lang]}`, description: `${p.resume[lang]} ${marqueLongue(p)[lang]}`, inLanguage: lang,
-      url: SITE + href(lang, 'creations', slug), image: `${SITE}/img/projets/${slug}/partage.jpg`, creator: { '@id': `${SITE}/#studio` }, genre: marque(p)[lang],
+      url: SITE + href(lang, 'creations', slug), image: SITE + partage(slug, lang), creator: { '@id': `${SITE}/#studio` }, genre: marque(p)[lang],
     })} />
     <Etude lang={lang} prix={prix} pages={c.pages} />
     <Suite lang={lang} slug={slug} prix={prix}

@@ -14,10 +14,12 @@ async function ouvrir(lang, heure, w, h, dpr) {
 }
 const photo = async (p, f) => { await p.evaluate(() => window.eclat.reveiller()); await p.waitForTimeout(1500); return p.screenshot({ omitBackground: true }) }
 
-if (!process.argv[3] || process.argv[3] === 'partage') { // partage : la page telle qu'elle est, sans ses commandes
-  const p = await ouvrir('fr', 'nuit', 1200, 630, 1)
-  await p.addStyleTag({ content: 'header, main section:first-of-type > div:last-child, input, [data-curseur=""] svg, nextjs-portal, body > *:not(:has(main)):not(main) { visibility: hidden !important }' })
-  await p.waitForTimeout(800); console.log('partage', (await sharp(await p.screenshot()).jpeg({ quality: 86, mozjpeg: true }).toFile(D + 'partage.jpg')).size); await p.context().close()
+if (!process.argv[3] || process.argv[3] === 'partage') { // partage : la page telle qu'elle est, sans ses commandes, dans chaque langue
+  for (const [lang, f] of [['fr', 'partage'], ['en', 'partage-en']]) {
+    const p = await ouvrir(lang, 'nuit', 1200, 630, 1)
+    await p.addStyleTag({ content: 'header, main section:first-of-type > div:last-child, input, [data-curseur=""] svg, nextjs-portal, body > *:not(:has(main)):not(main) { visibility: hidden !important }' })
+    await p.waitForTimeout(800); console.log(f, (await sharp(await p.screenshot()).jpeg({ quality: 86, mozjpeg: true }).toFile(`${D}${f}.jpg`)).size); await p.context().close()
+  }
   if (process.argv[3] === 'partage') { await b.close(); process.exit() }
 }
 for (const heure of ['nuit', 'jour']) for (const lang of ['fr', 'en']) {

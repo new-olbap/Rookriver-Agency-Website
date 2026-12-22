@@ -1,7 +1,7 @@
 'use client'
 import { useMemo, useState, type ReactNode } from 'react'
 import { projets } from '@/content/particuliers'
-import type { IdFonction } from '@/content/tarifs'
+import { courte, type IdFonction } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
 import { chiffrer } from '@/lib/prix'
 import { jouer } from '@/lib/son'
@@ -34,9 +34,9 @@ export function Particuliers({ depart, lang, dit, children }: { depart: Vise; la
     const c = choixDe(vise), choix = { ...c, pages: l.pages, delai: l.souple ? 'souple' as const : 'normal' as const, fonctions: c.fonctions.filter(f => !l.tard.includes(f)) }
     return { choix, avant: chiffrer(c), devis: chiffrer(choix) }
   }, [vise, l])
-  const commun = { vise, lang, dit }
+  const commun = { vise, lang, dit: courte[lang] } // la mention entière est dite une fois, avec le premier prix
   return <>
-    <Etabli {...commun} choisir={choisir} devis={avant} />
+    <Etabli {...commun} dit={dit} choisir={choisir} devis={avant} />
     <Fabrique {...commun} choisir={choisir} />
     <Fiche {...commun} choix={choix} devis={devis} prets={l.prets} regler={regler} />
     <Argent {...commun} choix={choix} avant={avant} devis={devis} leviers={l} regler={regler} />

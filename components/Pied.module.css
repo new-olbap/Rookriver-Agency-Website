@@ -9,6 +9,8 @@
 .plan a { display: inline-block; padding-block: .32rem .4rem; font-size: 1.12rem; }
 .dedans .bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; border-top: 1px solid var(--ligne); padding-top: 1.4rem; font-size: 1rem; }
 .dedans .bas > button { margin-left: -.5em; }
+/* sans JavaScript, ni réglage ni trace à effacer : il ne reste que la signature */
+:global(html:not(.js)) .dedans .bas > :not(p:last-child) { display: none; }
 @media (max-width: 860px) {
   .appel > :nth-child(n) { grid-column: 1 / -1; }
   .dedans .bas { flex-direction: column; align-items: flex-start; }

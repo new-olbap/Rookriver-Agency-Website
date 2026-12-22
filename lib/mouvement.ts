@@ -8,22 +8,26 @@ export const melanger = (a: number, b: number, t: number) => a + (b - a) * t
 /** lissage indépendant de la fréquence d'images */
 export const suivre = (a: number, b: number, vitesse: number, dt: number) => melanger(a, b, 1 - Math.exp(-vitesse * dt))
 
-/** Une seule boucle d'animation pour toute la page ; elle s'arrête quand plus personne ne l'écoute. */
-type Pas = (t: number, dt: number) => void
+/** Une seule boucle d'animation pour toute la page. Un pas rend `false` quand il n'a plus rien à bouger : après 60 images où tous se taisent, la boucle dort jusqu'au prochain geste. */
+type Pas = (t: number, dt: number) => unknown
 const ecoute = new Set<Pas>()
-let id = 0, avant = 0
+let id = 0, avant = 0, calme = 0
 function boucle(t: number) {
-  const dt = Math.min(.05, (t - avant) / 1000); avant = t
-  ecoute.forEach(f => { try { f(t / 1000, dt) } catch (e) { ecoute.delete(f); reportError(e) } }) // une scène en panne ne fige pas les autres
-  id = ecoute.size ? requestAnimationFrame(boucle) : 0
+  const dt = Math.min(.05, (t - avant) / 1000); avant = t; calme++
+  ecoute.forEach(f => { try { if (f(t / 1000, dt) !== false) calme = 0 } catch (e) { ecoute.delete(f); reportError(e) } }) // une scène en panne ne fige pas les autres
+  id = ecoute.size && calme < 60 ? requestAnimationFrame(boucle) : 0
 }
+export function reveiller() {
+  calme = 0
+  if (!id && ecoute.size) { avant = performance.now(); id = requestAnimationFrame(boucle) }
+}
+if (typeof window !== 'undefined') for (const g of ['pointermove', 'pointerdown', 'pointerup', 'click', 'wheel', 'scroll', 'keydown', 'resize']) addEventListener(g, reveiller, { passive: true, capture: true })
 export function animer(f: Pas) {
-  ecoute.add(f)
-  if (!id) { avant = performance.now(); id = requestAnimationFrame(boucle) }
+  ecoute.add(f); reveiller()
   return () => { ecoute.delete(f) }
 }
 
-/** Appelle f à chaque image tant que l'élément est à l'écran. */
+/** Appelle f à chaque image tant que l'élément est à l'écran et qu'aucun dialogue ne le couvre. */
 export function useImage(ref: RefObject<Element | null>, f: Pas, actif = true) {
   const derniere = useRef(f)
   useEffect(() => { derniere.current = f })
@@ -31,7 +35,7 @@ export function useImage(ref: RefObject<Element | null>, f: Pas, actif = true) {
     if (!actif || !ref.current) return
     let stop: (() => void) | null = null
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !stop) stop = animer((t, dt) => { if (ref.current) derniere.current(t, dt) })
+      if (e.isIntersecting && !stop) stop = animer((t, dt) => ref.current && !usePrefs.getState().couvert ? derniere.current(t, dt) : false)
       else if (!e.isIntersecting && stop) { stop(); stop = null }
     }, { rootMargin: '10%' })
     io.observe(ref.current)
@@ -56,7 +60,8 @@ export function useProgression(ref: RefObject<Element | null>, f: (p: number, dt
   const dernier = useRef(-1)
   useImage(ref, (_, dt) => {
     const p = progression(ref.current!, mode)
-    if (p !== dernier.current) { dernier.current = p; f(p, dt) }
+    if (p === dernier.current) return false
+    dernier.current = p; f(p, dt)
   })
 }
 

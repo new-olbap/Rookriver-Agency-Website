@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, InstancedMesh, Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
 import { useModele } from '@/lib/modele'
+import { reduit } from '@/lib/prefs'
 import type { Etat } from './etat'
 import { aplatir } from './geometrie'
 import { greffer } from './matieres'
@@ -38,7 +39,7 @@ export function Salle({ i, etat, eau }: { i: 0 | 1 | 2 | 3; etat: Etat; eau: Mes
   useFrame((s, dt) => {
     const o = etat.ouverture[i], g = ref.current!; g.visible = o > .02; if (!g.visible) return
     g.rotation.y = -etat.tour * .82
-    const t = s.clock.elapsedTime
+    const t = reduit() ? 0 : s.clock.elapsedTime
     if (i === 0) {
       // rapports exacts : 24, 16 et 22 dents ; la phase met chaque dent en face d'un creux
       const a = (roue.current += dt * .55 * etat.vanne), f12 = Math.atan2(-.17, .47), f23 = Math.atan2(.364, .305), engrener = (a1: number, n1: number, f: number, n2: number) => { const p1 = n1 * (f - a1) / TAU; return f + Math.PI - TAU / n2 * (.5 - p1) }
@@ -59,7 +60,7 @@ export function Salle({ i, etat, eau }: { i: 0 | 1 | 2 | 3; etat: Etat; eau: Mes
       p.B_tiroir.position.z = repos.B_tiroir.z + ouvre * .30
       p.B_fiche.position.set(repos.B_fiche.x, repos.B_fiche.y + leve * .20, repos.B_fiche.z); p.B_fiche.rotation.x = -leve * .16
     } else if (i === 2) {
-      const T = 10.5, q = t % T; let x = 0, n = 0
+      const T = 10.5, q = (t + 6) % T; let x = 0, n = 0 // part de la page finie, comme l'image fixe
       for (let k = 1; k <= 7; k++) {
         const o = p['C_' + k], r = repos['C_' + k], e = doux(.3 + k * .62, 1.15 + k * .62, q), f = doux(8.6 + k * .1, 9.4 + k * .1, q), h = 1 - e + f
         o.position.set(r.x, r.y + h * (1.62 - r.y), r.z + Math.min(1, h * 3) * .11); o.scale.setScalar(1 - h * .55); o.visible = h < .985

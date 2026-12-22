@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { plein } from '@/lib/gl'
 import { observerTaille, quandPolices, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
@@ -32,11 +32,16 @@ void main(){
 
 export function LitRiviere() {
   const ref = useRef<HTMLCanvasElement>(null)
-  const { reduit, webgl, pret } = usePrefs()
+  const { reduit, webgl, pret } = usePrefs(), [proche, setProche] = useState(false)
   const etat = useRef<{ m: NonNullable<ReturnType<typeof plein>>; tex: WebGLTexture; w: number; rides: Float32Array; k: number; dx: number; dy: number; f: number }>(null)
 
+  // au pied de toutes les pages : le contexte 3D et l'image du nom attendent qu'on s'en approche
   useEffect(() => {
-    if (!pret || !webgl) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setProche(true) } }, { rootMargin: '120%' })
+    io.observe(ref.current!); return () => io.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!pret || !webgl || !proche) return
     const m = plein(ref.current!, FRAG, { alpha: false })
     if (!m) return
     const mot = document.createElement('canvas')
@@ -55,7 +60,7 @@ export function LitRiviere() {
     quandPolices(ref.current!, ecrire)
     const ro = observerTaille(ecrire); ro.observe(ref.current!)
     return () => { ro.disconnect(); m.detruire(); etat.current = null }
-  }, [pret, webgl])
+  }, [pret, webgl, proche])
 
   useImage(ref, (t, dt) => {
     const e = etat.current, c = ref.current; if (!e || !c) return

@@ -63,7 +63,7 @@ export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resu
         <div><label htmlFor="d-nom">{R.nom[lang]}</label><input {...champ('nom')} value={tour.nom} maxLength={80} autoComplete="name" required onChange={e => { nommer(e.target.value); juste('nom') }} /><Faute id="nom" /></div>
         <div><label htmlFor="d-courriel">{R.courriel[lang]}</label><input {...champ('courriel')} {...garder('courriel')} type="email" autoComplete="email" inputMode="email" required /><Faute id="courriel" /></div>
         <div className={s.long}><label htmlFor="d-description">{R.message[lang]} <small>({R.option[lang]})</small></label><textarea {...champ('description')} {...garder('description')} rows={4} maxLength={5000} /><Faute id="description" /></div>
-        <p className="vh" aria-hidden="true"><label>Ne pas remplir <input name="rr_site" tabIndex={-1} autoComplete="off" /></label></p>
+        <p className="vh" aria-hidden="true"><label>{lang === 'en' ? 'Leave empty' : 'Ne pas remplir'} <input name="rr_site" tabIndex={-1} autoComplete="off" /></label></p>
         <p className={`petit ${s.long}`}>{R.vie[lang]} <Lien vers="confidentialite">{R.viePage[lang]}</Lien></p>
         <div className={`${s.long} ${s.envoi}`}><Bouton type="submit" grand aria-disabled={suivi === 'envoi'}>{R[suivi === 'envoi' ? 'envoi' : 'envoyer'][lang]}</Bouton><Lien vers="contact" suite={`?sujet=devis&${versAdresse(tour.choix)}`}>{R.contact[lang]}</Lien></div>
       </form>

@@ -10,7 +10,7 @@
 [data-range] .vrac { min-height: 4.6rem; } [data-range] .jours { min-height: 19.9rem; }
 .jours { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: 13.5rem; border-top: 2px solid var(--encre); }
 .jours > li { padding: .7rem .45rem .6rem; border-left: 1px solid #f4f8f644; } .jours > li:first-child { padding-left: 0; border: 0; } .jours h4 { font-size: clamp(1rem, 1.9cqw, 1.3rem); margin-bottom: .6rem; } .jours ul { display: grid; gap: .5rem; } .jours p { opacity: .85; }
-.pied { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; } .pied .cta { flex: none; } .pied p { flex: 1 1 16rem; min-height: 3em; display: grid; align-items: center; }
+.pied { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; } .pied p { flex: 1 1 16rem; min-height: 3em; display: grid; align-items: center; }
 .ajout { align-self: end; display: grid; grid-template-columns: minmax(0, 2fr) minmax(6rem, .8fr) minmax(7rem, 1fr) auto; align-items: end; gap: .3rem .8rem; } .ajout > p { grid-column: 1 / -1; min-height: 1.5em; }
 @media (max-width: 860px) {
   .jours, [data-range] .jours { grid-template-columns: 1fr; min-height: 0; } .jours > li, .jours > li:first-child { display: grid; grid-template-columns: 6.2rem 1fr; padding: .6rem 0; border: 0; border-bottom: 1px solid #f4f8f644; min-height: 3.4rem; align-items: start; } .jours h4 { margin: .4rem 0 0; } .jours p { margin-top: .3rem; }

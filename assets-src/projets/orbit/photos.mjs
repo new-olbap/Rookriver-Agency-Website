@@ -3,10 +3,10 @@ import { chromium } from 'playwright'
 import { execFileSync } from 'node:child_process'
 const D = 'public/img/projets/orbit/', T = (process.env.TMPDIR ?? '/tmp') + '/orbit-', seul = process.argv[2]
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
-const page = async (w, h, echelle, sansChiffres) => {
+const page = async (w, h, echelle, sansChiffres, chemin = '/creations/orbit') => {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: echelle, locale: 'fr-FR' })).newPage()
   if (sansChiffres) await p.route(/_next\/static\/.*\.js/, async r => { const q = await r.fetch(), t = await q.text(); await r.fulfill({ response: q, body: t.replace('encre > .001', 'encre > 9.') }) })
-  await p.goto('http://localhost:3000/creations/orbit?qualite=cinema', { waitUntil: 'load' }); await p.waitForTimeout(4000); await pose(p)
+  await p.goto(`http://localhost:3000${chemin}?qualite=cinema`, { waitUntil: 'load' }); await p.waitForTimeout(4000); await pose(p)
   return p
 }
 // attend que le liquide se pose, puis rend le point de la question et la hauteur du signe
@@ -26,10 +26,10 @@ if (seul !== 'partage') {
     execFileSync('convert', [`${T}gouttes.png`, '-resize', `${l}x`, '-quality', '82', `${D}gouttes-${i}.webp`])
   }
 }
-if (!seul || seul === 'partage') {
-  const p = await page(1200, 630, 1)
+if (!seul || seul === 'partage') for (const [chemin, f] of [['/creations/orbit', 'partage'], ['/en/work/orbit', 'partage-en']]) {
+  const p = await page(1200, 630, 1, false, chemin)
   await p.addStyleTag({ content: 'body header:not(main header),body>div>nav,nextjs-portal{display:none!important}' })
   await p.screenshot({ path: `${T}partage.png` })
-  execFileSync('convert', [`${T}partage.png`, '-quality', '88', `${D}partage.jpg`])
+  execFileSync('convert', [`${T}partage.png`, '-quality', '88', `${D}${f}.jpg`])
 }
 await b.close()

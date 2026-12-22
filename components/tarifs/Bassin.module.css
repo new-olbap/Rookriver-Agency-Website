@@ -47,7 +47,7 @@
 .atelier fieldset { border: 0; padding: 0; min-width: 0; margin-top: 1.6rem; }
 .atelier legend { padding: 0 0 .5rem; font: 400 var(--t-3)/1.1 var(--affiche); letter-spacing: -.025em; color: var(--fort); }
 .lingot label { position: relative; display: grid; grid-template-columns: 1.7rem 1fr; gap: 0 .7rem; padding: .7rem 0 .95rem; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.lingot input, .cocher { appearance: none; grid-row: span 2; width: 1.6rem; height: 1.6rem; margin: .1rem 0 0; border: 2px solid var(--fort); clip-path: polygon(.3rem 0, 100% 0, 100% calc(100% - .3rem), calc(100% - .3rem) 100%, 0 100%, 0 .3rem); cursor: pointer; transition: background .2s; }
+.lingot input { appearance: none; grid-row: span 2; width: 1.6rem; height: 1.6rem; margin: .1rem 0 0; border: 2px solid var(--fort); clip-path: polygon(.3rem 0, 100% 0, 100% calc(100% - .3rem), calc(100% - .3rem) 100%, 0 100%, 0 .3rem); cursor: pointer; transition: background .2s; }
 .lingot input:checked { background: linear-gradient(135deg, transparent 0 44%, var(--ecume) 44% 56%, transparent 56%) 0 0 / 0 0, var(--bronze); border-color: var(--bronze); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M4 12.500L9.500 18L20 6'/%3E%3C/svg%3E") center / 80% no-repeat, var(--bronze); }
 .lingot label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .lingot input:focus-visible { outline: 0; }
