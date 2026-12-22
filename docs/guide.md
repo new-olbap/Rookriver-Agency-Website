@@ -84,11 +84,12 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 
 - Composant client seulement quand il y a une interaction. Le texte essentiel est rendu par le serveur et lisible sans JavaScript ni WebGL.
 - Sans JavaScript, une phrase en haut de chaque page (`ui.sansJs`) prévient que les démonstrations ne répondent pas, et « Menu » mène au plan du site dans le pied de page (`#plan`). Une commande qui ne servirait à rien se cache avec `:global(html:not(.js)) .maClasse`.
-- Un seul contexte WebGL actif par écran. Rien ne tourne hors écran. En mouvement réduit, l'état final est affiché directement.
+- Un seul contexte WebGL actif par écran. Rien ne tourne hors écran. En mouvement réduit, l'état final est affiché directement, et rien ne bouge tout seul : l'horloge de l'eau est arrêtée, la vue ne suit pas la souris. Une nouvelle animation qui tourne en continu doit donc lire `useReduit()`.
 - Tout se fait au clavier et au doigt : cibles d'au moins 44 px, vrai `<button>`, vrai `<input>`, `aria-live` pour les résultats, focus visible, contraste AA.
-- Mobile (390 px) dessiné pour lui-même, pas réduit. Rien ne déborde en largeur. Une barre fixe occupe les 5 rem du bas de l'écran sous 860 px.
+- Mobile (390 px) dessiné pour lui-même, pas réduit. Rien ne déborde en largeur. Une barre fixe occupe les 5 rem du bas de l'écran sous 860 px. Elle est pleine, sauf au premier écran des pages qui s'ouvrent sur une image (`IMAGE` dans `components/Entete.tsx`).
 - Images dans `public/img` en AVIF ou WebP, `width` et `height` renseignés, `loading="lazy"` sous la ligne de flottaison.
 - Pas de nouvelle dépendance npm sans nécessité absolue.
+- Pour réécrire l'adresse sans changer de page : `history.replaceState(history.state, '', adresse)`, jamais `null` à la place de `history.state`. Avec `null`, Next abandonne le lien que le visiteur vient de cliquer (`npm run e2e` le vérifie sur Créations).
 - Mouvement réduit : le réglage du visiteur passe avant celui de l'appareil. En CSS, écrire `:global(html[data-reduit])`, jamais `@media (prefers-reduced-motion)` seul.
 - Couleurs de l'en-tête au premier affichage : `premierTheme` dans `content/interface.ts`. Si la première section d'une page change de climat, mettre cette table à jour (`npm run e2e` le vérifie).
 - Un projet a son propre dossier dans `app/[lang]/creations/`, même s'il ne contient que trois lignes : c'est ce qui évite d'envoyer le code des neuf projets à chaque page.

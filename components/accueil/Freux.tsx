@@ -4,6 +4,7 @@ import { useMemo, useRef } from 'react'
 import { BufferGeometry, Color, Float32BufferAttribute, InstancedBufferAttribute, InstancedMesh, MeshBasicMaterial, Object3D } from 'three'
 import type { Etat } from '@/components/tour/etat'
 import { lisser } from '@/lib/mouvement'
+import { reduit } from '@/lib/prefs'
 
 /** Silhouette d'un corbeau freux vu de loin : corps en fuseau, bec, queue en éventail, ailes à six pennes. z est la direction du vol. */
 function silhouette() {
@@ -43,7 +44,7 @@ export function Freux({ etat, arrivee }: { etat: Etat; /** 0 absents, 1 en vol *
   useFrame((_, dt) => {
     const k = arrivee(), m = ref.current!
     m.visible = k > .001; if (!m.visible) return
-    temps.value += Math.min(dt, .05); const T = temps.value
+    if (!reduit()) temps.value += Math.min(dt, .05); const T = temps.value
     vol.forEach((v, i) => {
       const e = lisser(i * .06, .5 + i * .06, k), a = v.a + T * v.v * v.sens, r = v.r + (1 - e) * 26 + Math.sin(T * .23 + i) * .5
       const x = Math.cos(a) * r, z = Math.sin(a) * r * .8 - 1.5

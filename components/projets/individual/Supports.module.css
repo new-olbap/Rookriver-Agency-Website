@@ -39,6 +39,8 @@
 .legende .etat { grid-column: 4 / -1; }
 .bande { margin-top: 2rem; overflow: auto hidden; scrollbar-width: none; }
 .bande p { width: max-content; padding: .15em var(--marge-i) .2em 45vw; font-size: clamp(3rem, 7.6vw, 8rem); font-weight: 460; line-height: 1.2; letter-spacing: -.01em; white-space: pre; }
+/* en mouvement réduit le défilement ne l'amène plus : la ligne part du bord */
+:global(html[data-reduit]) .bande p { padding-left: var(--marge-i); }
 .bande small { font-size: .5em; font-weight: 300; font-stretch: 58%; }
 .bande [data-son] { transition: color .2s; }
 .bande:has([data-ici]) [data-son]:not([data-ici]) { color: rgb(247 245 239 / .5); }

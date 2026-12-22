@@ -186,7 +186,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
     for (let n = 0; n < 2; n++) { const h = dt / 2; d.vx += ((ux - d.dx) * 190 - d.vx * 9) * h; d.dx += d.vx * h; d.vy += ((uy - d.dy) * 190 - d.vy * 9) * h; d.dy += d.vy * h }
     S.fx.dessiner({
       temps: S.temps, encre: 1 - lisser(.5, .82, p), g: S.g, soleil: [sx, sy, S.g[IDS.indexOf(sujet) * 4 + 2], 0], pousse: [x, y, d.dx, d.dy], fil: [sx, sy, hq, fil],
-      plan: [sx, sy, (1.22 - pointeur.ny * .05) * (1 - vue), (-.13 + pointeur.nx * .05) * (1 - vue)], ann: [hq * .39, lisser(.42, .8, p), 2 + 15 * lisser(.1, 1, S.arrivee), 0],
+      plan: [sx, sy, (1.22 - (direct ? 0 : pointeur.ny) * .05) * (1 - vue), (-.13 + (direct ? 0 : pointeur.nx) * .05) * (1 - vue)], ann: [hq * .39, lisser(.42, .8, p), 2 + 15 * lisser(.1, 1, S.arrivee), 0],
       ph: Array.from({ length: ANNEAUX }, (_, k) => k * .37 + S.temps * .012 * (1 - k * .055) + p * (.5 + k * .05)),
     }, Math.min(devicePixelRatio, palier === 'cinema' ? 2 : 1.5))
   })
@@ -312,7 +312,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
         <div className={s.corps} role="group" aria-label={fr ? 'Indicateurs. Entrée met un indicateur au centre.' : 'Measures. Enter moves a measure to the centre.'}>
           {IDS.map(id => { const m = M.find(x => x.id === id)!, f = Math.abs(m.r), c = id === sujet; return (
             <button key={id} ref={el => { boutons.current[id] = el }} data-sujet={c || undefined} data-fort={f >= SEUIL || undefined} data-actif={(id === actif.id && !!choisi) || undefined}
-              style={{ '--f': f, '--w': borner(m.ampleur / 3) } as CSSProperties} aria-label={c ? titre : `${fiches[id].nom[lang]}, ${ecart(m, lang)}, ${fr ? 'corrélation' : 'correlation'} ${nombre(m.r, lang, 2)}`}
+              style={{ '--f': f, '--w': borner(m.ampleur / 3) } as CSSProperties} aria-label={c ? titre : `${ecart(m, lang)} ${nomDe(id)}, ${fr ? 'corrélation' : 'correlation'} ${nombre(m.r, lang, 2)}`}
               onPointerEnter={e => { if (e.pointerType === 'mouse' && !S.prise && !c) setChoisi(id) }} onFocus={e => { if (!e.currentTarget.matches(':focus-visible')) return; montrer(); if (!c) setChoisi(id) }}
               onPointerDown={saisir(id)} onPointerMove={tirer} onPointerUp={lacher} onPointerCancel={lacher} onClick={cliquer(id)}>
               <i />{c ? <span key="q" className={s.question} style={{ width: G ? G.Rs * 1.7 : 180, fontSize: G ? Math.max(15, G.Rs * (titre.length < 34 ? .235 : titre.length < 52 ? .185 : .155)) : 24 }}>{insecable(titre)}</span> : <span key="e" className={s.etiquette}><b>{ecart(m, lang)}</b> {nomDe(id)}</span>}

@@ -209,7 +209,7 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
     k.dy = suivre(k.dy, reduit ? 0 : (px ? -pointeur.ny * 46 : 0) - borner(haut, 0, 1) * 130, 6, dt)
     cam.style.setProperty('--dx', k.dx.toFixed(1)); cam.style.setProperty('--dy', k.dy.toFixed(1))
 
-    for (const x of ['avant', 'apres'] as const) if (x === m || passe) peindre(k.jouets[x], x, k.t[x], T, dt)
+    for (const x of ['avant', 'apres'] as const) if (x === m || passe) peindre(k.jouets[x], x, k.t[x], reduit ? 0 : T, dt)
   })
 
   const F = tx[lang], jauge = (ev: PointerEvent) => {

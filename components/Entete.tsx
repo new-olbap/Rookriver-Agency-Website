@@ -18,6 +18,9 @@ import s from './Entete.module.css'
 
 const Commandes = dynamic(() => import('./Commandes'), { ssr: false })
 
+/** pages qui s'ouvrent sur une image plein écran, comme les projets : sur téléphone, elle descend derrière les boutons du bas (la 404 n'a pas de route). Flow, lui, finit son premier écran par du texte. */
+const IMAGE = new Set<Route | null>([null, 'accueil', 'sites', 'automatisations', 'professionnels', 'studio'])
+
 /** Coupe de la tour, dessinée aux cotes du modèle 3D (1 unité = 40). */
 const y = (z: number) => (9.1 - z) * 40
 const pt = (P: number[][], sens: number) => P.map(([r, z]) => `${(110 + sens * r * 40).toFixed(1)} ${y(z).toFixed(1)}`)
@@ -133,7 +136,7 @@ export function Entete() {
           <button className={s.rond} data-son={son || undefined} onClick={() => regler({ son: !son })} aria-label={son ? ui.sonOff[lang] : ui.sonOn[lang]}><Icone nom={son ? 'son' : 'muet'} /></button>
           {route ? <Lien vers={route} slug={slug} langue={autre} className={s.rond} trait="nu" lang={autre}>{autre.toUpperCase()}<span className="vh">, {ui.autreLangue[lang]}</span></Lien>
             : <Lien vers="accueil" langue={autre} className={s.rond} trait="nu" lang={autre}>{autre.toUpperCase()}</Lien>}
-          <div ref={pouce} className={s.pouce} data-theme={premierTheme(route, slug)}>
+          <div ref={pouce} className={s.pouce} data-theme={premierTheme(route, slug)} data-bande={(slug ? slug !== 'flow' : IMAGE.has(route)) ? undefined : ''}>
             {route !== 'configurateur' && route !== 'contact' && <span className={s.cta}><Bouton vers="configurateur">{ui.estimer[lang]}</Bouton></span>}
             <button className={s.menu} onClick={() => setOuvert(true)} aria-haspopup="dialog" aria-expanded={ouvert}><span>{ui.menu[lang]}</span><Icone nom="menu" /></button>
             <noscript><a className={s.menu} href="#plan"><span>{ui.menu[lang]}</span><Icone nom="menu" /></a></noscript>

@@ -72,7 +72,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
     }
     // l'adresse d'un lien ou d'un concept est gardée : recharger la page rouvre la même tour
     if (lien || concept) u.set('etape', etapes[i])
-    history.replaceState(null, '', '?' + (lien || concept ? u : `etape=${etapes[i]}`))
+    history.replaceState(history.state, '', '?' + (lien || concept ? u : `etape=${etapes[i]}`))
     setTour({ ...t, atteint: Math.max(t.atteint, i) }); etapeRef.current = i; setEtape(i)
   }, [lang])
   useEffect(() => {
@@ -88,7 +88,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
     const choix = { ...t.choix, ...p }, fait = t.fait.map((f, k) => k === i ? (i === 1 ? choix.projets.length > 0 : i === 4 ? !!choix.budget : true) : f)
     return { ...t, choix, fait, reportes: [...new Set([...t.reportes, ...reportes])].filter(f => !choix.fonctions.includes(f)) }
   }), [changer])
-  const vider = useCallback(() => { touchee.current = false; setNote(null); setTour(tourVide); history.replaceState(null, '', `?etape=${etapes[etapeRef.current]}`) }, []) // l'adresse d'un lien partagé porte aussi les réponses
+  const vider = useCallback(() => { touchee.current = false; setNote(null); setTour(tourVide); history.replaceState(history.state, '', `?etape=${etapes[etapeRef.current]}`) }, []) // l'adresse d'un lien partagé porte aussi les réponses
   useEffect(() => { addEventListener('rr-effacer', vider); return () => removeEventListener('rr-effacer', vider) }, [vider])
   const zero = () => { try { localStorage.removeItem(CLE) } catch { /* rien à effacer */ } history.pushState(null, '', `?etape=${etapes[0]}`); montrer(0); vider() }
 

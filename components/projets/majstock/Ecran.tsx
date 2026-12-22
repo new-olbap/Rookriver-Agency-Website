@@ -19,7 +19,7 @@ export function Ecran({ lang, id }: { lang: Lang; id: string }) {
     <h4>{fr ? 'Changements proposés' : 'Proposed changes'}</h4>
     {nbAlertes > 0 && <p className={s.alerte}>{fr ? `${nbAlertes} changement(s) très important(s) : vérifiez qu’il ne s’agit pas d’une erreur du fournisseur.` : `${nbAlertes} very large change(s): check that it is not a supplier’s mistake.`}</p>}
     <label className={s.filtre}><input type="checkbox" checked={e.urgents} onChange={x => e.seulementUrgents(x.target.checked)} />{fr ? `Seulement les ruptures et les retours en stock (${nbUrgents})` : `Only items sold out or back in stock (${nbUrgents})`}</label>
-    <div className={s.table} tabIndex={0} role="region" aria-label={fr ? 'Changements proposés' : 'Proposed changes'}><table>
+    <div className={s.table} tabIndex={0} role="region" aria-label={(fr ? 'Changements proposés' : 'Proposed changes') + (id === 'mobile' ? (fr ? ', sur téléphone' : ', on a phone') : '')}><table>
       <thead><tr>{(fr ? ['Appliquer', 'Référence', 'Produit', 'Changement', 'Type', 'Alerte'] : ['Apply', 'Reference', 'Product', 'Change', 'Type', 'Alert']).map(t => <th key={t} scope="col">{t}</th>)}</tr></thead>
       <tbody>{r.changements.map(c => <tr key={c.sku} data-non={refuses.has(c.sku) || undefined}>
         <td><label className={s.coche}><input type="checkbox" id={`${id}-${c.sku}`} checked={!refuses.has(c.sku)} onChange={() => e.basculer(c.sku)} /><span className="vh">{fr ? 'Appliquer' : 'Apply'} {c.sku}</span></label></td>

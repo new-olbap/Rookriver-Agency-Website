@@ -131,6 +131,17 @@ test('un second clic pendant le passage d’eau l’emporte', async ({ page }) =
   await expect(page.locator('html[data-passage], html[data-attente]')).toHaveCount(0)
 })
 
+test('un lien cliqué aboutit même si l’on défile pendant le chargement', async ({ page }) => {
+  await page.goto('/creations'); await titreVisible(page); await page.waitForLoadState('networkidle')
+  // l'écran est retenu une seconde par le passage d'eau : le défaut n'apparaissait qu'après
+  await page.route(u => u.searchParams.has('_rsc'), async r => { await new Promise(f => setTimeout(f, 2500)); await r.continue() })
+  await page.evaluate(v => document.querySelector<HTMLAnchorElement>(`a[href="${v}"]`)!.click(), href('fr', 'contact')); await page.waitForTimeout(400)
+  await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * .5))
+  await expect(page).toHaveURL(/\/contact$/, { timeout: 15_000 })
+  // l'adresse a suivi le vol : le retour ramène au projet qu'on regardait
+  await page.goBack(); await expect(page).toHaveURL(/\/creations#\w+$/)
+})
+
 test('le formulaire refuse les envois douteux', async ({ request, baseURL }) => {
   const bon = { nom: 'Camille', sujet: 'projet', description: 'Un site pour mon atelier de céramique.', courriel: 'camille@exemple.fr', langue: 'fr', rr_duree: '9000' }
   const envoyer = (corps: Record<string, string>, origin = baseURL!) => request.post('/api/contact', { headers: { origin, 'x-real-ip': `test-${Math.random()}` }, multipart: corps })
@@ -188,4 +199,9 @@ test('tout le contenu reste là en mouvement réduit', async ({ browser }) => {
     await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .8) { scrollTo(0, y); await new Promise(f => setTimeout(f, 80)) } })
     expect(await p.evaluate(() => [...document.querySelectorAll('main h2')].filter(h => getComputedStyle(h).opacity === '0').map(h => h.textContent))).toEqual([])
   }
+  // un style changé par un script se mesure aussitôt : une transition, même de .01ms, rendait l'ancienne valeur et la feuille imprimée d'Individual débordait
+  await p.goto('/creations/individual')
+  await p.locator('main p[style*=font-size]').waitFor(); await p.waitForTimeout(1500)
+  const plein = await p.locator('main p[style*=font-size]').evaluate((f: HTMLElement) => f.offsetHeight / f.parentElement!.clientHeight)
+  expect(plein).toBeGreaterThan(.8); expect(plein).toBeLessThanOrEqual(1)
 })

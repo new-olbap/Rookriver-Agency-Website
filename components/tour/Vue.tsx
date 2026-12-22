@@ -16,9 +16,9 @@ function Cadreur({ plan, etat, vitesse, image }: { plan: RefObject<Plan>; etat: 
   const m = useRef({ p: null as Plan | null, px: 0, py: 0 })
   useFrame((s, dt) => {
     image?.(s.clock.elapsedTime, dt)
-    const k = m.current, but = plan.current, p = k.p ??= { ...but }, d = Math.min(dt, .1), v = reduit() ? 1e3 : vitesse
+    const k = m.current, but = plan.current, p = k.p ??= { ...but }, d = Math.min(dt, .1), fixe = reduit(), v = fixe ? 1e3 : vitesse
     for (const c in but) p[c as keyof Plan] = suivre(p[c as keyof Plan], but[c as keyof Plan], v, d)
-    k.px = suivre(k.px, pointeur.nx, 2.2, d); k.py = suivre(k.py, pointeur.ny, 2.2, d)
+    k.px = fixe ? 0 : suivre(k.px, pointeur.nx, 2.2, d); k.py = fixe ? 0 : suivre(k.py, pointeur.ny, 2.2, d)
     etat.u.uNiveau.value = p.niveau; etat.tour = p.tour
     const f = p.z / 25; cadrer(s.camera, p, k.px * 1.1 * f, k.py * .35 * f)
   }, -2)

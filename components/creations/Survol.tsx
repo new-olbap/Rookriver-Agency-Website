@@ -72,8 +72,8 @@ export function Survol({ lang }: { lang: Lang }) {
     const bas = 1 - lisser(.03, .2, q)
     M.noms.forEach((el, i) => { const [x, y, e] = poser(v, ...M.C.plan.places[i], i < 9 ? H : 0); el.style.transform = `translate3d(${x.toFixed(1)}px,${(y + e * 1.62).toFixed(1)}px,0) translate(-50%,-20%)`; el.style.opacity = bas.toFixed(3); el.style.pointerEvents = bas > .5 ? '' : 'none' })
     const k = Math.round(q), voisins = projets.map((_, i) => i).filter(i => Math.abs(q - i - 1) < .8).join()
-    // l'adresse suit le vol : revenir en arrière ou partager ramène au même projet
-    if (k !== ici) { setIci(k); history.replaceState(null, '', location.pathname + location.search + (k ? '#' + arrets[k - 1] : '')) }
+    // l'adresse suit le vol : revenir en arrière ou partager ramène au même projet. `history.state` et non `null` : sinon Next y voit une navigation et abandonne le lien déjà cliqué
+    if (k !== ici) { setIci(k); history.replaceState(history.state, '', location.pathname + location.search + (k ? '#' + arrets[k - 1] : '')) }
     if (voisins !== pres) setPres(voisins)
   })
 

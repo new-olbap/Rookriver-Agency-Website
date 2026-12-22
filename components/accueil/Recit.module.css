@@ -56,7 +56,7 @@
 .bord, .reperes { display: none; }
 .question { font-size: clamp(min(2rem, 10.4vw), min(4.3vw, 7.6svh), 4.6rem); max-width: 11em; }
 .aide { margin: .9rem 0 .8rem; }
-.dit { display: block; width: 100%; min-height: 2.75rem; padding-block: .55rem; text-align: left; font: 400 clamp(1.1rem, min(1.45vw, 3svh), 1.9rem)/1.16 var(--affiche); text-wrap: balance; letter-spacing: -.025em; color: var(--fort); opacity: .68; font-variation-settings: 'EROS' 100; transition: font-variation-settings .8s var(--riviere), opacity .3s; }
+.dit { display: block; width: 100%; min-height: 2.75rem; padding-block: .55rem; text-align: left; font: 400 clamp(1.1rem, min(1.45vw, 3svh), 1.9rem)/1.16 var(--affiche); text-wrap: balance; letter-spacing: -.025em; color: var(--fort); opacity: .86; font-variation-settings: 'EROS' 100; transition: font-variation-settings .8s var(--riviere), opacity .3s; }
 .phrases > [data-actif] .dit, .dit:hover, .dit:focus-visible { opacity: 1; font-variation-settings: 'EROS' 0; }
 .detail { display: grid; grid-template-rows: 1fr; }
 .detail > div { overflow: hidden; }

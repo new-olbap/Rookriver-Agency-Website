@@ -42,7 +42,8 @@ export function Salle({ i, etat, eau }: { i: 0 | 1 | 2 | 3; etat: Etat; eau: Mes
     const t = reduit() ? 0 : s.clock.elapsedTime
     if (i === 0) {
       // rapports exacts : 24, 16 et 22 dents ; la phase met chaque dent en face d'un creux
-      const a = (roue.current += dt * .55 * etat.vanne), f12 = Math.atan2(-.17, .47), f23 = Math.atan2(.364, .305), engrener = (a1: number, n1: number, f: number, n2: number) => { const p1 = n1 * (f - a1) / TAU; return f + Math.PI - TAU / n2 * (.5 - p1) }
+      // en mouvement réduit, la roue suit la main sur la vanne et ne tourne pas seule
+      const a = reduit() ? etat.vanne * 1.5 : (roue.current += dt * .55 * etat.vanne), f12 = Math.atan2(-.17, .47), f23 = Math.atan2(.364, .305), engrener = (a1: number, n1: number, f: number, n2: number) => { const p1 = n1 * (f - a1) / TAU; return f + Math.PI - TAU / n2 * (.5 - p1) }
       const b = engrener(a, 24, f12, 16), c = engrener(b, 16, f23, 22)
       p.A_roue.rotation.z = a; p.A_pignon.rotation.z = b; p.A_couronne.rotation.z = c; p.A_renvoi.rotation.z = c; p.A_vanne.rotation.z = etat.vanne * 4.2
       const m = godets.current!, H = .754, R = .165, L = 2 * H + TAU * R, d = new Object3D()

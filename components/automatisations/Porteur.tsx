@@ -1,6 +1,6 @@
 'use client'
 import { useRef, type RefObject } from 'react'
-import { lisser, melanger as m, suivre, useImage } from '@/lib/mouvement'
+import { lisser, melanger as m, suivre, useImage, useReduit } from '@/lib/mouvement'
 import s from './Ouverture.module.css'
 
 type P = [number, number]
@@ -27,13 +27,13 @@ function poser(phase: number, a: number, q: number) {
 }
 const depart = poser(.7, 1, 0)
 
-/** Il fait l'aller-retour tant que la vanne est fermée. Ouverte, il pose ses seaux et regarde couler l'eau. */
+/** Il fait l'aller-retour tant que la vanne est fermée. Ouverte, il pose ses seaux et regarde couler l'eau. En mouvement réduit, il attend sur place. */
 export function Porteur({ vanne }: { vanne: RefObject<{ v: number }> }) {
-  const quai = useRef<HTMLSpanElement>(null), g = useRef<SVGSVGElement>(null), e = useRef({ x: -1, sens: 1, tourne: 1, phase: .7 })
+  const quai = useRef<HTMLSpanElement>(null), g = useRef<SVGSVGElement>(null), e = useRef({ x: -1, sens: 1, tourne: 1, phase: .7 }), reduit = useReduit()
   useImage(quai, (_, dt) => {
     const k = e.current, el = g.current!, v = vanne.current.v, H = el.clientHeight, larg = quai.current!.clientWidth - el.clientWidth, a = 1 - lisser(.15, .5, v), q = lisser(.45, .85, v)
     if (k.x < 0) k.x = larg * .42
-    k.x += k.sens * a * H * .5 * dt; k.phase += a * 6.2 * dt
+    if (!reduit) { k.x += k.sens * a * H * .5 * dt; k.phase += a * 6.2 * dt }
     if (k.x > larg) k.sens = -1; else if (k.x < 4) k.sens = 1
     k.x = Math.min(k.x, larg + 1)
     k.tourne = suivre(k.tourne, k.sens, 7, dt)

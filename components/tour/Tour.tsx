@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { BackSide, Group, Mesh, MeshBasicMaterial, NoColorSpace, PointLight, type Texture } from 'three'
 import { useModele } from '@/lib/modele'
 import { jouer } from '@/lib/son'
-import { usePrefs } from '@/lib/prefs'
+import { reduit, usePrefs } from '@/lib/prefs'
 import type { Etat } from './etat'
 import { courant, cuivre, fer, grain, trame as nus } from './matieres'
 import { Patine } from './patine'
@@ -32,7 +32,7 @@ export function Tour({ etat, patine, ombres, trame }: { etat: Etat; patine: Pati
   useEffect(() => () => { Object.values(mat).forEach(m => m.dispose()); pieces.forEach(p => { p.coque.dispose(); p.fer.dispose(); p.eau.dispose() }) }, [mat, pieces])
 
   useFrame((s, dt) => {
-    etat.u.uT.value = s.clock.elapsedTime; etat.u.uDebit.value = Math.sqrt(etat.vanne)
+    etat.u.uT.value = reduit() ? 3 : s.clock.elapsedTime; etat.u.uDebit.value = Math.sqrt(etat.vanne)
     patine.pas(dt)
     racine.current!.rotation.y = etat.tour
     let y = 0, max = 0

@@ -30,7 +30,7 @@
 .reponse > div { max-width: 40em; }
 
 @media (max-width: 860px) {
-  .tour { height: auto; width: 58vw; right: -44vw; top: 74vw; }
+  .tour { height: auto; width: 58vw; right: -44vw; top: auto; bottom: 0; } /* le pied s'arrête avant le titre suivant */
   .tete { max-width: none; }
   .tete h2 { font-size: 13.6vw; }
   .tete p { max-width: calc(100% - 3rem); }
@@ -39,7 +39,7 @@
   .souhaits li::after { display: none; }
   .aujourdhui { max-width: 74%; }
   .jauge { height: 7.5rem; }
-  .jauge span { font-size: min(13vw, calc((var(--part) * 100vw - var(--marge) - 1rem) / (var(--m) * .72))); }
+  .jauge span { font-size: min(13vw, 3.2rem, calc((var(--part) * 100vw - var(--marge) - 1rem) / (var(--m) * .72))); } /* deux lignes dans 7,5rem */
   .jauge b { width: min-content; white-space: normal; }
   .jauge input::-webkit-slider-thumb { height: 7.5rem; }
   .reponse { grid-template-columns: 1fr; }
