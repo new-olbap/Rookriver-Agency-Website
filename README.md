@@ -2,7 +2,7 @@
 
 Site de l'agence Rook & River : sites web, assistants IA, automatisations, identités. Français (`/`) et anglais (`/en`).
 
-La branche `main` porte la version livrée ; la branche `chantier` garde le travail étape par étape.
+La branche `main` est la référence : tout ce qui y arrive est contrôlé, construit, essayé dans un navigateur puis mis en ligne sur <https://new-olbap.github.io/Rookriver-Agency-Website/>. Si une étape échoue, la version d'avant reste en ligne.
 
 ## Lancer le site
 
@@ -30,10 +30,11 @@ Puis ouvrir <http://localhost:3000>.
 | `assets-src/` | scripts Blender et sources qui produisent les modèles de `public/models/` |
 | `docs/` | [mise en ligne](docs/deploiement.md), [où modifier quoi](docs/modifier.md), [guide du code](docs/guide.md), [direction artistique](docs/direction-artistique.md), [trois passes de raffinement](docs/raffinement.md), [performances mesurées](docs/performance.md), [cahier des charges](docs/brief.md) |
 | `tests/` | calculs, prix, formulaires et contenus : `npm test` ; parcours dans un navigateur : `npm run e2e` |
-| `scripts/` | images de secours, images de partage, typographie, mesure du poids et de la fluidité des pages, liens d'acompte |
+| `scripts/` | version sans serveur pour GitHub Pages, images de secours, images de partage, typographie, mesure du poids et de la fluidité des pages, liens d'acompte |
+| `.github/workflows/` | la publication automatique |
 
 ## À savoir
 
 - MajStock et Pénélope sont des **outils réels**, terminés, décrits avec les seuls faits de leur dépôt. Les sept autres projets sont des **concepts du studio**, pas des commandes de clients. L'étiquette affichée vient de `reel` dans `content/projets.ts`.
 - Les prix sont des **estimations provisoires**, réglables dans `content/tarifs.ts`.
-- Le paiement, l'envoi d'e-mails et l'assistant IA restent désactivés tant que les clés ne sont pas fournies par variables d'environnement.
+- Le paiement, l'envoi d'e-mails et l'assistant IA restent désactivés tant que les clés ne sont pas fournies par variables d'environnement. Ils demandent un serveur : GitHub Pages n'en a pas, et le site le dit au visiteur.

@@ -1,15 +1,64 @@
 # Mettre le site en ligne
 
-Le site est une application Next.js. Il lui faut un hébergeur qui exécute Node 22.18 ou plus récent : un hébergement de fichiers simples ne suffit pas, le formulaire de contact a besoin d'un serveur.
+Le site existe en deux versions, faites du même code :
 
-Rien n'a encore été mis en ligne. Aucun paiement, aucun envoi et aucun service payant n'est actif.
+- **sans serveur**, sur GitHub Pages : publiée toute seule à chaque envoi sur `main`. Tout se visite et s'essaie, mais rien ne peut être envoyé depuis le site ;
+- **avec serveur**, chez un hébergeur qui exécute Node 22.18 ou plus récent : le formulaire, l'assistant IA et les acomptes deviennent possibles. C'est la version à choisir pour l'ouverture commerciale.
 
-## 1. À remplir avant toute publication
+Aucun paiement, aucun envoi et aucun service payant n'est actif.
+
+## GitHub Pages, la publication automatique
+
+Adresse : <https://new-olbap.github.io/Rookriver-Agency-Website/>
+
+**Une seule fois**, dans le dépôt : Settings, puis Pages, puis « Build and deployment », Source : **GitHub Actions**. GitHub réserve ce réglage au propriétaire du dépôt.
+
+Ensuite, à chaque envoi sur `main`, `.github/workflows/deploy.yml` :
+
+1. installe les dépendances, contrôle le code, la typographie et les calculs (`npm run typecheck`, `npm run typo -- --verifie`, `npm test`) ;
+2. fabrique la version sans serveur (`npm run pages`), qui s'arrête si un fichier, une image ou une page citée manque ;
+3. essaie ces fichiers dans un navigateur, aux six tailles d'écran, ainsi que la version avec serveur ;
+4. les publie, puis attend que `version.txt` montre en ligne le commit envoyé.
+
+Un envoi plus récent annule la publication en cours. Si une étape échoue, rien n'est publié et la version d'avant reste en ligne. Le journal est dans l'onglet Actions ; les captures et les traces d'un essai raté s'y téléchargent pendant 7 jours. Pour relancer sans rien changer : Actions, « Publier le site », « Run workflow ».
+
+**Voir cette version chez soi :**
+
+```bash
+BASE_PATH=/Rookriver-Agency-Website SITE_URL=https://new-olbap.github.io/Rookriver-Agency-Website npm run pages
+```
+
+```bash
+BASE_PATH=/Rookriver-Agency-Website npm run pages -- servir
+```
+
+Elle répond sur <http://localhost:4000/Rookriver-Agency-Website/>, avec les mêmes adresses et la même page 404 que GitHub.
+
+**Ce qu'elle ne fait pas, et ce que le visiteur voit à la place :**
+
+| Fonction | Sur GitHub Pages |
+| --- | --- |
+| Lettre de contact et demande de devis | la page dit dès le début que l'envoi n'est pas relié ; à la fin, le visiteur copie sa lettre ou télécharge son estimation |
+| Les mêmes, avec une adresse e-mail publique | la lettre s'ouvre dans la messagerie du visiteur, déjà écrite, et c'est lui qui l'envoie |
+| Assistant IA | les exemples préparés, annoncés comme tels |
+| Acomptes Stripe | absents |
+| En-têtes de sécurité (CSP et autres) | impossibles à régler chez GitHub Pages |
+| Anciennes adresses (`/en/tarifs`) | page 404, avec les liens utiles |
+
+**Donner l'adresse e-mail publique :** dans le dépôt, Settings, « Secrets and variables », Actions, onglet Variables, créer `CONTACT_EMAIL` (et `CONTACT_PHONE` si besoin), puis relancer la publication. Ce sont des informations publiques, pas des secrets.
+
+**Un nom de domaine à vous :** Settings, Pages, « Custom domain ». Les chemins et les adresses de partage suivent à la publication suivante.
+
+**Moteurs de recherche :** tant que les mentions légales sont incomplètes, chaque page demande à ne pas être indexée. Cette demande disparaît seule quand elles sont remplies.
+
+**Les règles de GitHub :** Pages sert à présenter un projet. GitHub n'autorise pas à y [héberger gratuitement une activité commerciale en ligne ou une boutique](https://docs.github.com/fr/pages/getting-started-with-github-pages/github-pages-limits), et limite le site à 1 Go et à environ 100 Go de trafic par mois. Une vitrine de présentation y a sa place ; pour prendre des commandes ou des acomptes, passez à la version avec serveur.
+
+## 1. À remplir
 
 | Quoi | Où | Tant que c'est vide |
 | --- | --- | --- |
 | Raison sociale, forme juridique, SIRET, adresse, directeur de la publication, hébergeur, médiateur… | `content/studio.ts`, bloc `legal` | la page Mentions légales affiche la liste de ce qui manque |
-| E-mail et téléphone publics | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE` | rien ne s'affiche |
+| E-mail et téléphone publics | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE` (sur GitHub : variables `CONTACT_EMAIL`, `CONTACT_PHONE`) | rien ne s'affiche |
 | Une voie de réception des messages | un des services de la partie 4 | le formulaire dit clairement que l'envoi n'est pas branché, et propose de copier le message |
 | Prix confirmés | `content/tarifs.ts`, puis `valide = true` | tous les prix portent la mention « provisoire » |
 | Adresse définitive du site | `NEXT_PUBLIC_SITE_URL` | les moteurs de recherche et les partages reçoivent une mauvaise adresse |
@@ -44,7 +93,7 @@ Le site répond alors sur <http://localhost:3000>, comme il le fera en ligne. Da
 npm run e2e
 ```
 
-## 3. Choisir l'hébergement
+## 3. Choisir l'hébergement de la version avec serveur
 
 ### Vercel
 
@@ -122,4 +171,4 @@ Le montant est signé : le client ne peut pas le modifier. Aucun bouton du site 
 
 ## 7. Revenir en arrière
 
-Sur Vercel, utiliser [Instant Rollback](https://vercel.com/docs/instant-rollback) sur la page du projet : l'ancienne version revient aussitôt. Penser ensuite à réactiver la mise en ligne automatique, que ce retour suspend. Sur votre serveur, revenir au commit précédent et relancer la commande de construction. Le site n'enregistre rien chez lui : aucune donnée n'est à restaurer.
+Sur GitHub Pages, annuler le commit fautif (`git revert`) et l'envoyer sur `main` : la version d'avant est republiée. Sur Vercel, utiliser [Instant Rollback](https://vercel.com/docs/instant-rollback) sur la page du projet : l'ancienne version revient aussitôt. Penser ensuite à réactiver la mise en ligne automatique, que ce retour suspend. Sur votre serveur, revenir au commit précédent et relancer la commande de construction. Le site n'enregistre rien chez lui : aucune donnée n'est à restaurer.

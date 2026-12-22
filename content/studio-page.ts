@@ -16,7 +16,7 @@ export const nom = {
   court: { fr: 'Des sites, des assistants IA et des automatisations, pour les gens comme pour les entreprises.', en: 'Websites, AI assistants and automation, for people and for companies.' },
   prix: { fr: 'Voir les prix', en: 'See the prices' },
   /** affiché tant que content/studio.ts n'a pas de raison sociale */
-  manque: { fr: 'Les noms, l’adresse et le numéro d’entreprise seront affichés avant la mise en ligne.', en: 'Names, address and company number will be shown before launch.' },
+  manque: { fr: 'Les noms, l’adresse et le numéro d’entreprise ne sont pas encore affichés ici.', en: 'Names, address and company number are not shown here yet.' },
 }
 
 export const berge = {

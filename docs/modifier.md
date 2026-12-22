@@ -1,5 +1,7 @@
 # Modifier le site sans toucher au code
 
+Une modification envoyée sur la branche `main` se met en ligne toute seule, après contrôle (voir [Mettre le site en ligne](deploiement.md)). On peut même la faire dans GitHub : ouvrir le fichier, toucher le crayon, changer le texte, puis « Commit changes ».
+
 Tout ce qui se lit sur le site est dans le dossier `content/`. Chaque texte existe en deux langues, côte à côte : `{ fr: '…', en: '…' }`. On change ce qui est entre les guillemets, on garde le reste.
 
 Trois règles évitent les surprises :
@@ -58,7 +60,7 @@ Dans `content/tarifs.ts`, chaque prix est une fourchette `[bas, haut]` en euros.
 
 `npm test` vérifie ensuite que les additions restent justes. Un test qui cite un ancien montant échoue : c'est voulu, il rappelle de vérifier la page où ce montant est affiché.
 
-## Engagements à décider avant la mise en ligne
+## Engagements à décider
 
 Le site ne promet rien sur ces six points : il explique ce qui se décide et renvoie au devis. Dès qu'un point est décidé, remplacez les crochets et collez les deux phrases dans la réponse indiquée de `content/faq.ts` (`fr` et `en`), à la place de celle qui dit « cela se décide ». N'écrivez que ce que vous tiendrez, et reprenez la même phrase dans le modèle de devis.
 
@@ -86,7 +88,7 @@ Le site ne promet rien sur ces six points : il explique ce qui se décide et ren
 - « Avec la maintenance, nous commençons à réparer sous [4] heures ouvrées. Le week-end [n'est pas compris]. »
 - “With maintenance, we start fixing within [4] working hours. Weekends [are not included].”
 
-La phrase « Les noms, l'adresse et le numéro d'entreprise seront affichés avant la mise en ligne » disparaît seule de la page Studio quand `raisonSociale` est remplie dans `content/studio.ts`.
+La phrase « Les noms, l'adresse et le numéro d'entreprise ne sont pas encore affichés ici » disparaît seule de la page Studio quand `raisonSociale` est remplie dans `content/studio.ts`.
 
 ## Refaire une image de la tour
 
