@@ -26,7 +26,7 @@ export function Ecran({ lang, id }: { lang: Lang; id: string }) {
         <td>{c.sku}</td><td>{c.produit}</td><td><b>{c.actuel} → {c.nouveau}</b></td><td data-type={c.nature}>{natures[lang][c.nature]}</td><td className={s.ambre}>{alertes[lang][c.alerte]}</td>
       </tr>)}</tbody>
     </table></div>
-    {r.exclus.length > 0 && <><h4>{fr ? 'Lignes mises de côté' : 'Rows set aside'}</h4><ul>{r.exclus.map(x => <li key={x.reference}>{x.reference} <span className={s.gris}>{raison(x.raison, lang)}</span></li>)}</ul></>}
+    {r.exclus.length > 0 && <><h4>{fr ? 'Lignes mises de côté' : 'Rows set aside'}</h4><ul>{r.exclus.map(x => <li key={x.reference}>{!fr && x.raison.genre === 'vide' ? `(row ${x.raison.ligne})` : x.reference} <span className={s.gris}>{raison(x.raison, lang)}</span></li>)}</ul></>}
     {r.absents.length > 0 && <><h4>{fr ? 'Absentes du fichier fournisseur (stock laissé tel quel)' : 'Missing from the supplier’s file (stock left as it is)'}</h4><p className={s.gris}>{r.absents.join(', ')}</p></>}
     <button type="button" className={s.noir} disabled={!n} onClick={telecharger}>{fr ? `Télécharger le fichier pour Shopify (${n})` : `Download the file for Shopify (${n})`}</button>
   </div></div>

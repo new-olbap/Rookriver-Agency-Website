@@ -60,7 +60,7 @@ function Ranger({ lang }: Props) {
   const basculer = () => { avant.current = releve(); jouer('vague'); setRange(!range) }
   return (
     <div ref={boite} className={s.ranger}>
-      <div className={s.vrac}>
+      <div>
         <div className={s.choix} role="group" aria-label={T.choix[lang]}>{vracs.map((v, i) => <button key={i} type="button" aria-pressed={k === i} onClick={() => { setK(i); setRange(false) }}>{v.nom[lang]}</button>)}</div>
         <p className={s.message}>{bouts.map((b, i) => typeof b === 'string' ? <span key={i}>{b}</span> : range ? <span key={i} className={s.parti}>{b[1]}</span> : <strong key={i} data-c={b[0]}>{b[1]}</strong>)}</p>
         <Bouton icone={range ? 'rejouer' : undefined} genre={range ? 'ligne' : 'plein'} onClick={basculer}>{(range ? T.defaire : T.ranger)[lang]}</Bouton>
@@ -163,7 +163,7 @@ function Matin({ lang }: Props) {
           const c = choix[d.id]
           return <li key={d.id} data-id={d.id} data-fait={c != null || undefined}><p>{d.dit[lang]}</p>
             {c == null ? <div>{d.choix[lang].map((x, i) => <button key={x} type="button" className={s.dire} onClick={() => { jouer('pierre'); setChoix({ ...choix, [d.id]: i }); suivre(d.id) }}>{x}</button>)}</div>
-              : <p className={s.suivi}>{d.suite[lang][c]} <button type="button" className={s.lien} onClick={() => { retirer(d.id); suivre(d.id) }} aria-label={`${M.changer[lang]} : ${d.dit[lang]}`}>{M.changer[lang]}</button></p>}</li>
+              : <p className={s.suivi}>{d.suite[lang][c]} <button type="button" className={s.lien} onClick={() => { retirer(d.id); suivre(d.id) }} aria-label={`${M.changer[lang]}, ${d.dit[lang]}`}>{M.changer[lang]}</button></p>}</li>
         })}</ul>
         <p className={s.bilan} aria-live="polite">{reste ? `${reste} ${M.reste[lang][reste > 1 ? 1 : 0]}` : M.fini[lang]}</p>
       </div>

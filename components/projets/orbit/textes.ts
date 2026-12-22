@@ -87,4 +87,4 @@ export function lecture(m: Mesure, sujet: Id, lang: Lang) {
 }
 
 /** Toutes les valeurs, semaine par semaine, pour un tableur. */
-export const csv = (lang: Lang) => ['semaine;' + IDS.map(id => fiches[id].nom[lang]).join(';'), ...SERIES.ventes.map((_, i) => [new Date(Date.UTC(2024, 9, 28 + 7 * i)).toISOString().slice(0, 10), ...IDS.map(id => String(SERIES[id][i]).replace('.', lang === 'fr' ? ',' : '.'))].join(';'))].join('\r\n')
+export const csv = (lang: Lang) => [(lang === 'fr' ? 'semaine;' : 'week;') + IDS.map(id => fiches[id].nom[lang]).join(';'), ...SERIES.ventes.map((_, i) => [new Date(Date.UTC(2024, 9, 28 + 7 * i)).toISOString().slice(0, 10), ...IDS.map(id => String(SERIES[id][i]).replace('.', lang === 'fr' ? ',' : '.'))].join(';'))].join('\r\n')

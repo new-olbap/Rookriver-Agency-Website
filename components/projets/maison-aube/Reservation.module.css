@@ -39,7 +39,7 @@
 .valider:hover { background: var(--avant); color: var(--fond); }
 @media (max-width: 860px) {
   .resa { grid-template-columns: minmax(0, 1fr); }
-  .photo { top: 0; height: 34svh; z-index: 2; }
+  .photo { height: 34svh; z-index: 2; }
   .photo p { bottom: .7rem; padding: .35rem .7rem; }
   .form, .faite { padding: 3rem var(--marge) 5rem; } .faite { min-height: 60svh; }
   .creneaux { grid-template-columns: 1fr; } .creneaux > span { padding: 0; }

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, type KeyboardEvent } from 'react'
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
-import { borner, useImage, useReduit } from '@/lib/mouvement'
+import { useImage, useReduit } from '@/lib/mouvement'
 import { jouer } from '@/lib/son'
 import { Carton, Peint, Piece } from './Carton'
 import { estRefuse, useDouane } from './etat'
@@ -11,7 +11,6 @@ import { boutique, propre } from './moteur'
 import { phrase } from './phrases'
 import s from './Douane.module.css'
 
-const useAvantPeinture = typeof window === 'undefined' ? useEffect : useLayoutEffect
 type Zone = 'boutique' | 'cote' | 'inconnu' | 'absent'
 const PORTIQUE = -5.7, TAPIS = .42, FOND = 3.4
 const RAYONS: [Zone, number][] = [['cote', -3.9], ['boutique', -1.2], ['boutique', 1.3], ['boutique', 3.8], ['absent', 6.4]]
@@ -48,12 +47,12 @@ export function Depot({ lang }: { lang: Lang }) {
     if (!el) return
     el.style.transform = poser(c.p); if (z !== undefined) el.style.zIndex = String(z)
   }, [])
-  const suivreCamera = useCallback((p: V3, doux = true) => {
+  const suivreCamera = useCallback((p: V3) => {
     const c = scene.current!.parentElement!
-    if (c.scrollWidth > c.clientWidth + 4) c.scrollTo({ left: scene.current!.offsetWidth / 2 + (ecran(p)[0] + .45) * parseFloat(getComputedStyle(scene.current!).fontSize) - c.clientWidth / 2, behavior: doux && !reduit ? 'smooth' : 'instant' })
+    if (c.scrollWidth > c.clientWidth + 4) c.scrollTo({ left: scene.current!.offsetWidth / 2 + (ecran(p)[0] + .45) * parseFloat(getComputedStyle(scene.current!).fontSize) - c.clientWidth / 2, behavior: reduit ? 'instant' : 'smooth' })
   }, [reduit])
 
-  useAvantPeinture(() => {
+  useLayoutEffect(() => {
     const corrige = deja.current !== tour && deja.current >= 0 ? `L${dernier}` : ''
     deja.current = tour
     for (const id of corps.current.keys()) if (!buts.has(id)) corps.current.delete(id)
@@ -70,7 +69,7 @@ export function Depot({ lang }: { lang: Lang }) {
       if (id === corrige) { els.current.get(id)?.removeAttribute('data-passe'); suivreCamera(tapis(PORTIQUE + 1)) }
       c.t = 0; c.de = c.p
     }
-    if (reduit && dernier >= 0) suivreCamera(buts.get(`L${dernier}`)!.p, false)
+    if (reduit && dernier >= 0) suivreCamera(buts.get(`L${dernier}`)!.p)
   }, [buts, tour, reduit, dernier, montrer, suivreCamera])
 
   // au téléphone, la vue suit le carton choisi ou refusé ; une correction a déjà son propre trajet
@@ -103,7 +102,7 @@ export function Depot({ lang }: { lang: Lang }) {
       if (c.attente > 0) { c.attente -= dt; continue }
       const [but, duree, z] = c.route[0], fin = c.route.length === 1, roule = z < 300 && !fin
       c.t = Math.min(1, c.t + dt / duree)
-      const e = roule ? c.t : fin ? c.t * c.t : borner(c.t < .5 ? 2 * c.t * c.t : 1 - (2 - 2 * c.t) ** 2 / 2), avant = c.p[0]
+      const e = roule ? c.t : fin ? c.t * c.t : c.t < .5 ? 2 * c.t * c.t : 1 - (2 - 2 * c.t) ** 2 / 2, avant = c.p[0]
       c.p = but.map((v, i) => c.de[i] + (v - c.de[i]) * e) as V3
       montrer(id, c, z)
       if (roule && avant < PORTIQUE - .5 && c.p[0] >= PORTIQUE - .5) {
@@ -114,6 +113,7 @@ export function Depot({ lang }: { lang: Lang }) {
       }
       if (c.t >= 1) { c.route.shift(); c.t = 0; c.de = c.p; if (id === `L${useDouane.getState().dernier}` && c.route.length === 3) suivreCamera(c.route.at(-1)![0]) }
     }
+    return [...corps.current.values()].some(c => c.route.length > 0)
   })
 
   const clavier = (e: KeyboardEvent) => {

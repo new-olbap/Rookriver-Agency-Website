@@ -42,7 +42,7 @@ export function champ(couverture: ArrayLike<number>, n = N): Champ {
   return { net: flouter(d, n, Math.round(n / 256)), flou: flouter(d, n, Math.round(n * .021)), demi, n }
 }
 /** le bloc brut, avant la taille : un carré plein */
-export function brut(n = N) { return champ(Float32Array.from({ length: n * n }, (_, i) => { const x = Math.abs((i % n + .5) * 2 / n - 1), y = (Math.floor(i / n) + .5) * 2 / n - .5; return +(x < .42 && y > 0 && y < 1) }), n) }
+export function brut() { return champ(Float32Array.from({ length: N * N }, (_, i) => { const x = Math.abs((i % N + .5) * 2 / N - 1), y = (Math.floor(i / N) + .5) * 2 / N - .5; return +(x < .42 && y > 0 && y < 1) })) }
 
 /** La matière commune : le plus grand des deux champs, arête cassée au ciseau ou roulée par l'eau ; le dernier terme garde aux traits usés de quoi tenir. Même formule dans le nuanceur. */
 export function commun(a: number, b: number, usure: number) {
@@ -126,10 +126,10 @@ export function mailler(a: Champ, b: Champ, usure = 0, rangs = 96) {
   return { sommets, faces }
 }
 
-/** STL binaire en millimètres, posé à plat : la hauteur devient l'axe z des imprimantes. */
-export function stl({ sommets, faces }: ReturnType<typeof mailler>, hauteur = 50) {
+/** STL binaire en millimètres, haut de 50, posé à plat : la hauteur devient l'axe z des imprimantes. */
+export function stl({ sommets, faces }: ReturnType<typeof mailler>) {
   let bas = Infinity, haut = -Infinity; for (let i = 1; i < sommets.length; i += 3) { bas = Math.min(bas, sommets[i]); haut = Math.max(haut, sommets[i]) }
-  const e = hauteur / (haut - bas), t = faces.length / 3, d = new DataView(new ArrayBuffer(84 + t * 50)), S = (i: number) => [sommets[i * 3] * e, -sommets[i * 3 + 2] * e, (sommets[i * 3 + 1] - bas) * e]
+  const e = 50 / (haut - bas), t = faces.length / 3, d = new DataView(new ArrayBuffer(84 + t * 50)), S = (i: number) => [sommets[i * 3] * e, -sommets[i * 3 + 2] * e, (sommets[i * 3 + 1] - bas) * e]
   new TextEncoder().encode('Rook & River, initiales, mm').forEach((c, i) => d.setUint8(i, c)); d.setUint32(80, t, true)
   for (let f = 0; f < t; f++) {
     const [p, q, r] = [S(faces[f * 3]), S(faces[f * 3 + 1]), S(faces[f * 3 + 2])], u = q.map((x, i) => x - p[i]), v = r.map((x, i) => x - p[i])

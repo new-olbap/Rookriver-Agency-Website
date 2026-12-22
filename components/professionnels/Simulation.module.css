@@ -121,8 +121,7 @@
   .filet { display: none; }
   .droite { display: flex; flex-direction: column; min-height: 0; gap: 1.1rem; }
   .horloge { align-self: stretch; } .heure { font-size: 17.4vw; } .etat { margin-top: .5rem; }
-  .maison { height: 13rem; order: 1; } .faits { order: 0; } .planche { order: 1; } .mur { order: -1; align-items: center; }
-  .mur { flex-direction: column; align-items: flex-start; gap: .5rem; } .mur i { width: 1.05rem; }
+  .maison { height: 13rem; order: 1; } .faits { order: 0; } .planche { order: 1; } .mur { order: -1; flex-direction: column; align-items: flex-start; gap: .5rem; } .mur i { width: 1.05rem; }
   .commandes { margin: 1.2rem 0 0; padding-bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
   .commandes ol { display: none; }
   .commandes .lire { min-width: 0; padding: 0 .95rem; } .commandes .lire span { display: none; }

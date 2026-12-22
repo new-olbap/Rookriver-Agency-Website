@@ -14,7 +14,7 @@ const N = metiers.length, mod = (n: number) => ((n % N) + N) % N
 export function Meuble({ lang }: { lang: Lang }) {
   // `cran` n'est pas ramené entre 0 et 5 : le meuble prend toujours le chemin le plus court et ne revient jamais en arrière
   const [cran, setCran] = useState(0), i = mod(cran)
-  const rotor = useRef<HTMLDivElement>(null), scene = useRef<HTMLDivElement>(null), geste = useRef({ x: 0, y: 0, dx: 0, t: 0, actif: false })
+  const rotor = useRef<HTMLDivElement>(null), scene = useRef<HTMLDivElement>(null), geste = useRef({ x: 0, dx: 0, t: 0, actif: false })
   // au téléphone les flèches sont sous le meuble : la face suivante se lit depuis son haut
   const aller = (n: number) => {
     if (n !== cran) jouer('pierre'); setCran(n)
@@ -23,7 +23,7 @@ export function Meuble({ lang }: { lang: Lang }) {
   const vers = (k: number) => { const d = mod(k - cran); aller(cran + (d > N / 2 ? d - N : d)) }
 
   const angle = (dx: number) => rotor.current!.style.setProperty('--a', `${-cran * 60 + dx / rotor.current!.clientWidth * 60}deg`)
-  const prendre = (e: PointerEvent<HTMLElement>) => { if ((e.target as HTMLElement).closest('button')) return; e.currentTarget.setPointerCapture(e.pointerId); geste.current = { x: e.clientX, y: e.clientY, dx: 0, t: performance.now(), actif: true }; rotor.current!.dataset.tenu = '' }
+  const prendre = (e: PointerEvent<HTMLElement>) => { if ((e.target as HTMLElement).closest('button')) return; e.currentTarget.setPointerCapture(e.pointerId); geste.current = { x: e.clientX, dx: 0, t: performance.now(), actif: true }; rotor.current!.dataset.tenu = '' }
   const tirer = (e: PointerEvent) => { const g = geste.current; if (!g.actif) return; g.dx = e.clientX - g.x; angle(g.dx) }
   const lacher = () => {
     const g = geste.current; if (!g.actif) return

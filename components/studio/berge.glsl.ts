@@ -17,7 +17,7 @@ vec2 mur(vec2 q){
   return vec2(smoothstep(0.,.0032,e)*(.72+id*.5)+smoothstep(.003,.0135,e)*.55+g*.15*smoothstep(0.,.014,e),id);}
 float eau(vec2 p){
   float a=sin(p.x*4.1+t*.7+sin(p.y*3.3-t*.4)*1.3)*.5+sin(p.y*6.6-t*.9+p.x*2.3)*.32+sin((p.x+p.y)*10.4+t*1.3)*.15+sin(p.y*17.+p.x*7.-t*1.7)*.06;
-  for(int i=0;i<6;i++){float d=distance(p,rides[i].xy)*2.,r=(t-rides[i].z)*1.1;a+=sin((d-r)*17.)*exp(-pow((d-r)*3.2,2.))*rides[i].w*exp(-(t-rides[i].z)*.9)*1.8;}
+  for(int i=0;i<6;i++){float d=distance(p,rides[i].xy)*2.,r=rides[i].z*1.1;a+=sin((d-r)*17.)*exp(-pow((d-r)*3.2,2.))*rides[i].w*exp(-rides[i].z*.9)*1.8;}
   return a;}
 float caus(vec2 p){float c=0.;mat2 m=mat2(.8,-.6,.6,.8);p*=3.1;for(int i=0;i<3;i++){p=m*p*1.35+vec2(t*.13,-t*.09);vec2 q=p+vec2(sin(p.y*1.3+t*.5),cos(p.x*1.2-t*.4));c+=pow(1.-abs(sin(q.x)*cos(q.y)),7.);}return c/3.;}
 void main(){

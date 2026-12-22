@@ -14,8 +14,6 @@ export const piste = {
   /** tour de caméra voulu et courant, en radians */
   az: 0, azCible: 0,
   h: 7.25, hCible: 7.25,
-  /** avancement du défilement dans la scène, 0 à 1 */
-  p: 0,
   /** hauteur de l'horizon à l'écran (0 en haut, 1 en bas), focale en pixels et cap de la caméra : la 3D les écrit, le décor HTML les suit */
   horizon: .56, focale: 2200, cap: 0,
   /** la carrosserie projetée à l'écran, en pixels : nez, queue (avec leur profondeur), limite de la laque et son aplomb au sol */

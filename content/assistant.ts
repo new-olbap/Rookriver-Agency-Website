@@ -1,7 +1,7 @@
 import type { L } from '@/lib/i18n'
 
 /** Dossier d'exemple de la démonstration : un atelier de vélos imaginaire. L'assistant ne connaît que ces pages. */
-export const commerce = { nom: 'L’Atelier du Pont', genre: { fr: 'réparation et location de vélos', en: 'bicycle repair and hire' }, note: { fr: 'Commerce fictif, créé pour la démonstration.', en: 'Fictional shop, made up for this demo.' } }
+export const commerce = { nom: 'L’Atelier du Pont', genre: { fr: 'réparation et location de vélos', en: 'bicycle repair and hire' } }
 export type Piece = { id: string; titre: L; phrases: L[] }
 export const dossier: Piece[] = [
   { id: 'horaires', titre: { fr: 'Horaires et accès', en: 'Opening hours and access' }, phrases: [

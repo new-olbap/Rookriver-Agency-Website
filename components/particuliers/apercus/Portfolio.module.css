@@ -20,10 +20,9 @@
 @media (max-width: 860px) {
   .cadre { min-height: 40rem; }
   .tirage { --h: min(66cqh, 100cqw); translate: calc((var(--xm) - 50) * 1cqw) calc((var(--ym) * .88 - 48.5) * 1cqh); rotate: calc(var(--am) * 1deg); scale: .42; }
-  [data-etat='pris'] .tirage { translate: calc((var(--file) - 3) * 18.5cqw) 31cqh; scale: .15; }
-  [data-etat='pris'] .tirage[data-pris] { translate: 0 -14cqh; scale: .98; }
+  [data-etat='pris'] .tirage { translate: calc((var(--file) - 3) * 18.5cqw) 21.5cqh; scale: .15; }
+  [data-etat='pris'] .tirage[data-pris] { translate: 0 -17.5cqh; scale: .9; }
   .boite { height: min(62cqh, 92cqw); }
-  .legende { inset: auto var(--marge) 1.4rem; display: grid; gap: .2rem; padding-top: 0; } .legende h3 { font-size: 1.3rem; margin: 0; } .legende p { font-size: 1rem; line-height: 1.35; min-height: 2.7em; }
-  .legende { bottom: 4.6rem; } .commandes, [data-etat='etale'] .commandes { left: var(--marge); right: auto; top: auto; bottom: .9rem; }
-  [data-etat='pris'] .tirage { translate: calc((var(--file) - 3) * 18.5cqw) 21.5cqh; } [data-etat='pris'] .tirage[data-pris] { translate: 0 -17.5cqh; scale: .9; }
+  .legende { inset: auto var(--marge) 4.6rem; display: grid; gap: .2rem; padding-top: 0; } .legende h3 { font-size: 1.3rem; margin: 0; } .legende p { font-size: 1rem; line-height: 1.35; min-height: 2.7em; }
+  .commandes, [data-etat='etale'] .commandes { left: var(--marge); right: auto; top: auto; bottom: .9rem; }
 }

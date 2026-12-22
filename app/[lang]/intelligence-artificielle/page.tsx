@@ -9,7 +9,7 @@ import { Nuit } from '@/components/ia/Nuit'
 import { Ouverture } from '@/components/ia/Ouverture'
 import { construction as K, cout as C, limites as R, meuble, ouverture, page } from '@/content/ia'
 import { mention, provisoire, valide } from '@/content/tarifs'
-import { estLangue } from '@/lib/i18n'
+import { deux, estLangue } from '@/lib/i18n'
 import { choixVide, devisProjet, duree, euros, fourchette, versAdresse } from '@/lib/prix'
 import { jsonLd, meta, service } from '@/lib/seo'
 import s from '@/components/ia/page.module.css'
@@ -38,7 +38,7 @@ export default async function IntelligenceArtificielle({ params }: PageProps<'/[
       </div>
       <div className={s.regles}>
         <div className={s.colonnes} aria-hidden="true"><span>{R.seule[lang]}</span><span>{R.tenue[lang]}</span></div>
-        <dl>{R.regles.map(r => <div key={r.non.fr}><dt><span className="vh">{R.seule[lang]} : </span><span className={s.barre} aria-hidden="true"><span>{r.non[lang]}</span></span>{r.non[lang]}</dt><dd><span className="vh">{R.tenue[lang]} : </span>{r.oui[lang]}</dd></div>)}</dl>
+        <dl>{R.regles.map(r => <div key={r.non.fr}><dt><span className="vh">{R.seule[lang]}{deux(lang)}</span><span className={s.barre} aria-hidden="true"><span>{r.non[lang]}</span></span>{r.non[lang]}</dt><dd><span className="vh">{R.tenue[lang]}{deux(lang)}</span>{r.oui[lang]}</dd></div>)}</dl>
       </div>
       <div className={s.ensemble}>
         <h3>{R.trajet[lang]}</h3>

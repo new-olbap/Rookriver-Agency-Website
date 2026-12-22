@@ -73,6 +73,6 @@ export const panne = {
 }
 
 /** Couleurs de l'en-tête à la toute première image, avant que la page ne soit active : le thème de sa première section. tests/e2e/pages.spec.ts vérifie que c'est encore vrai. */
-const premiers: Partial<Record<Route, string>> = { accueil: 'ciel', sites: 'ciel', configurateur: 'ciel', faq: 'ciel', confidentialite: 'ciel', creations: 'chaux', studio: 'chaux', tarifs: 'chaux', mentions: 'chaux' }
+const premiers: Partial<Record<Route, string>> = { accueil: 'ciel', sites: 'ciel', ia: 'ciel', automatisations: 'ciel', professionnels: 'ciel', coulisses: 'ciel', configurateur: 'ciel', faq: 'ciel', confidentialite: 'ciel', particuliers: 'chaux', creations: 'chaux', studio: 'chaux', tarifs: 'chaux', mentions: 'chaux' }
 const premiersProjets: Record<string, string> = { eclat: 'ambre-banc', 'maison-aube': 'maison-vitre', individual: 'individual' }
 export const premierTheme = (route?: Route | null, slug?: string) => slug ? premiersProjets[slug] ?? 'chaux' : route ? premiers[route] ?? 'nuit' : 'chaux'

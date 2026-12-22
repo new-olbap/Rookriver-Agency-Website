@@ -1,7 +1,7 @@
 import { delais, directions, fonctions, offres, profils, projets, type Direction, type IdFonction, type Profil, type TypeProjet } from '../../content/tarifs.ts'
 import { metaux, P, R, T } from '../../content/configurateur.ts'
 import { aDesPages, chiffrer, choixVide, depuisAdresse, duree, euros, fourchette, possible, versAdresse, type Choix, type Devis, type F, type Ligne } from '../../lib/prix.ts'
-import type { Lang } from '../../lib/i18n'
+import { deux, type Lang } from '../../lib/i18n.ts'
 
 /** Ce qu'on sait du visiteur. `fait` : les six questions auxquelles il a vraiment répondu. `atteint` : l'étape la plus haute visitée. */
 export type Tour = { choix: Choix; fait: boolean[]; atteint: number; reportes: IdFonction[]; nom: string }
@@ -102,15 +102,15 @@ export function brief(t: Tour, lang: Lang, lien: string, mentions: string[]) {
   const { choix: c } = t, d = chiffrer(c), fr = lang === 'fr', s = (x: { fr: string; en: string }) => x[lang], idees = suggerer(t)
   return [
     nomComplet(t.nom), '', resumer(c, d, lang), '',
-    `${s(R.total)}${fr ? '\u00a0' : ''}: ${fourchette(d.cuivre, lang)} ${s(R.uneFois)}`,
-    d.eau[1] > 0 && `${s(R.chaqueMois)[0].toUpperCase() + s(R.chaqueMois).slice(1)}${fr ? '\u00a0' : ''}: ${fourchette(d.eau, lang)}`,
+    `${s(R.total)}${deux(lang)}${fourchette(d.cuivre, lang)} ${s(R.uneFois)}`,
+    d.eau[1] > 0 && `${s(R.chaqueMois)[0].toUpperCase() + s(R.chaqueMois).slice(1)}${deux(lang)}${fourchette(d.eau, lang)}`,
     `${duree(d.semaines, lang)} ${s(R.travail)} (${mini(s(delais[c.delai].nom))})`,
     visuel(c) && s(R.style).replace('{s}', fr ? nomStyle(c.direction, lang) : s(directions[c.direction].nom)).replace('{m}', s(metaux[c.direction].nom)), '',
-    ...d.lignes.map(l => `- ${s(l.nom)}${fr ? '\u00a0' : ''}: ${prixLigne(l, lang)}`),
+    ...d.lignes.map(l => `- ${s(l.nom)}${deux(lang)}${prixLigne(l, lang)}`),
     aDesPages(c) && `- ${pages(c.pages, lang)}`, '',
-    t.reportes.length > 0 && `${s(R.plusTard)}${fr ? '\u00a0' : ''}: ${liste(t.reportes.map(f => mini(s(fonctions[f].nom))), lang)}`, t.reportes.length > 0 && '',
-    ...(idees.length ? [s(R.conseils), ...idees.map(x => `- ${s(x.ligne.nom)}${fr ? '\u00a0' : ''}: ${prixLigne(x.ligne, lang)}`), ''] : []),
-    s(R.hypotheses), ...hypotheses(t, lang).map(x => `- ${x}`), '', ...mentions, `${s(P.reprendre)}${fr ? '\u00a0' : ''}: ${lien}`,
+    t.reportes.length > 0 && `${s(R.plusTard)}${deux(lang)}${liste(t.reportes.map(f => mini(s(fonctions[f].nom))), lang)}`, t.reportes.length > 0 && '',
+    ...(idees.length ? [s(R.conseils), ...idees.map(x => `- ${s(x.ligne.nom)}${deux(lang)}${prixLigne(x.ligne, lang)}`), ''] : []),
+    s(R.hypotheses), ...hypotheses(t, lang).map(x => `- ${x}`), '', ...mentions, `${s(P.reprendre)}${deux(lang)}${lien}`,
   ].filter(x => typeof x === 'string').join('\n')
 }
 export const prixLigne = (l: Devis['lignes'][number], lang: Lang) => l.compris ? R.compris[lang] : [l.cuivre[1] > 0 && fourchette(l.cuivre, lang), l.eau[1] > 0 && `${fourchette(l.eau, lang)} ${T.parMois[lang]}`].filter(Boolean).join(', ')

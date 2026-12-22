@@ -7,15 +7,15 @@ import { Lien } from '@/components/Lien'
 import { Nom } from '@/components/Marque'
 import { Titre } from '@/components/Titre'
 import { contact as T, descriptions, livre as L, pannes, questions, sansBudget } from '@/content/contact'
-import { studio } from '@/content/studio'
+import { appel, studio } from '@/content/studio'
 import { courte, offres } from '@/content/tarifs'
 import { erreur, FICHIERS, reponses, sujets, type Retour, type Sujet } from '@/lib/contact'
-import type { Lang } from '@/lib/i18n'
+import { deux, type Lang } from '@/lib/i18n'
 import { chiffrer, devisOffre, euros, fourchette, type Choix } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import type { Chute } from './Bassin'
 import { Champs } from './Champs'
-import { deux, estSujet, facultatifs, fautes as verifierTout, fichiersBons, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Fautes, type Question, type Valeurs } from './lettre'
+import { estSujet, facultatifs, fautes as verifierTout, fichiersBons, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Fautes, type Question, type Valeurs } from './lettre'
 import s from './Conversation.module.css'
 
 const Bassin = dynamic(() => import('./Bassin').then(m => m.Bassin), { ssr: false })
@@ -113,7 +113,8 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     let r: Retour
     try { r = await (await fetch('/api/contact', { method: 'POST', body: corps, signal: AbortSignal.timeout(45e3) })).json() } catch { jouer('erreur'); setIci('fin'); return setEtat(navigator.onLine ? 'coupe' : 'hors_ligne') }
     if (r.etat === 'invalide') return fautif(r.champs)
-    if (r.etat === 'livre') { oublier(); setReference(r.reference); setSansFichiers(!!r.sansFichiers); jouer('reussite'); bouge.current = true; scrollTo({ top: 0, behavior: 'instant' }) } else { jouer('erreur'); setIci('fin') } // la panne se lit à la dernière question, même si on relisait une réponse
+    // le visiteur a pu changer de page pendant l'envoi : celle où il est ne remonte pas
+    if (r.etat === 'livre') { oublier(); setReference(r.reference); setSansFichiers(!!r.sansFichiers); jouer('reussite'); bouge.current = true; if (scene.current) scrollTo({ top: 0, behavior: 'instant' }) } else { jouer('erreur'); setIci('fin') } // la panne se lit à la dernière question, même si on relisait une réponse
     setEtat(r.etat === 'livre' || r.etat in pannes ? r.etat : 'echec')
   }
   const texte = texteLettre(v, lang, [fichiers.length && T.aJoindre[lang] + deux(lang) + fichiers.map(f => f.name).join(', '), joint].filter(Boolean).join('\n\n'))
@@ -136,6 +137,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
           <div className={s.secoursActions}>
             <button type="button" className={s.trait} onClick={copier}>{copie === 'oui' ? T.copie[lang] : T.copier[lang]}</button>
             {studio.courriel && <a className={s.trait} href={`mailto:${studio.courriel}?subject=${encodeURIComponent(v.nom)}&body=${encodeURIComponent(texte.slice(0, 1800))}`}>{T.parCourriel[lang]}</a>}
+            {studio.telephone && <a className={s.trait} href={appel}>{studio.telephone}</a>}
           </div>
           {copie === 'rate' && <><p role="status">{T.copieRatee[lang]}</p><textarea className={s.saisie} readOnly rows={7} value={texte} aria-label={T.lettre[lang]} onFocus={e => e.target.select()} /></>}
         </div>
@@ -155,7 +157,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   const P = phrases(v, lang), vers = (q: Question) => (e: { preventDefault: () => void }) => { e.preventDefault(); aller(q) }
   const ecrire = (liste: Question[]) => {
     const l = P.filter(p => liste.includes(p.champ) && (p.mot || (p.champ === ici && !tout)))
-    return l.length > 0 && <p>{l.map(p => <span key={p.champ} className={s.phrase} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot && etat === 'livre' ? <strong data-recit={p.champ === 'description' || undefined}>{p.mot}</strong> : p.mot
+    return l.length > 0 && <p>{l.map(p => <span key={p.champ} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot && etat === 'livre' ? <strong data-recit={p.champ === 'description' || undefined}>{p.mot}</strong> : p.mot
       ? <a href="#lettre-question" className={p.champ === 'description' ? s.recit : s.mot} data-mot={p.champ === 'description' ? undefined : ''} onClick={vers(p.champ)}>{p.champ === 'description' && p.mot.length > 170 ? p.mot.slice(0, 160).replace(/[\s,.;:]*\S*$/, '') + '…' : p.mot}<span className="vh">, {T.modifier[lang]}</span></a>
       : <span className={s.blanc} />}{p.apres} </span>)}</p>
   }

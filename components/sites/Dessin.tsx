@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode, SVGProps } from 'react'
+import type { ReactNode, SVGProps } from 'react'
 import type { Metier } from '@/content/sites'
 
 /** Un dessin par métier, en trois plans (fond, sujet, avant) et quatre encres (--a à --d). Chaque style le redessine à sa façon par le CSS :
@@ -54,7 +54,7 @@ const dessins: Record<Metier, [ReactNode, ReactNode, ReactNode]> = {
 }
 
 /** `cadre` : portion du dessin, pour les vignettes. */
-export function Dessin({ metier, cadre = '0 0 400 500', className, style, plans = [0, 1, 2] }: { metier: Metier; cadre?: string; className?: string; style?: CSSProperties; plans?: number[] }) {
-  return <svg className={className} style={style} viewBox={cadre} preserveAspectRatio="xMidYMid slice" aria-hidden="true">{plans.map(i => <g key={i} data-plan={i}>{dessins[metier][i]}</g>)}</svg>
+export function Dessin({ metier, cadre = '0 0 400 500', className, plans = [0, 1, 2] }: { metier: Metier; cadre?: string; className?: string; plans?: number[] }) {
+  return <svg className={className} viewBox={cadre} preserveAspectRatio="xMidYMid slice" aria-hidden="true">{plans.map(i => <g key={i} data-plan={i}>{dessins[metier][i]}</g>)}</svg>
 }
 export const vignettes = ['40 60 220 220', '130 200 220 220', '10 270 220 220']

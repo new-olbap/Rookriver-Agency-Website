@@ -12,7 +12,7 @@ const lire = (texte: string, attribut: string) => texte.split(/(\{\d:[^}]+\}\S*)
   if (!m) return x.split(/( )/).map((w, k) => w.trim() ? <span key={i + '.' + k} data-mot="">{w}</span> : <Fragment key={i + '.' + k}>{w}</Fragment>)
   return <span key={i} className={s.lie}><b {...{ [attribut]: m[1] }}>{m[2]}</b>{m[3] === '●' ? <Point vers /> : m[3] && <span data-mot="">{m[3]}</span>}</span>
 })
-const Point = ({ vers }: { vers?: boolean }) => <span className={s.point} data-point={vers ? '' : undefined} data-vers={vers ? 'p' : undefined} data-de={vers ? undefined : 'p'}><i /></span>
+const Point = ({ vers }: { vers?: boolean }) => <span className={s.point} data-vers={vers ? 'p' : undefined} data-de={vers ? undefined : 'p'}><i /></span>
 
 type Trait = [number, number, number, number]
 type Geo = { traits: [Trait, Trait][]; vols: { el: HTMLElement; dx: number; dy: number; k: number; bille: boolean }[]; mots: HTMLElement[]; reste: HTMLElement[]; L: SVGLineElement[] }

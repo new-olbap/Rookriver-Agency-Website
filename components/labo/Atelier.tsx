@@ -57,7 +57,7 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
   }, [adresse])
   useEffect(() => { const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '5%' }); io.observe(cadre.current!); return () => io.disconnect() }, [])
   useEffect(() => {
-    const f = () => { const p = document.fullscreenElement === cadre.current; setPlein(p) }
+    const f = () => setPlein(document.fullscreenElement === cadre.current)
     document.addEventListener('fullscreenchange', f); return () => document.removeEventListener('fullscreenchange', f)
   }, [])
   // sans l'API plein écran (iPhone), le cadre couvre la page : Échap en sort aussi

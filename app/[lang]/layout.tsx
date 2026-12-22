@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
 
 const MESURE = process.env.NEXT_PUBLIC_MESURE_SCRIPT
 /** Exécuté avant le premier affichage : évite tout clignotement de lumière ou de mouvement. */
-const AVANT = `(function(){var d=document.documentElement;d.classList.add('js');try{var p=(JSON.parse(localStorage.getItem('rr-prefs')||'{}').state)||{};var h=new Date().getHours();d.dataset.heure=p.heure&&p.heure!=='auto'?p.heure:h<6||h>=21?'nuit':h<9?'aube':h<17?'jour':'soir';if(p.mouvement==='reduit'||(p.mouvement!=='complet'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.setAttribute('data-reduit','');if(p.visites)d.setAttribute('data-retour','')}catch(e){}})()`
+const AVANT = `(function(){var d=document.documentElement;d.classList.add('js');try{var p=(JSON.parse(localStorage.getItem('rr-prefs')||'{}').state)||{};var h=new Date().getHours();d.dataset.heure=p.heure&&p.heure!=='auto'?p.heure:h<6||h>=21?'nuit':h<9?'aube':h<17?'jour':'soir';if(p.mouvement==='reduit'||(p.mouvement!=='complet'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.setAttribute('data-reduit','')}catch(e){}})()`
 
 export default async function MiseEnPage({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params

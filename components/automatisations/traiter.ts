@@ -111,7 +111,7 @@ function ecrire(nom: string, i: Infos, tri: Resultat['tri'], r: Reglages, lang: 
 
 /** Compte du mois avant votre demande : chiffres d'exemple, annoncés comme tels à l'écran. */
 const AVANT: Record<Categorie, number> = { prix: 11, rdv: 7, panne: 3, facture: 5, autre: 2 }
-export const RELECTURE = 2
+const RELECTURE = 2
 
 /** Toute la chaîne, d'un seul tenant : une demande et des réglages entrent, ce que montre chaque bassin sort. */
 export function traiter(d: Demande, r: Reglages, lang: Lang, ici = new Date()): Resultat {

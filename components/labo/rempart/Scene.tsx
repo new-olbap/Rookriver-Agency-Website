@@ -1,9 +1,11 @@
 'use client'
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react'
 import { Icone } from '../../Icone'
+import { surveiller } from '@/lib/gl'
 import { borner, observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
+import { alleger, finesse } from '../rendu'
 import type { PropsExperience } from '../types'
 import { creerMoteur, type Moteur, type Reglages, type Vue } from './moteur'
 import { EXEMPLES, type Pierre } from './plan'
@@ -16,7 +18,7 @@ const NOMS = { calcaire: ['calcaire', 'limestone'], granit: ['granit', 'granite'
 export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null)
   const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), reduit = useReduit()
-  const [panne, setPanne] = useState(false), [essai, setEssai] = useState(0), [mur, setMur] = useState({ l: 0, n: 0, t: 0 })
+  const [panne, setPanne] = useState(false), [mur, setMur] = useState({ l: 0, n: 0, t: 0 })
   const e = useRef({ tour: 0, but: 0, dx: 0, dy: 0, ech: 1, lent: 0, duree: 0, vu: '', exemple: 0, doigts: new Map<number, number>(), trace: -1, tours: 0 })
   const reg: Reglages = { hauteur: Number(valeurs.hauteur), usure: Number(valeurs.ruine), heure: Number(valeurs.heure), pierre: valeurs.pierre as Pierre, palier, fixe: reduit }, dernier = useRef(reg)
 
@@ -24,7 +26,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     const c = cadre.current!, m = e.current
     return { l: c.clientWidth, h: c.clientHeight, panneau: c.clientWidth > 860 && !c.closest('section')?.querySelector('[data-ferme]') ? 350 : 0, tour: m.tour, dx: m.dx, dy: m.dy }
   }, [])
-  const definition = useCallback(() => { const [max, points] = DEFINITION[palier], v = vue(); return Math.max(.5, Math.min(palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio, max, Math.sqrt(points * 1e6 / (v.l * v.h))) * e.current.ech) }, [palier, vue])
+  const definition = useCallback(() => finesse(cadre.current!, palier, DEFINITION[palier], e.current.ech), [palier])
   const figer = useCallback(() => { const m = moteur.current; if (!m || !cadre.current?.clientWidth) return; m.pas(.016); m.pas(.016); m.dessiner(vue(), definition()) }, [vue, definition])
 
   useEffect(() => {
@@ -32,16 +34,15 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     const c = toile.current!, css = getComputedStyle(c), l = (n: string) => css.getPropertyValue(n).trim()
     try { moteur.current = creerMoteur(c, dernier.current, { fond: l('--fond'), encre: l('--accent') }, (l, n, t) => { setMur({ l: Math.round(l), n, t }); if (t > e.current.tours && n) jouer('pierre'); e.current.tours = t }) } catch (x) { console.warn(x); setPanne(true); return }
     moteur.current.exemple(EXEMPLES[e.current.exemple]); e.current.vu = ''
-    const perdu = (x: Event) => x.preventDefault(), rendu = () => setEssai(n => n + 1)
     // maj et molette tournent la maquette ; la molette seule fait défiler la page
     const molette = (x: WheelEvent) => { if (!x.shiftKey) return; x.preventDefault(); x.stopPropagation(); e.current.but += (x.deltaX || x.deltaY) * .0022 }
-    c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu); c.addEventListener('wheel', molette, { passive: false })
-    return () => { c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); c.removeEventListener('wheel', molette); moteur.current?.detruire(); moteur.current = null }
-  }, [webgl, essai])
-  useEffect(() => { dernier.current = reg; e.current.ech = 1; e.current.vu = ''; moteur.current?.regler(reg); if (reduit && actif) figer() }, [reg.hauteur, reg.usure, reg.heure, reg.pierre, palier, reduit, essai]) // eslint-disable-line react-hooks/exhaustive-deps
+    surveiller(c); c.addEventListener('wheel', molette, { passive: false })
+    return () => { c.removeEventListener('wheel', molette); moteur.current?.detruire(); moteur.current = null }
+  }, [webgl])
+  useEffect(() => { dernier.current = reg; e.current.ech = 1; e.current.vu = ''; moteur.current?.regler(reg); if (reduit && actif) figer() }, [reg.hauteur, reg.usure, reg.heure, reg.pierre, palier, reduit, webgl]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // mouvement réduit : une image fixe, refaite quand un réglage, un trait ou la taille change
-  useEffect(() => { if (!reduit || !actif) return; const o = observerTaille(figer); o.observe(cadre.current!); return () => o.disconnect() }, [reduit, actif, figer, essai])
+  useEffect(() => { if (!reduit || !actif) return; const o = observerTaille(figer); o.observe(cadre.current!); return () => o.disconnect() }, [reduit, actif, figer, webgl])
 
   useImage(cadre, (_, dt) => {
     const m = e.current, g = moteur.current; if (!g) return
@@ -49,9 +50,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     const vit = g.pas(dt), v = vue(), cle = [m.tour.toFixed(4), m.dx.toFixed(3), m.dy.toFixed(3), v.l, v.h, v.panneau, m.ech].join()
     if (!vit && palier === 'performance' && cle === m.vu) return // l'eau se fige, la carte graphique se repose
     m.vu = cle; g.dessiner(v, definition())
-    // plus de 24 ms par image pendant deux secondes : moins de points, jamais moins de la moitié
-    m.duree += dt; m.lent += (dt - m.lent) * .05
-    if (m.duree > 2) { if (m.lent > .024 && m.ech > .5) m.ech = Math.max(.5, m.ech * .82); m.duree = 0 }
+    alleger(m, dt)
   }, actif && !reduit && webgl && !panne)
 
   const tourner = (a: number) => { e.current.but += a; if (reduit) { e.current.tour = e.current.but; figer() } }
@@ -67,7 +66,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const point = (p: PointerEvent) => { const b = toile.current!.getBoundingClientRect(); return moteur.current?.viser(vue(), p.clientX - b.left, p.clientY - b.top) }
   const bas = (p: PointerEvent) => {
     const m = e.current; m.doigts.set(p.pointerId, p.clientX); toile.current!.setPointerCapture(p.pointerId)
-    if (m.doigts.size > 1 || p.button === 2 || p.shiftKey) { if (m.trace >= 0) moteur.current?.annuler(); m.trace = -1; return }
+    if (m.doigts.size > 1 || p.button === 2 || p.shiftKey) { if (m.trace >= 0) moteur.current?.finir(); m.trace = -1; return }
     const q = p.button === 0 && point(p); if (q) { m.trace = p.pointerId; moteur.current!.commencer(q) }
   }
   const bouge = (p: PointerEvent) => {
@@ -79,7 +78,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const haut = (p: PointerEvent) => { const m = e.current; m.doigts.delete(p.pointerId); if (m.trace !== p.pointerId) return; m.trace = -1; moteur.current?.finir(); if (reduit) figer() }
 
   const fr = lang === 'fr', n = (x: number) => x.toLocaleString(lang)
-  if (!webgl || panne) return <div className={`${s.scene} ${s.repli}`}>
+  if (!webgl || panne) return <div ref={cadre} className={`${s.scene} ${s.repli}`}>
     <img src="/img/labo/rempart/repli.webp" width={1600} height={1000} alt={fr ? 'Maquette d’une ville fortifiée au bord d’une rivière, posée sur une carte en relief.' : 'Model of a walled town beside a river, set on a relief map.'} />
     <p>{fr ? 'Cette expérience a besoin de la carte graphique. Voici une image qu’elle a produite.' : 'This experiment needs the graphics card. Here is an image it produced.'}</p>
   </div>

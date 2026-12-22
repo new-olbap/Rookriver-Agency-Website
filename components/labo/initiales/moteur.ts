@@ -2,7 +2,7 @@ import type { Palier } from '@/lib/prefs'
 import { descente, lire, N, profil, type Champ } from './champ'
 import { PLEIN, POSE, SCENE } from './nuanceur'
 
-export type Vue = { angle: number; /** pixels couverts à droite par le panneau */ panneau: number; lampes: [number, number, number]; usure: number; /** avancement de la fonte de chaque lettre */ fonte: [number, number]; matiere: [number, number, number]; temps: number; palier: Palier }
+export type Vue = { angle: number; /** pixels couverts à droite par le panneau */ panneau: number; usure: number; /** avancement de la fonte de chaque lettre */ fonte: [number, number]; matiere: [number, number, number]; temps: number; palier: Palier }
 /** étapes du rayon, des lampes, de la verrière, des reflets ; images fondues au repos */
 const BUDGET = { performance: [54, 9, 12, 8, 8], equilibre: [76, 14, 18, 14, 12], cinema: [110, 20, 26, 22, 16] } as const
 export const reprises = (p: Palier) => BUDGET[p][4]
@@ -17,9 +17,8 @@ export function cadrer(v: Vue, l: number, h: number, socle: number) {
   const milieu = (Math.sin(a) - Math.cos(a)) * mur * .5 * Math.sin(2 * a)
   return { mur, ech, R, base: [...dr, ...ht, ...av], cam: [-av[0] * R, .47 - av[1] * R, -av[2] * R], cx: libre / 2 - milieu * ech, cy: etroit ? h * .37 : h * .5 + 30 + 75 * ouvert }
 }
-const lineaire = (c: string) => { const x = parseInt(c.trim().slice(1), 16); return [x >> 16, x >> 8 & 255, x & 255].map(y => { const s = y / 255; return s > .04045 ? ((s + .055) / 1.055) ** 2.4 : s / 12.92 }) }
 
-export function creerMoteur(toile: HTMLCanvasElement, couleurs: { fond: string; accent: string }, a0: Champ, b0: Champ) {
+export function creerMoteur(toile: HTMLCanvasElement, { fond, accent }: { fond: number[]; accent: number[] }, a0: Champ, b0: Champ) {
   const gl = toile.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null
   const flottant = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')), jeter: (() => void)[] = []
   const programme = (src: string) => {
@@ -30,10 +29,9 @@ export function creerMoteur(toile: HTMLCanvasElement, couleurs: { fond: string; 
   }
   const S = programme(SCENE), P = programme(POSE), va = gl.createVertexArray(); gl.bindVertexArray(va); jeter.push(() => gl.deleteVertexArray(va))
   const texture = (filtre: number) => { const t = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, filtre], [gl.TEXTURE_MAG_FILTER, filtre], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); jeter.push(() => gl.deleteTexture(t)); return t }
-  const fond = lineaire(couleurs.fond), accent = lineaire(couleurs.accent)
 
   /* chaque lettre : la forme qu'on quitte et celle où l'on va, dans la même texture */
-  const lettres = [a0, b0].map(c => { const x = { de: c, vers: c, t: texture(gl.LINEAR) }; return x }), rangs = texture(gl.LINEAR); let vu = ''
+  const lettres = [a0, b0].map(c => ({ de: c, vers: c, t: texture(gl.LINEAR) })), rangs = texture(gl.LINEAR); let vu = ''
   const envoyer = (i: number) => {
     const { de, vers, t } = lettres[i], d = new Float32Array(N * N * 4); for (let k = 0; k < N * N; k++) { d[k * 4] = de.net[k]; d[k * 4 + 1] = vers.net[k]; d[k * 4 + 2] = de.flou[k]; d[k * 4 + 3] = vers.flou[k] }
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, N, N, 0, gl.RGBA, gl.FLOAT, d); vu = ''
@@ -64,7 +62,7 @@ export function creerMoteur(toile: HTMLCanvasElement, couleurs: { fond: string; 
     const da = Math.max(lettres[0].de.demi * +(v.fonte[0] < 1), lettres[0].vers.demi), db = Math.max(lettres[1].de.demi * +(v.fonte[1] < 1), lettres[1].vers.demi), socle = Math.max(da, db, (da + db) * Math.SQRT1_2) + .11, k = cadrer(v, lCss, hCss, socle), e = c.l / lCss, B = BUDGET[v.palier]
     gl.bindFramebuffer(gl.FRAMEBUFFER, c.f); gl.viewport(0, 0, c.l, c.h); gl.useProgram(S.p)
     ;[lettres[0].t, lettres[1].t, rangs].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(S.u(['uA', 'uB', 'uP'][i]), i) }); gl.activeTexture(gl.TEXTURE0)
-    gl.uniform4f(S.u('uFonte'), v.fonte[0], v.fonte[1], v.usure, bas); gl.uniform4f(S.u('uLieu'), da, db, socle, k.mur); gl.uniform3f(S.u('uMatiere'), ...v.matiere); gl.uniform3f(S.u('uLampes'), ...v.lampes)
+    gl.uniform4f(S.u('uFonte'), v.fonte[0], v.fonte[1], v.usure, bas); gl.uniform4f(S.u('uLieu'), da, db, socle, k.mur); gl.uniform3f(S.u('uMatiere'), ...v.matiere)
     gl.uniform3fv(S.u('uCam'), k.cam); gl.uniform3fv(S.u('uFond'), fond); gl.uniform3fv(S.u('uAccent'), accent); gl.uniformMatrix3fv(S.u('uBase'), false, k.base)
     gl.uniform4f(S.u('uVue'), k.cx * e, k.cy * e, k.ech * e, k.R); gl.uniform2f(S.u('uGigue'), i ? halton(i, 2) - .5 : 0, i ? halton(i, 3) - .5 : 0); gl.uniform1f(S.u('uT'), v.temps); gl.uniform4i(S.u('uPas'), B[0], B[1], B[2], B[3])
     if (poids < 1) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, poids); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA) }
@@ -76,7 +74,6 @@ export function creerMoteur(toile: HTMLCanvasElement, couleurs: { fond: string; 
   return {
     /** la forme en cours devient le départ, la nouvelle lettre l'arrivée */
     changer(i: number, c: Champ, avance: number) { lettres[i].de = melange(i, avance); lettres[i].vers = c; envoyer(i) },
-    lettres: () => [lettres[0].vers, lettres[1].vers] as const,
     dessiner(v: Vue, def: number, poids: number) {
       const l = Math.max(1, Math.round(toile.clientWidth * def)), h = Math.max(1, Math.round(toile.clientHeight * def))
       if (!ecran || ecran.l !== l || ecran.h !== h) { ecran?.jeter(); toile.width = l; toile.height = h; ecran = cible(l, h); poids = 1 }
@@ -86,7 +83,7 @@ export function creerMoteur(toile: HTMLCanvasElement, couleurs: { fond: string; 
     async image(v: Vue) {
       const lc = toile.clientWidth, hc = toile.clientHeight, max = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number, l = Math.min(max, 2400), h = Math.min(max, Math.round(l * hc / lc)), a = cible(l, h), n = flottant ? BUDGET[v.palier][4] / 2 : 1, pas = Math.ceil(h / 6)
       const w: Vue = { ...v, panneau: 0, palier: v.palier === 'performance' ? 'equilibre' : v.palier }
-      for (let i = 0; i < n; i++) for (let y = 0; y < h; y += pas) { calculer(a, w, lc, hc, 1 / (i + 1), i + 1, [y, pas]); gl.flush(); await new Promise(r => setTimeout(r)) }
+      for (let i = 0; i < n; i++) for (let y = 0; y < h; y += pas) { calculer(a, w, lc, hc, 1 / (i + 1), i + 1, [y, pas]); gl.flush(); await new Promise(r => setTimeout(r)); if (gl.isContextLost()) return null /* le visiteur a changé d'expérience */ }
       const b = cible(l, h, gl.RGBA8); poser(a, b.f); const d = new Uint8ClampedArray(l * h * 4); gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.readPixels(0, 0, l, h, gl.RGBA, gl.UNSIGNED_BYTE, d); a.jeter(); b.jeter()
       const c = document.createElement('canvas'); c.width = l; c.height = h; const x = c.getContext('2d')!, im = new ImageData(l, h)
       for (let y = 0; y < h; y++) im.data.set(d.subarray((h - 1 - y) * l * 4, (h - y) * l * 4), y * l * 4)

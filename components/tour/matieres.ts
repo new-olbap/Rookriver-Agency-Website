@@ -15,7 +15,7 @@ if(prof>0.){
   vec2 q=vW.xz*1.6+vW.y*.7;float c=0.;for(int i=0;i<2;i++){q=mat2(.8,-.6,.6,.8)*q*1.4+uT*vec2(.2,-.16);c+=pow(1.-abs(sin(q.x+sin(q.y*1.2+uT*.4))*cos(q.y)),6.);}
   gl_FragColor.rgb=mix(uProfond*.9,gl_FragColor.rgb*vec3(.5,.82,.76)+c*uFeu*.10*exp(-prof*.9),exp(-prof*uTrouble));
 }`
-const COMMUNS = 'uniform float uT,uNiveau,uCoupe,uFront,uChaud,uTrouble,uMouille,uAge,uMiroir,uNuit;uniform vec3 uProfond,uFeu,uSoleil;\n'
+const COMMUNS = 'uniform float uT,uNiveau,uCoupe,uFront,uChaud,uTrouble,uMouille,uAge,uMiroir;uniform vec3 uProfond,uFeu;\n'
 const COUPE = 'if(vT.y>uFront||vW.y<uCoupe||(uMiroir>.5&&vW.y<uNiveau))discard;\n'
 
 export function greffer(m: MeshStandardMaterial, e: Etat, cle: string, o: { tete?: string; map?: string; couleur?: string; rugueux?: string; metal?: string; normale?: string; fin?: string; dessous?: boolean }) {
@@ -66,10 +66,10 @@ gl_FragColor.rgb+=mix(vec3(1.,.22,.05),vec3(1.,.82,.45),smoothstep(.5,1.,braise)
   })
 }
 
-/** Fer peint des échelles, grilles et garde-corps. */
 /** Les triangles nus, sous la ligne de coupe. */
 export const trame = (e: Etat, color: string, opacity: number) => greffer(new MeshBasicMaterial({ wireframe: true, color, transparent: true, opacity, depthWrite: false }) as unknown as MeshStandardMaterial, e, 'rr-trame', { dessous: true })
 
+/** Fer peint des échelles, grilles et garde-corps. */
 export const fer = (e: Etat) => greffer(new MeshStandardMaterial({ color: '#1b2320', metalness: .75, roughness: .48 }), e, 'rr-fer', {})
 
 /** Rivière qui descend la tour : uv.x en largeur, uv.y en distance parcourue. */

@@ -9,7 +9,7 @@ import { AIR, COLS, echelle, REPOS, retomber, type Id, type Pose } from './pile'
 /** Un bloc à l'écran : il rejoint sa place par la gravité, l'eau le freine. `y` en euros comme la pile, les vitesses en pixels. */
 type Corps = { cle: string; but: Pose; x: number; y: number; vy: number; a: number; va: number; etat: 'tombe' | 'pose' | 'tenu' | 'sort'; attente: number; mouille: boolean; img: HTMLCanvasElement | null; il: number; ih: number }
 type Grain = { x: number; y: number; vx: number; vy: number; r: number; bulle: boolean; vie: number }
-type Tenu = { cle: string; id: Id; x: number; y: number; dx: number; dy: number }
+type Tenu = { cle: string; x: number; y: number; dx: number; dy: number }
 const G = 2300
 
 /** Le bassin en coupe. Le niveau n'est pas une jauge : c'est la somme des volumes réellement sous l'eau, à chaque image. */
@@ -80,7 +80,7 @@ export class Cuve {
   tenir(id: Id, p: Pose, vague: number, dx: number, dy: number) {
     const cle = `${id}@${vague}`; let b = this.corps.find(c => c.cle === cle && c.etat !== 'sort')
     if (!b) { b = this.naitre(cle, p, 0); this.corps.push(b) }
-    b.etat = 'tenu'; b.vy = 0; this.tenu = { cle, id, x: -1e4, y: 0, dx, dy }
+    b.etat = 'tenu'; b.vy = 0; this.tenu = { cle, x: -1e4, y: 0, dx, dy }
     const reste = retomber(this.pile.filter(q => q.id !== id)); for (const c of this.corps) { const q = reste.find(r => c.cle === `${r.id}@${vague}`); if (q) this.viser(c, q) }
     return this.image1(b)
   }
@@ -202,7 +202,7 @@ export class Cuve {
     this.bord(x, 3, 1.6, t, false); x.lineWidth = 2; x.strokeStyle = 'rgb(244 252 248 / .95)'; x.stroke(); this.bord(x, 5, 1.6, t, false); x.lineWidth = 1.4; x.strokeStyle = 'rgb(20 80 66 / .4)'; x.stroke()
     for (const p of this.grains) { x.beginPath(); x.ellipse(p.x, p.y, p.r, p.bulle ? p.r : p.r * (1 + Math.min(1.2, Math.abs(p.vy) / 500)), 0, 0, 7); if (p.bulle) { x.lineWidth = 1; x.strokeStyle = 'rgb(232 250 243 / .8)'; x.stroke() } else { x.fillStyle = 'rgb(96 164 143 / .85)'; x.fill(); x.beginPath(); x.arc(p.x - p.r * .3, p.y - p.r * .5, p.r * .4, 0, 7); x.fillStyle = '#f4fbf8'; x.fill() } }
     x.restore()
-    this.graduer(x); this.filet(x, t, x1 + droite, fond, H, L)
+    this.graduer(x); this.filet(x, t, x1 + droite, fond, L)
   }
 
   /** Échelle gravée dans le mur, et les deux repères de la fourchette. */
@@ -226,7 +226,7 @@ export class Cuve {
   }
 
   /** Le filet d'eau du mois : il sort de terre, fait une seule courbe et repart. Il ne touche jamais le bassin. */
-  private filet(x: CanvasRenderingContext2D, t: number, x0: number, fond: number, H: number, L: number) {
+  private filet(x: CanvasRenderingContext2D, t: number, x0: number, fond: number, L: number) {
     const place = L - x0, r = Math.min(30, place * .24), a = x0 + place * .24, b = a + r * 2, y = fond - (fond - this.g.haut) * .44, e = Math.min(7.5, r * .3)
     x.fillStyle = 'rgb(8 23 20 / .8)'; x.fillRect(b - r * .95, fond + 1, r * 1.9, 7)
     const w = this.debit > .5 ? 2.5 + Math.sqrt(this.debit) * .82 : 0

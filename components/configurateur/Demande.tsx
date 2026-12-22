@@ -4,7 +4,7 @@ import { Bouton } from '@/components/Bouton'
 import { Lien } from '@/components/Lien'
 import { Titre } from '@/components/Titre'
 import { R } from '@/content/configurateur'
-import { studio } from '@/content/studio'
+import { appel, studio } from '@/content/studio'
 import { erreur, verifier, type Champ, type Retour } from '@/lib/contact'
 import type { Lang } from '@/lib/i18n'
 import { euros, versAdresse } from '@/lib/prix'
@@ -54,7 +54,7 @@ export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resu
       {suivi !== 'repos' && suivi !== 'envoi' && (
         <div ref={fin} tabIndex={-1} role="alert" className={s.panne}>
           <p><b>{R.ko[suivi][lang]}</b></p><p>{R.garder[lang]}</p>
-          <div className={s.outils}><button type="button" onClick={pdf}>{R.pdf[lang]}</button><button type="button" onClick={() => copier(lettre())}>{R.copier[lang]}</button>{studio.courriel && <a href={`mailto:${studio.courriel}?subject=${encodeURIComponent('Rook & River')}&body=${encodeURIComponent(lettre())}`}>{R.ecrire[lang].replace('{c}', studio.courriel)}</a>}</div>
+          <div className={s.outils}><button type="button" onClick={pdf}>{R.pdf[lang]}</button><button type="button" onClick={() => copier(lettre())}>{R.copier[lang]}</button>{studio.courriel && <a href={`mailto:${studio.courriel}?subject=${encodeURIComponent('Rook & River')}&body=${encodeURIComponent(lettre())}`}>{R.ecrire[lang].replace('{c}', studio.courriel)}</a>}{studio.telephone && <a href={appel}>{studio.telephone}</a>}</div>
           {dit && <p role="status">{dit}</p>}
         </div>
       )}

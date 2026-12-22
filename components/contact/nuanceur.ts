@@ -3,7 +3,7 @@
 export const FRAG = /* glsl */ `
 uniform sampler2D onde, silhouette;
 uniform vec2 css, grille, centre, main_;
-uniform float R, t, leve, pose, trait;
+uniform float R, t, leve, trait;
 uniform vec4 assises[8], goutte, zones[2];
 const vec2 L2=vec2(-.62,-.785);const vec3 L3=vec3(-.5,-.62,.72);const float H=9.;const float TOP=2.45;
 float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -23,14 +23,14 @@ float tour(vec3 p){
   return d;}
 vec3 surface(vec2 w,vec2 g,out float om){
   // la tour est posée au milieu de sa case
-  vec2 s=w/2.6+.5,e=vec2(1.4/(R*2.6)),a=abs(fract(s*.5)-.5)-.25;a=clamp(a/e+.5,0.,1.)*2.-1.;
+  vec2 s=w/2.6+.5,e=vec2(1.4/(R*2.6)),a=abs(fract(s*.5+.25)-.5)-.25;a=clamp(a/e+.5,0.,1.)*2.-1.;
   float dam=a.x*a.y*.5+.5,gr=grain(w*5.);vec2 j=min(fract(s),1.-fract(s));
   // le damier ne s'affirme que lorsque la tour s'y dresse : sous le texte, il se devine
-  dam=mix(.5+(dam-.5)*.34,dam,leve);vec3 c=mix(vec3(.026,.092,.083),vec3(.066,.196,.174),dam)*(.72+.56*gr);
-  c*=1.-mix(.16,.45,leve)*smoothstep(.010,.002,min(j.x,j.y));
+  dam=mix(.5+(dam-.5)*.7,dam,leve);vec3 c=mix(vec3(.026,.092,.083),vec3(.066,.196,.174),dam)*(.72+.56*gr);
+  c*=1.-mix(.3,.45,leve)*smoothstep(.010,.002,min(j.x,j.y));
   // l'ombre de la tour : la silhouette de la marque
   om=0.;
-  if(pose>0.){vec2 d=-L2;float u=dot(w,d)/(4.5*pose),v=dot(w,vec2(-d.y,d.x))/2.1+.5;for(int k=-2;k<3;k++)om+=(u>0.&&u<1.)?texture(silhouette,vec2(v+float(k)*.012*u,u)).a*.2:0.;om*=.8;}
+  if(leve>0.){vec2 d=-L2;float u=dot(w,d)/(4.5*leve),v=dot(w,vec2(-d.y,d.x))/2.1+.5;for(int k=-2;k<3;k++)om+=(u>0.&&u<1.)?texture(silhouette,vec2(v+float(k)*.012*u,u)).a*.2:0.;om*=.8;}
   float k=caus(w*1.5+g*3.);
   return c*(1.-om*.8)+vec3(.12,.27,.23)*k*(1.-om)*.5;}
 void main(){

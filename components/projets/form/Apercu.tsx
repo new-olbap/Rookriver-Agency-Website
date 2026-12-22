@@ -1,7 +1,7 @@
 'use client'
 import { useRef, type PointerEvent } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { suivre, useImage } from '@/lib/mouvement'
+import { borner, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import s from './Apercu.module.css'
 
@@ -15,7 +15,7 @@ export default function Apercu({ actif }: { lang: Lang; actif: boolean }) {
     q.x = suivre(q.x, q.main >= 0 ? q.main : .5 + .34 * Math.sin(q.t * .7 + .2), q.main >= 0 ? 12 : 3, dt)
     boite.current!.style.setProperty('--x', q.x.toFixed(4))
   }, actif)
-  const suit = (v: PointerEvent) => { const r = boite.current!.getBoundingClientRect(); e.current.main = Math.min(.97, Math.max(.03, (v.clientX - r.left) / r.width)); if (!actif) boite.current!.style.setProperty('--x', String(e.current.x = e.current.main)) }
+  const suit = (v: PointerEvent) => { const r = boite.current!.getBoundingClientRect(); e.current.main = borner((v.clientX - r.left) / r.width, .03, .97); if (!actif) boite.current!.style.setProperty('--x', String(e.current.x = e.current.main)) }
   return (
     <div ref={boite} className={s.apercu} onPointerMove={suit} onPointerDown={suit} onPointerLeave={() => { e.current.main = -1 }} aria-hidden="true">
       {['platre', 'trait'].map(n => (

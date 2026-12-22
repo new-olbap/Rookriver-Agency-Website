@@ -43,7 +43,7 @@ export default async function PageContact({ params, searchParams }: PageProps<'/
       <Titre taille={3}>{refus.titre[lang]}</Titre>
       <ul>{refus.lignes.map((l, i) => <li key={i}><p className={s.barre}><span>{l.t[lang]}</span></p><p>{l.p[lang]}</p></li>)}</ul>
     </Section>
-    <Section theme="vert" className={s.finale}><Phrase lang={lang} /></Section>
+    <Section theme="vert"><Phrase lang={lang} /></Section>
   </>
 }
 /** heure d'ouverture de la page, pour le formulaire sans JavaScript */

@@ -15,7 +15,7 @@ export function Coin({ lang }: { lang: Lang }) {
   useImage(bloc, (_, dt) => {
     const r = bloc.current!.getBoundingClientRect(), d = Math.hypot((pointeur.x - r.right + r.width * .13) / r.width, (pointeur.y - r.top - r.height * .26) / r.height)
     const but = garde ? 1 : pointeur.actif ? borner(1.35 - d * 2.7) : 0
-    if (Math.abs(but - u.current) < .0005) return
+    if (Math.abs(but - u.current) < .0005) return false
     u.current = reduit ? but : suivre(u.current, but, but > u.current ? 7 : 1.8, dt)
     trace.current!.setAttribute('d', dessiner(u.current))
   })

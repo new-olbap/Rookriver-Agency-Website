@@ -1,11 +1,13 @@
 /* --l : largeur d'une maison. Toute la rue se règle avec --h, la hauteur du dessin. */
 .rue { --h: 53.5svh; --l: calc(var(--h) * .58); --sol: 15.5svh; height: 205svh; background: none; }
 :global([data-reduit]) .rue { height: 100svh; min-height: 40rem; }
+/* animations coupées en chemin : la boucle s'arrête, ce qu'elle avait déplacé revient en place */
+:global([data-reduit]) :is(.loin, .toits, .monde, .pres, .dit) { transform: none !important; }
+:global([data-reduit]) .nuit { display: none; }
 .colle { position: sticky; top: 0; height: 100svh; min-height: 38rem; overflow: clip; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) 74%); }
 .loin, .toits, .monde, .pres, .dit { position: absolute; will-change: transform; }
 .loin { left: 84vw; bottom: calc(var(--sol) + var(--h) * .13); height: 72svh; width: 28.3svh; transform-origin: 50% 80%; }
-.loin svg { height: 100%; }
-.loin svg { filter: saturate(.82); opacity: .92; }
+.loin svg { height: 100%; filter: saturate(.82); opacity: .92; }
 .toits { left: -2vw; bottom: calc(var(--sol) + var(--h) * .2); height: calc(var(--h) * .56); transform-origin: 30vw 100%; }
 .toits svg { height: 100%; max-width: none; fill: color-mix(in oklab, var(--ciel-horizon), var(--eau-fond) 34%); }
 .monde { inset: 0; transform-origin: 0 0; }
@@ -70,5 +72,20 @@
 }
 @media (max-height: 800px) and (min-width: 861px) { .rue { --h: 51svh; } .prix small { display: none; } .prix .court { display: block; } .dit { inset-block-start: 5.8rem; } .dit h1 span:first-child { font-size: min(7.7vw, 12.6svh); } .dit h1:lang(en) span:first-child { font-size: min(6vw, 11svh); } .dit h1 span:last-child { font-size: min(3.3vw, 5.6svh); } .offre { margin-top: .6rem; font-size: 1rem; } }
 @media (max-width: 860px) and (max-height: 720px) { .rue { --h: 31svh; --sol: 15.9rem; } .dit h1 span:first-child { font-size: 8.7vw; } .dit h1:lang(en) span:first-child { font-size: 7.2vw; } .dit h1 span:last-child { font-size: 6.2vw; } }
+/* téléphone couché : tout le décor tient dans la hauteur, le choix du métier reste sous la main */
+@media (max-height: 480px) and (orientation: landscape) {
+  .rue { --h: 37svh; --sol: 5.6rem; }
+  :global([data-reduit]) .rue, .colle { min-height: 0; }
+  .loin { height: 48svh; width: 18.9svh; }
+  .dit { inset-block-start: 4.4rem; }
+  .dit h1 span:first-child, .dit h1:lang(en) span:first-child { font-size: 2.3rem; }
+  .dit h1 span:last-child { font-size: 1.15rem; max-width: none; }
+  .offre { margin-top: .3rem; font-size: .97rem; max-width: 36rem; }
+  .bas { display: flex; flex-wrap: nowrap; gap: 1rem; padding-bottom: .5rem; align-content: normal; }
+  .jai { font-size: 1.2rem; }
+  .prix { flex: 1 1 0; min-width: 0; font-size: .9375rem; line-height: 1.22; } .prix strong { white-space: normal; }
+}
+/* encore plus étroit : la liste et le doigt suffisent à changer de métier, « estimé » est déjà dans la phrase */
+@media (max-width: 799px) and (max-height: 480px) and (orientation: landscape) { .gestes > button:not(:last-child), .prix .court { display: none; } .bas { flex-wrap: wrap; gap: .1rem 1rem; align-content: center; } .gestes { margin-left: auto; } .prix { order: 1; flex: 1 0 100%; max-width: none; } }
 @media (scripting: none) { .rue { height: 100svh; } .bas > * { display: none; } }
 @media (min-width: 1201px) { .offre { max-width: none; } }

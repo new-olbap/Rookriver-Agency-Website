@@ -3,8 +3,9 @@ import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState,
 import { borner, observerTaille, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
+import { alleger, finesse, lineaire } from '../rendu'
 import type { PropsExperience } from '../types'
-import { creerMoteur, depart, lineaire, viser, type Impact, type Moteur, type Vue } from './moteur'
+import { creerMoteur, depart, viser, type Impact, type Moteur, type Vue } from './moteur'
 import { regime, type Liquide } from './physique'
 import s from './Scene.module.css'
 
@@ -15,7 +16,7 @@ const NOMS = { eau: ['d’eau', 'Water'], lait: ['de lait', 'Milk'], encre: ['d�
 export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null)
   const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), reduit = useReduit()
-  const [panne, setPanne] = useState(false), [essai, setEssai] = useState(0)
+  const [panne, setPanne] = useState(false)
   const hauteur = Number(valeurs.hauteur), taille = Number(valeurs.taille), temps = Number(valeurs.temps), liquide = valeurs.liquide as Liquide
   const r = useMemo(() => regime(hauteur, taille, liquide), [hauteur, taille, liquide])
   // l'arrivée : la goutte est déjà au ras de l'eau
@@ -24,28 +25,22 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
 
   const vue = useCallback((): Vue => {
     const m = e.current, c = cadre.current!, atelier = c.closest('section')
-    if (!couleurs.current) { const css = getComputedStyle(c), l = (n: string) => lineaire(css.getPropertyValue(n).trim()); couleurs.current = { fond: l('--fond'), halo: l('--vert'), accent: l('--accent') } }
+    if (!couleurs.current) { const css = getComputedStyle(c); couleurs.current = { fond: lineaire(css, '--fond'), halo: lineaire(css, '--vert'), accent: lineaire(css, '--accent') } }
     // le panneau de réglages couvre la droite tant qu'il est ouvert
     const panneau = c.clientWidth > 860 && !atelier?.querySelector('[data-ferme]') ? 360 : 0
     const [, , pas, rebonds] = BUDGET[palier]
     return { regime: r, liquide, impacts: m.impacts, tour: valeurs.tour as number + m.tour, plongee: borner(valeurs.plongee as number + m.plongee, 4, 42), panneau, pas, rebonds, couleurs: couleurs.current }
   }, [palier, r, liquide, valeurs.tour, valeurs.plongee])
-  const definition = () => {
-    const c = cadre.current!, [max, points] = BUDGET[palier], net = palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio
-    return Math.max(.5, Math.min(net, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * e.current.ech)
-  }
+  const definition = () => finesse(cadre.current!, palier, BUDGET[palier], e.current.ech)
   const peindre = useCallback((v: Vue) => { if (toile.current?.clientWidth) moteur.current?.dessiner(v, definition()) }, [palier]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!webgl) return
-    const c = toile.current!
-    try { moteur.current = creerMoteur(c) } catch (x) { console.warn(x) }
+    try { moteur.current = creerMoteur(toile.current!) } catch (x) { console.warn(x) }
     if (!moteur.current) { setPanne(true); return }
-    const perdu = (x: Event) => x.preventDefault(), rendu = () => setEssai(n => n + 1)
-    c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu)
-    return () => { c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); moteur.current?.detruire(); moteur.current = null }
-  }, [webgl, essai])
-  useEffect(() => { e.current.ech = 1; e.current.vu = '' }, [palier, essai])
+    return () => { moteur.current?.detruire(); moteur.current = null }
+  }, [webgl])
+  useEffect(() => { e.current.ech = 1; e.current.vu = '' }, [palier, webgl])
 
   // changer la chute ou la taille quand il n'y a plus rien à voir remonte le temps jusqu'à la couronne
   const premier = useRef(true)
@@ -60,7 +55,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   useEffect(() => {
     if (!reduit || !actif) return
     const o = observerTaille(figer); o.observe(cadre.current!); return () => o.disconnect()
-  }, [reduit, actif, figer, essai])
+  }, [reduit, actif, figer, webgl])
 
   const lacher = useCallback((x: number, z: number) => {
     const m = e.current, c = cadre.current!; m.graine++
@@ -79,9 +74,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     const w = vue(), c = cadre.current!, cle = [w.tour.toFixed(2), w.plongee.toFixed(2), w.panneau, hauteur, taille, liquide, m.ech, m.impacts.map(p => p.t.toFixed(6)).join(), c.clientWidth, c.clientHeight].join('|')
     if (cle === m.vu) return // temps arrêté, rien n'a bougé : la carte graphique se repose
     m.vu = cle; peindre(w)
-    // plus de 24 ms par image pendant deux secondes : moins de points, jamais moins de la moitié
-    m.duree += dt; m.lent += (dt - m.lent) * .05
-    if (m.duree > 2) { if (m.lent > .024 && m.ech > .5) m.ech = Math.max(.5, m.ech * .8); m.duree = 0 }
+    alleger(m, dt)
   }, actif && !reduit && webgl && !panne)
 
   useImperativeHandle(ref, () => ({
@@ -102,7 +95,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     if (q) lacher(q.x, q.z)
   }
 
-  if (!webgl || panne) return <div className={`${s.scene} ${s.repli}`}>
+  if (!webgl || panne) return <div ref={cadre} className={`${s.scene} ${s.repli}`}>
     <img src="/img/labo/couronne/repli.webp" width={1600} height={1000} alt={lang === 'fr' ? 'Couronne d’eau figée au-dessus d’un bassin noir, ses pointes prêtes à lâcher leurs gouttes.' : 'A crown of water frozen above a black basin, its points about to let go of their drops.'} />
     <p>{lang === 'fr' ? 'Cette expérience a besoin de la carte graphique. Voici une image qu’elle a produite.' : 'This experiment needs the graphics card. Here is an image it produced.'}</p>
   </div>

@@ -7,18 +7,17 @@ import { T } from '@/content/tarifs-page'
 import type { Lang } from '@/lib/i18n'
 import { borner, observerTaille, pointeur, quandPolices, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
-import { aDesPages, chiffrer, choixVide, devisOffre, devisProjet, duree, euros, fourchette, versAdresse, type F } from '@/lib/prix'
+import { aDesPages, devisOffre, devisProjet, duree, euros, fourchette, versAdresse, type F } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import { mini } from '@/components/configurateur/calcul'
 import { Cuve } from './cuve'
 import { largeurMin, useBassin } from './etat'
-import { AIR, basculer, COLS, depart, echelle, gabarit, pose, refus, REPOS, tailler, type Id, type Pose } from './pile'
+import { AIR, basculer, COLS, depart, echelle, gabarit, option, pose, refus, REPOS, tailler, type Id, type Pose } from './pile'
 import s from './Bassin.module.css'
 
 const nomDe = (id: Id, lang: Lang) => id === 'pages' ? T.pages[lang] : id === 'style' ? T.style[lang] : id[0] === 'p' ? projets[id.slice(2) as TypeProjet].nom[lang] : fonctions[id.slice(2) as IdFonction].nom[lang]
-const prixOption = (f: IdFonction) => chiffrer({ ...choixVide, projets: ['site'], pages: 1, fonctions: [f] }).lignes[1]
 const PLUS_CHER = Math.max(...(Object.keys(projets) as TypeProjet[]).map(p => devisProjet(p).cuivre[1]))
-type Prise = { id: Id; x: number; y: number; dedans: boolean; bloc?: Pose; dx: number; dy: number; actif: boolean }
+type Prise = { id: Id; x: number; y: number; bloc?: Pose; dx: number; dy: number; actif: boolean }
 
 export function Bassin({ lang }: { lang: Lang }) {
   const { choix, devis, pile, vague, geste, poser, deplacer, regler, verser } = useBassin()
@@ -55,7 +54,7 @@ export function Bassin({ lang }: { lang: Lang }) {
   const saisir = (e: Pointeur, id: Id, posee?: Pose) => {
     if (e.button) return
     glisse.current = false
-    const r = e.currentTarget.getBoundingClientRect(), p: Prise = prise.current = { id, x: e.clientX, y: e.clientY, bloc: posee, dedans: !!posee, dx: e.clientX - r.left, dy: e.clientY - r.top, actif: false }
+    const r = e.currentTarget.getBoundingClientRect(), p: Prise = prise.current = { id, x: e.clientX, y: e.clientY, bloc: posee, dx: e.clientX - r.left, dy: e.clientY - r.top, actif: false }
     // au doigt, le bloc se détache après un court appui : balayer la page ne vide pas le bassin
     const appui = e.pointerType === 'mouse' ? 0 : window.setTimeout(() => { if (lever()) suivre(p.x, p.y) }, 220)
     const lever = () => {
@@ -133,7 +132,7 @@ export function Bassin({ lang }: { lang: Lang }) {
         <div className={s.tete}>
           <p className={s.entrees}>{(['portfolio', 'automatisation', 'site', 'assistant'] as const).map((p, i) => <span key={p}>{i ? ', ' : ''}{i ? mini(projets[p].nom[lang]) : projets[p].nom[lang]} {T.des[lang]} <b>{euros(devisProjet(p).cuivre[0], lang)}</b></span>)}. {T.puis[lang]}</p>
           <p className={s.intro}>{T.intro[lang]}</p>
-          <div className={s.somme}>
+          <div>
             {vide ? <p className={s.rien}>{T.vide[lang]}</p> : <>
               <p className={s.fois}><strong>{prix(devis.cuivre)}</strong> {T.uneFois[lang]}</p>
               <p className={s.mois}>{prix(devis.eau) && <>{prix(devis.eau)} {T.parMois[lang]}<br /></>}{duree(devis.semaines, lang)} {T.travail[lang]}</p>
@@ -158,7 +157,7 @@ export function Bassin({ lang }: { lang: Lang }) {
             <label className={s.style}><span>{T.style[lang]}</span><select value={choix.direction} disabled={vide} onChange={e => regler({ direction: e.target.value as Direction })}>{(Object.keys(directions) as Direction[]).map(d => <option key={d} value={d}>{directions[d].nom[lang]}</option>)}</select></label>
             <p className="petit">{T.styleAide[lang]}</p>
           </fieldset>
-          <fieldset><legend>{T.options[lang]}</legend><ul>{(Object.keys(fonctions) as IdFonction[]).map(f => { const l = prixOption(f); return lingot(`f:${f}`, l.cuivre, l.cuivre[1] ? undefined : `${fourchette(l.eau, lang)} ${T.parMois[lang]}`) })}</ul></fieldset>
+          <fieldset><legend>{T.options[lang]}</legend><ul>{(Object.keys(fonctions) as IdFonction[]).map(f => { const l = option(f); return lingot(`f:${f}`, l.cuivre, l.cuivre[1] ? undefined : `${fourchette(l.eau, lang)} ${T.parMois[lang]}`) })}</ul></fieldset>
         </div>
 
         <div className={s.compte}>

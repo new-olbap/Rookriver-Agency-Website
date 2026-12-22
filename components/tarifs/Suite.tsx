@@ -43,7 +43,7 @@ export function Fin({ lang }: { lang: Lang }) {
       <div className={s.niveau} data-theme="vert" style={{ transform: `translateY(${(1 - (.14 + .72 * haut / echelle(haut))) * 100}%)` }} aria-hidden="true"><LigneEau /></div>
       <div className={s.dedans}>
         <h2 id="fin-titre">{(vide ? F.vide : F.titre)[lang]}</h2>
-        {vide ? <p className={s.montant}>0 €</p> : <p className={s.montant}>{fourchette(devis.cuivre, lang)}</p>}
+        <p className={s.montant}>{fourchette(devis.cuivre, lang)}</p>
         <p className={s.lignes}>{vide ? F.videTexte[lang] : <>{devis.lignes.map((l, i) => i ? mini(l.nom[lang]) : l.nom[lang]).join(', ')}. {devis.eau[1] > 0 && `${fourchette(devis.eau, lang).replace(/^d/, 'D')} ${T.parMois[lang]}. `}{F.texte[lang]}</>}</p>
         <div className={s.boutons}>
           {vide ? <Bouton grand onClick={versBassin}>{F.retour[lang]}</Bouton> : <Bouton grand vers="configurateur" suite={`?${versAdresse(choix)}`}>{T.continuer[lang]}</Bouton>}

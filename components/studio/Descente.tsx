@@ -27,8 +27,8 @@ export function Descente({ lang }: { lang: Lang }) {
     return () => ro.disconnect()
   }, [])
   useImage(tour, () => {
-    const p = reduit ? 1 : borner((innerHeight * .74 - tour.current!.getBoundingClientRect().top) / Math.max(1, t.vanneY))
-    haut.current?.style.setProperty('--p', (1 - p).toFixed(4))
+    const p = (reduit ? 0 : 1 - borner((innerHeight * .74 - tour.current!.getBoundingClientRect().top) / Math.max(1, t.vanneY))).toFixed(4)
+    haut.current?.style.setProperty('--p', p); return p
   })
   const basculer = () => { setOuverte(!ouverte); jouer(ouverte ? 'pierre' : 'vague') }
 

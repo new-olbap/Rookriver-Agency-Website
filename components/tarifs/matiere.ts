@@ -1,4 +1,5 @@
 import type { Lang } from '@/lib/i18n'
+import { lisser } from '@/lib/mouvement'
 import { euros } from '@/lib/prix'
 import type { Bloc } from './pile'
 
@@ -6,7 +7,6 @@ import type { Bloc } from './pile'
 const cache = new Map<string, HTMLCanvasElement>()
 export const toile = (l: number, h: number) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(l)); c.height = Math.max(1, Math.round(h)); return c }
 const hasard = (g: number) => () => (g = g * 16807 % 2147483647) / 2147483647
-const fondu = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
 function peindre(nom: string, n: number, pixel: (x: number, y: number) => [number, number, number, number]) {
   const deja = cache.get(nom); if (deja) return deja
@@ -32,9 +32,9 @@ const ton = (t: number) => { const u = Math.min(.999, Math.max(0, t)) * (RAMPE.l
 export function cuivre() {
   const n = 512, f = cellules(n, 30, 7), g = cellules(n, 5, 31), rr = hasard(3), w = Math.PI * 2 / n
   return peindre('cuivre', n, (x, y) => {
-    const c = f(x, y), v = g(x + Math.sin(y * w * 3) * 22, y + Math.sin(x * w * 2) * 26), bol = fondu(.75, .1, c.a), lum = (-c.dx * .35 - c.dy * .8) * bol, crete = fondu(.22, 0, c.b - c.a) * .5
-    const [r, ve, b] = ton(.57 + lum * .56 + (v.b - v.a - .3) * .22 + Math.sin(x * w * 2 + Math.sin(y * w) * 2) * .035 + (rr() - .5) * .05 + fondu(.2, .34, lum) * .16)
-    const vert = fondu(.5, .95, v.a) * (.26 + crete * .3) // le vert-de-gris se loge entre les coups
+    const c = f(x, y), v = g(x + Math.sin(y * w * 3) * 22, y + Math.sin(x * w * 2) * 26), bol = lisser(.75, .1, c.a), lum = (-c.dx * .35 - c.dy * .8) * bol, crete = lisser(.22, 0, c.b - c.a) * .5
+    const [r, ve, b] = ton(.57 + lum * .56 + (v.b - v.a - .3) * .22 + Math.sin(x * w * 2 + Math.sin(y * w) * 2) * .035 + (rr() - .5) * .05 + lisser(.2, .34, lum) * .16)
+    const vert = lisser(.5, .95, v.a) * (.26 + crete * .3) // le vert-de-gris se loge entre les coups
     return [r + (128 - r) * vert, ve + (172 - ve) * vert, b + (152 - b) * vert, 255]
   })
 }
@@ -43,7 +43,7 @@ export const lumiere = () => {
   const n = 320, f = cellules(n, 6, 23), g = cellules(n, 9, 41), w = Math.PI * 2 / n
   return peindre('lumiere', n, (x, y) => {
     const u = x + Math.sin(y * w * 2) * 13 + Math.sin(y * w * 5 + 1) * 5, v = y + Math.sin(x * w * 3) * 11 + Math.sin(x * w * 6 + 2) * 4 // sans cette torsion, la lumière ferait un carrelage
-    const a = f(u, v), b = g(v, u), t = fondu(.34, 0, a.b - a.a) ** 3 * (.12 + a.a * .85) + fondu(.3, 0, b.b - b.a) ** 3 * .16
+    const a = f(u, v), b = g(v, u), t = lisser(.34, 0, a.b - a.a) ** 3 * (.12 + a.a * .85) + lisser(.3, 0, b.b - b.a) ** 3 * .16
     return [222, 250, 238, 255 * Math.min(1, t)]
   })
 }

@@ -16,7 +16,7 @@ export function Argent({ vise, lang, dit, choix, avant, devis, leviers: l, regle
   const blocs = [
     { id: 'base', nom: feuilles ? T.premiere[lang] : T.base[lang], v: seul, la: true },
     ...(feuilles ? Array.from({ length: max - 1 }, (_, i) => ({ id: `p${i}`, nom: T.suivantes[lang].replace('{n}', String(i + 2)), v: page, la: i + 2 <= l.pages })) : []),
-    ...c.fonctions.map(f => ({ id: f, nom: fonctions[f].nom[lang], v: milieu({ ...devis, cuivre: chiffrer({ ...choix, fonctions: [f] }).cuivre }) - milieu(chiffrer({ ...choix, fonctions: [] })), la: !l.tard.includes(f) })),
+    ...c.fonctions.map(f => ({ id: f, nom: fonctions[f].nom[lang], v: milieu(chiffrer({ ...choix, fonctions: [f] })) - milieu(chiffrer({ ...choix, fonctions: [] })), la: !l.tard.includes(f) })),
   ]
   const echelle = 24 / Math.max(milieu(avant), 900) // en rem
   const change = devis.cuivre[1] !== avant.cuivre[1] || devis.cuivre[0] !== avant.cuivre[0], auPlus = (!feuilles || l.pages === 1) && l.souple && c.fonctions.every(f => l.tard.includes(f))
@@ -28,7 +28,7 @@ export function Argent({ vise, lang, dit, choix, avant, devis, leviers: l, regle
         <p className={`chapo ${s.texte}`}>{T.texte[lang]}</p>
       </div>
       <div className={s.somme}>
-        <p key={`${vise.projet}/${vise.cas}`} className="vh" aria-live="polite">{T.total[lang]} : {fourchette(devis.cuivre, lang)}, {duree(devis.semaines, lang)}</p>
+        <p key={`${vise.projet}/${vise.cas}`} className="vh" aria-live="polite">{T.total[lang]}, {fourchette(devis.cuivre, lang)}, {duree(devis.semaines, lang)}</p>
         <p className={s.geant} aria-hidden="true" style={{ '--n': devis.cuivre.map(x => euros(x, lang)).join('').length } as React.CSSProperties}><span>{euros(devis.cuivre[0], lang)}</span><i /><span>{euros(devis.cuivre[1], lang)}</span></p>
         <div className={s.jauge} style={{ '--part': 50 - part * 42 } as React.CSSProperties}>
           <b aria-hidden="true" />

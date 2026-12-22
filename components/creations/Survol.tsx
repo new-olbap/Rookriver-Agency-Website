@@ -33,7 +33,7 @@ export function Survol({ lang }: { lang: Lang }) {
       const cote = (i: number) => etroit ? [.5, .325] : [C.plan.cotes[i] === 'g' ? .705 : .295, .52]
       // la vue d'ensemble cadre toutes les couronnes ; au téléphone, sous le titre
       const tete = S.querySelector('header')!, haut = tete.offsetTop + tete.offsetHeight + 6, e = etroit ? Math.min(l / 20.5, (h - haut - 95) / 25.8) : Math.min(l / 39.2, (h - 60) / 22.4)
-      const A: Arret[] = [{ P: etroit ? [0, (h / 2 - haut - 10) / e - 5.1] : [.9, h < 760 ? .3 : .6], cible: [l / 2, h / 2], alt: H + FOCALE * m / e }, ...C.plan.places.map((P, i): Arret => { const [x, y] = cote(i); return { P, cible: [x * l, y * h], alt } })]
+      const A: Arret[] = [{ P: etroit ? [0, (h / 2 - haut - 10) / e - 5.1] : [.9, h < 760 ? .3 : .6], cible: [l / 2 + (h <= 480 ? Math.max(0, l - 39.2 * e - 48) / 2 : 0), h / 2], alt: H + FOCALE * m / e }, ...C.plan.places.map((P, i): Arret => { const [x, y] = cote(i); return { P, cible: [x * l, y * h], alt } })]
       S.style.setProperty('--couronne', `${(IMAGE * 2 * FOCALE * m / (alt - H)).toFixed(1)}px`)
       toile.current!.width = Math.round(l * d); toile.current!.height = Math.round(h * d)
       const M: Monde = { C, l, h, d, m, A, etroit, nx: 0, ny: 0, g: [], couronnes: [...S.querySelectorAll<HTMLElement>('[data-couronne]')], noms: [...S.querySelectorAll<HTMLElement>('nav a')],
@@ -103,7 +103,7 @@ export function Survol({ lang }: { lang: Lang }) {
             return (
               <li key={p.slug} id={reduit ? p.slug : undefined}>
                 <Lien vers="creations" slug={p.slug} passage="projet" trait="nu" className={s.couronne} data-couronne tabIndex={-1} aria-hidden="true" data-curseur={T.plonger[lang]}
-                  onClick={() => { nommer(document.getElementById(nom)!) }} style={{ '--fond-p': p.fond, '--accent-p': p.accent } as CSSProperties}>
+                  onClick={() => { nommer(document.getElementById(nom)!) }} style={{ '--fond-p': p.fond } as CSSProperties}>
                   <span className={s.puits}>{(reduit || montes.has(i)) && <Apercu lang={lang} actif={!reduit && ici === i + 1} />}<i /></span>
                   <img src={`/img/creations/${p.slug}.webp`} srcSet={`/img/creations/${p.slug}-e.webp 560w, /img/creations/${p.slug}.webp 1040w`} sizes="(max-width: 700px) 100vw, 60vw" width={1040} height={1040} alt="" loading={i > 3 ? 'lazy' : undefined} draggable={false} />
                 </Lien>

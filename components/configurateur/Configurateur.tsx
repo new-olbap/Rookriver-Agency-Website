@@ -1,6 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { Titre } from '@/components/Titre'
 import { defilerVers } from '@/components/Vie'
@@ -24,7 +24,8 @@ const lireEtape = () => { const i = (etapes as readonly string[]).indexOf(new UR
 /** Un montant qui glisse jusqu'à sa nouvelle valeur. */
 function Glisse({ n, lang }: { n: number; lang: Lang }) {
   const ref = useRef<HTMLSpanElement>(null), v = useRef(n)
-  useEffect(() => {
+  // useLayoutEffect : la boucle s'arrête avant que React ne retire le montant de la page
+  useLayoutEffect(() => {
     const poser = (x: number) => { ref.current!.textContent = euros(x, lang) }
     if (reduit()) { v.current = n; return poser(n) }
     const stop = animer((_, dt) => { v.current = suivre(v.current, n, 4.5, dt); const fin = Math.abs(v.current - n) < n * .004; if (fin) { v.current = n; stop() } poser(fin ? n : Math.round(v.current / 10) * 10) })

@@ -284,7 +284,7 @@ function Maquette({ etat }: { etat: RefObject<Etat> }) {
 
 export default function Toile({ etat, quandPrete }: { etat: RefObject<Etat>; quandPrete: () => void }) {
   return (
-    <Scene immediat toujours className={s.toile} quandPrete={quandPrete} gl={{ stencil: true }} shadows="percentage" onCreated={e => { e.gl.toneMapping = NoToneMapping; e.gl.localClippingEnabled = true }}>
+    <Scene toujours className={s.toile} quandPrete={quandPrete} gl={{ stencil: true }} shadows="percentage" onCreated={e => { e.gl.toneMapping = NoToneMapping; e.gl.localClippingEnabled = true }}>
       <Maquette etat={etat} />
     </Scene>
   )

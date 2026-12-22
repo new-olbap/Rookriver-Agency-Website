@@ -32,7 +32,7 @@ export function Curseur() {
       el.toggleAttribute('data-gauche', x + long + 36 > innerWidth) // contre le bord droit, le mot passe de l'autre côté
       return Math.abs(x - pointeur.x) + Math.abs(y - pointeur.y) + Math.hypot(vx, vy) / 60 > .1
     })
-    return () => { stop(); removeEventListener('pointerover', survol); removeEventListener('pointerdown', bas); removeEventListener('pointerup', haut) }
+    return () => { stop(); el.style.opacity = ''; removeEventListener('pointerover', survol); removeEventListener('pointerdown', bas); removeEventListener('pointerup', haut) }
   }, [reduit])
   useEffect(() => { ref.current?.removeAttribute('data-sur') }, [chemin])
   return <div ref={ref} className={s.curseur} aria-hidden="true"><i /><span ref={mot} /></div>

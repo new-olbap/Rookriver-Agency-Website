@@ -63,7 +63,7 @@ export const boutique = {
   demo: { fr: 'Boutique de démonstration. Les prix sont des exemples, rien n’est vendu.', en: 'Demonstration shop. Prices are examples and nothing is for sale.' },
   contenance: { fr: 'Contenance', en: 'Size' }, mot: { fr: 'Votre mot dans le verre', en: 'Your word in the glass' },
   aide: { fr: 'De deux à sept lettres.', en: 'Two to seven letters.' },
-  ajouter: { fr: 'Ajouter au panier', en: 'Add to basket' }, ajoute: { fr: 'Ajouté au panier.', en: 'Added to basket.' },
+  ajouter: { fr: 'Ajouter au panier', en: 'Add to basket' },
   panier: { fr: 'Panier', en: 'Basket' }, fermer: { fr: 'Fermer', en: 'Close' }, vide: { fr: 'Votre panier est vide.', en: 'Your basket is empty.' },
   moins: { fr: 'Retirer un flacon', en: 'Remove one bottle' }, plus: { fr: 'Ajouter un flacon', en: 'Add one bottle' }, total: { fr: 'Total d’exemple', en: 'Example total' },
   finir: { fr: 'Terminer la démonstration', en: 'End the demonstration' }, fin: { fr: 'La démonstration s’arrête ici. Rien n’a été commandé ni enregistré.', en: 'The demonstration ends here. Nothing was ordered or saved.' },

@@ -104,5 +104,5 @@
 /* sur téléphone, la tour laisse sa place à la lecture et au formulaire */
 @media (max-width: 860px) { .app[data-fin] .scene { position: relative; } }
 /* fenêtre très basse, ou zoom à 200 % : rien ne reste collé, la question garde la place */
-@media (max-width: 860px) and (max-height: 560px) { .scene { position: relative; } .actions { position: static; } }
+@media (max-width: 860px) and (max-height: 560px) { .scene { position: relative; } .actions { position: static; } .h1 h1 { font-size: min(13.6vw, 15svh); } .reperes .bas { padding-top: .45rem; } }
 @media (max-width: 19em) { .h1 h1 { font-size: 12vw; } }

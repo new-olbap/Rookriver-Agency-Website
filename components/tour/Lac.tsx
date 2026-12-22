@@ -43,7 +43,7 @@ export class Rides {
 const VERT = /* glsl */ `varying vec3 vW;varying vec4 vR;uniform mat4 uProj;
 void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vR=uProj*w;gl_Position=projectionMatrix*viewMatrix*w;}`
 const FRAG = /* glsl */ `
-uniform sampler2D uReflet,uRides,uGrain,uPhrase;uniform float uT,uNiveau,uPhraseForce,uTremble,uReel,uTrouble,uNuit,uMot,uHorizonY;uniform vec3 uHaut,uHorizon,uProfond,uSoleil,uFeu,uLettres;uniform vec2 uRes;
+uniform sampler2D uReflet,uRides,uGrain,uPhrase;uniform float uT,uNiveau,uPhraseForce,uTremble,uReel,uTrouble,uMot,uHorizonY;uniform vec3 uHaut,uHorizon,uProfond,uSoleil,uFeu,uLettres;uniform vec2 uRes;
 varying vec3 vW;varying vec4 vR;
 void main(){
   vec2 p=vW.xz;vec3 E=cameraPosition-vW;float dist=length(E);vec3 V=E/dist;
@@ -74,8 +74,6 @@ void main(){
   float mo=texture2D(uPhrase,pm).g*uMot*(1.-clamp(rf.a*uReel,0.,1.));
   col=mix(col,uLettres,mo*F*.62);
   col+=sol*uFeu;
-  // liseré clair là où l'eau touche la tour
-  float oc=max(max(abs(p.x),abs(p.y)),(abs(p.x)+abs(p.y))*.70711);
   float brume=1.-exp(-dist*dist*.00016);
   col=mix(col,uHorizon,brume);
   col=mix(col,uLettres,l*uPhraseForce*(1.-clamp(rf.a*uReel,0.,1.)*.02));

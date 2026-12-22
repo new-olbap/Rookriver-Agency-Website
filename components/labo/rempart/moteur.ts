@@ -1,12 +1,13 @@
 import { BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DepthTexture, DoubleSide, DynamicDrawUsage, FrontSide, GLSL3, IcosahedronGeometry, InstancedBufferGeometry, InstancedInterleavedBuffer, InterleavedBufferAttribute, LessEqualCompare, LinearFilter, Matrix4, Mesh, OrthographicCamera, PerspectiveCamera, RawShaderMaterial, Scene, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, type IUniform } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { borner, lisser, melanger, suivre } from '@/lib/mouvement'
 import type { Palier } from '@/lib/prefs'
 import { ajuster, APRES, au, compter, decouper, dedans, DEMI, hasard, lotsVides, PAS, peupler, rive, sol, tracer, type Chemin, type Decoupe, type Lot, type Lots, type P, type Pierre, type Ville } from './plan'
 import { arbreF, blocF, eauF, murF, ombreF, pieceV, pierreF, rubanF, rubanV, solF, solV, tableF, toitF } from './nuanceurs'
 
 /** prises de l'ombre, côté de la carte d'ombre, pierres au plus, gabarit */
 const BUDGET = { performance: [5, 1024, 4000, 1.35], equilibre: [9, 1536, 8000, 1.12], cinema: [14, 2048, 12000, 1] } as const
-const DELAI = .05, CHUTE = .42, borner = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lisser = (a: number, b: number, x: number) => { const t = borner((x - a) / (b - a)); return t * t * (3 - 2 * t) }, melanger = (a: number, b: number, t: number) => a + (b - a) * t
+const DELAI = .05, CHUTE = .42
 const PALETTES: Record<Pierre, [string, string, string]> = { calcaire: ['#dac9a3', '#b9a988', '#a08c70'], granit: ['#8f9797', '#6f7a7e', '#a08d86'], brique: ['#a96f55', '#8d5a49', '#c7a082'] }
 
 /* géométries : position en fractions de la pièce, biseau en mètres, pour que l'arête garde sa largeur quelle que soit la pierre */
@@ -75,11 +76,11 @@ export type Reglages = { hauteur: number; usure: number; heure: number; pierre: 
 export type Moteur = ReturnType<typeof creerMoteur>
 
 export function creerMoteur(toile: HTMLCanvasElement, r0: Reglages, couleurs: { fond: string; encre: string }, dire: (longueur: number, pierres: number, tours: number) => void) {
-  const rendu = new WebGLRenderer({ canvas: toile, antialias: true, powerPreference: 'high-performance' }); rendu.autoClear = true; rendu.setClearColor(couleurs.fond)
+  const rendu = new WebGLRenderer({ canvas: toile, antialias: true, powerPreference: 'high-performance' }); rendu.setClearColor(couleurs.fond)
   const scene = new Scene(), camera = new PerspectiveCamera(16, 1, 80, 2600), soleil = new OrthographicCamera(); scene.matrixWorldAutoUpdate = false
   let reg = r0, t = 0, brut: P[] = [], chemin: Chemin | null = null, decoupe: Decoupe | null = null, ville: Ville | null = null, lots: Lots = lotsVides()
   let mode: 'vide' | 'trait' | 'fini' = 'vide', fin = false, T: number[] = [], tFin = 1e9, front = 0, echelle = 1, h = 1, rangs = 8, cap = 8, avant = 0, dernierPlan = -1, dernierePeinture = -1, dernierCompte = -1
-  let rase = -1, dureeRase = .8, stable = false, ombreAJour = -1, image = 0, toursVues = 0, dit = ''
+  let rase = -1, dureeRase = .8, stable = false, ombreAJour = -1, image = 0, dit = ''
   const etat = { usure: r0.usure, heure: r0.heure }
 
   // une seule toile peint l'occlusion au pied des murs (rouge), les rues (vert) et la lueur des fenêtres (bleu)
@@ -210,7 +211,7 @@ export function creerMoteur(toile: HTMLCanvasElement, r0: Reglages, couleurs: { 
     const L = chemin.L + chemin.depart; etendre(L + 70, Math.max(110, (L - bati()) / 1.35)); tFin = Math.max(instant(L), t) + (reg.fixe ? 0 : .35); u.uRg.value.set(1, 1, 1); planifier(); u.uRg.value.set(rangs, rangs, 1); rubaner(chemin)
   }
   function repartir(duree: number) { fin = false; if (mode !== 'vide' && !reg.fixe) { rase = t; dureeRase = duree } else vider(); ruban.visible = false }
-  function vider() { rase = -1; u.uRase.value = 0; mode = 'vide'; chemin = null; decoupe = null; ville = null; lots = lotsVides(); T = []; tFin = 1e9; front = 0; avant = 0; toursVues = 0; echelle = BUDGET[reg.palier][3]; for (const l of [...lPierres, lBlocs, lOctos, lMurs, lToits]) l.remplir([]); planter(); stable = false; ombreAJour = -1; dernierCompte = -1 }
+  function vider() { rase = -1; u.uRase.value = 0; mode = 'vide'; chemin = null; decoupe = null; ville = null; lots = lotsVides(); T = []; tFin = 1e9; front = 0; avant = 0; echelle = BUDGET[reg.palier][3]; for (const l of [...lPierres, lBlocs, lOctos, lMurs, lToits]) l.remplir([]); planter(); stable = false; ombreAJour = -1; dernierCompte = -1 }
 
   let enTrait = false
   const api = {
@@ -222,8 +223,7 @@ export function creerMoteur(toile: HTMLCanvasElement, r0: Reglages, couleurs: { 
       brut.push(p); if (!enTrait && l > 8) { const b = brut; enTrait = true; repartir(.35); brut = b }
       if (enTrait) rubaner(tracer(brut, false)); if (enTrait && ruban.visible) u.uFront.value = mode === 'trait' ? front : 0
     },
-    finir() { if (enTrait) fin = true; const f = enTrait; enTrait = false; return f },
-    annuler() { if (enTrait) fin = true; enTrait = false },
+    finir() { if (enTrait) fin = true; enTrait = false },
     exemple(e: P[]) { repartir(.45); enTrait = false; brut = e; fin = true },
     raser() { enTrait = false; brut = []; repartir(.9) },
     regler(n: Reglages) {
@@ -241,7 +241,7 @@ export function creerMoteur(toile: HTMLCanvasElement, r0: Reglages, couleurs: { 
     pas(dt: number) {
       t += dt; const q = u.uRg.value as Vector3; let bouge = false
       if (reg.fixe) { etat.usure = reg.usure; etat.heure = reg.heure; q.z = 1; if (rase >= 0) vider(); bouge = true }
-      for (const [k, v] of [['usure', 5], ['heure', 5]] as const) { const d = reg[k] - etat[k]; if (d) { etat[k] = Math.abs(d) < .002 ? reg[k] : etat[k] + d * (1 - Math.exp(-v * dt)); bouge = true; dernierCompte = -1 } }
+      for (const k of ['usure', 'heure'] as const) { const d = reg[k] - etat[k]; if (d) { etat[k] = Math.abs(d) < .002 ? reg[k] : suivre(etat[k], reg[k], 5, dt); bouge = true; dernierCompte = -1 } }
       if (rase >= 0) { u.uRase.value = borner((t - rase) / dureeRase); bouge = true; if (u.uRase.value >= 1) vider() }
       else if (fin && brut.length > 1) { conclure(); bouge = true }
       else if (enTrait && t - dernierPlan > .1) {
@@ -273,7 +273,8 @@ export function creerMoteur(toile: HTMLCanvasElement, r0: Reglages, couleurs: { 
       const l = Math.max(2400, Math.round(v.l * def)), k = Math.min(l, rendu.capabilities.maxTextureSize) / v.l; api.dessiner({ ...v, panneau: 0, dx: 0, dy: 0 }, k)
       const b = new Promise<Blob | null>(f => toile.toBlob(f, 'image/png')); api.dessiner(v, def); return b
     },
-    detruire() { jeter.forEach(x => x.dispose()); cible.dispose(); cible.depthTexture?.dispose(); peint.dispose(); rendu.dispose() },
+    /** libère le contexte seulement si la toile a quitté la page : perdu, il ne revient pas quand l'effet se relance */
+    detruire() { jeter.forEach(x => x.dispose()); cible.dispose(); cible.depthTexture?.dispose(); peint.dispose(); if (!toile.isConnected) rendu.forceContextLoss(); rendu.dispose() },
   }
   scene.updateMatrixWorld(true); u.uPrises.value = BUDGET[r0.palier][0]; vider(); eclairage()
   return api

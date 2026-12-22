@@ -116,14 +116,14 @@ function imprimer(lignes: string[][], famille: string, L: number) {
 export type Mercure = { dessiner: (u: { temps: number; encre: number; g: Float32Array; soleil: number[]; pousse: number[]; fil: number[]; plan: number[]; ann: number[]; ph: number[] }, dpr: number) => void; detruire: () => void }
 
 /** Surface de mercure plein cadre. Rend null quand WebGL2 manque : la page garde alors ses gouttes en image. */
-export function mercure(boite: HTMLElement, lignes: string[][] | null, famille: string): Mercure | null {
+export function mercure(boite: HTMLElement, lignes: string[][], famille: string): Mercure | null {
   const canvas = boite.appendChild(document.createElement('canvas')) // une toile neuve à chaque montage : un contexte perdu ne se rouvre pas
   const fx = plein(canvas, FRAG)
   if (!fx) { canvas.remove(); return null }
   const { gl } = fx
   let bande = fx.texture(document.createElement('canvas'))
   famille = famille.split(',')[0] // sans la police de secours, qui n'a pas de fichier à charger
-  if (lignes) document.fonts.load(`expanded 500 40px ${famille}`).then(() => {
+  document.fonts.load(`expanded 500 40px ${famille}`).catch(() => {}).then(() => {
     bande = fx.texture(imprimer(lignes, famille, innerWidth < 900 ? 2048 : 4096), bande)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D)
   })

@@ -17,7 +17,7 @@
 .cours path { vector-effect: non-scaling-stroke; }
 .lit { stroke: var(--creux); stroke-width: 22; }
 .eau { stroke: var(--oxyde); stroke-width: 9; stroke-linecap: round; }
-.signature { padding-left: calc(50% + var(--gouttiere) / 2 - var(--marge) * 0); font: 400 1.5rem/1 var(--affiche); letter-spacing: -.035em; color: var(--fort); }
+.signature { padding-left: calc(50% + var(--gouttiere) / 2); font: 400 1.5rem/1 var(--affiche); letter-spacing: -.035em; color: var(--fort); }
 
 /* Ce qu'on ne fait pas : quatre dalles, une barre droite. */
 .refus { padding: clamp(4rem, 8vw, 8rem) var(--marge); }

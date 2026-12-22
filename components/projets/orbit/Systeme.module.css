@@ -117,13 +117,11 @@
   .pied { gap: 0 1rem; padding-bottom: 0; grid-template-columns: minmax(0, 1fr) auto; }
   .pied :is(p, button) { white-space: nowrap; }
   .tableau { font-size: .95rem; }
-  .tableau [data-sujet] td:last-child { font-variant-numeric: normal; }
 .tableau caption { font-size: 1.15rem; }
   .tableau :is(td, th) { padding-right: .5rem; height: clamp(1.9rem, 4.5svh, 2.75rem); }
   .tableau :is(td, th):last-child { padding-right: 0; }
   .tableau [data-puce] { width: 1.4rem; margin-right: .3rem; }
   .bande { height: 3.6rem; }
-  .mois { font-size: .94rem; }
   .mois span { display: none; }
   .mois [data-ici] span { display: block; width: max-content; }
   .large { display: none; }

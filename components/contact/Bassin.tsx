@@ -2,7 +2,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { TOUR } from '@/content/marque'
 import { plein } from '@/lib/gl'
-import { borner, melanger, pointeur, suivre, useImage } from '@/lib/mouvement'
+import { borner, melanger, pointeur, reveiller, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { FRAG } from './nuanceur'
@@ -35,15 +35,14 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
       const x = d.getContext('2d')!; x.scale(128 / 50, 256 / 82); x.translate(-6, -9); x.fill(new Path2D(TOUR)); silhouette = m.texture(d)
     }
     etat.current = { m, ctx, image: null, eau: new Onde2D(4, 4), hauteurs: m && m.gl.createTexture(), silhouette, pas: 5, w: 0, h: 0, assises: new Float32Array(32), zones: new Float32Array(8), x: 0, y: 0, R: 0, octo: 0, leve: 0, chute: null, coups: [], acc: 0, battement: .5, livre: 0, mx: 0, my: 0, px: 0, py: 0 }
-    sale.current = true
     return () => { m?.detruire(); c.remove(); toile.current = null; etat.current = null }
   }, [pret, webgl])
-  useEffect(() => { sale.current = true }, [faits, total, phase, reduit])
+  useEffect(() => { sale.current = true; reveiller() }, [faits, total, phase, reduit, pret, webgl]) // la réponse du serveur arrive sans geste : la boucle peut dormir
   useEffect(() => { const f = () => { sale.current = true }; addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
 
   useImage(boite, (t, dt) => {
     const e = etat.current, c = toile.current, racine = scene.current
-    if (!e || !c || !racine || (reduit && !sale.current)) return
+    if (!e || !c || !racine || (reduit && !sale.current)) return false
     sale.current = false
     const b = c.getBoundingClientRect(), { width: w, height: h } = b, etroit = w < 860
     if (w !== e.w || h !== e.h) {
@@ -82,7 +81,7 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
       if (phase === 'ecrit' && !faits && total && (e.battement -= dt) < 0) { e.battement = 5.5; tomber(cx, cy, 1.1) }
       const av = e.livre; e.livre = livre ? e.livre + dt : 0
       if (av < 1.05 && e.livre >= 1.05) e.chute = { x: b.left + cx, y: b.top + cy, t: 0, grande: true }
-    } else e.livre = +livre
+    } else { e.livre = +livre; e.chute = null }
     const chute = e.chute, D = chute?.grande ? .62 : .46
     let goutte = [0, 0, 1, 0]
     if (chute) {
@@ -119,7 +118,7 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, e.eau.l, e.eau.m, 0, gl.RED, gl.FLOAT, e.eau.h)
     for (const [a, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, v)
     e.m.tailler(reduit ? devicePixelRatio : palier === 'performance' ? .7 : Math.min(devicePixelRatio, palier === 'cinema' ? 1.5 : 1))
-    e.m.dessiner({ onde: e.hauteurs!, silhouette: e.silhouette!, css: [w, h], grille: [e.eau.l, e.eau.m], centre: [cx, cy], main_: [e.mx, e.my], R, t: reduit ? 8 : t % 900, leve, pose: leve, trait: etroit ? 1.1 : 1.5, assises: e.assises, goutte, zones: e.zones })
+    e.m.dessiner({ onde: e.hauteurs!, silhouette: e.silhouette!, css: [w, h], grille: [e.eau.l, e.eau.m], centre: [cx, cy], main_: [e.mx, e.my], R, t: reduit ? 8 : t % 900, leve, trait: etroit ? 1.1 : 1.5, assises: e.assises, goutte, zones: e.zones })
   })
   return <div ref={boite} className={s.etang} aria-hidden="true" />
 }

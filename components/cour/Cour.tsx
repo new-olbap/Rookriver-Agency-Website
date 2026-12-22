@@ -76,6 +76,7 @@ export function Cour() {
     // l'oeil bouge, le sol reste : seuls les volumes glissent
     D.v.x = N / 2 + D.x; D.v.y = N / 2 + D.y; D.v.px = D.px + D.x * D.s; D.v.py = D.py + D.y * D.s
     peindre(D.g, D.M, D.fond, D.v, E, reduit ? 3 + E.depuis : t, D.d)
+    return !reduit // sans mouvement, tout est posé en quelques images : la boucle peut dormir
   })
 
   useEffect(() => {
@@ -99,7 +100,7 @@ export function Cour() {
   const lacher = (e: PointerEvent) => { const d = depart.current; depart.current = null; if (!d || arrive) return; const x = vers(e, Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 24 ? d : undefined); if (x !== null) bouger(x) }
 
   return (
-    <section ref={cadre} data-theme="chaux" className={s.cour} data-pret={pret || undefined} data-arrive={arrive || undefined}>
+    <section ref={cadre} data-theme="chaux" className={s.cour} data-pret={pret || undefined}>
       <canvas ref={toile} aria-hidden="true" />
       <div ref={plateau} className={s.plateau} aria-hidden="true" onPointerDown={e => { depart.current = [e.clientX, e.clientY]; e.currentTarget.setPointerCapture(e.pointerId) }} onPointerUp={lacher} onPointerCancel={() => { depart.current = null }}
         onPointerMove={e => { if (e.pointerType === 'mouse') setVise(arrive ? null : vers(e)) }} onPointerLeave={() => setVise(null)} />

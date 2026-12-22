@@ -92,7 +92,7 @@
   .champ li { --cl: 31.5cqw; --ch: 22.5cqh; --y: calc(var(--rang) * 8.4cqh); translate: calc(var(--cm) * 34.2cqw * (1 - var(--u)) + var(--x) * var(--u)) calc(var(--lm) * 25.5cqh * (1 - var(--u)) + var(--y) * var(--u)); }
   .champ li b { font-size: calc(1.55rem - .3rem * var(--u)); top: calc(2rem * (1 - var(--u))); left: calc(.6rem * (1 - var(--u)) - .5rem * var(--u)); }
   .champ li span { left: calc(.6rem * (1 - var(--u)) + .7rem * var(--u)); top: calc(.7rem - .5rem * var(--u)); font-size: .94rem; }
-  .champ li::after { width: 10px; height: 10px; left: -5px; top: .35rem; border-radius: 50%; background: #15171c; scale: var(--u); transform-origin: center; }
+  .champ li::after { width: 10px; height: 10px; left: -5px; border-radius: 50%; background: #15171c; scale: var(--u); transform-origin: center; }
   .champ [data-sujet] { --y: 40cqh; }
   .champ { --axe: 92cqh; }
   .boule { width: 25cqw; top: 47cqh; margin-top: -12.5cqw; font-size: .82rem; }

@@ -43,19 +43,18 @@
 .onglets button:hover { background: var(--ecume); }
 .onglets button[aria-pressed='true'] { min-height: 3.5rem; background: var(--fond); font-weight: 700; }
 .onglets button:focus-visible { outline-offset: -4px; }
-.feuille { padding: 1.5rem clamp(1.2rem, 2vw, 2rem) 1.6rem; min-height: 11.6rem; background: var(--fond); transition: clip-path .4s var(--tour), translate .4s var(--tour); animation: sortir .5s var(--tour) backwards; }
+.feuille { padding: 1.5rem clamp(1.2rem, 2vw, 2rem) 1.6rem; min-height: 11.6rem; background: var(--fond); clip-path: inset(0); transition: clip-path .4s var(--tour), translate .4s var(--tour); animation: sortir .5s var(--tour) backwards; }
 @keyframes sortir { from { clip-path: inset(0 0 100%); translate: 0 -2rem; } }
 .feuille h2 { font-size: var(--t-4); letter-spacing: -.02em; margin-bottom: .7rem; }
 .feuille p { line-height: 1.62; }
 .papier[data-attend] .feuille { clip-path: inset(0 0 100%); translate: 0 -2rem; }
 .feuille mark { color: var(--fort); font-weight: 600; background: linear-gradient(#f0b189, #f0b189) 0 60% / 100% 88% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: surligner .8s .35s var(--riviere) both; }
 @keyframes surligner { from { background-size: 0 88%; } }
-.feuille { clip-path: inset(0); }
 .demo { padding: .8rem clamp(1.2rem, 2vw, 2rem) .9rem; background: var(--creux); font-size: var(--t-petit); line-height: 1.42; }
 :lang(en) .h1 { font-size: clamp(min(2.8rem, 14.6vw), min(5vw, 12.4vh), 7.6rem); }
 
 @media (min-width: 861px) and (max-width: 1400px) { .pretes { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .2rem 1.4rem; } .pretes button { font-size: 1rem; line-height: 1.25; } }
-@media (min-width: 861px) and (max-width: 1180px) { .h1 { font-size: 5.4vw; } .prix p { margin-top: .5rem; } .o { padding-bottom: 2rem; } .guichet label { font-size: 1.05rem; } .o { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; } .onglets { padding-inline: 0; } .onglets button { padding: 0 .3rem; } }
+@media (min-width: 861px) and (max-width: 1180px) { .h1 { font-size: 5.4vw; } .prix p { margin-top: .5rem; } .guichet label { font-size: 1.05rem; } .o { padding-bottom: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; } .onglets { padding-inline: 0; } .onglets button { padding: 0 .3rem; } }
 
 /* fenêtre basse : la réponse et sa phrase restent dans le premier écran, le prix passe dessous */
 @media (min-width: 861px) and (max-height: 800px) { .o { padding-top: 5.9rem; } .h1 { font-size: min(5.4vw, 9.8vh); } .chapo { margin-top: .8rem; max-width: none; } .guichet { margin-top: 1rem; } .guichet .champ { margin-top: .5rem; } .champ :is(input, button) { min-height: 3rem; } .pretes { margin-top: .3rem; } .reponse { margin-top: .7rem; min-height: 8rem; } .dit { max-width: none; font-size: min(var(--t-3), 3.3vh); } .papier { grid-row: 1 / 3; } }

@@ -31,7 +31,7 @@ function Bord({ m, lang, r }: { m: IdMetier; lang: Lang; r: Rep }) {
   const B = barres(m, r), max = Math.max(...B.map(b => b.base + b.plus))
   return <figure className={s.bord}>
     <figcaption>{metiers[m].simu.barres.titre[lang]}</figcaption>
-    <ul>{B.map((b, i) => <li key={i}><span className={s.nombre}>{b.base + b.plus}</span><span className={s.barre} style={{ '--v': b.base / max, '--p': b.plus / max } as CSSProperties} title={`${semaine[lang][i]} : ${b.base + b.plus}`}>{b.plus > 0 && <b><span>+{b.plus}</span></b>}<i /></span><span>{semaine[lang][i]}</span></li>)}</ul>
+    <ul>{B.map((b, i) => <li key={i}><span className={s.nombre}>{b.base + b.plus}</span><span className={s.barre} style={{ '--v': b.base / max, '--p': b.plus / max } as CSSProperties} title={`${semaine[lang][i]}${lang === 'fr' ? '\u00a0:' : ':'} ${b.base + b.plus}`}>{b.plus > 0 && <b><span>+{b.plus}</span></b>}<i /></span><span>{semaine[lang][i]}</span></li>)}</ul>
     <p>{T.bord[r.presence === 'non' ? 'annule' : 'exemple'][lang]}</p>
   </figure>
 }

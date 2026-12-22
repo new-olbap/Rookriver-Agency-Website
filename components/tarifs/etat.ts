@@ -2,10 +2,10 @@
 import { create } from 'zustand'
 import type { Direction } from '@/content/tarifs'
 import { chiffrer, type Choix, type Devis } from '@/lib/prix'
-import { basculer, depart, pose, ranger, refus, tailler, type Id, type Pose } from './pile'
+import { basculer, depart, pose, ranger, refus, tailler, type Id, type Pose, type Refus } from './pile'
 
 /** Ce qui vient de se passer, pour l'annoncer. */
-export type Geste = { quoi: 'pose' | 'retire' | 'verse' | 'vide' | 'refus' | 'regle'; id?: Id; pourquoi?: 'projet' | 'visuel' | 'compris' }
+export type Geste = { quoi: 'pose' | 'retire' | 'verse' | 'vide' | 'refus' | 'regle'; id?: Id; pourquoi?: Refus }
 type Bassin = {
   choix: Choix; devis: Devis; pile: Pose[]
   /** change quand tout le bassin est remplacé : les anciens blocs sortent, les nouveaux tombent */

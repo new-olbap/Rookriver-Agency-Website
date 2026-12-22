@@ -15,12 +15,12 @@ export const surface = (c: Cotes, i: number, p: number) => haut(c, i) + c.d * (1
 export function goutte(c: Cotes, p: number, ondes: Onde[]) {
   const i = Math.min(N, Math.floor(p)), f = p - i, W = largeur(c, i), x = gauche(c, i), y = surface(c, i, p), depuis = haut(c, i) - c.pas - (i ? 0 : 26)
   const vague = (u: number) => { const o = ondes[i]; return o.h[Math.round(borner(u) * (o.n - 1))] }
-  if (f < .2) { const u = f / .2; return { i, x: melanger(x - 14, x + 78, u), y: melanger(depuis, y - 8, u * u), etire: u * .5, penche: melanger(1.2, .35, u) } }
+  if (f < .2) { const u = f / .2; return { x: melanger(x - 14, x + 78, u), y: melanger(depuis, y - 8, u * u), etire: u * .5, penche: melanger(1.2, .35, u) } }
   const repos = 78 / W, pousse = f < .8 ? melanger(repos, .74, lisser(.2, .8, f)) : melanger(.74, 1, ((f - .8) / .2) ** 1.6)
-  return { i, x: x + W * pousse, y: Math.min(haut(c, i) + c.d - 24, y - 8 - borner(vague(pousse), -14, 14) + (f < .42 ? Math.sin((f - .2) / .22 * Math.PI) * 34 : 0)), etire: 0, penche: 0 }
+  return { x: x + W * pousse, y: Math.min(haut(c, i) + c.d - 24, y - 8 - borner(vague(pousse), -14, 14) + (f < .42 ? Math.sin((f - .2) / .22 * Math.PI) * 34 : 0)), etire: 0, penche: 0 }
 }
 
-type Eclat = { x: number; y: number; vx: number; vy: number }
+export type Eclat = { x: number; y: number; vx: number; vy: number }
 export function dessiner(g: CanvasRenderingContext2D, c: Cotes, cam: { x: number; y: number }, p: number, t: number, ondes: Onde[], eclats: Eclat[], coule: boolean) {
   const bas = cam.y + c.vh
   g.clearRect(0, 0, c.vw, c.vh); g.save(); g.translate(-cam.x, -cam.y)
@@ -70,4 +70,3 @@ export function dessiner(g: CanvasRenderingContext2D, c: Cotes, cam: { x: number
   }
   g.restore()
 }
-export type { Eclat }

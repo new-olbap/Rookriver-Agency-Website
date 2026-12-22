@@ -8,8 +8,15 @@ import { detecter, heureLocale, usePrefs } from '@/lib/prefs'
 import { reglerSon } from '@/lib/son'
 
 let lenis: Lenis | null = null
-/** Bloque ou libère le défilement derrière un dialogue. */
-export const figer = (oui: boolean) => { document.documentElement.style.overflow = oui && !lenis ? 'hidden' : ''; if (oui) lenis?.stop(); else lenis?.start(); usePrefs.getState().regler({ couvert: oui }) }
+/** Bloque ou libère le défilement derrière un dialogue. Le geste « retour » d'Android ferme sans toucher la page : la boucle se réveille d'ici. */
+export const figer = (oui: boolean) => {
+  const { style, clientWidth } = document.documentElement
+  if (oui && !style.overflow) style.setProperty('--barre', `${Math.max(0, innerWidth - clientWidth)}px`) // la place de la barre de défilement reste prise : sinon toute la page s'élargit derrière le dialogue
+  if (!oui) style.removeProperty('--barre')
+  style.overflow = oui ? 'hidden' : ''
+  if (oui) lenis?.stop(); else lenis?.start()
+  usePrefs.getState().regler({ couvert: oui }); reveiller()
+}
 export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?: boolean; decalage?: number } = {}) => {
   reveiller()
   if (lenis) return lenis.scrollTo(cible, { immediate: o.immediat, offset: o.decalage })
@@ -22,7 +29,7 @@ export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?
 /** Tout ce qui vit au niveau du document : préférences, défilement, lumière du moment, parallaxe de secours. */
 export function Vie() {
   const chemin = usePathname()
-  const { mouvement, heure, reduit, palier, son } = usePrefs()
+  const { mouvement, heure, reduit, son } = usePrefs()
   const avant = useRef(''), retour = useRef(false)
 
   useEffect(() => {
@@ -31,15 +38,15 @@ export function Vie() {
   }, [])
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)')
-    const f = () => usePrefs.getState().regler({ reduit: mouvement === 'reduit' || (mouvement === 'auto' && mq.matches) })
+    const f = () => usePrefs.getState().regler({ reduit: mouvement === 'reduit' || (mouvement !== 'complet' && mq.matches) })
     f(); mq.addEventListener('change', f)
     return () => mq.removeEventListener('change', f)
   }, [mouvement])
   useEffect(() => {
-    // lu dans le magasin : au montage, les deux effets du dessus viennent de le mettre à jour, pas encore les variables du rendu
-    const d = document.documentElement, { reduit, palier } = usePrefs.getState()
-    d.toggleAttribute('data-reduit', reduit); d.dataset.palier = palier; d.dataset.heure = heure === 'auto' ? heureLocale() : heure
-  }, [reduit, palier, heure])
+    // lu dans le magasin : au montage, l'effet du dessus vient de le mettre à jour, pas encore la variable du rendu
+    const d = document.documentElement
+    d.toggleAttribute('data-reduit', usePrefs.getState().reduit); d.dataset.heure = heure === 'auto' ? heureLocale() : heure
+  }, [reduit, heure])
 
   // le son ne démarre qu'après un geste, comme les navigateurs l'exigent
   useEffect(() => {
@@ -77,8 +84,8 @@ export function Vie() {
   // parallaxe : le CSS s'en charge, sauf pour les navigateurs sans animation-timeline
   useEffect(() => {
     if (reduit || CSS.supports('animation-timeline: view()')) return
-    const E = [...document.querySelectorAll<HTMLElement>('.par')].map(el => ({ el, p: parseFloat(getComputedStyle(el).getPropertyValue('--p')) || .2 }))
-    return animer(() => { for (const { el, p } of E) { const r = el.parentElement!.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) el.style.translate = `0 ${(p * 100 * ((r.top + r.height / 2) / innerHeight - .5)).toFixed(2)}vh` } })
+    const E = [...document.querySelectorAll<HTMLElement>('.par')].map(el => ({ el, boite: el.parentElement!, p: parseFloat(getComputedStyle(el).getPropertyValue('--p')) || .2 }))
+    return animer(() => { for (const { el, boite, p } of E) { const r = boite.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) el.style.translate = `0 ${(p * 100 * ((r.top + r.height / 2) / innerHeight - .5)).toFixed(2)}vh` } return false }) // le défilement réveille la boucle
   }, [chemin, reduit])
 
   return <ArriveePage />

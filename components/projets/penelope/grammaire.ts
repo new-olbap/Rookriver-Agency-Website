@@ -124,7 +124,7 @@ export function lire(texte: string, lang: Lang = 'fr'): Lecture {
   }
   lignes.sort((a, b) => a.mot[0] - b.mot[0])
   // Ce qui est compté mais inconnu est montré, jamais deviné.
-  for (const m of t.matchAll(new RegExp(`\\b(${N})\\s+(?!devis|quotes?|clients?|customers?|fois|jours?|days?|minutes?|semaines?|weeks?|euros?|fois|rue|autres?|bit|good|new)([\\p{L}'-]{3,}(?:\\s+(?:a|de)\\s+[\\p{L}]{4,})?)`, 'gu')))
+  for (const m of t.matchAll(new RegExp(`\\b(${N})\\s+(?!devis|quotes?|clients?|customers?|fois|jours?|days?|minutes?|semaines?|weeks?|euros?|rue|autres?|bit|good|new)([\\p{L}'-]{3,}(?:\\s+(?:a|de)\\s+[\\p{L}]{4,})?)`, 'gu')))
     if (libre(m.index, m.index + m[0].length)) notes.push({ genre: 'inconnu', mot: [m.index, m.index + m[0].length] })
   for (const m of t.matchAll(/\b(?:chaudieres?|pompes? a chaleur|heat pumps?|boilers?)\b/g))
     if (libre(m.index, m.index + m[0].length) && notes.every(n => m.index >= n.mot[1] || m.index < n.mot[0])) notes.push({ genre: 'inconnu', mot: [m.index, m.index + m[0].length] })

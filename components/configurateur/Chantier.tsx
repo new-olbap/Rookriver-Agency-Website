@@ -1,6 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react'
 import type { Plan } from '@/components/tour/cadrage'
 import { metaux, T } from '@/content/configurateur'
 import type { IdFonction } from '@/content/tarifs'
@@ -25,7 +25,9 @@ const OEIL = 1.7, TAN = 2 * Math.tan(Math.PI / 12)
 export function Chantier({ racine, lang, etape, choix, coules, quandBudget }: { racine: RefObject<HTMLElement | null>; lang: Lang; etape: number; choix: Choix; coules: number; quandBudget: (e: number) => void }) {
   const boite = useRef<HTMLDivElement>(null), sim = useRef<Simulation>(depart()), geste = useRef<{ x: number; a: number } | null>(null)
   const plan = useRef<Plan>({ x: 0, h: 1.35, z: 25.5, fov: 30, sx: .5, sy: -.4, tour: .12, niveau: .35 })
-  const [prete, setPrete] = useState(false), { webgl, pret } = usePrefs()
+  const [prete, setPrete] = useState(false), { webgl, pret, palier } = usePrefs()
+  // la scène repart à neuf quand la carte graphique rend son contexte ou que l'antialias change : le dessin tient la place en attendant
+  useEffect(() => setPrete(false), [webgl, palier === 'performance'])
   const roue = choix.projets.includes('automatisation') || choix.fonctions.includes('automatisation'), fiches = choix.projets.includes('assistant') || choix.fonctions.includes('ia'), tourne = choix.fonctions.includes('troisd')
   const pose = useRef(false)
 

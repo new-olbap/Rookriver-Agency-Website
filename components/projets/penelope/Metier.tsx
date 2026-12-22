@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { borner, observerTaille, pointeur, suivre, useImage } from '@/lib/mouvement'
+import { borner, observerTaille, pointeur, quandPolices, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { Corde, faufiler, noeud, peindre } from './corde'
@@ -89,7 +89,7 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
   useEffect(() => {
     let l = 0, h = 0
     const ro = observerTaille(([k]) => { const { width, height } = k.contentRect; if (Math.abs(width - l) + Math.abs(height - h) > 1) { l = width; h = height; placer(derniers.current) } })
-    ro.observe(boite.current!); document.fonts.ready.then(() => boite.current && placer(derniers.current))
+    ro.observe(boite.current!); quandPolices(boite.current!, () => placer(derniers.current))
     return () => ro.disconnect()
   }, [placer])
 
@@ -102,7 +102,7 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
   }, [cle])
 
   const confirmer = useCallback(() => { noter(); e.current.prise = null; e.current.auto = 0; setFini(true); jouer('reussite') }, [])
-  useImage(boite, (t, dt) => {
+  useImage(boite, (_, dt) => {
     const x = e.current; if (!x.carton) return
     const r = boite.current!.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2), avant = x.front
     // la trame avance rang par rang vers le bas du contenu
@@ -197,7 +197,7 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
         {!mail && <textarea value={texte} onChange={v => ecrire(v.target.value.replace(/\n/g, ' '))} maxLength={220} rows={1} spellCheck={false} autoComplete="off" aria-label={fr ? 'Votre demande' : 'Your request'} />}
       </div>
       <div className={s.espace}>
-        <figure className={s.bobine} data-bobine><Image src="/img/projets/penelope/prix.webp" alt="" width={760} height={760} sizes="160px" /><figcaption>{fr ? 'Catalogue' : 'Catalogue'}</figcaption></figure>
+        <figure className={s.bobine} data-bobine><Image src="/img/projets/penelope/prix.webp" alt="" width={760} height={760} sizes="160px" /><figcaption>Catalogue</figcaption></figure>
       </div>
       <div ref={toile} className={s.toile}>
         <canvas ref={tissu} aria-hidden="true" />
@@ -211,10 +211,10 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
                 : <p className={s.manque}>{fr ? 'Pour quel client ? La phrase ne le dit pas.' : 'For which customer? The sentence does not say.'}</p>}
             </div>
             {lignes.map(l => <div key={l.cA} className={s.ligne} data-rang="ligne">
-              {l.quant ? <p className={s.quant}><span data-fil={`q${l.i}`} className={s.valeur}>{quantite(l.quant, lang)}{l.code === 'MO' && ' h'}{dit(l.motQ)}</span>{l.q === null && changer(l.cQ)}</p>
+              {l.quant ? <p><span data-fil={`q${l.i}`} className={s.valeur}>{quantite(l.quant, lang)}{l.code === 'MO' && ' h'}{dit(l.motQ)}</span>{l.q === null && changer(l.cQ)}</p>
                 : <form className={s.combien} onSubmit={(v: FormEvent<HTMLFormElement>) => { v.preventDefault(); const n = Math.round(parseFloat(String(new FormData(v.currentTarget).get('q')).replace(',', '.')) * 100); if (n > 0 && n <= 99900) choisir(l.cQ, n) }}><label>{fr ? 'Combien ?' : 'How many?'}<input name="q" inputMode="decimal" autoComplete="off" required pattern="\d{1,3}([.,]\d{1,2})?" /></label><button type="submit">{fr ? 'Noter' : 'Set'}</button></form>}
               {l.code ? <p className={s.nom}><span data-fil={`a${l.i}`} className={s.valeur}>{article(l.code).nom[lang]}{dit(l.mot)}</span>{l.codes.length > 1 && changer(l.cA)}</p>
-                : <fieldset className={`${s.choix} ${s.nom}`}><legend><span data-fil={`a${l.i}`}>{fr ? `Quel ${extrait(l.mot).split(' ')[0]} ?` : 'Which one?'}</span></legend>{l.codes.map(c => <button key={c} type="button" onClick={() => choisir(l.cA, c)}><b>{c.slice(3)} {fr ? 'litres' : 'litres'}</b><span>{euros(article(c).prix, lang)}</span></button>)}</fieldset>}
+                : <fieldset className={`${s.choix} ${s.nom}`}><legend><span data-fil={`a${l.i}`}>{fr ? `Quel ${extrait(l.mot).split(' ')[0]} ?` : 'Which one?'}</span></legend>{l.codes.map(c => <button key={c} type="button" onClick={() => choisir(l.cA, c)}><b>{c.slice(3)} litres</b><span>{euros(article(c).prix, lang)}</span></button>)}</fieldset>}
               {l.code && <p className={s.prix}><span data-fil={`p${l.i}`} className={s.valeur}>{euros(article(l.code).prix, lang)}<span className="vh">{fr ? ', prix du catalogue' : ', catalogue price'}</span></span></p>}
               {l.code && !!l.quant && <p className={s.total}>{euros(totaux([{ code: l.code, q: l.quant }]).ht, lang)}</p>}
             </div>)}

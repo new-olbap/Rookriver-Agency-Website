@@ -14,10 +14,12 @@ import { jouer } from '@/lib/son'
 import s from './Regles.module.css'
 
 const montres = ['site', 'automatisation', 'assistant', 'identite'] as const
+// stockage refusé par le navigateur : rien n'a pu s'y écrire
+const notes = () => { try { return Object.keys(localStorage).filter(k => k.startsWith('rr-')).length } catch { return 0 } }
 const compter = () => ({
   cookies: document.cookie ? document.cookie.split(';').length : 0,
   tiers: performance.getEntriesByType('resource').filter(e => { const u = new URL(e.name, location.href); return u.protocol.startsWith('http') && u.origin !== location.origin }).length,
-  appareil: Object.keys(localStorage).filter(k => k.startsWith('rr-')).length,
+  appareil: notes(),
 })
 
 /** Un mur de règles. Chaque pierre a un geste qui la prouve : l'eau monte dedans avec le résultat. */

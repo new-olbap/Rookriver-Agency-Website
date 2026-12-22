@@ -75,10 +75,10 @@ function pose(g: Geste, qui: Qui, T: number): [number, number, number, number, n
   }
 }
 
-export type Corps = { el: SVGGElement; m: SVGElement[]; v: number[]; peau: string; /** main de devant, en unités du dessin */ main: [number, number]; vu: boolean; outil: string }
+export type Corps = { el: SVGGElement; m: SVGElement[]; v: number[]; peau: string; /** main de devant, en unités du dessin */ main: [number, number]; outil: string }
 export function reveiller(el: SVGGElement): Corps {
   const m = [...el.querySelectorAll<SVGElement>('[data-m]')]
-  return { el, m, v: [], peau: looks[el.dataset.gens as Qui].peau, main: [0, 0], vu: false, outil: '' }
+  return { el, m, v: [], peau: looks[el.dataset.gens as Qui].peau, main: [0, 0], outil: '' }
 }
 
 /** Pose une marionnette. T : temps réel, pour les petits gestes ; les mains rejoignent leur cible en douceur, quelle que soit la vitesse du curseur. */

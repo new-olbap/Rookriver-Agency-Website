@@ -18,7 +18,7 @@ const PIECES = ['base', 'A', 'B', 'C', 'couronne'] as const
 export const PLANCHERS = [2.2, 3.9, 5.6, 7.3] as const
 
 /** La tour de cuivre. Chaque étage est une pièce qui se soulève ; toucher le cuivre le mouille, et l'eau laisse sa trace. */
-export function Tour({ etat, patine, ombres, tactile = true, salles = true, trame, quandTouche }: { etat: Etat; patine: Patine; ombres: boolean; tactile?: boolean; salles?: boolean; /** montre les triangles sous etat.u.uCoupe */ trame?: boolean; quandTouche?: () => void }) {
+export function Tour({ etat, patine, ombres, trame }: { etat: Etat; patine: Patine; ombres: boolean; /** montre les triangles sous etat.u.uCoupe */ trame?: boolean }) {
   const { scene } = useModele(MODELE)
   const fines = usePrefs(p => p.palier) === 'cinema'
   const [normales, masques] = useTexture(textures(fines), t => { for (const x of t as unknown as Texture[]) { x.colorSpace = NoColorSpace; x.flipY = false; x.anisotropy = 8; x.needsUpdate = true } })
@@ -51,23 +51,22 @@ export function Tour({ etat, patine, ombres, tactile = true, salles = true, tram
 
   const dernier = useRef(0)
   const toucher = (e: ThreeEvent<PointerEvent>) => {
-    if (!tactile || e.object.userData.fer) return
     e.stopPropagation()
     const p = e.object.worldToLocal(e.point.clone()); if (p.y > etat.u.uFront.value || e.point.y < etat.u.uNiveau.value) return
     patine.mouiller(Math.atan2(p.x, p.z) / (Math.PI * 2) + .5, p.y / 9.2, e.type === 'pointerdown' ? 7 : 3.2, e.type === 'pointerdown' ? 1.1 : .32)
-    if (e.type === 'pointerdown') { jouer('cuivre', e.point.x / 8); quandTouche?.() }
-    const t = performance.now(); if (t - dernier.current > 260) { dernier.current = t; jouer('goutte', e.point.x / 8); quandTouche?.() }
+    if (e.type === 'pointerdown') jouer('cuivre', e.point.x / 8)
+    const t = performance.now(); if (t - dernier.current > 260) { dernier.current = t; jouer('goutte', e.point.x / 8) }
   }
   return (
     <group ref={racine} onPointerMove={toucher} onPointerDown={toucher}>
       {pieces.map((p, i) => (
         <group key={p.nom} ref={g => { groupes.current[i] = g }}>
           <mesh geometry={p.coque} material={mat.cuivre} castShadow={ombres} receiveShadow={ombres} />
-          <mesh geometry={p.fer} material={mat.fer} castShadow={ombres} userData={{ fer: true }} raycast={() => null} />
+          <mesh geometry={p.fer} material={mat.fer} castShadow={ombres} raycast={() => null} />
           <mesh geometry={p.eau} material={mat.eau} renderOrder={3} raycast={() => null} />
           {trame && <><mesh geometry={p.coque} material={mat.nu} renderOrder={5.6} raycast={() => null} /><mesh geometry={p.fer} material={mat.nuFer} renderOrder={5.6} raycast={() => null} /></>}
           {i > 0 && i < 4 && !trame && <mesh material={mat.lueur} position-y={PLANCHERS[i - 1] + .86} raycast={() => null}><cylinderGeometry args={[1.15, 1.15, 1.66, 8, 1, true, Math.PI / 8]} /></mesh>}
-          {salles && !trame && i < 4 && <group position-y={PLANCHERS[i]}><Salle i={i as 0 | 1 | 2 | 3} etat={etat} eau={mat.eau} /></group>}
+          {!trame && i < 4 && <group position-y={PLANCHERS[i]}><Salle i={i as 0 | 1 | 2 | 3} etat={etat} eau={mat.eau} /></group>}
         </group>
       ))}
       {chutes.map((g, i) => <mesh key={i} ref={m => { nappes.current[i] = m }} geometry={g} material={mat.eau} renderOrder={5.5} visible={false} raycast={() => null} />)}

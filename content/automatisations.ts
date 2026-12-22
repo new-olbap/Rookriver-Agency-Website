@@ -47,7 +47,7 @@ export const canal = {
   piste: { fr: 'Le canal et ses huit bassins, à faire défiler', en: 'The canal and its eight pools, scrollable' },
   vide: { fr: 'Le premier bassin n’a rien reçu. Écrivez un message, même court.', en: 'The first pool received nothing. Write a message, even a short one.' },
   rien: { fr: 'Rien n’est encore arrivé dans ce bassin. Lancez la demande pour le remplir.', en: 'Nothing has reached this pool yet. Send the enquiry down to fill it.' },
-  entre: { fr: 'Ce qui entre', en: 'What goes in' }, sorti: { fr: 'Ce qui sort', en: 'What comes out' }, regle: { fr: 'La règle', en: 'The rule' },
+  entre: { fr: 'Ce qui entre', en: 'What goes in' }, sorti: { fr: 'Ce qui sort', en: 'What comes out' },
   change: { fr: 'Réglage changé.', en: 'Setting changed.' },
   fini: { fr: 'La demande est traitée.', en: 'The enquiry is dealt with.' },
   finTexte: { fr: 'Il vous reste à relire la réponse et à cliquer sur « envoyer ». Ici, rien n’est parti : c’était un essai.', en: 'All that is left is to read the reply and press “send”. Here, nothing has gone out: it was a test.' },

@@ -1,4 +1,5 @@
 .cours { --fil: 1; --lit: clamp(9rem, 22vw, 24rem); position: relative; margin-inline: var(--marge); }
+:global([data-reduit]) .cours { --fil: 1 !important; }
 .lit, .eau { position: absolute; left: calc(50% - var(--lit) / 2); top: 0; width: var(--lit); height: 100%; overflow: visible; fill: none; stroke: var(--creux); stroke-width: 64; }
 .lit path, .eau path { vector-effect: non-scaling-stroke; }
 .eau { stroke: var(--oxyde); stroke-width: 58; clip-path: inset(0 -3rem calc(100% - var(--fil) * 100%) -3rem); }
@@ -9,7 +10,6 @@
 .rives b { font-weight: 400; width: calc(50% - var(--lit) / 2 - 3rem); padding: 5.6rem 0 1.2rem; background: linear-gradient(var(--fond) 88%, transparent); } .rives b + b { text-align: right; }
 .cours ol { position: relative; }
 .cours li { position: relative; min-height: 27rem; }
-.cours h3 { font-size: var(--t-petit); }
 .cours p, .cours h3 { width: calc(50% - var(--lit) / 2 - 3.6rem); }
 .cours p { position: absolute; font-size: var(--t-3); line-height: 1.24; letter-spacing: -.012em; }
 .cours h3 { position: absolute; top: 1.6rem; font: 400 var(--t-4)/1.1 var(--affiche); letter-spacing: -.01em; }

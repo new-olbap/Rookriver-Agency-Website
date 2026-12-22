@@ -9,7 +9,7 @@
 .debut { width: 96vw; padding-left: var(--marge); align-self: center; padding-bottom: 6svh; }
 .debut h2 { font-size: clamp(min(2.6rem, 13.5vw), min(6.1vw, 12svh), 7.6rem); line-height: .92; letter-spacing: -.045em; max-width: 13em; }
 .debut h2 span { display: block; } .debut h2 span + span { margin-top: .22em; }
-.debut .chapo, .debut :global(.chapo) { margin-top: 1.8rem; }
+.debut :global(.chapo) { margin-top: 1.8rem; }
 .maisons { display: flex; align-items: flex-end; }
 .maison { position: relative; width: 45vw; display: grid; justify-items: start; }
 /* les couleurs des façades viennent de la nuit : la lampe est la seule chose chaude */
@@ -47,11 +47,11 @@
   .loin { width: 700vw; height: 26svh; }
   .quai { width: 1400vw; height: calc(6svh + 4.6rem); background-size: 100% .45rem, auto; background-image: linear-gradient(#061512, #061512), repeating-linear-gradient(90deg, #061512 0 .6rem, transparent .6rem 46vw); }
 }
-/* mouvement réduit ou sans JavaScript : la nuit se lit de haut en bas */
+/* mouvement réduit ou sans JavaScript : la nuit se lit de haut en bas, même si la rue avait déjà glissé */
 .nuit[data-plat] { height: auto; }
 .nuit[data-plat] .colle { position: relative; height: auto; overflow: clip; padding-block: var(--respiration); }
 .nuit[data-plat] :is(.horloge, .loin, .quai, .riviere, .ciel) { display: none; }
-.nuit[data-plat] .rue { position: relative; display: block; width: auto; padding: 0; }
+.nuit[data-plat] .rue { position: relative; display: block; width: auto; padding: 0; transform: none !important; }
 .nuit[data-plat] .debut { width: auto; }
 .nuit[data-plat] .maisons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem 2rem; padding: 3rem var(--marge); align-items: end; }
 .nuit[data-plat] .maison { width: auto; justify-items: start; } .nuit[data-plat] .message { width: 100%; margin: 0 0 -1rem; } .nuit[data-plat] .facade { width: 9rem; margin-left: 1.5rem; } .nuit[data-plat] .facade p { max-width: 9rem; }

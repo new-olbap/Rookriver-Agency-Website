@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 import { P, questions, R, T as C } from '@/content/configurateur'
-import { champs, contact as K, descriptions, livre, pannes, questions as Q } from '@/content/contact'
+import { contact as K, descriptions, livre, pannes, questions as Q } from '@/content/contact'
 import { ui } from '@/content/interface'
 import { projets as creations } from '@/content/projets'
 import { href, nomsRoutes, routes, type Route } from '@/content/routes'
@@ -182,6 +182,9 @@ test('tout le contenu reste là en mouvement réduit', async ({ browser }) => {
     await p.goto(a)
     await expect(p.locator('html')).toHaveAttribute('data-reduit', '')
     await titreVisible(p)
+    // un léger défilement ne chasse pas le titre : à plat, l'avancement d'une section collée passait de 0 à 1 au premier pixel
+    await p.evaluate(() => scrollTo(0, 8)); await p.waitForTimeout(600)
+    expect(await p.evaluate(() => [...document.querySelectorAll('main h1, main h1 *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 2 && (r.right < 0 || r.left > innerWidth) }).map(e => e.textContent))).toEqual([])
     await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .8) { scrollTo(0, y); await new Promise(f => setTimeout(f, 80)) } })
     expect(await p.evaluate(() => [...document.querySelectorAll('main h2')].filter(h => getComputedStyle(h).opacity === '0').map(h => h.textContent))).toEqual([])
   }

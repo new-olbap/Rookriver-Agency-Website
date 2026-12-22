@@ -41,8 +41,9 @@ export function Rue({ lang, dit: mention }: { lang: Lang; dit: string }) {
     loin.current!.style.transform = `translate(${-x * .03}px, ${-k * vh * .05}px) scale(${1 + k * .22})`
     toits.current!.style.transform = `translate(${-x * .38}px, ${k * vh * .1}px) scale(${1 + k * .8})`
     pres.current!.style.transform = `translate(${-x * 1.5}px, ${k * vh * .9}px) scale(${1 + k})`
-    dit.current!.style.transform = `translateY(${-melanger(0, .75, k) * vh}px)`
+    dit.current!.style.transform = `translateY(${-.75 * k * vh}px)`
     nuit.current!.style.opacity = String(.7 * lisser(.5, 1, p)) // la rue reste lisible jusqu’à ce que l’eau la couvre
+    return `${x} ${k} ${ox} ${oy}`
   }, !reduit)
 
   const d = devisDe(metier), p = T.prix[lang] as string[]

@@ -15,9 +15,15 @@
 .reel strong { font-weight: 750; }
 @media (max-width: 1240px) { .bas { padding-right: 15vw; column-gap: 2.4rem; } }
 @media (max-width: 860px) {
-  .nom span { text-wrap: wrap; word-break: break-all; width: 2.65em; font-size: 35vw; inset-block-start: 12svh; }
   .nom canvas { height: 74svh; }
   .bas { grid-template-columns: minmax(0, 1fr); margin-bottom: 6rem; padding-right: 0; gap: .8rem; }
-  .idee { font-size: 1.5rem; max-width: 11.7em; }
+  .idee { font-size: 1.5rem; max-width: 24em; }
   .navette { width: 9rem; }
+}
+/* le même seuil que le tissage, dans Heros.tsx */
+@media (max-width: 699px) and (orientation: portrait) { .nom span { text-wrap: wrap; word-break: break-all; width: 2.65em; font-size: 35vw; inset-block-start: 12svh; } .idee { max-width: 11.7em; } }
+/* téléphone couché : le texte passe sous les franges, à côté de la navette */
+@media (max-height: 480px) and (orientation: landscape) {
+  .bas { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 1.4rem; margin: 77svh 24vw .8rem var(--marge); padding-right: 0; }
+  .idee { font-size: 1.15rem; max-width: none; } .reel { font-size: 1rem; line-height: 1.25; }
 }

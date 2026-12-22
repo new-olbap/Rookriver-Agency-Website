@@ -13,7 +13,7 @@ export class Corde {
     for (let i = 0; i < n; i++) { const u = i / (n - 1); this.x[i] = this.px[i] = a[0] + (b[0] - a[0]) * u; this.y[i] = this.py[i] = a[1] + (b[1] - a[1]) * u + Math.sin(u * Math.PI) * 8 }
   }
   /** rend l'agitation, pour endormir la boucle */
-  pas(dt: number, g = 1500, frein = .975, doigt?: { x: number; y: number; vx: number; vy: number; r: number }) {
+  pas(dt: number, g: number, frein: number, doigt?: { x: number; y: number; vx: number; vy: number; r: number }) {
     const { x, y, px, py, n } = this, h = Math.min(dt, .024), s = this.L / (n - 1); let agite = 0
     for (let i = 0; i < n; i++) {
       let vx = (x[i] - px[i]) * frein, vy = (y[i] - py[i]) * frein
@@ -33,12 +33,12 @@ export class Corde {
     }
     return agite
   }
-  poser(k = 160) { for (let i = 0; i < k; i++) this.pas(1 / 60, 1500, .9) }
-  /** points lissés, tous les `e` pixels environ */
-  trace(e = 3): P[] {
+  poser(k: number) { for (let i = 0; i < k; i++) this.pas(1 / 60, 1500, .9) }
+  /** points lissés, tous les trois pixels environ */
+  trace(): P[] {
     const { x, y, n } = this, R: P[] = []
     for (let i = 0; i < n - 1; i++) {
-      const a = Math.max(0, i - 1), d = Math.min(n - 1, i + 2), k = Math.max(1, Math.round(Math.hypot(x[i + 1] - x[i], y[i + 1] - y[i]) / e))
+      const a = Math.max(0, i - 1), d = Math.min(n - 1, i + 2), k = Math.max(1, Math.round(Math.hypot(x[i + 1] - x[i], y[i + 1] - y[i]) / 3))
       for (let j = 0; j < k; j++) {
         const t = j / k, t2 = t * t, t3 = t2 * t, w0 = -t3 / 2 + t2 - t / 2, w1 = 1.5 * t3 - 2.5 * t2 + 1, w2 = -1.5 * t3 + 2 * t2 + t / 2, w3 = t3 / 2 - t2 / 2
         R.push([w0 * x[a] + w1 * x[i] + w2 * x[i + 1] + w3 * x[d], w0 * y[a] + w1 * y[i] + w2 * y[i + 1] + w3 * y[d]])
@@ -81,15 +81,15 @@ export function peindre(c: CanvasRenderingContext2D, pts: P[], l: number, teinte
 }
 
 /** Noeud simple, serré autour d'un point. `k` : 1 serré, 0 défait. */
-export function noeud(c: CanvasRenderingContext2D, x: number, y: number, l: number, teinte: string, k: number, angle = 0) {
+export function noeud(c: CanvasRenderingContext2D, x: number, y: number, l: number, teinte: string, k: number, angle: number) {
   const r = l * (1.05 + (1 - k) * 2.4), pts = (a: number, b: number): P[] => Array.from({ length: 26 }, (_, i) => { const t = a + (b - a) * i / 25, u = Math.sin(t) + 2 * Math.sin(2 * t), v = Math.cos(t) - 2 * Math.cos(2 * t); return [x + (u * Math.cos(angle) - v * Math.sin(angle)) * r * .5, y + (u * Math.sin(angle) + v * Math.cos(angle)) * r * .5] })
   // trois arcs qui passent chacun par-dessus le précédent
   for (let i = 0; i < 3; i++) peindre(c, pts(i * 2.0944 - .15, (i + 1) * 2.0944 + .15), l * .95, teinte, { hauteur: i ? 2 : 9, alpha: Math.min(1, k * 2.5) })
 }
 
 /** Points faufilés le long d'un chemin droit : le fil plonge, ressort, plonge. */
-export function faufiler(c: CanvasRenderingContext2D, a: P, b: P, l: number, teinte: string, part = 1, point = 13, vide = 6) {
-  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / (L || 1), uy = (b[1] - a[1]) / (L || 1)
+export function faufiler(c: CanvasRenderingContext2D, a: P, b: P, l: number, teinte: string, part: number) {
+  const point = 13, vide = 6, L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / (L || 1), uy = (b[1] - a[1]) / (L || 1)
   for (let s = 0; s < L * part; s += point + vide) {
     const e = Math.min(L, s + point)
     if (e - s < 4) break

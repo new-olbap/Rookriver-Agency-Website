@@ -144,7 +144,7 @@ export function Phrase({ demo = false, defile }: { /** passe d'elle-même en vue
         <svg className={s.svg} aria-hidden="true"><g ref={encre} className={s.encre} /><g ref={echelle} className={s.echelle} /><path ref={fil} className={s.fil} /></svg>
         <p ref={p} data-phrase="" className={s.phrase}>
           <Ici value={{ uid, suivre }}>{phrases[lang]}</Ici>{'\u2060'}
-          <span ref={point} className={s.point} data-point="" role="slider" tabIndex={0} aria-label={t.point} aria-valuemin={0} aria-valuemax={ORDRE.length} aria-valuenow={ouverts.length} aria-valuetext={t.valeur(nb, duree)} onKeyDown={clavier} onPointerDown={tirer} data-curseur={t.tirer}><i data-temps={duree} /></span>
+          <span ref={point} className={s.point} role="slider" tabIndex={0} aria-label={t.point} aria-valuemin={0} aria-valuemax={ORDRE.length} aria-valuenow={ouverts.length} aria-valuetext={t.valeur(nb, duree)} onKeyDown={clavier} onPointerDown={tirer} data-curseur={t.tirer}><i data-temps={duree} /></span>
         </p>
       </div>
       <div className={s.barre}>

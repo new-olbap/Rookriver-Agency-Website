@@ -33,7 +33,8 @@ export const usePrefs = create<Prefs>()(
     set => ({
       ...neuf,
       palier: 'equilibre', palierAuto: 'equilibre', webgl: true, reduit: false, pret: false, couvert: false,
-      regler: p => set(s => { const n = { ...s, ...p }; return { ...p, palier: n.qualite === 'auto' ? n.palierAuto : n.qualite } }),
+      // l'adresse (?qualite=) et le stockage du visiteur peuvent dire n'importe quoi : un mot inconnu vaut « auto »
+      regler: p => set(s => { const n = { ...s, ...p }, qualite = paliers.find(x => x === n.qualite); return { ...p, qualite: qualite ?? 'auto', heure: heures.find(x => x === n.heure) ?? 'auto', palier: qualite ?? n.palierAuto } }),
     }),
     {
       name: 'rr-prefs', partialize: ({ qualite, heure, mouvement, son, visites }) => ({ qualite, heure, mouvement, son, visites }),

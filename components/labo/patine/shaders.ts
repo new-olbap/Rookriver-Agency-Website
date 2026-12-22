@@ -102,7 +102,6 @@ vec3 studio(vec2 w,float k){
   c+=vec3(.7,.95,1.05)*smoothstep(.055+k,.0,abs(w.x-.6-.05*w.y))*smoothstep(.55+k,.2,abs(w.y));
   return c;}
 float ggx(float nh,float r){float a=r*r,d=nh*nh*(a*a-1.)+1.;return a*a/(3.1416*d*d);}
-vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 void main(){
   vec2 s=(uv-.5)*uEcran,p=(s/(1.-dot(uVue,s))-uCam.xy)/uCam.z+uCam.xy+uDim*.5,q=p/uDim;
   float b0=bord(p);vec3 V=normalize(vec3(-s*.42-uVue*.9,1.));

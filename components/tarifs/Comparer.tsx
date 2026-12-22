@@ -33,13 +33,13 @@ export function Comparer({ lang }: { lang: Lang }) {
   }
   const cle = (o: IdOffre) => ({ 'data-place': place(o), 'data-vue': vue === o || undefined })
   /** `valeurs` sert à savoir si la ligne diffère ; la colonne « Sur mesure » n'entre pas dans la comparaison. */
-  const ligne = (k: string, nom: string, valeurs: string[], cellule: (o: IdOffre, i: number) => ReactNode, libre: string = C.libre[lang]) => { const cache = diff && valeurs.every(v => v === valeurs[0]); return (
+  const ligne = (k: string, nom: string, valeurs: string[], cellule: (o: IdOffre) => ReactNode, libre: string = C.libre[lang]) => { const cache = diff && valeurs.every(v => v === valeurs[0]); return (
     <tr key={k} hidden={cache}>
       <th scope="row">{nom}</th>
-      {IDS.map((o, i) => <td key={o} {...cle(o)}>{offres[o].exemple ? cellule(o, i) : <span className={s.libre}>{libre}</span>}</td>)}
+      {IDS.map(o => <td key={o} {...cle(o)}>{offres[o].exemple ? cellule(o) : <span className={s.libre}>{libre}</span>}</td>)}
     </tr>
   ) }
-  const simple = (k: string, nom: string, f: (o: IdOffre) => string, libre?: string) => ligne(k, nom, PRIX.map(f), o => f(o), libre)
+  const simple = (k: string, nom: string, f: (o: IdOffre) => string, libre?: string) => ligne(k, nom, PRIX.map(f), f, libre)
   const etat = (o: IdOffre, f: IdFonction) => (depart(o).fonctions.includes(f) ? 'compris' : ajouts[o]?.includes(f) ? 'ajoute' : '')
   const titre = (nom: string, lignes: ReactNode, cache: boolean) => <tbody hidden={cache}><tr className={s.groupe}><th colSpan={5} scope="rowgroup">{nom}</th></tr>{lignes}</tbody>
 
@@ -76,7 +76,7 @@ export function Comparer({ lang }: { lang: Lang }) {
           const e = etat(o, f)
           return e === 'compris' ? <span className={s.compris}><Icone nom="coche" taille="1.2em" />{C.compris[lang]}</span>
             : <label className={s.ajout} data-oui={e || undefined}><input type="checkbox" checked={!!e} onChange={() => ajouter(o, f)} /><span aria-hidden="true">{(e ? C.ajoute : C.ajouter)[lang]}</span><span className="vh">{fonctions[f].nom[lang]}, {offres[o].nom[lang]}</span></label>
-        }, C.libre[lang])), diff && g.f.every(f => PRIX.every(o => etat(o, f) === etat(PRIX[0], f))))}</Fragment>)}
+        })), diff && g.f.every(f => PRIX.every(o => etat(o, f) === etat(PRIX[0], f))))}</Fragment>)}
         {titre(C.groupes.recurrent[lang], simple('mois', C.mois[lang], o => fourchette(devis[o].eau, lang), C.prixDevis[lang]), diff && PRIX.every(o => devis[o].eau.join() === devis[PRIX[0]].eau.join()))}
         <tfoot><tr><td />{IDS.map(o => <td key={o} {...cle(o)}>{offres[o].exemple && <button className={s.verser} onClick={() => { verser(choix(o)); versBassin(); jouer('vague') }}>{C.verser[lang]}<span className="vh"> {offres[o].nom[lang]}</span></button>}</td>)}</tr></tfoot>
       </table>

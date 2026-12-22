@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { faq as T } from '@/content/faq'
 import { nomsRoutes } from '@/content/routes'
 import type { Lang } from '@/lib/i18n'
@@ -74,7 +74,7 @@ export function Sonde({ lang }: { lang: Lang }) {
               <div className={s.contenu} hidden={!Q.length}>
                 <h2 className={s.nom}>{v.nom[lang]}{v.m > 0 && <span>{v.m} {T.metres[lang]}</span>}</h2>
                 {v.questions.map(q => (
-                  <details key={q.id} id={q.id} className={s.question} hidden={!Q.includes(q)} open={(cle && n < 3) || undefined} onToggle={() => eau.current?.secouer(90)}>
+                  <details key={q.id} id={q.id} className={s.question} hidden={!Q.includes(q)} open={(cle && n < 3) || undefined} onToggle={() => eau.current?.secouer()}>
                     <summary><i aria-hidden="true" /><h3>{q.q[lang]}</h3></summary>
                     <div className={s.reponse}>
                       <p>{lire(q.r[lang], lang)}</p>
@@ -86,7 +86,7 @@ export function Sonde({ lang }: { lang: Lang }) {
             </Section>
           )
         })}
-        <Section theme="nuit" className={s.fond} style={{ '--bouteille': 1 } as CSSProperties}>
+        <Section theme="nuit" className={s.fond}>
           <div className={s.contenu}>
             {cle && n < TOUTES.length && <button className={s.effacer} onClick={() => { setMot(''); document.getElementById('mot')!.focus() }}>{T.effacer[lang]}</button>}
             <Titre taille={2}>{T.fond[lang]}</Titre>

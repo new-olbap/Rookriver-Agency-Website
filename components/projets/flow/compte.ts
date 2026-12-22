@@ -11,7 +11,7 @@ export const useCalcul = create<Record<Cle, number> & { regler: (c: Cle, v: numb
 }))
 export const avantApres = (c: Record<Cle, number>) => [c.velos * c.copies * c.minutes, c.velos * c.vannes * c.relire] as const
 
-/** 168 : « 2 h 48 » ou « 2h 48m » ; sous une heure : « 24 min » */
+/** 168 : « 2 h 48 » ou « 2 h 48 min » ; sous une heure : « 24 min » */
 export const duree = (min: number, lang: Lang) => {
   const m = Math.round(min), h = Math.floor(m / 60), r = m % 60
   if (!h) return `${r} min`

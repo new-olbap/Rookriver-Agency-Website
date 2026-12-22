@@ -1,6 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { etages, premierTheme, suites, ui } from '@/content/interface'
 import { nomsRoutes, type Route } from '@/content/routes'
 import { useIci } from '@/lib/contexte'
@@ -12,11 +12,11 @@ import { Bouton } from './Bouton'
 import { Icone } from './Icone'
 import { Lien } from './Lien'
 import { Monogramme, Nom } from './Marque'
+import { Reglages } from './Reglages'
 import { figer } from './Vie'
 import s from './Entete.module.css'
 
 const Commandes = dynamic(() => import('./Commandes'), { ssr: false })
-const Reglages = dynamic(() => import('./Reglages').then(m => m.Reglages), { ssr: false })
 
 /** Coupe de la tour, dessinée aux cotes du modèle 3D (1 unité = 40). */
 const y = (z: number) => (9.1 - z) * 40
@@ -55,7 +55,7 @@ export function Entete() {
     const maj = () => {
       const b = barre.current; if (!b) return
       const S = [...document.querySelectorAll<HTMLElement>('main [data-theme], footer[data-theme]')].map(el => ({ el, r: el.getBoundingClientRect() }))
-      for (const [e, y] of [[b, 44], [pouce.current!, innerWidth > 860 ? 44 : innerHeight - 40]] as const) {
+      for (const [e, y] of [[b, 44], [pouce.current!, getComputedStyle(pouce.current!.querySelector('button')!).position === 'fixed' ? innerHeight - 40 : 44]] as const) {
         const sous = S.findLast(({ r }) => r.top <= y && r.bottom > y)?.el, t = sous?.dataset.theme ?? 'nuit', fond = sous ? getComputedStyle(sous).backgroundColor : ''
         if (e.dataset.theme !== t) e.dataset.theme = t
         // un projet a ses propres couleurs : le bandeau prend celle de la section, si elle est pleine
@@ -79,19 +79,21 @@ export function Entete() {
   }, [])
 
   // la surface d'eau du menu : elle monte à l'ouverture puis suit l'élément survolé ou ciblé au clavier
-  useEffect(() => {
+  // useLayoutEffect : quand la recherche remplace le menu, il rend la page avant qu'elle ne la bloque à son tour, pas après
+  useLayoutEffect(() => {
     if (!ouvert) return
     const d = dlg.current!
     d.showModal(); figer(true); niveau.current = .62
     const o = new Onde(40, .2, .97, .004), fixe = usePrefs.getState().reduit
     let n = fixe ? .62 : 1.15, v = 0, entree = fixe ? 1 : 0
     const stop = animer((t, dt) => {
+      if (!eau.current) return // React retire le menu avant d'arrêter la boucle
       const but = niveau.current, av = n
       v += (but - n) * 26 * dt; v *= Math.exp(-5.2 * dt); n += v * dt * 6
       if (Math.abs(n - av) > .002 && !fixe) o.toucher(Math.random(), (av - n) * 60, .12)
       o.pas(); entree = suivre(entree, 1, 5, dt)
       const P = Array.from({ length: o.n }, (_, i) => { const x = i / (o.n - 1); return `${(x * 100).toFixed(1)}% ${(n * 100 - (fixe ? 0 : o.h[i] * .22 + Math.sin(x * 8 + t * 1.1) * .5 + Math.sin(x * 19 - t * 1.6) * .22)).toFixed(2)}%` }).join(',')
-      eau.current!.style.clipPath = `polygon(${P},100% 101%,0% 101%)`
+      eau.current.style.clipPath = `polygon(${P},100% 101%,0% 101%)`
       d.style.clipPath = entree > .995 ? '' : `polygon(0% ${100 - entree * 104}%, 50% ${100 - entree * 104 - Math.sin(entree * Math.PI) * 9}%, 100% ${100 - entree * 104}%, 100% 101%, 0% 101%)`
     })
     jouer('vague')
@@ -123,7 +125,7 @@ export function Entete() {
   return (
     <>
       <header ref={barre} className={s.entete} data-theme={premierTheme(route, slug)}>
-        <Lien vers="accueil" trait="nu" className={s.marque}><Monogramme anime /><Nom /><span className="vh">, {lang === 'fr' ? 'accueil' : 'home'}</span>{suites[route!] && <span key={route} className={s.suite} aria-hidden="true">&amp; {suites[route!]![lang]}</span>}</Lien>
+        <Lien vers="accueil" trait="nu" className={s.marque}><Monogramme /><Nom /><span className="vh">, {lang === 'fr' ? 'accueil' : 'home'}</span>{suites[route!] && <span key={route} className={s.suite} aria-hidden="true">&amp; {suites[route!]![lang]}</span>}</Lien>
         <nav className={s.liens} aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
           {(['creations', 'sites', 'tarifs', 'studio'] as const).map(r => <Lien key={r} vers={r} trait="nav" aria-current={route === r ? 'page' : undefined}>{nomsRoutes[r][lang]}</Lien>)}
         </nav>

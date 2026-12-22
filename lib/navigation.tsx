@@ -58,9 +58,12 @@ export function nommer(el: HTMLElement) {
 export function inonder(cadre: HTMLElement, changer: () => void) {
   if (reduit() || !document.startViewTransition || document.visibilityState !== 'visible') return changer()
   cadre.style.viewTransitionName = 'cadre'; document.documentElement.dataset.passage = 'cadre'
-  const vt = document.startViewTransition(changer)
+  const vt = enCours = document.startViewTransition(changer)
   vt.ready.then(() => monter('cadre')).catch(() => {})
-  vt.finished.finally(() => { cadre.style.viewTransitionName = ''; delete document.documentElement.dataset.passage })
+  vt.finished.finally(() => {
+    if (enCours === vt) { enCours = null; delete document.documentElement.dataset.passage }
+    if (document.documentElement.dataset.passage !== 'cadre') cadre.style.viewTransitionName = '' // un second geste a pu repartir dans le même cadre
+  })
 }
 
 /** Monté une fois dans la mise en page : débloque la transition dès que la nouvelle page est en place. */

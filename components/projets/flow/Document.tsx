@@ -20,6 +20,7 @@ export const mots = {
   fr: { nom: 'Nom', velo: 'Vélo', souci: 'Problème', jour: 'Pour', travail: 'À faire', prix: 'Prix', piece: 'Pièce', dest: 'Pour', message: 'Message', paye: 'Payé', tel: 'Appeler' },
   en: { nom: 'Name', velo: 'Bike', souci: 'Problem', jour: 'For', travail: 'To do', prix: 'Price', piece: 'Part', dest: 'For', message: 'Message', paye: 'Paid', tel: 'Call' },
 }
+export const SUITE = ['devis', 'commande', 'rappel', 'facture'] as const
 export const prix = (n: number, lang: Lang) => lang === 'fr' ? `${n} €` : `€${n}`
 
 /** Les lignes d'un document : [intitulé, valeur]. Un document ne contient que des mots de la fiche, ou ce que la réparation implique. */

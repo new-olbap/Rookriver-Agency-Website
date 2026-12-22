@@ -43,16 +43,4 @@ export class Patine {
     for (let i = 0; i < this.vert.length; i++) { this.px[i * 4] = this.vert[i] * 255; this.px[i * 4 + 1] = Math.min(1, this.eau[i]) * 255; this.px[i * 4 + 3] = 255 }
     this.tex.needsUpdate = true
   }
-  /** 64 x 128 cellules sur 8 bits : environ 11 ko une fois en texte */
-  ecrire() {
-    let s = ''
-    for (let y = 0; y < this.H; y += 2) for (let x = 0; x < this.L; x += 2) s += String.fromCharCode(Math.round(this.vert[y * this.L + x] * 255))
-    return btoa(s)
-  }
-  lire(b64: string) {
-    const s = atob(b64); if (s.length !== this.L * this.H / 4) return
-    for (let y = 0; y < this.H; y++) for (let x = 0; x < this.L; x++) this.vert[y * this.L + x] = s.charCodeAt((y >> 1) * this.L / 2 + (x >> 1)) / 255
-    this.envoyer()
-  }
-  effacer() { this.vert.fill(0); this.eau.fill(0); this.envoyer() }
 }

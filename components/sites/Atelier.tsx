@@ -16,7 +16,7 @@ import { Site } from './Site'
 import s from './Atelier.module.css'
 
 const noms = Object.keys(styles) as Style[]
-const POLICE: Record<Style, string> = { minimaliste: "500 1.45rem 'S Instrument'", corporate: "800 1.4rem 'S Schibsted'", editorial: "400 2.05rem 'S League'", organique: "700 1.6rem 'S Sansita'", creatif: "400 1.22rem 'S Climate'", luxe: "400 1.95rem 'S Imbue'", futuriste: "600 1.85rem 'S Handjet'", immersif: "400 1.15rem 'S Unbounded'" }
+const POLICE: Record<Style, string> = { minimaliste: "500 1.45rem/1 'S Instrument'", corporate: "800 1.4rem/1 'S Schibsted'", editorial: "400 2.05rem/1 'S League'", organique: "700 1.6rem/1 'S Sansita'", creatif: "400 1.22rem/1 'S Climate'", luxe: "400 1.95rem/1 'S Imbue'", futuriste: "600 1.85rem/1 'S Handjet'", immersif: "400 1.15rem/1 'S Unbounded'" }
 const LARGEURS = { ordinateur: 1120, telephone: 390 }
 
 /** Choix exclusif : de vrais boutons radio, donc les flèches du clavier marchent sans une ligne de code. */
@@ -26,7 +26,7 @@ function Choix<V extends string | number>({ nom, legende, valeurs, choisi, quand
 
 export default function Atelier({ lang }: { lang: Lang }) {
   const E = useEssai(), { nom, metier, a, b, cote, couleur, lettres, espace, anim, regler } = E
-  const { reduit } = usePrefs(), boite = useRef<HTMLDivElement>(null), cadre = useRef<HTMLDivElement>(null), bande = useRef<HTMLFieldSetElement | null>(null)
+  const { reduit } = usePrefs(), boite = useRef<HTMLDivElement>(null), cadre = useRef<HTMLDivElement>(null), bande = useRef<HTMLDivElement>(null)
   const [taille, setTaille] = useState({ w: 0, h: 0 }), etroit = taille.w < 600, auto = etroit ? 'telephone' : 'ordinateur'
   const [vu, setVu] = useState({ a, b, metier, ecran: E.format, cle: 0 }), format = vu.ecran ?? auto, voulu = useRef({ a, b, metier, ecran: E.format }), eau = useRef({ n: -.2, but: -.2, onde: null as Onde | null }), vague = useRef<SVGPathElement>(null)
   const actif = cote === 'b' && b ? b : a, animation = reduit ? 0 : anim
@@ -45,7 +45,7 @@ export default function Atelier({ lang }: { lang: Lang }) {
     const k = eau.current; k.onde ??= new Onde(60, .24, .975, .006); k.but = 1.15; k.onde.toucher(Math.random(), 9, .2); jouer('vague')
   }, [a, b, metier, E.format, reduit])
   useImage(boite, (t, dt) => {
-    const k = eau.current; if (k.but < 0 && k.n < -.14) return
+    const k = eau.current; if (k.but < 0 && k.n < -.14) return false
     k.n = suivre(k.n, k.but, k.but > 0 ? 7 : 4.6, dt)
     if (k.but > 0 && k.n > 1.08) { k.but = -.2; const v = voulu.current; setVu(x => ({ ...v, cle: x.cle + 1 })); k.onde!.toucher(.5, -8, .2) }
     k.onde!.pas()
@@ -82,9 +82,9 @@ export default function Atelier({ lang }: { lang: Lang }) {
       </p>
       <p id="essai-nom" className={s.note} aria-live="polite">{!nom.trim() ? T.vide[lang] : nom.length >= LONG_MAX ? T.long[lang] : T.garde[lang]}</p>
 
-      <div className={s.liste} ref={el => { bande.current = el?.querySelector('fieldset') ?? null }}>
+      <div className={s.liste} ref={bande}>
         {b && <div className={s.cotes}>{(['a', 'b'] as const).map(c => <button key={c} type="button" aria-pressed={cote === c} onClick={() => regler({ cote: c })}><span>{c === 'a' ? T.gauche[lang] : T.droite[lang]}</span>{directions[c === 'a' ? a : b].nom[lang]}</button>)}</div>}
-        <Choix nom="style" legende={b ? T.aide[lang] : T.choisir[lang]} className={s.styles} valeurs={noms} choisi={actif} quand={choisir} rendu={x => <span style={{ font: POLICE[x].replace(/ '/, "/1 '") }}>{directions[x].nom[lang]}</span>} />
+        <Choix nom="style" legende={b ? T.aide[lang] : T.choisir[lang]} className={s.styles} valeurs={noms} choisi={actif} quand={choisir} rendu={x => <span style={{ font: POLICE[x] }}>{directions[x].nom[lang]}</span>} />
         <p className={s.effet}>{styles[actif].effet[lang]}</p>
         <button type="button" className={s.comparer} aria-pressed={!!b} onClick={() => { position.current = .5; cadre.current!.style.setProperty('--c', '50%'); regler(b ? { b: null, cote: 'a' } : { b: a === 'luxe' ? 'creatif' : 'luxe', cote: 'b' }) }}>{b ? T.finir[lang] : T.comparer[lang]}</button>
       </div>
@@ -110,7 +110,7 @@ export default function Atelier({ lang }: { lang: Lang }) {
             {couleurs.map(c => <label key={c.hex} title={c.nom[lang]}><input type="radio" name="couleur" checked={couleur === c.hex} onChange={() => regler({ couleur: c.hex })} /><span style={{ background: c.hex }} /><span className="vh">{c.nom[lang]}</span></label>)}
             <label className={s.libre} title={T.votre[lang]}><input type="color" value={couleur ?? styles[actif].couleur} onChange={e => regler({ couleur: e.target.value })} /><span>{T.votre[lang]}</span></label>
           </div></fieldset>
-          <Choix nom="lettres" legende={T.lettres[lang]} className={s.lettres} valeurs={['', ...noms] as const} choisi={lettres ?? ''} quand={x => regler({ lettres: x || null })} rendu={x => <span style={x ? { font: POLICE[x].replace(/ '/, "/1 '") } : undefined}>{x ? T.lettresNoms[x][lang] : T.lettresOrigine[lang]}</span>} />
+          <Choix nom="lettres" legende={T.lettres[lang]} className={s.lettres} valeurs={['', ...noms] as const} choisi={lettres ?? ''} quand={x => regler({ lettres: x || null })} rendu={x => <span style={x ? { font: POLICE[x] } : undefined}>{x ? T.lettresNoms[x][lang] : T.lettresOrigine[lang]}</span>} />
           <label className={s.espace}>{T.densite[lang]}<span><i>{T.serre[lang]}</i><input type="range" min={.5} max={1.5} step={.05} value={espace} onChange={e => regler({ espace: +e.target.value })} /><i>{T.aere[lang]}</i></span></label>
           <Choix nom="anim" legende={T.anim[lang]} valeurs={[0, 1, 2] as const} choisi={animation} quand={x => regler({ anim: x })} rendu={x => <span>{T.anims[lang][x]}</span>} />
           <Choix nom="format" legende={T.format[lang]} valeurs={['ordinateur', 'telephone'] as const} choisi={E.format ?? auto} quand={x => regler({ format: x })} rendu={x => <span>{T.formats[lang][x === 'ordinateur' ? 0 : 1]}</span>} />

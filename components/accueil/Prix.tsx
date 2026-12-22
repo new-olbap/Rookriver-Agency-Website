@@ -2,8 +2,8 @@
 import { useRef } from 'react'
 import { prix as T } from '@/content/accueil'
 import { mention, provisoire, valide } from '@/content/tarifs'
-import type { Lang } from '@/lib/i18n'
-import { pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { deux, type Lang } from '@/lib/i18n'
+import { borner, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { chiffrer, choixVide, duree, fourchette, versAdresse } from '@/lib/prix'
 import { Bouton } from '../Bouton'
 import { Section } from '../Eau'
@@ -22,7 +22,7 @@ export function Prix({ lang }: { lang: Lang }) {
     R[0] = suivre(R[0], pointeur.actif ? (pointeur.x - r.left) / r.width : .5 + .5 * Math.sin(t * .35), 5, dt)
     R[1] = suivre(R[1], pointeur.actif ? (pointeur.y - r.top) / r.height : .2, 5, dt)
     el.style.setProperty('--x', `${(R[0] * 100).toFixed(1)}%`); el.style.setProperty('--y', `${(R[1] * 200).toFixed(1)}%`)
-    el.style.setProperty('--n', Math.max(0, Math.min(1, (innerHeight * .86 - r.top) / (innerHeight * .72))).toFixed(3))
+    el.style.setProperty('--n', borner((innerHeight * .86 - r.top) / (innerHeight * .72)).toFixed(3))
   }, !reduit)
   return (
     <Section theme="chaux" className={s.prix}>
@@ -37,7 +37,7 @@ export function Prix({ lang }: { lang: Lang }) {
               <td data-titre={T.colonnes.cuivre[lang]} className={s.metal}>{fourchette(l.devis.cuivre, lang)}</td>
               <td data-titre={T.colonnes.eau[lang]} className={s.flot}>{l.devis.eau[1] ? fourchette(l.devis.eau, lang) : T.rien[lang]}</td>
               <td data-titre={T.colonnes.temps[lang]}>{duree(l.devis.semaines, lang)}</td>
-              <td><Lien vers="configurateur" suite={`?${versAdresse(l.choix)}`}>{T.partir[lang]}<span className="vh">{lang === 'fr' ? '\u00a0: ' : ': '}{l.nom[lang]}</span></Lien></td>
+              <td><Lien vers="configurateur" suite={`?${versAdresse(l.choix)}`}>{T.partir[lang]}<span className="vh">{deux(lang)}{l.nom[lang]}</span></Lien></td>
             </tr>
           ))}
         </tbody>

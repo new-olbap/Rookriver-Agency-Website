@@ -1,5 +1,7 @@
 /* La table occupe le bas de l'écran ; tout se mesure depuis son chant. */
 .etabli { --bande: 5.6rem; position: relative; height: 100svh; min-height: 43rem; max-height: 78rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: 2rem; overflow: clip; background: linear-gradient(#e9efec, var(--chaux) 45%, #d9e3dd); }
+/* animations coupées en chemin : sinon le titre reste descendu derrière les tours */
+:global([data-reduit]) .etabli { --s: 0 !important; --mx: 0 !important; }
 .haut { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1.5vw; position: relative; padding: clamp(5.8rem, 12svh, 8.5rem) var(--marge) 0; translate: 0 calc(var(--s, 0) * 14svh); }
 .h1 { flex: none; font-size: min(5.5vw, 13svh); line-height: .93; max-width: 13em; }
 .chapo { margin-top: .35rem; width: min(27vw, 40rem); font-size: clamp(1.0625rem, 1.3vw, 1.4rem); line-height: 1.42; text-wrap: balance; }
@@ -7,7 +9,7 @@
 /* le jour qui entre par une fenêtre, hors champ à gauche */
 .jour { position: absolute; inset: -10% 0 20% 0; overflow: hidden; pointer-events: none; translate: calc(var(--mx, 0) * 10px) calc(var(--s, 0) * 9svh); mask: linear-gradient(#000 70%, transparent); }
 .jour i { position: absolute; left: 30%; top: 4%; width: 40%; height: 92%; transform: skewY(27deg); filter: blur(9px); opacity: .85;
-  background: repeating-linear-gradient(90deg, #fffaf0 0 21.5%, transparent 21.5% 25%), linear-gradient(#fffaf0, #fffaf0); mask: repeating-linear-gradient(90deg, #000 0 30.5%, #0003 30.5% 33.33%), repeating-linear-gradient(#000 0 22.5%, #0003 22.5% 25%); mask-composite: intersect; background: linear-gradient(100deg, #fff7e6, #fffdf8); }
+  mask: repeating-linear-gradient(90deg, #000 0 30.5%, #0003 30.5% 33.33%), repeating-linear-gradient(#000 0 22.5%, #0003 22.5% 25%); mask-composite: intersect; background: linear-gradient(100deg, #fff7e6, #fffdf8); }
 
 .question, .resume { grid-row: 2; align-self: baseline; position: relative; margin: 2.6svh var(--marge) 0; translate: 0 calc(var(--s, 0) * 14svh); }
 .question { margin-right: 0; font-size: clamp(1.5rem, 2.3vw, 2.5rem); line-height: 1.05; }

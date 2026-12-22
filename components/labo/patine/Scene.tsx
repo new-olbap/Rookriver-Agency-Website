@@ -2,6 +2,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react'
 import { observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs, type Palier } from '@/lib/prefs'
+import { alleger } from '../rendu'
 import type { PropsExperience } from '../types'
 import { creer, type Geste, type Moteur, type Outil } from './moteur'
 import s from './Scene.module.css'
@@ -27,7 +28,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const reduit = useReduit(), palier = usePrefs(p => p.palier), [version, setVersion] = useState(0), [sans, setSans] = useState(false)
   const v = { annees: Number(valeurs.annees), pluie: Number(valeurs.pluie), sel: Number(valeurs.sel) }, outil = String(valeurs.geste) as Outil
   // ce que la boucle lit sans relancer React
-  const m = useRef({ v, avant: 0, retaille: true, facteur: 1, lent: 0, depuis: 0, appui: false, dernier: null as number[] | null, auto: [] as number[][], tel: null as number[] | null })
+  const m = useRef({ v, avant: 0, ech: 1, lent: 0, duree: 0, appui: false, dernier: null as number[] | null, auto: [] as number[][], tel: null as number[] | null })
   useEffect(() => { m.current.v = v; moteur.current?.regler(v); if (reduit) fixe() }, [v.annees, v.pluie, v.sel]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /** l'atelier efface son titre au premier geste */
@@ -41,25 +42,22 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     // la tôle s'arrête là où commence le titre de l'atelier (ou là où il finit, sur téléphone)
     const telephone = innerWidth <= 860, tete = d.closest('section'), h1 = tete?.querySelector('h1')?.getBoundingClientRect(), mot = tete?.querySelector('header p')?.getBoundingClientRect(), boite = d.getBoundingClientRect()
     const titre = !h1?.height ? (telephone ? 70 : d.clientHeight * .2) : telephone ? h1.bottom - boite.top + 18 : boite.bottom - h1.top + 24
-    const x = creer(c, { cote: PALIERS[palier][0], parImage: PALIERS[palier][1], telephone, titre, entete: h1?.height ? 92 : d.clientHeight * .09, approche: !h1?.height ? titre : telephone ? 96 : mot ? boite.bottom - mot.top + 30 : titre, gestes: gestes.current, fond: [n >> 16, n >> 8 & 255, n & 255].map(k => (k / 255) ** 2.2) })
-    if (!x) { setSans(true); return }
-    moteur.current = x; Object.assign(m.current, { retaille: true, facteur: 1, lent: 0, avant: 0 }); x.regler(m.current.v)
+    try { moteur.current = creer(c, { cote: PALIERS[palier][0], parImage: PALIERS[palier][1], telephone, titre, entete: h1?.height ? 92 : d.clientHeight * .09, approche: !h1?.height ? titre : telephone ? 96 : mot ? boite.bottom - mot.top + 30 : titre, gestes: gestes.current, fond: [n >> 16, n >> 8 & 255, n & 255].map(k => (k / 255) ** 2.2) }) } catch (y) { console.warn(y) }
+    const x = moteur.current; if (!x) { setSans(true); return }
+    Object.assign(m.current, { ech: 1, avant: 0 }); x.regler(m.current.v)
     if (reduit) { x.lum[0] = -.35; x.lum[1] = .3; fixe() }
     // le cadre change de forme : la tôle est recoupée, puis rejoue ses années et vos gestes
-    const ro = observerTaille(() => { if (Math.abs(d.clientWidth / Math.max(1, d.clientHeight) / x.ratio - 1) > .03) setVersion(k => k + 1); else if (reduit) fixe(); else m.current.retaille = true })
+    const ro = observerTaille(() => { if (Math.abs(d.clientWidth / Math.max(1, d.clientHeight) / x.ratio - 1) > .03) setVersion(k => k + 1); else if (reduit) fixe() })
     ro.observe(d)
     const perdu = (e: Event) => e.preventDefault(), rendu = () => setVersion(k => k + 1)
     c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu); document.addEventListener('fullscreenchange', rendu)
     return () => { ro.disconnect(); document.removeEventListener('fullscreenchange', rendu); c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); moteur.current = null; x.detruire() }
   }, [palier, version, reduit]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useImage(cadre, t => {
+  useImage(cadre, (t, image) => {
     const x = moteur.current, e = m.current; if (!x) return
     const dt = Math.min(.25, e.avant ? t - e.avant : .016); e.avant = t
-    // plus de 24 ms par image pendant deux secondes : on baisse la définition, jamais sous 70 %
-    e.lent = dt > .024 ? e.lent + dt : 0
-    if (e.lent > 2 && e.facteur > .7) { e.facteur = Math.max(.7, e.facteur * .85); e.lent = 0; e.retaille = true }
-    if (e.retaille) { x.tailler(Math.min(devicePixelRatio, PALIERS[palier][2]) * e.facteur); e.retaille = false }
+    alleger(e, image, .7); x.tailler(Math.min(devicePixelRatio, PALIERS[palier][2]) * e.ech)
     const r = cadre.current!.getBoundingClientRect(), [px, py] = e.tel ?? (pointeur.actif ? [(pointeur.x - r.left) / r.width * 2 - 1, 1 - (pointeur.y - r.top) / r.height * 2].map(k => Math.max(-1.2, Math.min(1.2, k))) : [-.45 + .12 * Math.sin(t * .3), .5])
     if (!e.appui) x.cam[2] = suivre(x.cam[2], joue() ? x.vise : 1, 1.7, dt) // jamais pendant un trait
     x.lum[0] = suivre(x.lum[0], px * .62, 2.4, dt); x.lum[1] = suivre(x.lum[1], py * .4 + .12, 2.4, dt)

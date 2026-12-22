@@ -34,6 +34,9 @@ export function tailler(c: Choix): Bloc[] {
   return blocs
 }
 
+/** Une option posée sur un site d'une page : sa ligne du barème. */
+export const option = (f: IdFonction) => chiffrer({ ...choixVide, projets: ['site'], pages: 1, fonctions: [f] }).lignes[1]
+
 /** Haut de l'échelle graduée : fixe pour les quatre offres, elle ne double que si le niveau la dépasse. */
 export const echelle = (haut: number) => { let e = 12000; while (haut > e * .97) e *= 2; return e }
 
@@ -73,7 +76,7 @@ export function ranger(avant: Pose[], blocs: Bloc[], souhait?: { id: Id; col: nu
 }
 
 export const pose = (c: Choix, id: Id) => id === 'pages' ? c.pages > 1 : id === 'style' ? c.direction !== 'minimaliste' : id[0] === 'p' ? c.projets.includes(id.slice(2) as TypeProjet) : c.fonctions.includes(id.slice(2) as IdFonction)
-type Refus = 'projet' | 'visuel' | 'compris'
+export type Refus = 'projet' | 'visuel' | 'compris'
 /** Pourquoi une option ne peut pas être posée. */
 export function refus(c: Choix, id: Id): Refus | null {
   if (id[0] !== 'f') return null

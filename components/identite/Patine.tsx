@@ -7,7 +7,7 @@ import type { Lang } from '@/lib/i18n'
 import { animer, borner, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
-import { contraste } from './trace'
+import { version } from './trace'
 import regle from './Trait.module.css'
 import s from './Patine.module.css'
 
@@ -102,7 +102,7 @@ export function Patine({ lang }: { lang: Lang }) {
         {couleurs.map(c => {
           const la = t >= c.t
           return (
-            <li key={c.nom} data-la={la || undefined} style={{ '--c': c.hex, '--e': contraste(c.hex, '#081714') > contraste(c.hex, '#f4f8f6') ? '#081714' : '#f4f8f6' } as CSSProperties}>
+            <li key={c.nom} data-la={la || undefined} style={{ '--c': c.hex, '--e': version(c.hex) === 'sombre' ? '#081714' : '#f4f8f6' } as CSSProperties}>
               <button disabled={!la} onClick={() => copier(c.hex)}>
                 <span className="vh">{T.copier[lang]} </span><b>{c.l[lang]}</b><span>{la ? c.dit[lang] : T.attendre[lang]}</span><span className={s.hex}>{copie?.ok && copie.hex === c.hex ? T.copie[lang] : c.hex}</span>
               </button>

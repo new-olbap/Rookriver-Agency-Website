@@ -221,7 +221,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   const glisser = (e: PointerEvent) => { if (!G) return; const w = semaineA(e); if (e.type === 'pointerdown') { setLit(false); S.tire = w } if (S.tire !== null) { S.tire = w; setMois(moisDe(Math.round(w))) } setVu(e.pointerType === 'mouse' && S.tire === null ? Math.round(w) : null) }
   const finir = () => { S.tire = null; S.veille = 0 }
   const jouerLAnnee = () => { if (!lit && S.sem > 50) S.sem = 0; setLit(!lit) }
-  const telecharger = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv(lang)], { type: 'text/csv' })); a.download = 'orbit-exemple.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4) }
+  const telecharger = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv(lang)], { type: 'text/csv' })); a.download = lang === 'fr' ? 'orbit-exemple.csv' : 'orbit-example.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4) }
   const bas = () => racine.current!.getBoundingClientRect().bottom + scrollY - innerHeight // en pixels : au doigt et en mouvement réduit, `decalage` n'est pas suivi
   const montrer = () => { if (!mini && S.p < .95) defilerVers(bas(), { immediat: true }) }
   useEffect(() => { // « Douze mois, douze réponses » renvoie ici
@@ -239,7 +239,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
 
   return (
     <section ref={racine} id={mini ? undefined : 'outil'} className={`${s.racine} ${mini ? s.mini : ''}`} data-theme="chaux" aria-label={mini ? (fr ? 'ORBIT sur téléphone' : 'ORBIT on a phone') : 'ORBIT'}>
-      <div ref={scene} className={s.scene} data-vivant={vivant || undefined} data-repli={(pret && !vivant) || undefined} data-tableau={tableau || undefined} onPointerMove={() => { S.veille = 0 }}>
+      <div ref={scene} className={s.scene} data-repli={(pret && !vivant) || undefined} data-tableau={tableau || undefined} onPointerMove={() => { S.veille = 0 }}>
         {children}
         {!mini && <div className={s.enseigne}><Enseigne lang={lang} actif={pret && !vivant} /></div>}
         <svg className={s.traits} aria-hidden="true">
@@ -255,7 +255,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
             {actif.id !== sujet && <circle className={s.orbite} clipPath={G.etroit ? `url(#${uid}c)` : undefined} cx={G.cx} cy={G.cy} r={rho(Math.abs(actif.r))} />}
             {IDS.map(id => <path key={id} ref={el => { traces.current[id] = el }} className={s.trainee} data-actif={id === actif.id || undefined} />)}
             <g className={s.temps} transform={`translate(${B.x} ${B.y})`}>
-              {MOIS.map(([debut], m) => <path key={m} className={s.graduation} d={`M${(debut / 52 * B.l).toFixed(1)} 0V${B.h}`} />)}
+              {MOIS.map(([debut], m) => <path key={m} d={`M${(debut / 52 * B.l).toFixed(1)} 0V${B.h}`} />)}
               <svg width={B.l} height={B.h}><g ref={fenetre}><rect x={-4.5 / 52 * B.l} width={9 / 52 * B.l} height={B.h} /><path className={s.maintenant} d={`M0 0V${B.h}`} /></g></svg>
               <path className={s.courbe} d={courbe(actif.id)} /><path className={`${s.courbe} ${s.courbeSujet}`} d={courbe(sujet)} />
               {vu !== null && <path className={s.viseur} d={`M${((vu + .5) / 52 * B.l).toFixed(1)} 0V${B.h}`} />}
@@ -270,7 +270,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
             <p className={s.legende}>{fr ? 'Plus une goutte est proche, plus elle explique. ' : 'The closer a drop, the more it explains. '}{G?.etroit ? (fr ? 'Au‑delà du pointillé, peut-être le hasard. Touchez une goutte pour la nommer.' : 'Beyond the dashes, maybe chance. Tap a drop to name it.') : fr ? 'Plus elle est grosse, plus elle a bougé.' : 'The bigger it is, the more it moved.'}</p>
             <div className={s.lecture} aria-live="polite">
               <p className={s.sujet}><span className="vh">{titre} </span>{constat(le, lang)}</p>
-              <p className={s.reponse}>{phrase}</p>
+              <p>{phrase}</p>
               <p className={s.r}>{fr ? 'Corrélation' : 'Correlation'} <b>{nombre(actif.r, lang, 2)}</b>. {fr ? 'Elle montre où regarder, elle ne prouve rien.' : 'It shows where to look; it proves nothing.'}</p>
             </div>
             <div className={s.actions}>
@@ -305,7 +305,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
                 onChange={e => { if (S.tire === null) { setLit(false); setMois(+e.target.value) } }} onPointerDown={glisser} onPointerMove={glisser} onPointerUp={finir} onPointerCancel={finir} onPointerLeave={() => setVu(null)} />
               {vu !== null && <p className={s.bulle} data-bord={vu > 40 || undefined} style={{ left: `${(vu + .5) / .52}%` }}>{fr ? 'Semaine du ' : 'Week of '}{lundi(vu, lang)}<br /><b>{court(sujet, annee(sujet)[vu], lang)}</b> {fiches[sujet].nom[lang].toLowerCase()}<br /><b>{court(actif.id, annee(actif.id)[vu], lang)}</b> {fiches[actif.id].nom[lang].toLowerCase()}</p>}
             </div>
-            <ol className={s.mois} aria-hidden="true">{MOIS.map(([debut, n], m) => <li key={m} data-ici={m === mois || undefined} style={{ gridColumn: `span ${n}` }}><span data-court={new Date(2025, m).toLocaleDateString(lang, { month: 'short' })}>{nomsMois[lang][m]}</span></li>)}</ol>
+            <ol className={s.mois} aria-hidden="true">{MOIS.map(([, n], m) => <li key={m} data-ici={m === mois || undefined} style={{ gridColumn: `span ${n}` }}><span data-court={new Date(2025, m).toLocaleDateString(lang, { month: 'short' })}>{nomsMois[lang][m]}</span></li>)}</ol>
           </div>
         </div>
 

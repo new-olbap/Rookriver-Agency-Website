@@ -9,5 +9,5 @@ import s from './Banc.module.css'
 
 /** À part : la page s'affiche et répond avant l'arrivée du moteur 3D. */
 export default function Toile({ lang, etat }: { lang: Lang; etat: RefObject<Etat> }) {
-  return <Scene immediat className={s.toile} etiquette={t.scene[lang]} repli={<Repli lang={lang} />}><Flacon etat={etat} /></Scene>
+  return <Scene className={s.toile} etiquette={t.scene[lang]} repli={<Repli lang={lang} />}><Flacon etat={etat} /></Scene>
 }

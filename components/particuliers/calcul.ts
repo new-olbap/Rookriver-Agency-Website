@@ -41,7 +41,7 @@ export function ranger(taches: Tache[]): { jours: Tache[][]; reste: Tache[] } {
 }
 
 /** Places sur la table, en % de la largeur : la tour choisie prend plus de place, ses voisines s'écartent. */
-export function places(i: number, n = ids.length, large = 2.3) {
-  const total = n - 1 + large
-  return Array.from({ length: n }, (_, k) => (k < i ? k + .5 : k === i ? k + large / 2 : k - .5 + large) / total * 100)
+export function places(i: number) {
+  const large = 2.3, total = ids.length - 1 + large
+  return ids.map((_, k) => (k < i ? k + .5 : k === i ? k + large / 2 : k - .5 + large) / total * 100)
 }

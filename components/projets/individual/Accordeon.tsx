@@ -75,7 +75,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
 
   const viser = (ev: PointerEvent) => {
     const r = boite.current!.getBoundingClientRect(), e = m.current, x = borner((ev.clientX - r.left) / r.width, 0, .999)
-    if (e.debout) { const k = Math.min(2, Math.max(0, Math.floor((ev.clientY - r.top) / r.height * 3))), [a, z] = [COUPES[k], COUPES[k + 1]]; e.visee = { ligne: k, q: a + x * (z - a) - .5 } }
+    if (e.debout) { const k = borner(Math.floor((ev.clientY - r.top) / r.height * 3), 0, 2), [a, z] = [COUPES[k], COUPES[k + 1]]; e.visee = { ligne: k, q: a + x * (z - a) - .5 } }
     else e.visee = { ligne: 0, q: x * 10 - .5 }
   }
   const lacher = () => { m.current.visee = null; m.current.t = 99 }
@@ -91,7 +91,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       {[0, 1, 2].map(r => (
         <span key={r} className={s.r}>
           {NOM.slice(COUPES[r], COUPES[r + 1]).map((c, k) => <span key={k} className={s.l} data-mot={mots[COUPES[r] + k]}>{c}</span>)}
-          {r === 2 && <b className={s.point} data-point="" data-curseur={fixe ? undefined : geste} onPointerDown={fixe ? undefined : tirer} />}
+          {r === 2 && <b className={s.point} data-curseur={fixe ? undefined : geste} onPointerDown={fixe ? undefined : tirer} />}
         </span>
       ))}
     </div>

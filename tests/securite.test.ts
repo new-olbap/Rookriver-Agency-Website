@@ -97,5 +97,6 @@ test('« Effacer mes traces » : les réglages ne reviennent pas tout seuls', as
     p.regler({ visites: 4, heure: 'nuit' }); assert.match(m.get('rr-prefs')!, /"visites":4/)
     oublierPrefs(); p.regler({ palierAuto: 'performance' }); assert.ok(!m.has('rr-prefs')); assert.equal(usePrefs.getState().visites, 0)
     p.regler({ son: true }); assert.match(m.get('rr-prefs')!, /"son":true/, 'un nouveau choix se garde')
+    p.regler({ qualite: 'x' as never, heure: 'x' as never, palierAuto: 'cinema' }); const { qualite, heure, palier } = usePrefs.getState(); assert.deepEqual([qualite, heure, palier], ['auto', 'auto', 'cinema'], 'un mot inconnu venu de l’adresse ou du stockage vaut « auto »')
   } finally { delete (globalThis as { window?: unknown }).window }
 })

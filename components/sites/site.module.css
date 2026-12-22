@@ -75,7 +75,7 @@
 .corporate .phrase { grid-area: 2 / 1; padding: calc(22px * var(--e)) 40px 0; max-width: 36em; }
 .corporate .action { grid-area: 3 / 1; justify-self: start; margin: calc(26px * var(--e)) 40px calc(36px * var(--e)); padding: 0 24px; background: #fff; color: var(--dom-n); font-weight: 700; }
 .corporate .image { grid-area: 1 / 2 / -1; position: relative; }
-.corporate .image::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--dom-f) 0 25%, transparent 0) 0 0 / 400% 100%; background: linear-gradient(90deg, var(--dom-f) 0 0) 0 0 / 25% 100% no-repeat; animation: volets calc(9s * var(--rythme)) 1.4s var(--tour) infinite both; }
+.corporate .image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--dom-f) 0 0) 0 0 / 25% 100% no-repeat; animation: volets calc(9s * var(--rythme)) 1.4s var(--tour) infinite both; }
 @keyframes volets { 0%, 8% { background-position: 0 0; } 20%, 30% { background-position: 33.4% 0; } 42%, 52% { background-position: 66.7% 0; } 64%, 74% { background-position: 100% 0; } 90%, to { background-position: 0 0; } }
 .corporate .liste { padding: 0 40px calc(70px * var(--e)); }
 .corporate .titre { font-weight: 700; font-size: calc(17px * var(--fk)); padding: calc(20px * var(--e)) 0 12px; }
@@ -173,9 +173,8 @@
 .luxe { font-family: 'S Newsreader', serif; font-size: 18px; --papier: var(--dom-n); --encre-s: oklch(from var(--dom) .93 .02 h); --a: oklch(from var(--dom) .3 calc(c * .6) h); --b: oklch(from var(--dom) .66 calc(c * .8) h); --c: oklch(from var(--dom) .17 calc(c * .4) h); --d: oklch(from var(--dom) .86 calc(c * .35) calc(h + 40)); --trait: oklch(from var(--dom) .8 calc(c * .3) h); }
 .luxe .tete { position: absolute; inset: 0 0 auto; padding: calc(24px * var(--e)) 44px; }
 .luxe .nom { order: 1; margin: 0 auto; font: 400 calc(36px * var(--fk))/1 var(--fl, 'S Imbue', serif); font-variation-settings: 'opsz' 100; }
-.luxe .menu:last-child { order: 2; }
 .luxe .menu { width: 110px; text-align: left; }
-.luxe .menu:last-child { text-align: right; }
+.luxe .menu:last-child { order: 2; text-align: right; }
 .luxe .ouverture { height: 100cqh; min-height: 600px; }
 .luxe .image { position: absolute; left: 50%; top: calc(88px * var(--e)); bottom: 0; width: 390px; margin-left: -195px; }
 .luxe .dessin { animation: lent calc(16s * var(--rythme)) ease-in-out infinite alternate; }

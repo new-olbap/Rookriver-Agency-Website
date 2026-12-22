@@ -2,10 +2,8 @@
 import { createElement, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import s from './Revele.module.css'
 
-/** Façons d'arriver. 'pose' : une pièce glisse en ligne droite et s'arrête net. 'monte' : l'eau monte et découvre. 'bascule' : une dalle se relève. 'tire' : un tiroir coulisse. 'trace' : un trait se tend. */
-export type Arrivee = 'pose' | 'monte' | 'bascule' | 'tire' | 'trace'
-
-export function Revele({ comme = 'div', mode = 'pose', delai = 0, className = '', style, children, ...p }: { comme?: 'div' | 'li' | 'figure' | 'p' | 'section' | 'article' | 'ul' | 'span'; mode?: Arrivee; delai?: number; className?: string; style?: CSSProperties; children?: ReactNode; id?: string }) {
+/** Deux façons d'arriver. 'pose' : une pièce glisse en ligne droite et s'arrête net. 'tire' : un tiroir coulisse. */
+export function Revele({ comme = 'div', mode = 'pose', delai = 0, className = '', style, children }: { comme?: 'div' | 'li' | 'p'; mode?: 'pose' | 'tire'; delai?: number; className?: string; style?: CSSProperties; children?: ReactNode }) {
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const el = ref.current!
@@ -13,5 +11,5 @@ export function Revele({ comme = 'div', mode = 'pose', delai = 0, className = ''
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  return createElement(comme, { ref, className: `${s.r} ${s[mode]} ${className}`, style: { ...style, '--d': `${delai}ms` } as CSSProperties, ...p }, children)
+  return createElement(comme, { ref, className: `${s.r} ${s[mode]} ${className}`, style: { ...style, '--d': `${delai}ms` } as CSSProperties }, children)
 }

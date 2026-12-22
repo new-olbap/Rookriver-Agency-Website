@@ -77,7 +77,7 @@ export const carte: Record<Service, { nom: L; de: number; a: number; h: number; 
 }
 export const carteTextes = {
   titre: { fr: 'La carte est celle de l’heure', en: 'The menu is whatever time it is' },
-  servi: { fr: 'Servi de', en: 'Served' }, a: { fr: 'à', en: 'to' },
+  a: { fr: 'à', en: 'to' },
   repos: { fr: 'À cette heure-ci, la cuisine se repose. Voici ce qui vient ensuite.', en: 'The kitchen is resting right now. Here’s what comes next.' },
   exemple: { fr: 'Carte et prix imaginés pour l’exemple.', en: 'Menu and prices made up for the example.' },
   choix: { fr: 'Changer de service', en: 'Change service' },

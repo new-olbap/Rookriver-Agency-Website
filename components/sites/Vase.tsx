@@ -23,7 +23,7 @@ export function Vase({ lang }: { lang: Lang }) {
   }, [])
   useImage(piece, (t, dt) => {
     const k = e.current, o = k.onde!
-    if (!k.max) return
+    if (!k.max) return false
     if (!k.pris) k.but = reduit() ? k.max : melanger(k.max, k.min + (k.max - k.min) * .42, lisser(.34, .56, progression(piece.current!)))
     const avant = k.l; k.l = reduit() ? k.but : suivre(k.l, k.but, 16, dt)
     if (Math.abs(k.l - avant) > .05 || !k.h) {
@@ -36,7 +36,7 @@ export function Vase({ lang }: { lang: Lang }) {
     if (k.h && Math.abs(monte) > .5) o.toucher(monte > 0 ? .06 : .5, borner(monte * .16, -5, 5), .16)
     k.h = h
     if (k.l > k.max - 1) piece.current!.style.setProperty('--h0', `${h}px`)
-    if (reduit()) return
+    if (reduit()) return `${k.l} ${h}`
     o.pas()
     let d = 'M0 60'
     for (let i = 0; i < o.n; i++) { const x = i / (o.n - 1); d += `L${(x * 100).toFixed(2)} ${(40 - Math.tanh(o.h[i] / 16) * 15 - Math.sin(x * 7 + t * 1.3) * 2.6 - Math.sin(x * 15 - t * 1.7) * 1.3).toFixed(2)}` }

@@ -4,7 +4,7 @@ import { Bouton } from '@/components/Bouton'
 import { Titre } from '@/components/Titre'
 import { usure as T } from '@/content/identite'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, observerTaille } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, quandPolices } from '@/lib/mouvement'
 import { jouer } from '@/lib/son'
 import regle from './Trait.module.css'
 import s from './Usure.module.css'
@@ -21,7 +21,7 @@ export function Usure({ lang }: { lang: Lang }) {
     const b = bloc.current!, l = ligne.current!
     const ajuster = () => { l.style.fontSize = '100px'; const w = l.offsetWidth || 1, st = getComputedStyle(b); l.style.fontSize = `${Math.min(b.clientWidth * .985 / w * 100, parseFloat(st.getPropertyValue('--haut')) / 100 * innerHeight)}px` }
     ajuster()
-    const ro = observerTaille(ajuster); ro.observe(b); document.fonts.ready.then(() => { if (ligne.current) ajuster() })
+    const ro = observerTaille(ajuster); ro.observe(b); quandPolices(b, ajuster)
     return () => ro.disconnect()
   }, [mot])
 

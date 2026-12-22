@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react'
 import { LigneEau, Section } from '@/components/Eau'
 import { Titre } from '@/components/Titre'
-import { courte, fonctions, projets, reglages, type IdFonction } from '@/content/tarifs'
+import { courte, fonctions, projets } from '@/content/tarifs'
 import { T } from '@/content/tarifs-page'
 import type { Lang } from '@/lib/i18n'
-import { chiffrer, choixVide, devisProjet, euros, fourchette, type F } from '@/lib/prix'
+import { chiffrer, choixVide, devisProjet, fourchette, type F } from '@/lib/prix'
+import { option } from './pile'
 import s from './Regle.module.css'
 
 const R = T.regle
-const option = (f: IdFonction, projet: 'site' | 'assistant' = 'site') => chiffrer({ ...choixVide, projets: [projet], pages: 1, fonctions: [f] }).lignes.find(l => l.id === f)!
 /** Ce que coûte chaque mois chaque destinataire, lu dans le même barème. */
 const debits: Record<string, F> = { hebergement: chiffrer({ ...choixVide, projets: ['site'], pages: 1 }).eau, ia: option('ia').eau, automatisation: option('automatisation').eau, maintenance: option('maintenance').eau }
 

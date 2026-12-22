@@ -59,7 +59,7 @@
 /* tablette couchée : l'encadré cacherait la machine, il passe au début de l'essai */
 @media (max-width: 1200px) and (max-height: 800px) { .prix { display: none; } }
 
-@media (max-width: 860px), (max-aspect-ratio: 17/20) {
+@media (max-width: 860px) and (min-height: 481px), (max-aspect-ratio: 17/20) {
   .ouverture { --horizon: 25%; --t: calc(var(--k) * min(10.9vw, 6svh)); --r: min(39vw, 19svh); height: 150svh; }
   .monde::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 32%, var(--ciel-horizon) 41%); opacity: calc(1 - var(--p) * .25); }
   .porter { translate: calc(var(--p) * -110vw) 0; } .ouvrir { translate: none; }
@@ -74,4 +74,12 @@
   .prix { display: none; }
 }
 @media (min-width: 861px) and (max-aspect-ratio: 17/20) { .ouverture { --r: 16svh; } .actions { display: flex; } .court { font-size: var(--t-4); } .etat { font-size: 1.4rem; } }
+/* téléphone couché : la même scène, à la hauteur de l'écran */
+@media (max-height: 480px) and (orientation: landscape) {
+  .ouverture { --t: calc(var(--k) * min(5.6vw, 11.6svh)); --r: 29svh; }
+  .ouverture[data-plat], .colle { min-height: 0; }
+  .titre { top: 4.3rem; } .quai { height: 11svh; }
+  .dit { bottom: 1rem; width: 41vw; } .long, .actions { display: none; } .court { display: block; font-size: 1rem; }
+  .commande { left: 47%; bottom: 1rem; } .etat { font-size: 1rem; bottom: calc(100% + .4rem); }
+}
 @media (scripting: none) { .ouverture { height: 100svh; } .commande { display: none; } }

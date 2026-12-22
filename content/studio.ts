@@ -27,6 +27,9 @@ export const studio = {
   reseaux: [] as { nom: string; url: string }[],
 }
 
+/** Lien d'appel : le numéro s'y écrit sans espaces. */
+export const appel = `tel:${studio.telephone.replace(/\s/g, '')}`
+
 /** L'équipe n'apparaît sur la page Studio que lorsque ce tableau contient au moins une vraie personne. */
 export type Membre = { nom: string; role: L; bio: L; photo?: string }
 export const equipe: Membre[] = []

@@ -119,7 +119,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
   const doc = dossier.find(d => d.id === fiche.piece), attend = phase === 'cherche'
   return (
     <section ref={cadre} className={s.o} data-theme="ciel">
-      <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={4} immediat lac etiquette={T.scene[lang]} repli={IMAGE} /></div>
+      <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={4} etiquette={T.scene[lang]} repli={IMAGE} /></div>
       <svg className={s.eau} aria-hidden="true"><path d={trait} pathLength={1} data-la={trait ? '' : undefined} key={trait ? fiche.question + fiche.piece : ''} /></svg>
 
       <div className={s.gauche}>

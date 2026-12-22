@@ -79,7 +79,7 @@ function Jour({ mode, lire }: { mode: Mode; lire: string }) {
           : <><path d="M904 656h76v88h-76z" fill="var(--eau-1)" strokeWidth={2} /><g data-marque={9.3} className={s.ecran}><path d="M912 668h40M912 680h58M912 692h30" stroke="var(--eau-6)" strokeWidth={4} /><circle cx={942} cy={720} r={15} strokeWidth={2.4} /><path d="M930 720h24M942 708v24M933.5 711.5l17 17M950.5 711.5l-17 17" /></g></>}
       </Plan>
       <Plan z={GENS}>
-        <g data-chaise=""><path d="M330 470V500M316 510l14-10 14 10M330 500v8" strokeWidth={GRAS} /><path d="M308 462h40v8h-40z" fill="var(--eau-6)" strokeWidth={2} /><path d="M308 466C300 450 300 430 304 414" strokeWidth={6} /></g>
+        <path d="M330 470V500M316 510l14-10 14 10M330 500v8" strokeWidth={GRAS} /><path d="M308 462h40v8h-40z" fill="var(--eau-6)" strokeWidth={2} /><path d="M308 466C300 450 300 430 304 414" strokeWidth={6} />
         {QUI.map(q => <Personne key={q} qui={q} />)}
       </Plan>
       <Plan z={172}><g data-velo=""><g data-roue=""><g data-voile=""><Roue voile={2.2} /></g><g data-droite=""><Roue /></g></g><g transform="translate(114 0)"><g data-roue=""><Roue /></g></g><Cadre /></g></Plan>

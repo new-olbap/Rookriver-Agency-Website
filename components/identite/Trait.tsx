@@ -38,7 +38,7 @@ export function Trait({ lang }: { lang: Lang }) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const n = droites.length, a = borner(p / FIN_TOUR) * n, r = borner((p - FIN_TOUR) / (.92 - FIN_TOUR)), plein = lisser(.9, 1, p)
-  const goutte = cercles[Math.min(22, Math.round(r * 22))]
+  const goutte = cercles[Math.min(22, Math.round(r * 22))], compte = T.compte[lang].replace('{n}', String(Math.floor(a))).replace('{total}', String(n)).replace('{c}', r >= 1 ? '1' : '0')
   return (
     <section className={s.trait} data-theme="nuit">
       <svg className={s.dessin} viewBox="-14 -8 128 116" aria-hidden="true">
@@ -59,9 +59,9 @@ export function Trait({ lang }: { lang: Lang }) {
         <p className="chapo">{T.chapo[lang]}</p>
       </div>
       <div className={s.reglage}>
-        <input type="range" min={0} max={1} step={.005} value={p} aria-label={T.curseur[lang]} aria-valuetext={T.compte[lang].replace('{n}', String(Math.floor(a))).replace('{total}', String(n)).replace('{c}', r >= 1 ? '1' : '0')}
+        <input type="range" min={0} max={1} step={.005} value={p} aria-label={T.curseur[lang]} aria-valuetext={compte}
           onPointerDown={arreter} onKeyDown={arreter} onChange={e => { const v = +e.target.value; if (Math.floor(borner(v / FIN_TOUR) * n) !== Math.floor(a)) jouer('pierre'); aller(v) }} />
-        <p aria-hidden="true">{T.compte[lang].replace('{n}', String(Math.floor(a))).replace('{total}', String(n)).replace('{c}', r >= 1 ? '1' : '0')}</p>
+        <p aria-hidden="true">{compte}</p>
         <Bouton genre="ligne" icone="rejouer" onClick={jouerTout}>{T.retracer[lang]}</Bouton>
       </div>
     </section>

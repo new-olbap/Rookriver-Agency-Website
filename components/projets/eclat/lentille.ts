@@ -6,7 +6,7 @@
 
 /** Un relief : demi-épaisseur du flacon, fenêtre taillée au dos, facettes, points par facette, lumière et zone écrite sur la table (cm). */
 export type Taille = { a: number; larg: number; bas: number; haut: number; nx: number; ny: number; m: number; source: [number, number, number]; cible: [number, number, number, number] }
-export type Lentille = { taille: Taille; /** position (x, y) au dos puis pentes (p, q), par sommet */ points: Float32Array; index: Uint32Array; /** pente moyenne de chaque facette */ facettes: Float32Array }
+export type Lentille = { taille: Taille; /** position (x, y) au dos puis pentes (p, q), par sommet */ points: Float32Array; index: Uint32Array }
 
 export const VERRE = 1.52
 const pause = () => new Promise(f => setTimeout(f))
@@ -77,10 +77,10 @@ export function pente(x: number, y: number, a: number, s: readonly number[], tx:
   return [(VERRE * gx - ix / l) / nz, (VERRE * gy - iy / l) / nz]
 }
 
-export async function tailler(encre: Float32Array, W: number, H: number, taille: Taille, photo?: Parameters<typeof rassembler>[4]): Promise<Lentille> {
+export async function tailler(encre: Float32Array, W: number, H: number, taille: Taille): Promise<Lentille> {
   const { a, larg, bas, haut, nx, ny, m, source, cible: [x0, x1, z0, z1] } = taille, N = nx * ny, v = m + 1
   const ordre = melange(nx, ny, Math.max(1, Math.round(nx * .2)), Math.max(1, Math.round(ny * .2)))
-  const P = new Float32Array(N * v * v * 2), points = new Float32Array(N * v * v * 4), index = new Uint32Array(N * m * m * 6), facettes = new Float32Array(N * 2)
+  const P = new Float32Array(N * v * v * 2), points = new Float32Array(N * v * v * 4), index = new Uint32Array(N * m * m * 6)
   let k = 0, q = 0
   for (let f = 0; f < N; f++) {
     const c = ordre[f], b = f * v * v
@@ -90,11 +90,10 @@ export async function tailler(encre: Float32Array, W: number, H: number, taille:
       if (i < m && j < m) { const s = b + j * v + i; index.set([s, s + 1, s + v, s + 1, s + v + 1, s + v], q); q += 6 }
     }
   }
-  await rassembler(encre, W, H, P, photo)
+  await rassembler(encre, W, H, P)
   for (let i = 0; i < k; i++) {
     const [p, r] = pente(points[i * 4], points[i * 4 + 1], a, source, x0 + P[i * 2] * (x1 - x0), z0 + P[i * 2 + 1] * (z1 - z0))
     points[i * 4 + 2] = p; points[i * 4 + 3] = r
-    const f = i / (v * v) | 0; facettes[f * 2] += p / (v * v); facettes[f * 2 + 1] += r / (v * v)
   }
-  return { taille, points, index, facettes }
+  return { taille, points, index }
 }

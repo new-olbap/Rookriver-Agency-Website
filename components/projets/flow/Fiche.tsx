@@ -3,13 +3,12 @@ import { useRef, useState, type CSSProperties } from 'react'
 import type { Lang } from '@/lib/i18n'
 import { useReduit } from '@/lib/mouvement'
 import { jouer } from '@/lib/son'
-import { exemple, lignes, mots, soucis, type Fiche as F, type Souci } from './Document'
+import { exemple, lignes, mots, soucis, SUITE, type Fiche as F, type Souci } from './Document'
 import type { Objet } from './journee'
 import { objets } from './textes'
 import { Volant } from './volant'
 import s from './fiche.module.css'
 
-const SUITE = ['devis', 'commande', 'rappel', 'facture'] as const
 const T = {
   fr: { titre: 'Écrivez la demande vous-même', intro: 'Voici l’écran du comptoir. Changez un mot de la demande : les autres documents se corrigent pendant que vous écrivez. Rien ne part tant que personne n’a ouvert la vanne.', demande: 'La demande', exemple: 'Demande d’exemple',
     avant: { devis: 'Paule relit, puis ouvre.', commande: 'Sami relit, puis ouvre.', rappel: 'Sami ouvre quand le vélo est prêt.', facture: 'Paule relit, puis ouvre.' },

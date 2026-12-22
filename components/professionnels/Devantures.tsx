@@ -10,15 +10,15 @@ const serie = (n: number, f: (i: number) => string) => Array.from({ length: n },
 const P = ({ c, d }: { c: string; d: string }) => <path className={c.split('').map(k => s[k]).join(' ')} d={d} />
 
 /** Un client, une cliente : le pion. */
-export const Pion = ({ x, y = 520, k = 1, c = 'o' }: { x: number; y?: number; k?: number; c?: string }) => (
-  <g transform={`translate(${x} ${y}) scale(${k})`}>
+const Pion = ({ x, k, c }: { x: number; k: number; c: string }) => (
+  <g transform={`translate(${x} 520) scale(${k})`}>
     <P c={c + 'g'} d="M-18 0v-8l6-6Q-5-26-6-50h-6v-7h24v7h-6Q5-26 12-14l6 6v8z" /><P c={c + 'g'} d="M-5-57l-7-7v-10l7-7h10l7 7v10l-7 7z" /><P c="z" d="M-12-14h24" />
   </g>
 )
 const Plante = ({ x, y = 520, k = 1 }: { x: number; y?: number; k?: number }) => <g transform={`translate(${x} ${y}) scale(${k})`}><P c="t" d="M0-24Q-24-34-22-62Q-4-54 0-24Q-6-60 4-78Q16-56 0-24Q8-50 26-54Q24-32 0-24z" /><P c="c" d="M-13-26h26l-4 26h-18z" /></g>
-const Chaise = ({ x, sens = 1, y = 520 }: { x: number; sens?: number; y?: number }) => <P c="z" d={`M${x} ${y - 58}v58M${x} ${y - 28}h${20 * sens}v28`} />
+const Chaise = ({ x, sens = 1 }: { x: number; sens?: number }) => <P c="z" d={`M${x} 462v58M${x} 492h${20 * sens}v28`} />
 const Ecran = ({ x, y, l = 44 }: { x: number; y: number; l?: number }) => <><P c="z" d={`M${x + l / 2} ${y + 30}v9m-10 0h20`} /><P c="d" d={b(x, y, l, 30)} /><path className={s.lueur} d={`M${x + 6} ${y + 9}h${l * .5}M${x + 6} ${y + 15}h${l * .32}M${x + 6} ${y + 21}h${l * .42}`} /></>
-const Lampe = ({ x, y = 350 }: { x: number; y?: number }) => <><P c="z" d={`M${x} 312V${y - 16}`} /><P c="c" d={`M${x - 6} ${y - 16}h12l10 16h-32z`} /><path className={s.halo} d={`M${x - 16} ${y}h32l34 92h-100z`} /></>
+const Lampe = ({ x, y }: { x: number; y: number }) => <><P c="z" d={`M${x} 312V${y - 16}`} /><P c="c" d={`M${x - 6} ${y - 16}h12l10 16h-32z`} /><path className={s.halo} d={`M${x - 16} ${y}h32l34 92h-100z`} /></>
 
 type Haut = { haut: number; toit: 'pignon' | 'mansarde' | 'plat' | 'sheds' | 'gradins' | 'cuve'; fen: 'volets' | 'arc' | 'bande' | 'atelier'; cols: number; rangs: number }
 /** Les étages et le toit. */
@@ -59,7 +59,7 @@ export const dessins: Record<IdMetier, Dessin> = {
     dedans: <><P c="es" d={b(28, 312, 344, 208)} /><P c="as" d={b(28, 446, 344, 74)} /><P c="z" d={'M28 446h344' + serie(10, i => `M${62 + i * 34} 446v74`)} />
       <P c="dg" d={b(44, 336, 64, 58)} /><path className={s.lueur} d="M54 350h34M54 360h44M54 370h28M54 380h40" />
       <P c="z" d="M262 362h104M262 396h104" /><P c="o" d={serie(4, i => `M${270 + i * 12} 362v-18l2-3v-8h4v8l2 3v18z`)} /><P c="c" d={serie(3, i => `M${326 + i * 12} 362v-18l2-3v-8h4v8l2 3v18z`)} /><P c="v" d={serie(6, i => `M${270 + i * 15} 396v-12h9v12z`)} />
-      <Lampe x={92} y={418} /><Lampe x={182} y={418} /><Pion x={334} y={520} k={1.15} c="d" />
+      <Lampe x={92} y={418} /><Lampe x={182} y={418} /><Pion x={334} k={1.15} c="d" />
       <P c="bg" d={b(256, 442, 116, 78)} /><P c="eg" d={b(250, 434, 122, 9)} /><P c="z" d={serie(4, i => b(264 + i * 27, 452, 20, 58))} /><P c="cg" d="M264 434v-26h42v26zM270 408v-7h30v7" /><P c="z" d="M274 420h8v7m8-7h8v7" />
       {[92, 182].map(x => <g key={x}><Chaise x={x - 40} /><Chaise x={x + 40} sens={-1} /><P c="eg" d={`M${x - 26} 474h52l5 24h-62z`} /><P c="z" d={`M${x} 498v22m-12 0h24M${x - 16} 474v-3h14v3M${x + 8} 474v-6m-4-10h8l-1 6-3 4-3-4z`} /></g>)}</> },
   immobilier: { haut: 144, toit: 'mansarde', fen: 'arc', cols: 4, rangs: 1, teintes: ['#d3deda', '#1f6355', '#0b2320'], pion: 130,

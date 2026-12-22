@@ -9,7 +9,7 @@ import s from './Enseigne.module.css'
 const ANNEAUX = IDS.slice(1, 11)
 
 /** Le point d'interrogation sur ses anneaux de chiffres, sans WebGL : une image tirée de la page elle-même, et du vrai texte couché en perspective. Se place sur le point, à l'échelle de `--hq`. */
-export function Enseigne({ lang, actif = true, point }: { lang: Lang; actif?: boolean; point?: boolean }) {
+export function Enseigne({ lang, actif, point }: { lang: Lang; actif: boolean; point?: boolean }) {
   const ref = useRef<HTMLDivElement>(null), e = useRef({ x: 0, y: 0, t: 0, elan: 0 })
   useImage(ref, (_, dt) => {
     const q = e.current, el = ref.current!, r = el.parentElement!.getBoundingClientRect(), dedans = pointeur.actif && pointeur.x > r.left && pointeur.x < r.right && pointeur.y > r.top && pointeur.y < r.bottom

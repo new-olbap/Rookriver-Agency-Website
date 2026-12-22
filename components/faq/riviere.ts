@@ -15,7 +15,7 @@ export function riviere(police: string) {
   let x = 0, vx = 0, y = 40, pose = false, bulle = 0
   return {
     /** une question s'ouvre : la ligne tressaille */
-    secouer(f: number) { vx += f },
+    secouer() { vx += 90 },
     dessiner(g: CanvasRenderingContext2D, o: { t: number; dt: number; l: number; h: number; d: number; haut: number; lit: number; cotes: Cote[]; etroit: boolean; langue: string }) {
       const { t, dt, l, h, d, haut, lit, cotes, etroit } = o, rx = etroit ? l - 25 : l * .8
       const metre = (yy: number) => { const i = Math.max(1, cotes.findIndex(c => c.y > yy)), a = cotes[i - 1] ?? cotes[cotes.length - 2], b = cotes[i] ?? cotes[cotes.length - 1]; return a.m + (yy - a.y) / (b.y - a.y) * (b.m - a.m) }

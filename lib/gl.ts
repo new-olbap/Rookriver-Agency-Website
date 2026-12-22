@@ -9,22 +9,18 @@ export function surveiller(canvas: HTMLCanvasElement) {
   })
 }
 
-/** Petit moteur plein cadre pour les effets 2D : un triangle, un fragment shader WebGL2, des uniformes. Sans three.js. */
-/** nombre, vecteur (tableau de 2 à 4), tableau de vec4 (Float32Array) ou texture */
+/** nombre, vecteur ou tableau de nombres, tableau de vec4 (Float32Array) ou texture */
 export type Uniforme = number | number[] | Float32Array | WebGLTexture
+/** Petit moteur plein cadre pour les effets 2D : un triangle, un fragment shader WebGL2, des uniformes. Sans three.js. */
 export function plein(canvas: HTMLCanvasElement, frag: string, o: { alpha?: boolean; garder?: boolean } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: o.alpha ?? true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: o.garder ?? false, powerPreference: 'high-performance' })
   if (!gl) return null
   surveiller(canvas)
-  const sh = (t: number, src: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(x) ?? 'shader'); return x }
-  const prog = (f: string) => {
-    const p = gl.createProgram()!
-    gl.attachShader(p, sh(gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}'))
-    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;in vec2 uv;out vec4 o;\n' + f)); gl.linkProgram(p)
-    return p
-  }
-  const p = prog(frag), loc = new Map<string, WebGLUniformLocation | null>()
-  gl.bindVertexArray(gl.createVertexArray())
+  const p = gl.createProgram()!, loc = new Map<string, WebGLUniformLocation | null>()
+  const sh = (t: number, src: string) => { const x = gl.createShader(t)!; gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw Error(gl.getShaderInfoLog(x) ?? 'shader'); gl.attachShader(p, x) }
+  sh(gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0,1);}')
+  sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;in vec2 uv;out vec4 o;\n' + frag)
+  gl.linkProgram(p); gl.bindVertexArray(gl.createVertexArray())
   const poser = (u: Record<string, Uniforme>) => {
     let unite = 0
     for (const [k, v] of Object.entries(u)) {
@@ -54,7 +50,7 @@ export function plein(canvas: HTMLCanvasElement, frag: string, o: { alpha?: bool
     dessiner(u: Record<string, Uniforme>) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(p); poser(u); gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
-    /** libère le contexte seulement si la toile a quitté la page : un contexte perdu ne se récupère pas quand l'effet se relance */
-    detruire() { if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext() },
+    /** libère le contexte seulement si la toile a quitté la page : un contexte perdu ne se récupère pas quand l'effet se relance. Vérifié après le nettoyage en cours, qui la retire souvent ensuite. */
+    detruire() { setTimeout(() => { if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext() }) },
   }
 }

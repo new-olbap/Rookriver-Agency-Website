@@ -27,7 +27,7 @@ export function Heros({ lang }: { lang: Lang }) {
 
   const monter = useCallback(() => {
     const b = boite.current; if (!b) return
-    const w = b.clientWidth, h = fil.current!.clientHeight, haut = w < 700, pas = haut ? 2.9 : Math.max(4, w / 345), L = Math.ceil(w / pas), fam = famille(b)
+    const w = b.clientWidth, h = fil.current!.clientHeight, haut = w < Math.min(700, h), pas = haut ? 2.9 : Math.max(4, w / 345), L = Math.ceil(w / pas), fam = famille(b)
     const tissu = Math.round(h * (haut ? .6 : .64) / pas), H = Math.round(h * (haut ? .67 : .76) / pas), police = `900 120px ${fam}`
     const c = carton(L, H, T.gaude, c => {
       const raie = (y: number, n: number, k: string) => { c.fillStyle = k; c.fillRect(0, Math.round(y), L, n) }
@@ -67,7 +67,7 @@ export function Heros({ lang }: { lang: Lang }) {
     const bouge = Math.abs(x.front - avant) > .001
     c.a[1] = Math.min(x.plein, x.front + 1) * x.pas
     if (x.prise) { c.libreB = false; c.b = [suivre(c.b[0], x.prise[0], 22, dt), suivre(c.b[1], Math.min(x.prise[1], x.h * .9), 22, dt)]; c.L = Math.max(c.L, Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]) * 1.01) }
-    else { c.libreB = true; c.L = suivre(c.L, x.h * (x.w < 700 ? .05 : .1) + (x.plein - x.front) * x.pas * .72, 5, dt) }
+    else { c.libreB = true; c.L = suivre(c.L, x.h * (x.w < Math.min(700, x.h) ? .05 : .1) + (x.plein - x.front) * x.pas * .72, 5, dt) }
     const agite = c.pas(reduit ? 0 : dt, 1700, .985, pointeur.actif && !x.prise ? { x: pointeur.x - r.left, y: pointeur.y - r.top, vx: pointeur.vx, vy: pointeur.vy, r: 46 } : undefined)
     const plis = palier !== 'performance' && !reduit
     if (x.sale || bouge || plis) {

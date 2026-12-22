@@ -71,5 +71,5 @@ export const heure = (h: number, min: number, lang: Lang) => lang === 'fr' ? `${
 export const barres = (m: IdMetier, r: Rep) => metiers[m].simu.barres.valeurs.map((v, i) => ({ base: v, plus: i === r.jour + 3 && r.presence !== 'non' ? (m === 'restaurant' || m === 'hotel' || m === 'commerce' ? r.n : 1) : 0 }))
 
 export const lireMetier = (q: string): IdMetier => { const m = new URLSearchParams(q).get('metier') as IdMetier; return ids.includes(m) ? m : 'restaurant' }
-/** 2,66 → « 2 h 40 » */
-export const dureeHeures = (h: number, lang: Lang) => { const m = Math.round(h * 12) * 5; return m < 60 ? `${m}\u00a0min` : `${Math.floor(m / 60)}\u00a0h${m % 60 ? '\u00a0' + String(m % 60).padStart(2, '0') : ''}` }
+/** 2,66 → « 2 h 40 », « 2 hr 40 min » */
+export const dureeHeures = (h: number, lang: Lang) => { const m = Math.round(h * 12) * 5, H = Math.floor(m / 60), r = m % 60; return !H ? `${r}\u00a0min` : lang === 'fr' ? `${H}\u00a0h${r ? '\u00a0' + String(r).padStart(2, '0') : ''}` : `${H}\u00a0hr${r ? `\u00a0${r}\u00a0min` : ''}` }

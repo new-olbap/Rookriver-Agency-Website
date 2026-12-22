@@ -34,23 +34,24 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
   useEffect(() => { vivant.current.ondes = [0, 1].map(() => new Onde(40, .22, .975, .006)) }, [])
   const total = (m: number) => [q.cuivre + q.eau * m, r.valeurMois * m]
   useImage(figure, (_, dt) => {
-    const k = vivant.current; if (!k.ondes.length) return
+    const k = vivant.current; let vu = ''; if (!k.ondes.length) return false
     if (k.auto) { k.m = reduit ? DUREE : Math.min(DUREE, k.m + dt * 6); const m = Math.round(k.m); if (m !== mois) setMois(m); if (m === DUREE) k.auto = false } // une seule fois, à l'arrivée
     total(mois).forEach((v, i) => {
       const but = v / y; if (Math.abs(but - k.but[i]) > .001) { k.ondes[i].toucher(.5, borner((but - k.but[i]) * 60, -5, 5), .22); k.but[i] = but }
       k.n[i] = reduit ? but : suivre(k.n[i], but, 5, dt); if (!reduit) k.ondes[i].pas()
       const o = k.ondes[i], Y = melanger(BAS, HAUT, k.n[i]); let d = `M${VX[i]} ${BAS}`
       for (let j = 0; j < o.n; j++) d += `L${(VX[i] + VL * j / (o.n - 1)).toFixed(1)} ${Math.min(BAS, Y - o.h[j]).toFixed(1)}`
-      figure.current!.querySelector(`[data-l="${i}"]`)!.setAttribute('d', d + `L${VX[i] + VL} ${BAS}Z`)
+      figure.current!.querySelector(`[data-l="${i}"]`)!.setAttribute('d', d + `L${VX[i] + VL} ${BAS}Z`); vu += d
     })
+    return vu
   })
   // niveau envoyé par le serveur : sans JavaScript, les vases ne sont pas vides
   const [depart] = useState(() => total(DUREE).map((v, i) => `M${VX[i]} ${BAS}V${melanger(BAS, HAUT, v / y).toFixed(1)}h${VL}V${BAS}Z`))
   const [verse, rendu] = total(mois), pm = r.pointMort, X = (m: number) => m / DUREE * 1000, Y = (v: number) => 200 - v / y * 200
   const ligne = (c: 'verse' | 'rendu') => points.map((p, i) => `${i ? 'L' : 'M'}${X(p.mois).toFixed(1)} ${Y(p[c]).toFixed(1)}`).join('')
-  const n = (v: number, d = 0) => new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d }).format(v), pc = (v: number) => `${n(v * 100)}${fr ? '\u00a0' : ''}%`
-  const verdict = avis === 'oui' ? (fr ? `À ce rythme, vous rentrez dans vos frais au bout de ${n(Math.ceil(pm!))} mois. Après, seul l’usage mensuel reste à payer.` : `At this rate, you break even after ${n(Math.ceil(pm!))} months. After that, only the monthly running cost remains.`)
-    : avis === 'lent' ? (fr ? `Il faut ${n(Math.ceil(pm!))} mois pour rentrer dans vos frais. C’est long. Cela se défend si la tâche vous pèse ou si elle va grossir, pas pour l’argent seul.` : `It takes ${n(Math.ceil(pm!))} months to break even. That is slow. It makes sense if the task weighs on you or is set to grow, not for the money alone.`)
+  const n = (v: number, d = 0) => new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d }).format(v), pc = (v: number) => `${n(v * 100)}${fr ? '\u00a0' : ''}%`, enMois = (v: number) => `${n(Math.ceil(v))} ${fr ? 'mois' : v > 1 ? 'months' : 'month'}`
+  const verdict = avis === 'oui' ? (fr ? `À ce rythme, vous rentrez dans vos frais au bout de ${enMois(pm!)}. Après, seul l’usage mensuel reste à payer.` : `At this rate, you break even after ${enMois(pm!)}. After that, only the monthly running cost remains.`)
+    : avis === 'lent' ? (fr ? `Il faut ${enMois(pm!)} pour rentrer dans vos frais. C’est long. Cela se défend si la tâche vous pèse ou si elle va grossir, pas pour l’argent seul.` : `It takes ${enMois(pm!)} to break even. That is slow. It makes sense if the task weighs on you or is set to grow, not for the money alone.`)
     : fr ? `Attendez. ${avis === 'jamais' ? 'L’usage mensuel coûterait plus que le temps rendu.' : `Il faudrait plus de ${DUREE / 12} ans pour rentrer dans vos frais.`} Gardez cette tâche à la main, ou cherchez-en une qui revient plus souvent.` : `Wait. ${avis === 'jamais' ? 'The monthly running cost would be higher than the time returned.' : `It would take more than ${DUREE / 12} years to break even.`} Keep doing this one by hand, or look for a task that comes up more often.`
   const L = T.lignes, comptes: [string, string, ReactNode][] = [
     [L.semaine[lang], heures(r.semaine, lang), fr ? `${n(e.repetitions)} fois × ${n(e.minutes)} minutes × ${n(e.personnes)} ${e.personnes > 1 ? 'personnes' : 'personne'} = ${heures(r.passees, lang)} passées. La machine en fait ${pc(q.part)}\u00a0: ${heures(r.semaine, lang)}.` : `${n(e.repetitions)} times × ${n(e.minutes)} minutes × ${n(e.personnes)} ${e.personnes > 1 ? 'people' : 'person'} = ${heures(r.passees, lang)} spent. The machine does ${pc(q.part)} of it: ${heures(r.semaine, lang)}.`],
@@ -59,7 +60,7 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
     [L.valeur[lang], euros(r.valeur, lang), fr ? `${heures(r.an, lang)} × ${euros(e.taux, lang)} de l’heure. Ce n’est de l’argent que si ce temps sert à autre chose.` : `${heures(r.an, lang)} × ${euros(e.taux, lang)} an hour. It is only money if the time goes to something else.`],
     [L.cout[lang], euros(r.coutAn, lang), fr ? `${euros(q.cuivre, lang)} de mise en place + 12 × ${euros(q.eau, lang)} d’usage et d’hébergement.` : `${euros(q.cuivre, lang)} for setup + 12 × ${euros(q.eau, lang)} for running and hosting.`],
     [L.roi[lang], euros(r.gainAn1, lang), fr ? `${euros(r.valeur, lang)} rendus − ${euros(r.coutAn, lang)} versés, soit ${pc(r.roi ?? 0)} de la dépense.` : `${euros(r.valeur, lang)} returned − ${euros(r.coutAn, lang)} paid, or ${pc(r.roi ?? 0)} of what was spent.`],
-    [L.mort[lang], pm == null ? (fr ? 'jamais' : 'never') : `${n(Math.ceil(pm))} ${fr ? 'mois' : pm > 1 ? 'months' : 'month'}`, pm == null ? (fr ? `Le temps rendu vaut ${euros(r.valeurMois, lang)} par mois, l’usage en coûte ${euros(q.eau, lang)}.` : `The time returned is worth ${euros(r.valeurMois, lang)} a month, running it costs ${euros(q.eau, lang)}.`) : fr ? `${euros(q.cuivre, lang)} de mise en place ÷ (${euros(r.valeurMois, lang)} rendus − ${euros(q.eau, lang)} d’usage) chaque mois.` : `${euros(q.cuivre, lang)} for setup ÷ (${euros(r.valeurMois, lang)} returned − ${euros(q.eau, lang)} running cost) each month.`],
+    [L.mort[lang], pm == null ? (fr ? 'jamais' : 'never') : enMois(pm), pm == null ? (fr ? `Le temps rendu vaut ${euros(r.valeurMois, lang)} par mois, l’usage en coûte ${euros(q.eau, lang)}.` : `The time returned is worth ${euros(r.valeurMois, lang)} a month, running it costs ${euros(q.eau, lang)}.`) : fr ? `${euros(q.cuivre, lang)} de mise en place ÷ (${euros(r.valeurMois, lang)} rendus − ${euros(q.eau, lang)} d’usage) chaque mois.` : `${euros(q.cuivre, lang)} for setup ÷ (${euros(r.valeurMois, lang)} returned − ${euros(q.eau, lang)} running cost) each month.`],
   ]
   const P = T.phrase[lang], champ = (c: keyof typeof BORNES) => <Nombre lang={lang} champ={c} nom={T.champs[c][lang]} v={c === 'part' ? Math.round(e.part * 100) : e[c]} changer={v => changer({ [c]: c === 'part' ? v / 100 : v })} />
   return (
@@ -90,7 +91,7 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
         <p className={s.verdict} role="status" data-avis={avis}>{verdict}</p>
       </div>
 
-      <fieldset className={s.hyp}><legend>{T.hypotheses[lang]}</legend>{HYP.map((x, i) => <label key={x}><input type="radio" name="hypothese" checked={h === x} onChange={() => { setH(x); vivant.current.auto = false }} /><span><b>{T.noms[x][lang]}</b><em>{cas[i].r.pointMort == null ? (fr ? 'jamais remboursée' : 'never pays back') : fr ? `équilibre à ${n(Math.ceil(cas[i].r.pointMort!))} mois` : `breaks even at ${n(Math.ceil(cas[i].r.pointMort!))} months`}</em><small>{T.detail[x][lang]}</small></span></label>)}</fieldset>
+      <fieldset className={s.hyp}><legend>{T.hypotheses[lang]}</legend>{HYP.map((x, i) => <label key={x}><input type="radio" name="hypothese" checked={h === x} onChange={() => { setH(x); vivant.current.auto = false }} /><span><b>{T.noms[x][lang]}</b><em>{cas[i].r.pointMort == null ? (fr ? 'jamais remboursée' : 'never pays back') : `${fr ? 'équilibre à' : 'breaks even at'} ${enMois(cas[i].r.pointMort!)}`}</em><small>{T.detail[x][lang]}</small></span></label>)}</fieldset>
 
       <div className={s.registre}>
         <p>{T.explique[lang]}</p>

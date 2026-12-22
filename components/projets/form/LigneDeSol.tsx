@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import type { Lang, L } from '@/lib/i18n'
-import { suivre, useImage } from '@/lib/mouvement'
+import { borner, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { P } from './propos'
 import s from './LigneDeSol.module.css'
@@ -61,14 +61,15 @@ export function LigneDeSol({ lang }: { lang: Lang }) {
       if (document.activeElement !== curseur.current) curseur.current!.value = String(versV(n))
     }
     if (q.vers >= 0) {
-      const o = place(q.vers), but = o.offsetLeft + o.offsetWidth / 2 - b.clientWidth / 2, max = b.scrollWidth - b.clientWidth, x = Math.max(0, Math.min(max, but))
+      const o = place(q.vers), but = o.offsetLeft + o.offsetWidth / 2 - b.clientWidth / 2, max = b.scrollWidth - b.clientWidth, x = borner(but, 0, max)
       b.scrollLeft = fixe ? x : suivre(b.scrollLeft, x, 8, dt)
       if (!loin && Math.abs(b.scrollLeft - x) < 2) q.vers = -1
     }
+    return loin || q.vers >= 0
   })
   const viser = (i: number) => {
     const b = bande.current!, q = e.current, o = BATIMENTS[i]; choisir(i); q.vers = i
-    q.but = Math.min(PX / MIN, Math.max(PX / MAX, Math.min(b.clientWidth * .72 / o.l, (b.clientHeight - 170) * .82 / o.h)))
+    q.but = borner(Math.min(b.clientWidth * .72 / o.l, (b.clientHeight - 170) * .82 / o.h), PX / MAX, PX / MIN)
   }
   const glisse = (v: PointerEvent<HTMLDivElement>) => { const q = e.current; if (q.prise) { bande.current!.scrollLeft -= v.clientX - q.x; q.bouge += Math.abs(v.clientX - q.x); q.x = v.clientX } }
 

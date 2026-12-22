@@ -5,8 +5,8 @@ export type Goutte = { x: number; y: number; vx: number; vy: number; m: number; 
 /** nombres par trait mouillé : x0 y0 x1 y1 largeur eau eau-retenue */
 export const TRAIT = 7
 
-/** Hasard rejouable (mulberry32) : la même graine donne la même pluie. */
-export const hasard = (a: number) => () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
+/** la même graine donne la même pluie */
+export { hasard } from '../../../lib/hasard.ts'
 
 /** pente du relief au point (x, y), lue sur trois mailles pour que la goutte sente toute sa largeur */
 export function pente(r: Relief, x: number, y: number): [number, number] {
@@ -27,7 +27,7 @@ export function glisser(g: Goutte, r: Relief, dt: number, depot: number[]) {
   return g.m > .12 && y > -.02 && x > -.02 && x < r.l * r.dx + .02
 }
 /** Suit une goutte jusqu'au bout. */
-export function couler(g: Goutte, r: Relief, depot: number[], max = 260) { for (let i = 0; i < max && glisser(g, r, .022, depot); i++); }
+export function couler(g: Goutte, r: Relief, depot: number[]) { for (let i = 0; i < 260 && glisser(g, r, .022, depot); i++); }
 
 /** Un trait de pointe, creusé en V dans le relief que lisent les gouttes. */
 export function creuser(r: Relief, s: number[], large: number, prof: number) {

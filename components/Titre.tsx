@@ -9,8 +9,8 @@ type Lettre = { el: HTMLElement; x: number; y: number; e: number; vu: number }
 /** Titre taillé dans la pierre. Il sort de l'eau en se précisant, et le pointeur l'use comme un courant ; il se retaille ensuite lentement. */
 export function Titre({ children, niveau = 2, taille, className = '', id, base = 0, sortie = true }: {
   children: string
-  niveau?: 1 | 2 | 3 | 4
-  taille?: 'geant' | 1 | 2 | 3 | 4
+  niveau?: 1 | 2 | 3
+  taille?: 'geant' | 1 | 2 | 3
   className?: string
   id?: string
   /** usure au repos : 0 taillé, 100 poli par l'eau */
@@ -46,7 +46,7 @@ export function Titre({ children, niveau = 2, taille, className = '', id, base =
     io.observe(el)
     const ro = observerTaille(mesurer); ro.observe(el)
     quandPolices(el, mesurer)
-    return () => { io.disconnect(); ro.disconnect(); stop?.() }
+    return () => { io.disconnect(); ro.disconnect(); stop?.(); L.forEach(l => { l.el.style.fontVariationSettings = '' }) } // le mouvement réduit rend aux lettres leur dessin de repos
   }, [children, base, sortie, fixe])
 
   return createElement(`h${niveau}`, { ref, id, className: `${s.t} ${taille ? s['t' + taille] : ''} ${className}`, style: base ? { fontVariationSettings: `'EROS' ${base}` } : undefined },

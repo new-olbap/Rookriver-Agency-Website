@@ -6,7 +6,7 @@ import { metaux, P, R, T } from '../content/configurateur.ts'
 import { studio } from '../content/studio.ts'
 import { courte, directions, fonctions, mention, projets, provisoire, reglages, valide, type IdFonction, type TypeProjet } from '../content/tarifs.ts'
 import { T as Tarifs } from '../content/tarifs-page.ts'
-import type { Lang } from './i18n'
+import { deux, type Lang } from './i18n.ts'
 import { chiffrer, duree, fourchette, possible } from './prix.ts'
 
 const hex = (h: string): RGB => rgb(...([1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number]))
@@ -62,7 +62,7 @@ export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour:
   ecrire(p1, P.plan[lang], M + 14, H - M - 42, tenir(P.plan[lang], A, 30, L - 2 * M - 28), A)
   ecrire(p1, nom, M + 14, H - M - 63, tenir(nom, A, 15, L - 2 * M - 28), A, eau)
   ecrire(p1, P.echelle[lang], M + 14, H - M - 80, 9.5, B, gris)
-  if (visuel(choix)) { const t = `${P.metal[lang]}${lang === 'fr' ? '\u00a0' : ''}: ${metaux[choix.direction].nom[lang]}`; ecrire(p1, t, L - M - 14, H - M - 80, 9.5, B, gris, true) }
+  if (visuel(choix)) { const t = `${P.metal[lang]}${deux(lang)}${metaux[choix.direction].nom[lang]}`; ecrire(p1, t, L - M - 14, H - M - 80, 9.5, B, gris, true) }
 
   // en face de chaque étage, sa ligne du devis
   const X = 306, XF = 482, XM = L - M - 12, petit = Math.min(10.5, Math.max(6.6, h * S * .5)), rang = (y: number, l: typeof services[number], depuis: number, place = h * S) => {
@@ -88,15 +88,15 @@ export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour:
   y -= 34
   // deux colonnes : ce qu'on achète à gauche ; comment on paie et ce qui reste ouvert à droite
   type Bloc = { titre: string; points: string[]; rang?: boolean }
-  const E = Tarifs.ecluses, Pay = Tarifs.payer, deux = lang === 'fr' ? '\u00a0: ' : ': ', pct = (n: number) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { style: 'percent' }).format(n), idees = suggerer(tour), inclus = new Set(d.lignes.map(l => l.id))
+  const E = Tarifs.ecluses, Pay = Tarifs.payer, pct = (n: number) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { style: 'percent' }).format(n), idees = suggerer(tour), inclus = new Set(d.lignes.map(l => l.id))
   const aide = (id: string) => (projets[id as TypeProjet] ?? fonctions[id as IdFonction])?.aide[lang] ?? Tarifs.regle.filets.find(f => f.cle === id)!.texte[lang]
   const dehors = (Object.keys(fonctions) as IdFonction[]).filter(f => possible(f, choix.projets) && !inclus.has(f) && !tour.reportes.includes(f) && !('compris' in fonctions[f] && (fonctions[f].compris as readonly TypeProjet[]).some(p => choix.projets.includes(p))))
   const enumerer = (F: IdFonction[]) => liste(F.map((f, i) => i ? mini(fonctions[f].nom[lang]) : fonctions[f].nom[lang]), lang) + '.'
-  const gauche: Bloc[] = [{ titre: P.services[lang], points: d.lignes.map(l => l.nom[lang] + deux + aide(l.id)) }, { titre: R.dedans[lang], points: [...R.dedansListe[lang], R.dedansNote[lang]] }]
+  const gauche: Bloc[] = [{ titre: P.services[lang], points: d.lignes.map(l => l.nom[lang] + deux(lang) + aide(l.id)) }, { titre: R.dedans[lang], points: [...R.dedansListe[lang], R.dedansNote[lang]] }]
   if (dehors.length) gauche.push({ titre: E.dehors[lang], points: [enumerer(dehors)] })
   if (tour.reportes.length) gauche.push({ titre: R.plusTard[lang], points: [enumerer(tour.reportes)] })
   const droite: Bloc[] = [{ titre: Pay.titre[lang], points: [`${pct(reglages.acompte)} ${Pay.acompte[lang]}. ${Pay.acompteTexte[lang]}`, `${pct(1 - reglages.acompte)} ${Pay.reste[lang]}. ${Pay.resteTexte[lang]}`, ...(d.eau[1] ? [Tarifs.regle.eauFin[lang]] : [])] }, { titre: R.hypotheses[lang], points: hypotheses(tour, lang) }]
-  if (idees.length) droite.push({ titre: R.conseils[lang], points: idees.map(x => x.ligne.nom[lang] + deux + prixLigne(x.ligne, lang)) })
+  if (idees.length) droite.push({ titre: R.conseils[lang], points: idees.map(x => x.ligne.nom[lang] + deux(lang) + prixLigne(x.ligne, lang)) })
   droite.push({ titre: R.suite[lang], points: R.suiteListe[lang], rang: true })
   /** Pose une colonne et rend le bas atteint ; `encrer` à faux : on mesure seulement. */
   const colonne = (x: number, blocs: Bloc[], c: number, encrer: boolean) => blocs.filter(b => b.points.length).reduce((k, b) => {

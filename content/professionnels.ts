@@ -285,7 +285,6 @@ export const rue = {
   prix: { fr: ['Site compris, estimé ', ', puis ', ' par mois.'], en: ['Website included, estimated at ', ', then ', ' a month.'] },
   jai: { fr: 'J’ai', en: 'I run' },
   jouer: { fr: 'Jouer le client', en: 'Play the customer' },
-  estimer: { fr: 'Estimer mon projet', en: 'Estimate my project' },
   avant: { fr: 'Devanture précédente', en: 'Previous shopfront' }, apres: { fr: 'Devanture suivante', en: 'Next shopfront' },
   label: { fr: 'La rue des douze métiers. Flèches gauche et droite pour passer de l’une à l’autre.', en: 'The street of twelve trades. Left and right arrows move from one to the next.' },
   geste: { fr: 'Glisser', en: 'Drag' },
@@ -297,7 +296,7 @@ export const simu = {
   chapoEtroit: { fr: 'Voici son téléphone : servez-vous-en. Glissez ensuite vers votre côté pour voir ce qui s’y passe pendant que vous n’y êtes pas.', en: 'Here’s their phone: use it. Then swipe to your side to see what happens there while you’re away.' },
   exemple: { fr: 'Exemple inventé. Rien n’est envoyé, rien n’est gardé.', en: 'An invented example. Nothing is sent, nothing is kept.' },
   changer: { fr: 'Changer de métier', en: 'Change trade' },
-  client: { fr: 'Côté client', en: 'Their side' }, vous: { fr: 'Côté vous', en: 'Your side' }, chezVous: { fr: 'Chez vous', en: 'At your place' },
+  client: { fr: 'Côté client', en: 'Their side' }, vous: { fr: 'Côté vous', en: 'Your side' },
   etapes: { fr: ['Il regarde', 'Il choisit', 'Il se présente', 'C’est confirmé', 'La veille', 'Après', 'Le lendemain'], en: ['Browses', 'Chooses', 'Signs in', 'Confirmed', 'Day before', 'Afterwards', 'Next morning'] },
   lire: { fr: 'Lire toute la scène', en: 'Play the whole scene' }, pause: { fr: 'Pause', en: 'Pause' }, retour: { fr: 'Revenir en arrière', en: 'Go back' }, suite: { fr: 'Passer à la suite', en: 'Skip ahead' }, recommencer: { fr: 'Recommencer', en: 'Start again' },
   sans: { fr: 'fait sans vous', en: 'done without you' }, attend: { fr: 'vous attend', en: 'waiting for you' },
@@ -321,9 +320,9 @@ export const simu = {
     reste: { fr: 'Ce qui reste pour vous : ', en: 'What’s left for you: ' },
   },
   tel: {
-    jour: { fr: 'Quel jour ?', en: 'Which day?' }, offre: { fr: 'Que cherchez-vous ?', en: 'What are you after?' }, table: { fr: 'Choisissez votre table', en: 'Pick your table' }, tableN: { fr: 'Table {t}, {p} places', en: 'Table {t}, seats {p}' }, prise: { fr: 'prise', en: 'taken' },
+    jour: { fr: 'Quel jour ?', en: 'Which day?' }, table: { fr: 'Choisissez votre table', en: 'Pick your table' }, tableN: { fr: 'Table {t}, {p} places', en: 'Table {t}, seats {p}' }, prise: { fr: 'prise', en: 'taken' },
     complet: { fr: 'Plus de table pour {n} à cette heure. Essayez une autre heure ou un autre jour.', en: 'No table for {n} at that time. Try another time or another day.' },
-    carte: { fr: 'La carte', en: 'The menu' }, contient: { fr: 'contient', en: 'contains' },
+    contient: { fr: 'contient', en: 'contains' },
     continuer: { fr: 'Continuer', en: 'Continue' }, nom: { fr: 'Votre nom', en: 'Your name' }, exempleNom: { fr: 'Camille', en: 'Camille' }, facultatif: { fr: '(facultatif)', en: '(optional)' }, changer: { fr: 'Changer', en: 'Change' },
     sante: { fr: 'N’écrivez ici aucune information de santé.', en: 'Please don’t write anything about your health here.' },
     messages: { fr: 'Messages', en: 'Messages' }, viens: { fr: 'Je viens', en: 'I’ll be there' }, annuler: { fr: 'J’annule', en: 'Cancel it' },
@@ -335,7 +334,7 @@ export const simu = {
     autre: { fr: 'Rejouer, et annuler cette fois', en: 'Play it again, and cancel this time' }, autreOui: { fr: 'Rejouer, et venir cette fois', en: 'Play it again, and turn up this time' }, voir: { fr: 'Voir ce que cela coûte', en: 'See what it costs' },
   },
   erreurs: { creneau: { fr: 'Choisissez d’abord un moment.', en: 'Pick a time first.' }, table: { fr: 'Touchez une table libre sur le plan.', en: 'Tap a free table on the plan.' }, nom: { fr: 'Il manque votre nom, pour vous reconnaître à l’arrivée.', en: 'We need your name, so we know it’s you.' }, presence: { fr: 'Répondez au message : vous venez, ou vous annulez.', en: 'Answer the message: you’re coming, or you’re cancelling.' }, note: { fr: 'Choisissez une note.', en: 'Pick a rating.' } },
-  bord: { exemple: { fr: 'Semaine d’exemple. En cuivre, ce que vous venez d’ajouter.', en: 'A sample week. In copper, what you just added.' }, annule: { fr: 'Semaine d’exemple. Votre annulation a rendu la place : le total ne bouge pas.', en: 'A sample week. Your cancellation freed the place, so the total is unchanged.' }, agenda: { fr: 'Votre agenda', en: 'Your calendar' }, salle: { fr: 'Votre salle', en: 'Your floor plan' }, libre: { fr: 'libre', en: 'free' }, pris: { fr: 'pris', en: 'taken' }, ici: { fr: 'le client', en: 'the customer' } },
+  bord: { exemple: { fr: 'Semaine d’exemple. En cuivre, ce que vous venez d’ajouter.', en: 'A sample week. In copper, what you just added.' }, annule: { fr: 'Semaine d’exemple. Votre annulation a rendu la place : le total ne bouge pas.', en: 'A sample week. Your cancellation freed the place, so the total is unchanged.' }, agenda: { fr: 'Votre agenda', en: 'Your calendar' }, salle: { fr: 'Votre salle', en: 'Your floor plan' }, libre: { fr: 'libre', en: 'free' }, pris: { fr: 'pris', en: 'taken' } },
 }
 
 export const dossier = {

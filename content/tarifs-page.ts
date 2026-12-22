@@ -14,7 +14,6 @@ export const T = {
   verserOffre: { fr: 'Verser une offre toute faite', en: 'Pour in a ready-made offer' }, vider: { fr: 'Vider', en: 'Empty it' },
   scene: { fr: 'Bassin en coupe. L’échelle est en euros. Le niveau de l’eau est le haut de la fourchette.', en: 'Cross-section of a tank. The scale is in euros. The water level is the top of the price range.' },
   glisser: { fr: 'Glisser', en: 'Drag' }, retirer: { fr: 'Retirer', en: 'Take out' },
-  filet: { fr: 'Chaque mois, à part', en: 'Monthly, kept apart' },
   choisir: { fr: 'Prenez vos blocs.', en: 'Pick your blocks.' },
   choisirAide: { fr: 'Cochez, ou faites glisser jusque dans l’eau. Au doigt, gardez le bloc appuyé un instant avant de le tirer.', en: 'Tick one, or drag it into the water. On a touch screen, hold the block for a moment before you drag it.' },
   projets: { fr: 'Ce qu’on construit', en: 'What we build' }, options: { fr: 'Ce qu’on ajoute', en: 'What we add' }, reglages: { fr: 'La taille et le style', en: 'Size and style' },
@@ -54,7 +53,7 @@ export const T = {
   ecluses: {
     titre: { fr: 'Quatre\nprofondeurs.', en: 'Four\ndepths.' }, texte: { fr: 'La même eau, quatre fonds. Complétez la phrase, ou touchez un bassin : le fil descend jusqu’à son prix.', en: 'Same water, four floors. Finish the sentence, or touch a basin: the plumb line drops to its price.' },
     groupe: { fr: 'Choisir une offre', en: 'Choose an offer' }, sansFond: { fr: 'le fond se mesure ensemble', en: 'we measure this one together' },
-    pour: { fr: 'Pour qui', en: 'Who it is for' }, dedans: { fr: 'Compris', en: 'Included' }, dehors: { fr: 'Pas compris, à ajouter si besoin', en: 'Not included, add if you need it' }, duree: { fr: 'Durée', en: 'Time' },
+    dedans: { fr: 'Compris', en: 'Included' }, dehors: { fr: 'Pas compris, à ajouter si besoin', en: 'Not included, add if you need it' }, duree: { fr: 'Durée', en: 'Time' },
     verser: { fr: 'Verser dans le bassin', en: 'Pour it into the tank' }, verserExemple: { fr: 'Verser cet exemple', en: 'Pour in this example' },
     page: { fr: '{x} pages', en: '{x} pages' }, style: { fr: 'style {x}', en: '{x} style' }, base: { fr: 'lisible sur téléphone comme sur grand écran', en: 'works on a phone as well as a big screen' },
     qui: {
@@ -97,7 +96,7 @@ export const T = {
     groupes: { creation: { fr: 'Création', en: 'Design and build' }, options: { fr: 'Options', en: 'Add-ons' }, auto: { fr: 'Automatisation', en: 'Automation' }, ia: { fr: 'Agents IA', en: 'AI agents' }, maintenance: { fr: 'Maintenance', en: 'Maintenance' }, recurrent: { fr: 'Coûts récurrents', en: 'Recurring costs' } },
     projet: { fr: 'Projet', en: 'Project' }, pages: { fr: 'Pages', en: 'Pages' }, style: { fr: 'Style', en: 'Style' }, duree: { fr: 'Temps de travail', en: 'Working time' }, mois: { fr: 'Par mois, tout compté', en: 'Per month, all in' },
     libre: { fr: 'à définir', en: 'to be agreed' }, ajouter: { fr: 'Ajouter', en: 'Add' }, ajoute: { fr: 'Ajouté', en: 'Added' }, compris: { fr: 'Compris', en: 'Included' }, prixDevis: { fr: 'écrit dans le devis', en: 'set by the quote' },
-    pareil: { fr: 'Rien ne diffère dans cette partie.', en: 'No difference in this part.' }, verser: { fr: 'Verser', en: 'Pour in' }, dit: { fr: '{o} : {x}.', en: '{o}: {x}.' },
+    verser: { fr: 'Verser', en: 'Pour in' }, dit: { fr: '{o} : {x}.', en: '{o}: {x}.' },
   },
 
   bouge: {

@@ -3,7 +3,7 @@ import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { effets, exemple, metaux, rangs, T } from '@/content/configurateur'
 import { delais, directions, fonctions, profils, projets, reglages, type Delai, type Direction, type IdFonction, type Profil, type TypeProjet } from '@/content/tarifs'
-import type { Lang } from '@/lib/i18n'
+import { deux, type Lang } from '@/lib/i18n'
 import { aDesPages, chiffrer, choixVide, duree, euros, fourchette, possible, TACHES_MAX, tenir, type Choix } from '@/lib/prix'
 import { bornes, hauteurPrix, liste, mini, pages, prixHauteur, prixLigne, visuel, type Tour } from './calcul'
 import s from './Questions.module.css'
@@ -88,10 +88,10 @@ export function Fonctions({ lang, tour: { choix, fait }, repondre }: Props) {
           </fieldset>
         )
       })}
-      {deja.length > 0 && <p className="petit">{T.dejaCompris[lang]}{lang === 'fr' ? '\u00a0' : ''}: {liste(deja.map(f => mini(fonctions[f].nom[lang])), lang)}.</p>}
+      {deja.length > 0 && <p className="petit">{T.dejaCompris[lang]}{deux(lang)}{liste(deja.map(f => mini(fonctions[f].nom[lang])), lang)}.</p>}
       {!seul && taches}
       <p className={s.detail} aria-live="polite">
-        {vue && ligne ? <><b>{fonctions[vue].nom[lang]}{lang === 'fr' ? '\u00a0' : ''}: {prixLigne(ligne, lang)}.</b> {fonctions[vue].aide[lang]} {fait[3] && choix.fonctions.includes(vue) && effets[vue][lang]}</> : T.touchez[lang]}
+        {vue && ligne ? <><b>{fonctions[vue].nom[lang]}{deux(lang)}{prixLigne(ligne, lang)}.</b> {fonctions[vue].aide[lang]} {fait[3] && choix.fonctions.includes(vue) && effets[vue][lang]}</> : T.touchez[lang]}
       </p>
     </div>
   )

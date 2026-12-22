@@ -11,7 +11,7 @@ export function dire(h: number, lang: 'fr' | 'en') {
   const m = Math.round(h * 60) % 1440, a = Math.floor(m / 60), b = String(m % 60).padStart(2, '0')
   return lang === 'en' ? `${a}:${b}` : m % 60 ? `${a}\u00a0h\u00a0${b}` : `${a}\u00a0h`
 }
-export const maintenant = (d = new Date()) => { const h = d.getHours() + d.getMinutes() / 60; return h < DEBUT ? h + 24 : h }
+export const maintenant = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h < DEBUT ? h + 24 : h }
 
 type Temps = {
   h: number

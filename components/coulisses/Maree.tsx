@@ -33,7 +33,7 @@ export function Maree({ lang, chiffres }: { lang: Lang; chiffres: string[] }) {
   return (
     <section ref={cadre} className={s.maree} data-theme="ciel" data-plat={plat || undefined}>
       <div className={s.colle}>
-        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={6} image={image} trame immediat etiquette={T.scene[lang]} repli={IMAGE} /></div>
+        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={6} image={image} trame etiquette={T.scene[lang]} repli={IMAGE} /></div>
         <header className={s.tete}>
           <Titre niveau={1} taille={1} sortie={false}>{T.titre[lang]}</Titre>
           <p className="chapo">{(plat && !webgl ? T.fige : T.chapo)[lang]}</p>

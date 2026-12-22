@@ -83,7 +83,7 @@
 
 @media (max-width: 1100px) {
   .camera { height: 100%; }
-  .terre { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: .5rem; }
+  .terre { row-gap: .5rem; }
   .temps { grid-column: 1 / -1; grid-row: 1; } .tube { padding-bottom: 1.4rem; }
   .cadran { grid-column: 3; }
   .scene { grid-template-rows: minmax(0, 1fr) auto auto; }

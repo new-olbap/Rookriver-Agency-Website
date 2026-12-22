@@ -2,7 +2,7 @@
 import { ui } from '@/content/interface'
 import { projets } from '@/content/projets'
 import { href, nomsRoutes, type Route } from '@/content/routes'
-import { studio } from '@/content/studio'
+import { appel, studio } from '@/content/studio'
 import { useIci } from '@/lib/contexte'
 import { jsonLd, SITE } from '@/lib/seo'
 import { Bouton } from './Bouton'
@@ -25,7 +25,7 @@ const colonnes: { t: { fr: string; en: string }; r: Route[] }[] = [
 export function Pied() {
   const { lang, route, slug } = useIci(), projet = projets.find(p => p.slug === slug)
   return (
-    <footer data-theme="nuit" className={s.pied}>
+    <footer data-theme="nuit">
       {/* fil d'Ariane pour les moteurs de recherche */}
       {route && route !== 'accueil' && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         '@type': 'BreadcrumbList', itemListElement: [
@@ -56,7 +56,7 @@ export function Pied() {
         <div className={`grille ${s.bas}`}>
           <Reglages />
           <Traces />
-          <p>© {studio.annee} Rook &amp; River{studio.courriel && <>, <a href={`mailto:${studio.courriel}`}>{studio.courriel}</a></>}{studio.reseaux.map(r => <span key={r.url}>, <a href={r.url} rel="me noopener">{r.nom}</a></span>)}</p>
+          <p>© {studio.annee} Rook &amp; River{studio.courriel && <>, <a href={`mailto:${studio.courriel}`}>{studio.courriel}</a></>}{studio.telephone && <>, <a href={appel}>{studio.telephone}</a></>}{studio.reseaux.map(r => <span key={r.url}>, <a href={r.url} rel="me noopener">{r.nom}</a></span>)}</p>
         </div>
       </Section>
     </footer>

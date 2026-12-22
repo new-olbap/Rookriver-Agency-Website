@@ -7,7 +7,6 @@ export type Impact = { x: number; z: number; t: number; graine: number }
 export type Vue = { regime: Regime; liquide: Liquide; impacts: Impact[]; tour: number; plongee: number; panneau: number; pas: number; rebonds: number; couleurs: { fond: number[]; halo: number[]; accent: number[] } }
 
 const TAN = .176, rad = Math.PI / 180
-export const lineaire = (hex: string) => [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 })
 
 /** Cadrage : la couronne à son plus haut remplit la place laissée par le titre et le panneau, quelle que soit la goutte. */
 export function cadrer(v: Vue, w: number, h: number) {
@@ -57,7 +56,6 @@ export function creerMoteur(toile: HTMLCanvasElement) {
     fini.dessiner({ uImage: image, uTaille: [W, H], uGrain: grain = (grain + .37) % 7 })
   }
   return {
-    gl,
     dessiner(v: Vue, definition: number) { scene.tailler(definition); tracer(v, toile.clientWidth, toile.clientHeight, 1) },
     /** rend en grand puis lit la toile dans la même tâche : rien ne clignote, rien ne dépend de preserveDrawingBuffer */
     image(v: Vue, definition: number) {

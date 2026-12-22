@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, observerTaille, pointeur, quandPolices, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, pointeur, quandPolices, useImage, useReduit } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { jouer } from '@/lib/son'
 import { Volant } from './volant'
@@ -33,7 +33,7 @@ function Lettre({ d, nom, clip, x = 0, y = 0 }: { d: string; nom: string; clip: 
     </g>
   )
 }
-/** raccord mince qui enfile les lettres ; [tracé, ordre de mise en eau] */
+/** raccord mince qui enfile les lettres */
 const Raccord = ({ d, classe }: { d: string; classe?: string }) => <><path d={d} strokeWidth={42} strokeLinejoin="round" /><path d={d} stroke="var(--papier)" strokeWidth={28} strokeLinejoin="round" /><path d={d} stroke="var(--eau-5)" strokeWidth={28} strokeLinejoin="round" pathLength={1} className={classe} /></>
 
 function Mot({ mobile = false }: { mobile?: boolean }) {
@@ -87,7 +87,7 @@ export default function Enseigne({ lang }: { lang: Lang }) {
     volant.current!.style.setProperty('--a', `${(k.angle + (reduit || k.touchee || k.ouverte ? 0 : 7 * Math.max(0, Math.sin(t * 1.1)) ** 8 * Math.sin(t * 22))).toFixed(2)}deg`)
     const debit = borner(k.angle / 270)
     k.niveau = reduit ? (k.ouverte ? 1 : 0) : borner(k.niveau + (debit > .08 ? debit * .62 : -.5) * dt, 0, 1)
-    mot.current!.style.setProperty('--passe', lisser(.02, .2, k.niveau).toFixed(3)); mot.current!.style.setProperty('--debit', debit.toFixed(2))
+    mot.current!.style.setProperty('--passe', lisser(.02, .2, k.niveau).toFixed(3))
     // surface dans le W : elle ondule tant que l'eau monte
     if (k.niveau > 0 && k.niveau < 1 && Math.random() < dt * 14) k.onde.toucher(Math.random(), 1.6 * debit, .08)
     k.onde.pas()
@@ -139,7 +139,7 @@ export default function Enseigne({ lang }: { lang: Lang }) {
           <Mot /><Mot mobile />
           <button ref={volant} className={s.volant} aria-label={ouverte ? F_.fermer : F_.ouvrir} data-curseur={F_.geste} onPointerDown={tourner} onPointerMove={tourner} onPointerUp={tourner} onPointerCancel={tourner}
             onClick={() => { const v = volant.current!; if (v.dataset.tourne) { v.dataset.tourne = ''; return } e.current.touchee = true; regler(!e.current.ouverte) }}><Volant grave={F_.grave} /></button>
-          <div ref={papiers} className={s.papiers} aria-hidden="true">{FEUILLES.map((f, i) => <span key={i} data-genre={i % 3} />)}</div>
+          <div ref={papiers} className={s.papiers} aria-hidden="true">{FEUILLES.map((_, i) => <span key={i} data-genre={i % 3} />)}</div>
         </div>
         <div className={s.pied}>
           <p className={s.accroche}>{F_.titre}</p>

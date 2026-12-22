@@ -29,9 +29,9 @@ export default function Cv({ lang }: { lang: Lang }) {
           <button type="button" className={`${c.bouton} ${c.creux}`} onClick={imprimer}>{T.imprimer[lang]}</button>
         </div>
       </div>
-      <div className={s.feuille} id="feuille-cv" data-ouvert={ouvert || undefined} data-cv>
+      <div className={s.feuille} id="feuille-cv" data-ouvert={ouvert || undefined}>
         <div className={s.volet}>
-          <h3>{nom || T.nomVide[lang]}</h3><p className={s.metier}>{metier || T.metierVide[lang]}</p><p className={s.phrase}>{T.phrase[lang]}</p>
+          <h3>{nom || T.nomVide[lang]}</h3><p className={s.metier}>{metier || T.metierVide[lang]}</p><p>{T.phrase[lang]}</p>
         </div>
         <div className={s.pli} aria-hidden={!ouvert}><div className={s.volet}>
           <h4>{T.parcours[lang]}</h4>

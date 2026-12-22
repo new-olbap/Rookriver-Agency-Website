@@ -1,5 +1,5 @@
 'use client'
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { flotte as T } from '@/content/accueil'
 import { marque, projets } from '@/content/projets'
 import type { Lang } from '@/lib/i18n'
@@ -174,7 +174,7 @@ export function Flotte({ lang }: { lang: Lang }) {
         <canvas ref={devant} className={`${s.toile} ${s.devant}`} aria-hidden="true" />
         <div ref={notes} className={s.notes} aria-hidden="true">
           <span className={s.quai} />
-          {projets.map(p => { const [l] = TAILLES[p.slug] ?? [80]; return <Fragment key={p.slug}><p className={s.note} style={{ '--l': l } as CSSProperties}>{p.resume[lang]}</p></Fragment> })}
+          {projets.map(p => { const [l] = TAILLES[p.slug] ?? [80]; return <p key={p.slug} className={s.note} style={{ '--l': l } as CSSProperties}>{p.resume[lang]}</p> })}
           <span className={s.libre} />
         </div>
       </div>

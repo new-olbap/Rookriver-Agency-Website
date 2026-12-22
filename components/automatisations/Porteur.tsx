@@ -42,6 +42,7 @@ export function Porteur({ vanne }: { vanne: RefObject<{ v: number }> }) {
     tete.setAttribute('cx', p.tete[0].toFixed(1)); tete.setAttribute('cy', p.tete[1].toFixed(1))
     ;[g1, g2].forEach((c, i) => { const u = (k.phase / Math.PI + i * .5) % 1; c.setAttribute('cy', m(p.chute, 0, u * u).toFixed(1)); c.setAttribute('r', (2.1 * a * (1 - q)).toFixed(2)) })
     el.style.transform = `translateX(${k.x.toFixed(1)}px) scaleX(${k.tourne.toFixed(3)})`
+    return p.traits + el.style.transform
   })
   return (
     <span ref={quai} className={s.quai} aria-hidden="true">

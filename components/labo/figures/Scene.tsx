@@ -1,7 +1,9 @@
 'use client'
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { surveiller } from '@/lib/gl'
 import { observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
+import { alleger, finesse } from '../rendu'
 import type { PropsExperience } from '../types'
 import { bord, calculer, champ, COTE, nommer, repondre, type Doigt, type Forme, type Modes } from './modes'
 import { creerMoteur, viser, type Cadre, type Grain, type Moteur, type Vue } from './moteur'
@@ -27,7 +29,7 @@ type Tenu = Doigt & { id: number; but: number }
 export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null), voix = useRef<Voix | null>(null)
   const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), son = usePrefs(p => p.son), regler = usePrefs(p => p.regler), reduit = useReduit()
-  const [panne, setPanne] = useState(false), [essai, setEssai] = useState(0), [pret, setPret] = useState(0), [lu, setLu] = useState({ hz: 0, eclat: 1 })
+  const [panne, setPanne] = useState(false), [pret, setPret] = useState(0), [lu, setLu] = useState({ hz: 0, eclat: 1 })
   const note = Number(valeurs.note), force = Number(valeurs.force), forme = valeurs.plaque as Forme, grain = valeurs.grain as Grain, nb = Number(valeurs.doigts), ecoute = valeurs.ecoute === 'note'
   const plat = !webgl || panne
   // tout ce qui bouge vit ici, hors de React
@@ -53,7 +55,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     return { forme, grain, doigts: m.tenus, cadre: m.cadre!, L: c.clientWidth, H: c.clientHeight, tour: m.tour, plongee: m.plongee, onde: reduit ? 0 : .02 * force * Math.min(1, m.eclat) * Math.sin(t * 9), fond: m.fond }
   }
   const taille = (): [number, number] => {
-    const c = cadre.current!, [, , , max, points] = BUDGET[palier], d = Math.max(.5, Math.min(palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * e.current.ech)
+    const c = cadre.current!, d = finesse(c, palier, BUDGET[palier].slice(3), e.current.ech)
     return [Math.round(c.clientWidth * d), Math.round(c.clientHeight * d)]
   }
 
@@ -88,10 +90,9 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     try { moteur.current = creerMoteur(c, { grains: reduit ? Math.min(grains, 130000) : grains, lectures, marches }) } catch (x) { console.warn(x) }
     if (!moteur.current) { setPanne(true); return }
     moteur.current.entasser(); e.current.avance = 120; setPret(n => n + 1)
-    const perdu = (x: Event) => x.preventDefault(), rendu = () => setEssai(n => n + 1)
-    c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu)
-    return () => { c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); moteur.current?.detruire(); moteur.current = null }
-  }, [plat, essai, palier, reduit])
+    surveiller(c)
+    return () => { moteur.current?.detruire(); moteur.current = null }
+  }, [plat, palier, reduit])
 
   // les tiges des réglages rejoignent les doigts du visiteur
   useEffect(() => {
@@ -108,9 +109,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
       mo.pas(Math.min(dt, .034), forme, pousse(), m.souffle); m.souffle = false
     }
     mo.dessiner(vue(), ...taille())
-    // plus de 24 ms par image pendant deux secondes : moins de points, jamais moins de la moitié
-    m.duree += dt; m.lent += (dt - m.lent) * .05
-    if (m.duree > 2) { if (m.lent > .024 && m.ech > .5) m.ech = Math.max(.5, m.ech * .8); m.duree = 0 }
+    alleger(m, dt)
   }, actif && !reduit && !plat)
 
   // mouvement réduit, ou pas de carte graphique : une image fixe, recalculée quand un réglage ou la taille change
@@ -161,7 +160,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
   const jouerTouche = (hz: number) => { if (hz !== note) changer('note', hz) }
   const glisser = (p: PointerEvent) => { if (!p.buttons) return; const t = document.elementFromPoint(p.clientX, p.clientY)?.closest<HTMLElement>('[data-hz]'); if (t) jouerTouche(Number(t.dataset.hz)) }
 
-  const fr = lang === 'fr', k = fr ? 0 : 1, net = lu.eclat > .55, hz = lu.hz || note
+  const fr = lang === 'fr', net = lu.eclat > .55, hz = lu.hz || note
   const figure = net ? (fr ? 'figure nette' : 'clear figure') : fr ? 'entre deux figures' : 'between two figures'
   return <div ref={cadre} className={s.scene}>
     <canvas key={plat ? 'plat' : 'gl'} ref={toile} role="img" aria-label={fr

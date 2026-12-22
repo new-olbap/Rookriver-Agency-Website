@@ -20,7 +20,7 @@
 /* ---- le mot sur le mur */
 .titre { position: absolute; left: 50%; top: var(--sol); translate: -50% -100%; font: 900 min(29.5vw, calc((var(--sol) - 5.6rem) / .945))/.765 var(--ysabeau); letter-spacing: -.012em; white-space: nowrap; color: var(--ecrit); transform-origin: 50% 100%; }
 .titre i { font-style: normal; --f: .02em; --c: 50%; mask: linear-gradient(var(--a, 1.2rad), #000 calc(var(--c) - var(--f)), transparent calc(var(--c) - var(--f) + 1px) calc(var(--c) + var(--f) - 1px), #000 calc(var(--c) + var(--f))); }
-.toile { position: absolute !important; inset: 0; height: 100%; }
+.toile { position: absolute; inset: 0; height: 100%; }
 .voile { position: absolute; inset: 0; pointer-events: none; background: color(srgb-linear .326 .0567 .0003); opacity: calc((var(--q, 0) - .72) * 4); }
 
 /* ---- la lampe */

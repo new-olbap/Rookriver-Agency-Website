@@ -88,10 +88,18 @@
 @media (max-width: 1100px) {
   .ecrans { grid-template-columns: minmax(0, 1fr); justify-items: center; } .bureau { width: 100%; } .mobile { width: min(390px, 100%); }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px) and (min-height: 481px) {
   .entree { --u: min(6.5rem, 13.5svh); --ox: 60%; --oy: 65%; min-height: 40rem; }
   .nom.nom { font-size: min(38.5vw, 25svh); line-height: .84; top: 4.7rem; } .nom span { display: block; }
-  .bordereau { left: var(--marge); right: var(--marge); bottom: 6rem; width: auto; } .bordereau svg { display: none; }
+  .bordereau { left: var(--marge); bottom: 6rem; width: auto; } .bordereau svg { display: none; }
+}
+/* téléphone couché : la composition du grand écran, en petit */
+@media (max-height: 480px) and (orientation: landscape) {
+  .entree { min-height: 0; } .nom.nom { top: 4.2rem; font-size: min(22.6vw, 46svh); }
+  .bordereau { bottom: .7rem; width: min(24rem, 42vw); padding: .5rem .9rem .6rem; font-size: 1rem; line-height: 1.3; } .bordereau svg { display: none; }
+  .reel { font-size: 1.2rem; padding-bottom: .3rem; margin-bottom: .4rem; border-bottom-width: .25rem; }
+}
+@media (max-width: 860px) {
   .duo, .arrivage, .absents, .capot { grid-template-columns: minmax(0, 1fr); }
   .classeur table { white-space: normal; } .classeur :is(td, th) { padding: .5rem .5rem; } .classeur td:first-child { width: 2rem; } .classeur td:nth-child(2) { white-space: pre; } .classeur tr:not(.perdu) > :nth-child(3) { display: none; }
   .cel { display: block; } .note { display: block; text-align: left; }

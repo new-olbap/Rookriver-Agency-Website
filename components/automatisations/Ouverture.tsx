@@ -1,6 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { horizon, meler, surEtage, type Plan } from '@/components/tour/cadrage'
 import { creerEtat } from '@/components/tour/etat'
@@ -23,18 +23,21 @@ const TOUR = Math.PI * 2.5 // un tour et quart pour ouvrir en grand
 /** La vanne règle la machinerie, la conduite et le porteur. En défilant, la caméra descend au ras de l'eau : on la suit jusqu'aux bassins. */
 export function Ouverture({ lang, prix, court }: { lang: Lang; prix: ReactNode; court: string }) {
   const cadre = useRef<HTMLElement>(null), etat = useMemo(() => { const e = creerEtat(); e.ouverture[0] = 1.7; e.vanne = 0; return e }, [])
-  const plan = useRef<Plan>({ ...LARGE.debut }), { webgl, reduit, pret } = usePrefs()
+  const plan = useRef<Plan>({ ...LARGE.debut }), { webgl, reduit, pret } = usePrefs(), plat = pret && (!webgl || reduit)
   const cible = useRef(0), vanne = useRef({ v: 0 }), roue = useRef<HTMLDivElement>(null), geste = useRef({ angle: 0, parcours: 0, tient: false }), [but, setBut] = useState(0), [touche, setTouche] = useState(false)
 
-  useProgression(cadre, p => {
+  const cadrer = (p: number) => {
     const c = innerWidth / innerHeight < .85 ? ETROIT : LARGE, k = lisser(.05, .95, p)
     Object.assign(plan.current, meler(c.debut, { ...c.debut, h: .55, z: c.debut.z * .86, sy: horizon(c.part - .2) }, k))
     cadre.current!.style.setProperty('--horizon', `${((1 - plan.current.sy) / 2 * 100).toFixed(2)}%`); cadre.current!.style.setProperty('--p', k.toFixed(4))
-  }, 'collant')
+  }
+  // à plat, la section ne fait qu'un écran : l'avancement passerait de 0 à 1 au premier pixel
+  useProgression(cadre, p => cadrer(plat ? 0 : p), 'collant')
+  useEffect(() => { if (plat) cadrer(0) }, [plat])
   useImage(cadre, (_, dt) => {
     const k = vanne.current
     if (Math.abs(k.v - but) < 1e-4) k.v = but; else k.v = reduit ? but : suivre(k.v, but, geste.current.tient ? 18 : 4, dt)
-    etat.vanne = k.v; cadre.current!.style.setProperty('--v', k.v.toFixed(4))
+    etat.vanne = k.v; const v = k.v.toFixed(4); cadre.current!.style.setProperty('--v', v); return v
   })
 
   const regler = (v: number) => { const n = borner(v), a = cible.current; if (Math.floor(n * 8) !== Math.floor(a * 8)) jouer('cuivre'); if (n === 1 && a < 1) jouer('vague'); cible.current = n; setBut(n); setTouche(true) }
@@ -54,9 +57,9 @@ export function Ouverture({ lang, prix, court }: { lang: Lang; prix: ReactNode; 
   }
   const dit = (but < .15 ? T.fermee : but < .75 ? T.entre : T.ouverte)[lang]
   return (
-    <section ref={cadre} className={s.ouverture} data-theme="ciel" data-plat={pret && (!webgl || reduit) ? '' : undefined} data-coule={but > .05 || undefined}>
+    <section ref={cadre} className={s.ouverture} data-theme="ciel" data-plat={plat ? '' : undefined} data-coule={but > .05 || undefined}>
       <div className={s.colle}>
-        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={7} immediat etiquette={T.scene[lang]} repli={IMAGE} /></div>
+        <div className={s.monde}><Vue etat={etat} plan={plan} vitesse={7} etiquette={T.scene[lang]} repli={IMAGE} /></div>
         <h1 className={s.titre}>
           <span className="vh">{[...T.porter[lang], ...T.ouvrir[lang]].join(' ')}</span>
           <span className={s.porter} aria-hidden="true">{T.porter[lang].map(l => <span key={l}>{l}</span>)}</span>

@@ -6,10 +6,10 @@ import { alertes, natures } from './phrases'
 import s from './Carton.module.css'
 
 /** Un objet rendu par Blender, posé à sa place dans le dépôt. */
-export function Piece({ nom, en, z, className = '' }: { nom: Objet; en?: V3; z?: number; className?: string }) {
+export function Piece({ nom, en, z }: { nom: Objet; en?: V3; z?: number }) {
   const [g, d, b, h] = CADRES[nom], l = d - g, H = h - b
   // eslint-disable-next-line @next/next/no-img-element -- images déjà en WebP, tailles exprimées en unités du dépôt
-  return <img className={`${s.piece} ${className}`} src={`/img/projets/majstock/${nom}.webp`} alt="" draggable={false} width={Math.round(l * 100)} height={Math.round(H * 100)}
+  return <img className={s.piece} src={`/img/projets/majstock/${nom}.webp`} alt="" draggable={false} width={Math.round(l * 100)} height={Math.round(H * 100)}
     style={{ left: `${g}em`, top: `${-h}em`, width: `${l + (nom === 'tapis' || nom === 'rouleaux' ? .012 : 0)}em`, height: `${H}em`, transform: en && poser(en), zIndex: z }} />
 }
 /** Ce qui est peint sur une face verticale (coin haut gauche en `en`) ou au sol. */
@@ -17,9 +17,9 @@ export function Peint({ en, sol, z, children, className = '' }: { en: V3; sol?: 
   const [x, y] = ecran(en)
   return <span className={s.peint} style={{ left: `${x}em`, top: `${y}em`, transform: sol ? SOL : FACE, zIndex: z }}><span className={className}>{children}</span></span>
 }
-export function CodeBarres({ texte, className = '' }: { texte: string; className?: string }) {
+export function CodeBarres({ texte }: { texte: string }) {
   const { d, l } = code128(texte)
-  return <svg className={`${s.barres} ${className}`} viewBox={`-10 0 ${l + 20} 1`} preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg>
+  return <svg className={s.barres} viewBox={`-10 0 ${l + 20} 1`} preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg>
 }
 const Fleche = () => <svg viewBox="0 0 20 12" className={s.fleche} aria-hidden="true"><path d="M0 4.4h12V0l8 6-8 6V7.6H0z" /></svg>
 

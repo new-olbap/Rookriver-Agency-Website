@@ -25,7 +25,7 @@ export function Etabli({ vise, lang, dit, choisir, devis }: Commun & { choisir: 
 
   useImage(boite, (_, dt) => {
     const d = doux.current; d.x = suivre(d.x, pointeur.actif ? pointeur.nx : 0, 4, dt); d.s = borner(scrollY / innerHeight, 0, 1.4)
-    boite.current!.style.setProperty('--mx', d.x.toFixed(3)); boite.current!.style.setProperty('--s', d.s.toFixed(3))
+    const x = d.x.toFixed(3), y = d.s.toFixed(3); boite.current!.style.setProperty('--mx', x); boite.current!.style.setProperty('--s', y); return `${x} ${y}`
   }, !fixe)
 
   // au doigt, la rangée se fait glisser : la tour arrêtée au milieu est la tour choisie

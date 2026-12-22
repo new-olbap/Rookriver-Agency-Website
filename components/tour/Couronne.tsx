@@ -2,6 +2,7 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { Matrix4, Mesh, ShaderMaterial, FrontSide } from 'three'
+import { lisser } from '@/lib/mouvement'
 import type { Etat } from './etat'
 
 const VERT = 'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}'
@@ -100,13 +101,11 @@ void main(){
   #include <colorspace_fragment>
 }`
 
-const L = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
-
 /** Pose l'éclaboussure `t` secondes après l'impact ; `forme` la fait passer au rempart. */
 export function poserCouronne(etat: Etat, t: number, forme: number) {
   const u = etat.u, k = Math.sqrt(Math.min(t, 1.4))
-  u.uH.value = 1.34 * L(-.05, .62, t); u.uR0.value = .62 + .66 * k; u.uFl.value = .16 + .46 * L(.05, .9, t); u.uE.value = .035 + .05 * L(0, .35, t)
-  u.uDoigt.value = 1.32 * L(.10, .95, t); u.uPerle.value = .15 * L(.16, .6, t); u.uVol.value = Math.max(0, t - .42) * 1.15; u.uForme.value = forme
+  u.uH.value = 1.34 * lisser(-.05, .62, t); u.uR0.value = .62 + .66 * k; u.uFl.value = .16 + .46 * lisser(.05, .9, t); u.uE.value = .035 + .05 * lisser(0, .35, t)
+  u.uDoigt.value = 1.32 * lisser(.10, .95, t); u.uPerle.value = .15 * lisser(.16, .6, t); u.uVol.value = Math.max(0, t - .42) * 1.15; u.uForme.value = forme
 }
 
 export function Couronne({ etat }: { etat: Etat }) {

@@ -59,12 +59,12 @@ void main(){
   o=vec4(col,1);
 }`
 
-export type Options = { /** pixels CSS par fil */ pas: number; chaine: string; trame: string; front: number; zoom?: number; /** centre visé, en croisements */ centre?: [number, number]; t?: number; pli?: number; relief?: number; /** hauteur de l'en-tête du site, où le relief s'efface pour laisser lire le menu */ calme?: number; lum?: [number, number]; /** x, y, traction, rayon, en pixels CSS */ doigt?: [number, number, number, number] }
+export type Options = { /** pixels CSS par fil */ pas: number; chaine: string; trame: string; front: number; zoom?: number; /** centre visé, en croisements */ centre?: [number, number]; t: number; pli?: number; relief?: number; /** hauteur de l'en-tête du site, où le relief s'efface pour laisser lire le menu */ calme?: number; lum?: [number, number]; /** x, y, traction, rayon, en pixels CSS */ doigt?: [number, number, number, number] }
 let moteur: ReturnType<typeof plein> = null, essaye = false
 const textures = new WeakMap<HTMLCanvasElement, { t: WebGLTexture; v: number }>()
 
 /** Un seul contexte WebGL pour toutes les pièces de tissu du projet : il tisse hors écran, puis on recopie l'image. Rend faux si WebGL2 manque. */
-export function tisser(cible: HTMLCanvasElement, carton: HTMLCanvasElement, o: Options, dpr = 1) {
+export function tisser(cible: HTMLCanvasElement, carton: HTMLCanvasElement, o: Options, dpr: number) {
   if (!moteur) {
     if (essaye) return false
     essaye = true
@@ -80,7 +80,7 @@ export function tisser(cible: HTMLCanvasElement, carton: HTMLCanvasElement, o: O
   const z = o.zoom ?? 1, P = o.pas * dpr, d = o.doigt ?? [0, 0, 0, 0]
   moteur.dessiner({
     uCarton: x.t, uRes: [w, h], uGrille: [carton.width, carton.height], uCentre: o.centre ? [o.centre[0] * P, o.centre[1] * P] : [w / 2, h / 2], uLum: o.lum ?? [-.45, -.6],
-    uChaine: rvb(o.chaine), uTrame: rvb(o.trame), uDoigt: d.map(k => k * dpr), uPas: P, uZoom: z, uFront: o.front, uT: o.t ?? 0, uPli: o.pli ?? 0, uRelief: o.relief ?? 1, uCalme: (o.calme ?? 0) * dpr,
+    uChaine: rvb(o.chaine), uTrame: rvb(o.trame), uDoigt: d.map(k => k * dpr), uPas: P, uZoom: z, uFront: o.front, uT: o.t, uPli: o.pli ?? 0, uRelief: o.relief ?? 1, uCalme: (o.calme ?? 0) * dpr,
   } satisfies Record<string, Uniforme>)
   if (cible.width !== w || cible.height !== h) { cible.width = w; cible.height = h }
   const ctx = cible.getContext('2d')!; ctx.clearRect(0, 0, w, h); ctx.drawImage(gl.canvas, 0, 0)

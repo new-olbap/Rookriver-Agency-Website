@@ -104,8 +104,8 @@
   .message { font-size: 1.0625rem; line-height: 1.55; min-height: 0; margin: .6rem 0 1rem; }
   .fiche { padding: .2rem .9rem .3rem; } .fiche dl > div { grid-template-columns: 5.6rem minmax(0, 1fr); min-height: 2.95rem; } .fiche > p { min-height: 0; padding: .5rem 0; } .fiche strong { font-size: 1.0625rem; }
   /* le bas s’estompe : il reste du texte à faire défiler */
-  .document { height: 17.5rem; overflow-y: auto; scrollbar-width: thin; padding-bottom: 2rem; mask-image: linear-gradient(#000 calc(100% - 2.4rem), transparent); } .document p { font-size: 1rem; line-height: 1.5; }
-  .document { grid-row: auto; } .curseur { order: -1; } .curseur output { margin-top: .4rem; font-size: 1rem; } .curseur output strong { font-size: 1.5rem; } .case { margin-block: 0; }
+  .document { grid-row: auto; height: 17.5rem; overflow-y: auto; scrollbar-width: thin; padding-bottom: 2rem; mask-image: linear-gradient(#000 calc(100% - 2.4rem), transparent); } .document p { font-size: 1rem; line-height: 1.5; }
+  .curseur { order: -1; } .curseur output { margin-top: .4rem; font-size: 1rem; } .curseur output strong { font-size: 1.5rem; } .case { margin-block: 0; }
   .criteres h4 { display: none; } .criteres fieldset { margin-top: .5rem; } .pile { margin-top: .4rem; } .pile li { padding: .5rem .8rem; min-height: 0; line-height: 1.35; } .pile li:first-child p:first-child { font-size: 1.05rem; }
   .recu blockquote { margin-bottom: .8rem; font-size: 1.05rem; } .recu li { padding-block: .4rem; } .recu li strong { display: inline; font-size: inherit; }
   .ton { grid-template-columns: auto minmax(0, 1fr) 6.9rem; gap: .8rem; font-size: 1rem; } .lettre textarea { height: 13rem; padding: .8rem; font-size: 1rem; }

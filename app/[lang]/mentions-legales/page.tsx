@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/mentions-l
 
 const Champs = ({ de, lang }: { de: typeof editeur; lang: Lang }) => (
   <dl className={s.champs}>{de.map(c => (
-    <div key={c.nom.fr}><dt>{c.nom[lang]}</dt><dd>{!c.valeur ? <span className={s.vide}>{(c.selon ? T.selon : T.vide)[lang]}</span> : c.lien ? <a href={c.lien + c.valeur}>{c.valeur}</a> : c.valeur}</dd></div>
+    <div key={c.nom.fr}><dt>{c.nom[lang]}</dt><dd>{!c.valeur ? <span className={s.vide}>{(c.selon ? T.selon : T.vide)[lang]}</span> : c.lien ? <a href={c.lien + c.valeur.replace(/\s/g, '')}>{c.valeur}</a> : c.valeur}</dd></div>
   ))}</dl>
 )
 

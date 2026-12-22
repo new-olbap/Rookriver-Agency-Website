@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { useIci } from '@/lib/contexte'
+import { deux } from '@/lib/i18n'
 import { Bouton } from './Bouton'
 import { defilerVers, figer } from './Vie'
 import s from './Demontage.module.css'
@@ -9,12 +10,13 @@ export const demonter = () => dispatchEvent(new Event('rr-demonter'))
 
 /** Éclate la page en couches, comme une maquette qu'on soulève étage par étage. Ce que montre l'étiquette est mesuré, pas écrit à la main. */
 export function Demontage() {
-  const { lang } = useIci()
+  const { lang, route, slug } = useIci()
   const [actif, setActif] = useState(false), avant = useRef<HTMLElement>(null)
   useEffect(() => { const f = () => { avant.current = document.activeElement as HTMLElement; setActif(a => !a) }; addEventListener('rr-demonter', f); return () => removeEventListener('rr-demonter', f) }, [])
+  useEffect(() => setActif(false), [route, slug, lang]) // le bouton « précédent » du navigateur change de page sans la remonter
   useEffect(() => {
     if (!actif) return
-    const main = document.querySelector('main')!, y = scrollY
+    const main = document.querySelector('main')!, y = scrollY, ici = location.pathname
     const S = [...main.querySelectorAll<HTMLElement>(':scope > section, :scope > * > section')].slice(0, 9)
     if (!S.length) return setActif(false)
     const page = [...document.querySelectorAll<HTMLElement>('body > :is(.evitement, header, main, footer)')]
@@ -26,7 +28,7 @@ export function Demontage() {
       const c = document.createElement('div'); c.className = s.couche; c.style.cssText = `--i:${i};--n:${S.length};width:${larg}px;height:${Math.min(el.offsetHeight, innerHeight * 1.1)}px`
       const copie = el.cloneNode(true) as HTMLElement; copie.inert = true; copie.querySelectorAll('canvas').forEach((k, j) => { const src = el.querySelectorAll('canvas')[j]; try { const im = new Image(); im.src = src.toDataURL(); im.style.cssText = `width:${src.clientWidth}px;height:${src.clientHeight}px`; k.replaceWith(im) } catch { k.remove() } })
       const fr = lang === 'fr', toiles = el.querySelectorAll('canvas').length, e = document.createElement('p'); e.className = s.etiquette
-      e.textContent = `${el.getAttribute('aria-label') || el.querySelector('h1,h2,h3')?.querySelector('.vh')?.textContent || el.querySelector('h1,h2,h3')?.textContent || '…'}${fr ? '\u00a0: ' : ': '}${el.querySelectorAll('*').length} ${fr ? 'éléments' : 'elements'}, ${toiles} ${fr ? (toiles > 1 ? 'scènes' : 'scène') : toiles === 1 ? 'scene' : 'scenes'}`
+      e.textContent = `${el.getAttribute('aria-label') || el.querySelector('h1,h2,h3')?.querySelector('.vh')?.textContent || el.querySelector('h1,h2,h3')?.textContent || '…'}${deux(lang)}${el.querySelectorAll('*').length} ${fr ? 'éléments' : 'elements'}, ${toiles} ${fr ? (toiles > 1 ? 'scènes' : 'scène') : toiles === 1 ? 'scene' : 'scenes'}`
       c.append(copie); pile.append(c); c.append(e)
     })
     pile.style.setProperty('--ech', String(ech))
@@ -38,7 +40,7 @@ export function Demontage() {
     boite.addEventListener('pointerdown', d); addEventListener('pointermove', m); addEventListener('pointerup', u)
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setActif(false); if (e.key === 'ArrowLeft') { rz -= 8; poser() } if (e.key === 'ArrowRight') { rz += 8; poser() } }
     addEventListener('keydown', k)
-    return () => { boite.remove(); removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('keydown', k); page.forEach(e => { e.inert = false }); figer(false); defilerVers(y, { immediat: true }); avant.current?.focus({ preventScroll: true }) }
+    return () => { boite.remove(); removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('keydown', k); page.forEach(e => { e.inert = false }); figer(false); if (location.pathname === ici) { defilerVers(y, { immediat: true }); avant.current?.focus({ preventScroll: true }) } }
   }, [actif, lang])
   if (!actif) return null
   return <div className={s.barre} data-theme="nuit"><p>{lang === 'fr' ? 'Faites tourner la page. Échap pour la remonter.' : 'Turn the page around. Press Escape to put it back together.'}</p><Bouton onClick={() => setActif(false)} autoFocus>{lang === 'fr' ? 'Remonter la page' : 'Put it back together'}</Bouton></div>

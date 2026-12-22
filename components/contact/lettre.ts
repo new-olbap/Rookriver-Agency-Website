@@ -1,7 +1,7 @@
 import { champs as noms } from '../../content/contact.ts'
 import { mention } from '../../content/tarifs.ts'
 import { FICHIERS, reponses, sujets, verifier, type Champ, type Sujet } from '../../lib/contact.ts'
-import type { Lang } from '../../lib/i18n'
+import { deux, type Lang } from '../../lib/i18n.ts'
 import { chiffrer, duree, fourchette, type Choix } from '../../lib/prix.ts'
 
 export type Valeurs = Record<'nom' | 'sujet' | 'description' | 'budget' | 'date' | 'entreprise' | 'reponse' | 'telephone' | 'courriel', string>
@@ -61,8 +61,6 @@ export function phrases(v: Valeurs, lang: Lang): Phrase[] {
 }
 export const texteLettre = (v: Valeurs, lang: Lang, joint = '') => [phrases(v, lang).filter(p => p.mot).map(p => p.avant + p.mot + p.apres).join('\n'), joint].filter(Boolean).join('\n\n')
 
-/** Deux-points : précédé d'une espace insécable en français, collé en anglais. */
-export const deux = (lang: Lang) => lang === 'fr' ? '\u00a0: ' : ': '
 
 /** Le résumé du configurateur, en texte, tel qu'il part avec la lettre. */
 export function resumer(c: Choix, lang: Lang): string {

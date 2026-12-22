@@ -55,9 +55,9 @@ export type Exclu = { reference: string; raison: Raison }
 export type Sort = { route: 'boutique'; c: Changement } | { route: 'inchange'; stock: string } | { route: 'cote'; raison: Raison } | { route: 'inconnu' }
 export type Resultat = { changements: Changement[]; exclus: Exclu[]; absents: string[]; inconnus: string[]; inchanges: number; sorts: Sort[] }
 
-export function comparer(lignes: Ligne[], shop: Article[] = boutique): Resultat {
+export function comparer(lignes: Ligne[]): Resultat {
   const r: Resultat = { changements: [], exclus: [], absents: [], inconnus: [], inchanges: 0, sorts: [] }
-  const refs = lignes.map(l => cle(l.ref)), index = new Map(shop.map((a, i) => [cle(a.sku), i]))
+  const refs = lignes.map(l => cle(l.ref)), index = new Map(boutique.map((a, i) => [cle(a.sku), i]))
   const parArticle = new Map<number, Changement>(), vus = new Set<number>()
   lignes.forEach((l, i) => {
     const ref = refs[i], q = quantite(l.qte), ligne = i + 2 // l'en-tête compte pour une ligne, comme dans un tableur
@@ -70,7 +70,7 @@ export function comparer(lignes: Ligne[], shop: Article[] = boutique): Resultat 
       r.sorts.push({ route: 'cote', raison })
     } else if (k === undefined) { r.inconnus.push(propre(l.ref)); r.sorts.push({ route: 'inconnu' }) }
     else {
-      const a = shop[k]
+      const a = boutique[k]
       if (a.stock === String(q)) { r.inchanges++; r.sorts.push({ route: 'inchange', stock: a.stock }) }
       else {
         const c: Changement = { sku: a.sku, produit: a.titre, actuel: a.stock, nouveau: q!, nature: nature(a.stock, q!), alerte: alerte(a.stock, q!), article: k }
@@ -78,7 +78,7 @@ export function comparer(lignes: Ligne[], shop: Article[] = boutique): Resultat 
       }
     }
   })
-  shop.forEach((a, k) => { // l'ordre des fichiers produits suit l'export de la boutique
+  boutique.forEach((a, k) => { // l'ordre des fichiers produits suit l'export de la boutique
     const c = parArticle.get(k)
     if (c) r.changements.push(c)
     else if (!vus.has(k)) r.absents.push(a.sku) // jamais mis à zéro : seulement signalé
@@ -88,7 +88,7 @@ export function comparer(lignes: Ligne[], shop: Article[] = boutique): Resultat 
 
 export const COLONNES = ['Handle', 'Title', 'Option1 Name', 'Option1 Value', 'Option2 Name', 'Option2 Value', 'Option3 Name', 'Option3 Value', 'SKU', 'HS Code', 'COO', 'Location', 'Bin name', 'Incoming (not editable)', 'Unavailable (not editable)', 'Committed (not editable)', 'Available (not editable)', 'On hand (current)', 'On hand (new)', 'Variant Packed Length', 'Variant Packed Width', 'Variant Packed Height', 'Variant Packed Dimension Unit']
 /** Mêmes colonnes que l'export, seulement les changements gardés, « On hand (new) » rempli. */
-export function csv(r: Resultat, refuses: ReadonlySet<string> = new Set()) {
+export function csv(r: Resultat, refuses: ReadonlySet<string>) {
   const champ = (v: string) => /[",\n\r]|^\s|\s$/.test(v) ? `"${v.replaceAll('"', '""')}"` : v
   const rangs = r.changements.filter(c => !refuses.has(c.sku)).map(c => {
     const a = boutique[c.article]

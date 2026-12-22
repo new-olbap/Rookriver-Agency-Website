@@ -1,9 +1,8 @@
-import type { Ref } from 'react'
 import s from './Volant.module.css'
 
 /** Volant de cuivre : la lumière du cercle reste en place, seuls les rayons et la prise tournent. `--v` : ouverture, 0 à 1, un tour et quart. */
-export const Volant = ({ ref }: { ref?: Ref<HTMLSpanElement> }) => (
-  <span ref={ref} className={s.volant} aria-hidden="true">
+export const Volant = () => (
+  <span className={s.volant} aria-hidden="true">
     <svg className={s.rayons} viewBox="-100 -100 200 200">
       {[0, 1, 2, 3, 4].map(k => <g key={k} transform={`rotate(${k * 72})`}>
         <path className={s.ombre} d="M-7 -14C-13 -40 9 -54 -4 -86L8 -86C20 -54 -2 -42 7 -14Z" transform="translate(3 5)" />

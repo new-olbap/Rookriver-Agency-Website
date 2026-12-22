@@ -24,9 +24,9 @@ function silhouette() {
 }
 
 /** « Rook », c'est la tour des échecs, et c'est aussi le corbeau freux. Une petite troupe tourne autour de la couronne. */
-export function Freux({ etat, n = 7, arrivee }: { etat: Etat; n?: number; /** 0 absents, 1 en vol */ arrivee: () => number }) {
+export function Freux({ etat, arrivee }: { etat: Etat; /** 0 absents, 1 en vol */ arrivee: () => number }) {
   const ref = useRef<InstancedMesh>(null), o = useMemo(() => new Object3D(), []), temps = useMemo(() => ({ value: 0 }), [])
-  const vol = useMemo(() => Array.from({ length: n }, (_, k) => ({ a: k * 2.4, r: 3.1 + (k * 1.7) % 3.4, y: 7.4 + (k * 1.13) % 2.9, v: .17 + (k % 3) * .03, sens: k % 4 === 3 ? -1 : 1 })), [n])
+  const vol = useMemo(() => Array.from({ length: 7 }, (_, k) => ({ a: k * 2.4, r: 3.1 + (k * 1.7) % 3.4, y: 7.4 + (k * 1.13) % 2.9, v: .17 + (k % 3) * .03, sens: k % 4 === 3 ? -1 : 1 })), [])
   const geo = useMemo(() => { const g = silhouette(); g.setAttribute('phase', new InstancedBufferAttribute(new Float32Array(vol.map((_, k) => k * 1.9)), 1)); return g }, [vol])
   const mat = useMemo(() => {
     const m = new MeshBasicMaterial({ color: '#0a1614', side: 2, transparent: true })
@@ -40,7 +40,7 @@ export function Freux({ etat, n = 7, arrivee }: { etat: Etat; n?: number; /** 0 
     return m
   }, [temps])
   const teinte = useMemo(() => new Color(), [])
-  useFrame((s, dt) => {
+  useFrame((_, dt) => {
     const k = arrivee(), m = ref.current!
     m.visible = k > .001; if (!m.visible) return
     temps.value += Math.min(dt, .05); const T = temps.value
@@ -53,5 +53,5 @@ export function Freux({ etat, n = 7, arrivee }: { etat: Etat; n?: number; /** 0 
     m.instanceMatrix.needsUpdate = true
     mat.color.copy(teinte.copy(etat.u.uLettres.value).lerp(etat.u.uHaut.value, etat.u.uNuit.value * .5 + .08)); mat.opacity = Math.min(1, k * 2)
   })
-  return <instancedMesh ref={ref} args={[geo, mat, n]} frustumCulled={false} raycast={() => null} />
+  return <instancedMesh ref={ref} args={[geo, mat, vol.length]} frustumCulled={false} raycast={() => null} />
 }

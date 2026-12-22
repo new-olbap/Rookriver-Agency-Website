@@ -1,5 +1,6 @@
-.scene { position: relative; width: 100%; height: 100%; }
+/* poids nul : la page qui place la scène a toujours le dernier mot, quel que soit l'ordre des feuilles une fois le site construit */
+:where(.scene) { position: relative; width: 100%; height: 100%; }
 .scene canvas { touch-action: pan-y; }
 .repli { position: absolute; inset: 0; transition: opacity .6s; }
 .repli[data-cache] { opacity: 0; pointer-events: none; }
-.repli img { width: 100%; height: 100%; object-fit: cover; }
+:where(.repli) img { width: 100%; height: 100%; object-fit: cover; }

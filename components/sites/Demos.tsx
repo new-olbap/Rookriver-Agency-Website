@@ -15,7 +15,7 @@ type P = { lang: Lang }
 
 function Portfolio({ lang }: P) {
   const [vu, setVu] = useState(0)
-  return <div className={s.portfolio}>{(['photographe', 'restaurant', 'cabinet', 'boutique'] as Metier[]).map((m, i) => <button key={m} type="button" aria-pressed={vu === i} aria-label={`${T.voir[lang]}\u00a0: ${T.portfolio[lang][i]}`} onClick={() => setVu(i)}><Dessin metier={m} /><span>{T.portfolio[lang][i]}</span></button>)}</div>
+  return <div className={s.portfolio}>{(['photographe', 'restaurant', 'cabinet', 'boutique'] as Metier[]).map((m, i) => <button key={m} type="button" aria-pressed={vu === i} aria-label={`${T.voir[lang]}${lang === 'fr' ? '\u00a0:' : ':'} ${T.portfolio[lang][i]}`} onClick={() => setVu(i)}><Dessin metier={m} /><span>{T.portfolio[lang][i]}</span></button>)}</div>
 }
 
 function Vitrine({ lang }: P) {

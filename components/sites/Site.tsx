@@ -7,7 +7,7 @@ import { teinte, titrer } from './essai'
 import m from './site.module.css'
 
 /** Le petit site d'essai. Un seul balisage, huit feuilles de style : les mots ne bougent pas, le site change. */
-export function Site({ style, metier, nom, lang, couleur, lettres = null, espace = 1, anim = 2, cle = 0, cache }: { style: Style; metier: Metier; nom: string; lang: Lang; couleur: string | null; lettres?: Style | null; espace?: number; anim?: number; /** change à chaque pose : relance l'arrivée des blocs */ cle?: number; cache?: boolean }) {
+export function Site({ style, metier, nom, lang, couleur, lettres, espace, anim, cle = 0, cache }: { style: Style; metier: Metier; nom: string; lang: Lang; couleur: string | null; lettres: Style | null; espace: number; anim: number; /** change à chaque pose : relance l'arrivée des blocs */ cle?: number; cache?: boolean }) {
   const M = metiers[metier], n = nom.trim() || M.exemple[lang]
   const cadre = useRef<HTMLDivElement>(null), [reponse, setReponse] = useState(false)
   const aller = (i: number) => cadre.current!.scrollTo({ top: cadre.current!.querySelectorAll<HTMLElement>('[data-ancre]')[i].offsetTop, behavior: anim ? 'smooth' : 'auto' })

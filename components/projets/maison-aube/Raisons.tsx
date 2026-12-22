@@ -44,7 +44,7 @@ export function Raisons({ lang }: { lang: Lang }) {
         <div><h3>{R.lettre.titre[lang]}</h3><p>{R.lettre.texte[lang]}</p></div>
         <ol className={s.gammes}>{moments.map(m => <li key={m.id} data-ton={m.id}><span>{dire(m.h, lang)}</span><b>{R.lettre.mot[lang]}</b></li>)}</ol>
       </article>
-      <article className={s.trois}>
+      <article>
         <div><h3>{R.couleur.titre[lang]}</h3><p>{R.couleur.texte[lang]}</p></div>
         <div className={s.nuancier}>{moments.map(m => <button key={m.id} data-ton={m.id} aria-pressed={moment(h) === m.id} onClick={() => aller(m.h)}><b>{m.nom[lang]}</b><span>{m.couleur[lang]}</span></button>)}</div>
       </article>

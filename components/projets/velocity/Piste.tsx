@@ -43,15 +43,15 @@ export function Piste({ lang, config, choisir }: { lang: Lang; config: Config; c
     addEventListener('keydown', f); return () => removeEventListener('keydown', f)
   }, [])
 
-  const cache = useRef({ h: -1, w: 0, v: -1 })
+  const cache = useRef(-1)
   useImage(sec, () => {
     const el = scene.current!, W = el.clientWidth, H = el.clientHeight; if (!webgl || !('eau' in el.dataset)) piste.horizon = W < H ? webgl ? .31 : .36 : .45
     const p = progression(sec.current!, 'collant'), boite = pied.current?.firstElementChild as HTMLElement | undefined
-    const bas = (p > .34 ? panneau : entree).current!.offsetTop - (boite ?? el).offsetHeight // le compteur reste au-dessus du texte
-    const hz = Math.round(piste.horizon * H), st = el.style, c = cache.current, foc = piste.focale
+    const bas = (p > .34 && panneau.current!.offsetTop > H / 2 ? panneau : entree).current!.offsetTop - (boite ?? el).offsetHeight // le compteur reste au-dessus du texte ; sur un écran bas, le panneau est en haut
+    const hz = Math.round(piste.horizon * H), st = el.style, foc = piste.focale
     if (p > .34 !== regle) setRegle(p > .34)
-    if (c.h !== piste.h) {
-      c.h = piste.h; const a = ambiance(piste.h)
+    if (cache.current !== piste.h) {
+      cache.current = piste.h; const a = ambiance(piste.h)
       for (const k of ['zen', 'mi', 'hor', 'sel', 'mont', 'astre', 'lettres'] as const) st.setProperty('--' + k, a[k])
       if (sombre(a) !== nuit) setNuit(sombre(a))
       if (horloge.current) horloge.current.value = heureTexte(piste.h, lang)
@@ -131,7 +131,7 @@ export function Piste({ lang, config, choisir }: { lang: Lang; config: Config; c
             {vue === 'jantes' && choix(t.vues.jantes, jantes, config.jantes, x => choisir({ jantes: x.id }), x => <Rayons id={x.id} />)}
             {vue === 'verre' && choix(t.vues.verre, verres, config.verre.id, verre => choisir({ verre }), x => <i className={s.bulle} style={{ background: `color-mix(in srgb, ${x.teinte} ${Math.round(melanger(20, 100, x.opacite))}%, transparent)` }} />)}
             {vue === 'feux' && choix(t.vues.feux, feux, config.feux.id, f => choisir({ feux: f }), x => <i className={s.lame} style={{ background: x.teinte }} />)}
-            {!webgl && (vue === 'jantes' || vue === 'verre' || vue === 'feux') && <p className={s.sans3D}>{t.piste.sans3D}</p>}
+            {!webgl && (vue === 'jantes' || vue === 'verre' || vue === 'feux') && <p>{t.piste.sans3D}</p>}
             {vue === 'heure' && <div className={s.heure}>
               <label><output ref={horloge} aria-live="off">{heureTexte(piste.hCible, lang)}</output><input ref={champH} type="range" min={5.25} max={23} step={.25} defaultValue={piste.hCible} aria-label={t.vues.heure} onChange={e => { piste.hCible = piste.h = +e.target.value }} /></label>
               <div>{moments.map(m => <button key={m.h} type="button" onClick={() => { piste.hCible = m.h }}>{m.nom[lang]}</button>)}</div>

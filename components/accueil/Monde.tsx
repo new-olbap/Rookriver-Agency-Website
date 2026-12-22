@@ -87,7 +87,7 @@ export default function Monde({ quandPrete, ...p }: Props & { quandPrete: () => 
   const etat = useMemo(() => habiller(creerEtat()), []), rides = useMemo(() => new Rides(), []), patine = useMemo(() => new Patine(), [])
   const palier = usePrefs(p => p.palier), ombres = palier === 'cinema' ? 2048 : palier === 'equilibre' ? 1024 : 0
   return (
-    <Scene immediat toujours quandPrete={quandPrete} shadows={ombres ? { type: 1 } : false}>
+    <Scene toujours quandPrete={quandPrete} shadows={ombres ? { type: 1 } : false}>
       <Realisateur {...p} etat={etat} rides={rides} />
       <Ciel etat={etat} ombres={ombres} />
       <Tour etat={etat} patine={patine} ombres={ombres > 0} />

@@ -54,6 +54,16 @@
     -webkit-mask: radial-gradient(circle, transparent calc(var(--b) - 1%), #000 var(--b), rgb(0 0 0 / .45) calc(var(--b) + 5%), #000 calc(var(--b) + 11%)); mask: radial-gradient(circle, transparent calc(var(--b) - 1%), #000 var(--b), rgb(0 0 0 / .45) calc(var(--b) + 5%), #000 calc(var(--b) + 11%)); pointer-events: none; }
 }
 @media (max-height: 760px) and (min-aspect-ratio: 1/1) { :global(html.js:not([data-reduit])) { & .tete { margin-top: 6.2rem; gap: .9rem; } & .tete :global(.chapo) { font-size: 1.15rem; } } }
+/* téléphone couché : le titre remonte, chaque étape garde son texte et son lien */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  :global(html.js:not([data-reduit])) {
+    & .tete { margin-top: 4.9rem; gap: .7rem; }
+    & .tete :global(.chapo) { font-size: 1.0625rem; max-width: 21em; }
+    & .dalle { gap: .5rem; margin-top: 3rem; }
+    & .dalle dl { display: none; }
+    & .dalle .resume { font-size: 1.0625rem; }
+  }
+}
 @media (max-aspect-ratio: 1/1) {
   :global(html.js:not([data-reduit])) {
     & .tete { margin-top: 6.2rem; gap: .9rem; }

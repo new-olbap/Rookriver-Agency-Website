@@ -80,5 +80,5 @@ export default function Monde3D({ sim, plan, avec, etiquette, quandPrete }: { si
     u.uNu.value.setRGB(...s.nu); u.uBrun.value.setRGB(...s.brun); etat.lueur.lerp(lueur.set(s.lueur), Math.min(1, dt * 3))
     etat.ouverture[0] = s.ouv[0]; etat.ouverture[1] = s.ouv[1]
   }
-  return <Vue {...{ etat, plan, image, etiquette, quandPrete }} vitesse={1e3} immediat><Objets etat={etat} avec={avec} /></Vue>
+  return <Vue {...{ etat, plan, image, etiquette, quandPrete }} vitesse={1e3}><Objets etat={etat} avec={avec} /></Vue>
 }

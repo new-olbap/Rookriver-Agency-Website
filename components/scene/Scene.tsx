@@ -52,25 +52,22 @@ type Props = Omit<CanvasProps, 'children' | 'frameloop' | 'dpr'> & {
   repli?: ReactNode
   /** description pour les lecteurs d'écran ; vide si la scène est décorative */
   etiquette?: string
-  /** monte la scène dès le départ au lieu d'attendre qu'elle approche de l'écran */
-  immediat?: boolean
   /** anime même en mouvement réduit (la scène doit alors gérer elle-même ce qui bouge) */
   toujours?: boolean
   quandPrete?: () => void
 }
 
-/** Toile 3D : chargée à l'approche, suspendue hors écran, réglée selon la machine, avec repli. Une seule par écran autant que possible. */
-export function Scene({ children, repli, etiquette, immediat, toujours, quandPrete, className = '', gl, ...p }: Props) {
+/** Toile 3D : montée avec la page, suspendue hors écran, réglée selon la machine, avec repli. Pour une scène plus bas, retarder son `import()`. Une seule par écran autant que possible. */
+export function Scene({ children, repli, etiquette, toujours, quandPrete, className = '', gl, ...p }: Props) {
   const boite = useRef<HTMLDivElement>(null)
   const { webgl, palier, reduit, pret, couvert } = usePrefs(), toile = palier === 'performance' ? 'a' : 'b' // une toile neuve par type d'antialias
-  const [proche, setProche] = useState(!!immediat), [visible, setVisible] = useState(false), [prete, setPrete] = useState('')
+  const [visible, setVisible] = useState(false), [prete, setPrete] = useState('')
   useEffect(() => {
-    const a = new IntersectionObserver(([e]) => { if (e.isIntersecting) setProche(true) }, { rootMargin: '80%' })
-    const b = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '5%' })
-    a.observe(boite.current!); b.observe(boite.current!)
-    return () => { a.disconnect(); b.disconnect() }
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '5%' })
+    io.observe(boite.current!)
+    return () => io.disconnect()
   }, [])
-  const active = pret && webgl && proche
+  const active = pret && webgl
   return (
     <div ref={boite} className={`${s.scene} ${className}`} {...(etiquette ? { role: 'img', 'aria-label': etiquette } : { 'aria-hidden': true })}>
       {repli && <div className={s.repli} data-cache={active && prete === toile ? '' : undefined}>{repli}</div>}

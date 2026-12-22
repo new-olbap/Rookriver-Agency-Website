@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { Icone } from '@/components/Icone'
 import { Titre } from '@/components/Titre'
-import { metaux, P, questions, R, T } from '@/content/configurateur'
+import { metaux, P, questions, R } from '@/content/configurateur'
 import { href } from '@/content/routes'
 import { styles } from '@/content/sites'
 import { delais, directions, fonctions, mention, provisoire, valide, type IdFonction } from '@/content/tarifs'
@@ -75,7 +75,7 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
         {aLaMain && <textarea readOnly rows={8} value={aLaMain} aria-label={R.copier[lang]} onFocus={e => e.target.select()} />}
       </div>
 
-      <section className={s.etages}>
+      <section>
         <Titre niveau={3} taille={3}>{R.detail[lang]}</Titre>
         <table>
           <thead><tr><th scope="col">{R.colService[lang]}</th><th scope="col">{R.colFois[lang]}</th><th scope="col">{R.colMois[lang]}</th></tr></thead>

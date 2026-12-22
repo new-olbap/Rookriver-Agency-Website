@@ -3,7 +3,7 @@ export const INDICE = 1.333, LARGE = 3.2, LONG = 2, NX = 512, NY = 256
 /** la surface est calculée pour ce soleil et cette profondeur, et pour eux seuls */
 export const REGLAGE = { profondeur: 1, soleil: 72 }
 /** direction horizontale dans laquelle va la lumière : elle entre par la gauche, un peu à contre-jour */
-export const AZIMUT = [.96, -.28] as const
+const AZIMUT = [.96, -.28] as const
 
 type V3 = [number, number, number]
 export const rayon = (soleil: number): V3 => { const a = soleil * Math.PI / 180; return [Math.cos(a) * AZIMUT[0], Math.cos(a) * AZIMUT[1], -Math.sin(a)] }

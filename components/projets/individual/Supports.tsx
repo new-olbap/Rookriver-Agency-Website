@@ -67,7 +67,7 @@ function Oreille({ source }: { source: RefObject<HTMLElement | null> }) {
   // relevé une fois la phrase posée : l'état des boutons vient de la page, pas d'une copie
   useEffect(() => { const id = setTimeout(() => setSons(annoncer(source.current!.querySelector('p[data-phrase]')!, t.roles)), 60); return () => clearTimeout(id) }, [ouverts, lang, source, t])
   useEffect(() => { window.speechSynthesis?.getVoices(); return () => window.speechSynthesis?.cancel() }, []) // le premier appel charge les voix : sans lui, le premier clic les croirait absentes
-  useImage(bande, () => { const b = bande.current; if (b && !main.current && !parle) b.scrollLeft = progression(b) * innerWidth * 1.6 }, !fixe)
+  useImage(bande, () => { const b = bande.current; if (!b || main.current || parle) return false; b.scrollLeft = progression(b) * innerWidth * 1.6; return `${b.scrollLeft}` }, !fixe)
 
   const ecouter = () => {
     const S = window.speechSynthesis

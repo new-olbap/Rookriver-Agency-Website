@@ -1,9 +1,11 @@
 'use client'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { surveiller } from '@/lib/gl'
 import { borner, lisser, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import type { Lang } from '@/lib/i18n'
+import { alleger, lineaire } from '../rendu'
 import type { PropsExperience } from '../types'
 import { brut, champ, flottant, mailler, stl, trous, type Champ } from './champ'
 import { creerMoteur, dessiner, reprises, type Moteur, type Vue } from './moteur'
@@ -28,22 +30,19 @@ function verdict(a: string, b: string, A: Champ, B: Champ, lang: Lang) {
 export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null)
   const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), reduit = useReduit()
-  const [panne, setPanne] = useState(false), [essai, setEssai] = useState(0), [mot, setMot] = useState('')
+  const [panne, setPanne] = useState(false), [mot, setMot] = useState('')
   const a = String(valeurs.a).trim(), b = String(valeurs.b).trim(), usure = Number(valeurs.usure), angle = Number(valeurs.angle), matiere = Math.max(0, MATIERES.indexOf(String(valeurs.matiere)))
   const plein = useMemo(() => brut(), [])
   const e = useRef({ champs: [plein, plein] as [Champ, Champ], signes: ['', ''], prets: 0, ang: 4, vit: 0, cible: angle, tenu: false, t: 0, fonte: [1, 1] as [number, number], usure, de: matiere, vers: matiere, front: 2, temps: 0, panneau: -1, vu: '', n: 0, ech: 1, lent: 0, duree: 0, geste: null as null | { x: number; y: number; depart: number; glisse: boolean } })
-  const reglages = useRef({ usure, lang, a, b }); useEffect(() => { reglages.current = { usure, lang, a, b } })
 
   useEffect(() => {
     if (!webgl) return
     const c = toile.current!, css = getComputedStyle(c), m = e.current
-    try { moteur.current = creerMoteur(c, { fond: css.getPropertyValue('--fond'), accent: css.getPropertyValue('--accent') }, ...m.champs) } catch (x) { console.warn(x) }
+    try { moteur.current = creerMoteur(c, { fond: lineaire(css, '--fond'), accent: lineaire(css, '--accent') }, ...m.champs) } catch (x) { console.warn(x) }
     if (!moteur.current) { setPanne(true); return }
-    m.vu = ''
-    const perdu = (x: Event) => x.preventDefault(), rendu = () => setEssai(n => n + 1)
-    c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu)
-    return () => { c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); moteur.current?.detruire(); moteur.current = null }
-  }, [webgl, essai])
+    m.vu = ''; surveiller(c)
+    return () => { moteur.current?.detruire(); moteur.current = null }
+  }, [webgl])
 
   // une lettre change : son champ est recalculé, puis la matière fond de l'une à l'autre ; sans lettre, le côté reste plein
   useEffect(() => {
@@ -62,7 +61,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
 
   const vue = (): Vue => {
     const m = e.current
-    return { angle: m.ang, panneau: m.panneau, lampes: [1, 1, 1], usure: m.usure, fonte: m.fonte.map(x => lisser(0, 1, x)) as [number, number], matiere: [m.de, m.vers, m.front], temps: m.temps, palier }
+    return { angle: m.ang, panneau: m.panneau, usure: m.usure, fonte: m.fonte.map(x => lisser(0, 1, x)) as [number, number], matiere: [m.de, m.vers, m.front], temps: m.temps, palier }
   }
   useImage(cadre, (_, dt) => {
     const m = e.current, g = moteur.current, c = cadre.current!; if (!g || !c.clientWidth || !m.prets) return
@@ -76,21 +75,20 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
       if (Math.abs(m.cible - m.ang) < .02 && Math.abs(m.vit) < .05) { m.ang = m.cible; m.vit = 0 }
     }
     const eau = !reduit && (m.vers === 2 || (m.front < 2 && m.de === 2)); if (eau) m.temps += dt
-    const v = vue(), cle = [v.angle.toFixed(3), v.panneau.toFixed(1), v.lampes, v.usure.toFixed(4), v.fonte, m.de, m.vers, m.front.toFixed(3), palier, m.ech, c.clientWidth, c.clientHeight, m.prets].join('|'), bouge = cle !== m.vu
+    const v = vue(), cle = [v.angle.toFixed(3), v.panneau.toFixed(1), v.usure.toFixed(4), v.fonte, m.de, m.vers, m.front.toFixed(3), palier, m.ech, c.clientWidth, c.clientHeight, m.prets].join('|'), bouge = cle !== m.vu
     m.vu = cle; m.n = bouge ? 0 : m.n + 1; toile.current!.style.opacity = '1'
     if (m.n > reprises(palier) && !eau) return // plus rien ne bouge et l'image est lisse : la carte graphique se repose
     const [max, points] = DEFINITION[palier], def = Math.min(palier === 'cinema' ? Math.max(1.25, devicePixelRatio) : devicePixelRatio, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * m.ech
     // en mouvement, deux ou trois images se fondent ; à l'arrêt, la moyenne de toutes lisse les arêtes
     g.dessiner(v, def, bouge ? .6 : eau ? Math.max(.14, 1 / m.n) : 1 / m.n)
-    // plus de 24 ms par image pendant deux secondes : moins de points, jamais moins de la moitié
-    m.duree += dt; m.lent += (dt - m.lent) * .05; if (m.duree > 2) { if (m.lent > .024 && m.ech > .5) m.ech = Math.max(.5, m.ech * .8); m.duree = 0 }
+    alleger(m, dt)
   }, actif && webgl && !panne)
 
   // l'atelier relit fichier à chaque nouvelle poignée : elle doit rester la même
-  const poignee = useRef(vue); useEffect(() => { poignee.current = vue })
+  const dernier = useRef({ vue, usure }); useEffect(() => { dernier.current = { vue, usure } })
   useImperativeHandle(ref, () => ({
-    image: async () => moteur.current && cadre.current?.clientWidth ? moteur.current.image(poignee.current()) : null,
-    fichier: { nom: { fr: 'Fichier 3D (STL)', en: '3D file (STL)' }, extension: 'stl', creer: async () => new Blob([stl(mailler(...e.current.champs, reglages.current.usure))], { type: 'model/stl' }) },
+    image: async () => moteur.current && cadre.current?.clientWidth ? moteur.current.image(dernier.current.vue()) : null,
+    fichier: { nom: { fr: 'Fichier 3D (STL)', en: '3D file (STL)' }, extension: 'stl', creer: async () => new Blob([stl(mailler(...e.current.champs, dernier.current.usure))], { type: 'model/stl' }) },
   }), [])
 
   const bas = (p: PointerEvent) => { if (p.isPrimary) e.current.geste = { x: p.clientX, y: p.clientY, depart: e.current.ang, glisse: false } }
@@ -109,10 +107,10 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     <b>{a || 'R'}</b><b>{b || '&'}</b>
     <p className={s.note} role="status">{lang === 'fr' ? 'Cette expérience a besoin de la carte graphique. Le fichier 3D, lui, se calcule quand même.' : 'This experiment needs the graphics card. The 3D file can still be made.'} {mot}</p>
   </div>
-  const fr = lang === 'fr', ici = angle, A = a ? `« ${a} »` : 'un bloc brut', B = b ? `« ${b} »` : 'un bloc brut', EA = a ? `“${a}”` : 'a raw block', EB = b ? `“${b}”` : 'a raw block'
+  const fr = lang === 'fr', A = a ? `« ${a} »` : 'un bloc brut', B = b ? `« ${b} »` : 'un bloc brut', EA = a ? `“${a}”` : 'a raw block', EB = b ? `“${b}”` : 'a raw block'
   return <div ref={cadre} className={s.scene}>
     <canvas ref={toile} role="img" data-curseur={fr ? 'Tourner' : 'Turn'} onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut}
-      aria-label={fr ? `Bloc ${NOMS.fr[matiere]} posé dans l’angle de deux murs verts. ${ici < 12 ? `Vu de face, il se lit ${A}.` : ici > 78 ? `Vu de côté, il se lit ${B}.` : `Vu à ${ici} degrés, entre ses deux faces : son ombre dessine ${A} sur le mur du fond et ${B} sur le mur de gauche.`}` : `A ${NOMS.en[matiere]} block in the corner of two green walls. ${ici < 12 ? `Seen from the front, it reads ${EA}.` : ici > 78 ? `Seen from the side, it reads ${EB}.` : `Seen at ${ici} degrees, between its two faces: its shadow draws ${EA} on the back wall and ${EB} on the left wall.`}`} />
+      aria-label={fr ? `Bloc ${NOMS.fr[matiere]} posé dans l’angle de deux murs verts. ${angle < 12 ? `Vu de face, il se lit ${A}.` : angle > 78 ? `Vu de côté, il se lit ${B}.` : `Vu à ${angle} degrés, entre ses deux faces : son ombre dessine ${A} sur le mur du fond et ${B} sur le mur de gauche.`}` : `A ${NOMS.en[matiere]} block in the corner of two green walls. ${angle < 12 ? `Seen from the front, it reads ${EA}.` : angle > 78 ? `Seen from the side, it reads ${EB}.` : `Seen at ${angle} degrees, between its two faces: its shadow draws ${EA} on the back wall and ${EB} on the left wall.`}`} />
     <p className={s.note} role="status">{mot}</p>
   </div>
 }

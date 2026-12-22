@@ -17,7 +17,7 @@ export function Temoin({ slug, titre }: { slug: string; titre: L }) {
   useEffect(() => { const o = new IntersectionObserver(([e]) => setVu(e.isIntersecting), { rootMargin: '20%' }); o.observe(ref.current!); return () => o.disconnect() }, [])
   const partir = () => nommer(document.getElementById(nom)!)
   return (
-    <aside ref={ref} className={s.temoin} aria-labelledby={nom} style={{ '--fond-p': p.fond, '--texte-p': p.texte, '--accent-p': p.accent } as CSSProperties}>
+    <aside ref={ref} className={s.temoin} aria-labelledby={nom} style={{ '--fond-p': p.fond, '--texte-p': p.texte } as CSSProperties}>
       <Lien vers="creations" slug={slug} passage="projet" trait="nu" className={`${s.couronne} par`} tabIndex={-1} aria-hidden="true" data-curseur={T.plonger[lang]} onClick={partir}>
         <span>{vu && <Apercu lang={lang} actif />}</span>
         <img src={`/img/creations/${slug}.webp`} srcSet={`/img/creations/${slug}-e.webp 560w, /img/creations/${slug}.webp 1040w`} sizes="(max-width: 700px) 100vw, 45vw" width={1040} height={1040} alt="" loading="lazy" draggable={false} />

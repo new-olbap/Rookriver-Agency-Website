@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, InstancedMesh, Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
 import { useModele } from '@/lib/modele'
+import { lisser } from '@/lib/mouvement'
 import { reduit } from '@/lib/prefs'
 import type { Etat } from './etat'
 import { aplatir } from './geometrie'
@@ -10,7 +11,6 @@ import { greffer } from './matieres'
 import { MODELE_SALLES } from './actifs'
 
 const TAU = Math.PI * 2
-const doux = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
 /** Une seule matière pour tous les mécanismes : teinte et occlusion dans les sommets, l'alpha dit la rugosité et si c'est du métal. */
 const matiere = (e: Etat) => greffer(new MeshStandardMaterial({ vertexColors: true, metalness: 1, roughness: 1, envMapIntensity: 1.1 }), e, 'rr-salle', {
@@ -54,21 +54,21 @@ export function Salle({ i, etat, eau }: { i: 0 | 1 | 2 | 3; etat: Etat; eau: Mes
       m.instanceMatrix.needsUpdate = true; nappeRef.current!.scale.z = Math.min(1, etat.vanne * 1.2) || .001
     } else if (i === 1) {
       // le meuble cherche, s'arrête, ouvre un tiroir, montre la fiche
-      const T = 7.5, q = t % T, tour = Math.floor(t / T), v = doux(0, 1.7, q), cmd = etat.archives
+      const T = 7.5, q = t % T, tour = Math.floor(t / T), v = lisser(0, 1.7, q), cmd = etat.archives
       p.B_meuble.rotation.y = cmd ? cmd.angle : -(tour + v) * TAU + Math.sin(v * Math.PI) * .12
-      const ouvre = cmd ? cmd.ouvre : doux(1.8, 2.6, q) * (1 - doux(6.3, 7.1, q)), leve = cmd ? cmd.leve : doux(2.6, 3.4, q) * (1 - doux(5.5, 6.2, q))
+      const ouvre = cmd ? cmd.ouvre : lisser(1.8, 2.6, q) * (1 - lisser(6.3, 7.1, q)), leve = cmd ? cmd.leve : lisser(2.6, 3.4, q) * (1 - lisser(5.5, 6.2, q))
       p.B_tiroir.position.z = repos.B_tiroir.z + ouvre * .30
       p.B_fiche.position.set(repos.B_fiche.x, repos.B_fiche.y + leve * .20, repos.B_fiche.z); p.B_fiche.rotation.x = -leve * .16
     } else if (i === 2) {
       const T = 10.5, q = (t + 6) % T; let x = 0, n = 0 // part de la page finie, comme l'image fixe
       for (let k = 1; k <= 7; k++) {
-        const o = p['C_' + k], r = repos['C_' + k], e = doux(.3 + k * .62, 1.15 + k * .62, q), f = doux(8.6 + k * .1, 9.4 + k * .1, q), h = 1 - e + f
+        const o = p['C_' + k], r = repos['C_' + k], e = lisser(.3 + k * .62, 1.15 + k * .62, q), f = lisser(8.6 + k * .1, 9.4 + k * .1, q), h = 1 - e + f
         o.position.set(r.x, r.y + h * (1.62 - r.y), r.z + Math.min(1, h * 3) * .11); o.scale.setScalar(1 - h * .55); o.visible = h < .985
         const w = Math.exp(-(((q - (.75 + k * .62)) / .34) ** 2)); x += r.x * w; n += w
       }
       p.C_chariot.position.x += ((n > .05 ? x / n : -.17) - p.C_chariot.position.x) * .12
     } else {
-      const q = t % 4.2, f = doux(.4, 1.25, q) ** 1.6 * (1 - doux(1.7, 3.4, q)); p.D_vis.rotation.y = -f * 4.4; p.D_vis.position.y = repos.D_vis.y - f * .128
+      const q = t % 4.2, f = lisser(.4, 1.25, q) ** 1.6 * (1 - lisser(1.7, 3.4, q)); p.D_vis.rotation.y = -f * 4.4; p.D_vis.position.y = repos.D_vis.y - f * .128
     }
   })
   return (

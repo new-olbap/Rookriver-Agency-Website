@@ -41,7 +41,7 @@ function tourner(profil: [number, number][], faces: number, lisse: boolean) {
   }
   return s
 }
-const boule = (r: number, z: number, n = 12, de = -1): [number, number][] => Array.from({ length: n + 1 }, (_, i) => { const a = (de + (1 - de) * i / n) * Math.PI / 2; return [i === n ? 0 : r * Math.cos(a), z + r * Math.sin(a)] })
+const boule = (r: number, z: number, n: number, de: number): [number, number][] => Array.from({ length: n + 1 }, (_, i) => { const a = (de + (1 - de) * i / n) * Math.PI / 2; return [i === n ? 0 : r * Math.cos(a), z + r * Math.sin(a)] })
 
 /** Rend null si la carte graphique ne sait pas écrire dans des textures à virgule. */
 export function creerMoteur(toile: HTMLCanvasElement, o: { grains: number; lectures: number; marches: number }) {
@@ -151,7 +151,7 @@ export function creerMoteur(toile: HTMLCanvasElement, o: { grains: number; lectu
 
   return {
     onde(d: Float32Array) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, onde); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, COTE, COTE, gl.RG, gl.FLOAT, d) },
-    pas(dt: number, forme: Forme, force: number, souffle = false) {
+    pas(dt: number, forme: Forme, force: number, souffle: boolean) {
       gl.bindVertexArray(vide); gl.disable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, n, n)
       pPas({ uP: A.p, uV: A.v, uOnde: onde, uFlou: flou, uDt: dt, uForce: force, uSouffle: +souffle, uForme: { i: NUM[forme] }, uImage: { i: image = (image + 1) % 1e6 } }); gl.drawArrays(gl.TRIANGLES, 0, 3); [A, B] = [B, A]
       entasser()

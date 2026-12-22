@@ -52,7 +52,7 @@ export function Berge({ lang }: { lang: Lang }) {
     }
     let vivant = true
     const go = () => { if (vivant && scrollY < innerHeight * .4) mesurer() }
-    Promise.all([document.fonts.load("40px 'Berge usee'"), document.fonts.ready]).then(() => { if (vivant) mesurer() }, mesurer)
+    Promise.all([document.fonts.load("40px 'Berge usee'"), document.fonts.ready]).catch(() => {}).then(() => { if (vivant) mesurer() }) // police absente : on mesure avec celle qui la remplace
     const ro = observerTaille(go); ro.observe(c)
     return () => { vivant = false; ro.disconnect(); m?.detruire(); moteur.current = null; setGrave(false) }
   }, [pret, webgl, lang])
@@ -74,14 +74,14 @@ export function Berge({ lang }: { lang: Lang }) {
       if (!moteur.current) for (const l of e.L) { const u = Math.round(lisser(-.05, .05, (axe ? (l.y + l.h / 2) / H : (l.x + l.w / 2) / W) - e.b) * 25) * 4; if (u !== l.q) { l.q = u; l.el.style.fontVariationSettings = `'EROS' ${u}` } }
     }
     const g = moteur.current
-    if (!g || (reduit && vu === e.vu)) { e.vu = vu; return }
+    if (!g || (reduit && vu === e.vu)) { e.vu = vu; return !reduit }
     e.vu = vu
-    const T1 = t % 1000, px = pointeur.x / H, py = (pointeur.y - Math.max(0, r.top)) / H
-    if (pointeur.actif && !reduit && (axe ? py : pointeur.x / W) > e.b && py > 0 && py < 1 && Math.hypot(px - g.dx, py - g.dy) > .1) { g.rides.set([px, py, T1, Math.min(.8, Math.hypot(px - g.dx, py - g.dy) * 3)], g.k * 4); g.k = (g.k + 1) % 6; g.dx = px; g.dy = py }
+    const px = pointeur.x / H, py = (pointeur.y - Math.max(0, r.top)) / H
+    if (pointeur.actif && !reduit && (axe ? py : pointeur.x / W) > e.b && py > 0 && py < 1 && Math.hypot(px - g.dx, py - g.dy) > .1) { g.rides.set([px, py, t, Math.min(.8, Math.hypot(px - g.dx, py - g.dy) * 3)], g.k * 4); g.k = (g.k + 1) % 6; g.dx = px; g.dy = py }
     const P = colle.current!.querySelectorAll<HTMLElement>(`.${s.chapo}, .${s.pierre} p`)[n], O = n ? P.offsetParent as HTMLElement : null
     ;[P.offsetLeft + (O?.offsetLeft ?? 0), P.offsetTop + (O?.offsetTop ?? 0), P.offsetWidth, P.offsetHeight].forEach((v, i) => { e.poli[i] = reduit || !e.poli[2] ? v / H : suivre(e.poli[i], v / H, 7, dt) })
     const taille = g.m.tailler(Math.min(devicePixelRatio, usePrefs.getState().palier === 'performance' ? .8 : 1.35))
-    g.m.dessiner({ mot: g.tex, taille, t: reduit ? 12 : T1, b: e.b, axe, h: e.h, pages: -r.top / H * .5, encre: 1 - lisser(.5, 1, sortie), ds: [-sortie * 1.1, 0], de: [0, -sortie * .9], main_: reduit ? [0, 0] : [pointeur.nx, pointeur.ny], rides: g.rides, poli: e.poli })
+    g.m.dessiner({ mot: g.tex, taille, t: reduit ? 12 : t % 1000, b: e.b, axe, h: e.h, pages: -r.top / H * .5, encre: 1 - lisser(.5, 1, sortie), ds: [-sortie * 1.1, 0], de: [0, -sortie * .9], main_: reduit ? [0, 0] : [pointeur.nx, pointeur.ny], rides: g.rides.map((v, i) => i % 4 === 2 ? t - v : v), poli: e.poli })
   })
 
   const placer = (b: number, le = .5) => {

@@ -59,7 +59,6 @@ export const exemple = {
   voir: { fr: 'Voir les horaires', en: 'See opening hours' },
   cacher: { fr: 'Cacher les horaires', en: 'Hide opening hours' },
   legende: { fr: 'Exemple : cette boulangerie n’existe pas.', en: 'Sample: this bakery does not exist.' },
-  geste: { fr: 'Passez le doigt ou la souris dessus.', en: 'Move your finger or mouse over it.' },
 }
 
 /** Points de départ depuis la page Créations : ?depuis=<slug>. */
@@ -104,7 +103,7 @@ export const T = {
   tachesAide: { fr: 'Une automatisation, c’est une seule tâche : ranger les factures, ou relancer les devis.', en: 'One automation is one task: filing invoices, or chasing quotes.' },
   touchez: { fr: 'Touchez une fonction pour voir ce qu’elle fait, ce qu’elle coûte et ce qu’elle change sur la tour.', en: 'Touch a feature to see what it does, what it costs and what it changes on the tower.' },
   dejaCompris: { fr: 'Déjà compris dans votre projet', en: 'Already part of your project' },
-  parMois: { fr: 'par mois', en: 'a month' }, uneFois: { fr: 'une fois', en: 'once' },
+  parMois: { fr: 'par mois', en: 'a month' },
   styleInutile: { fr: 'Ce que vous avez choisi n’a pas d’écran à dessiner : le style ne changera pas le prix.', en: 'What you picked has no screen to design: style will not change the price.' },
   // budget
   somme: { fr: 'Votre budget, en euros', en: 'Your budget, in euros' }, curseur: { fr: 'Augmenter ou baisser le budget', en: 'Raise or lower the budget' },
@@ -215,6 +214,6 @@ export const S = {
 
 export const P = {
   plan: { fr: 'Estimation de votre projet', en: 'Your project estimate' }, titreFichier: { fr: 'rook-river-estimation', en: 'rook-river-estimate' },
-  sansNom: { fr: 'Votre projet', en: 'Your project' }, date: { fr: 'Établie le', en: 'Dated' }, feuille: { fr: 'Feuille', en: 'Sheet' }, sur: { fr: 'sur', en: 'of' }, echelle: { fr: 'Sans échelle : un étage par service', en: 'Not to scale: one floor per service' },
+  date: { fr: 'Établie le', en: 'Dated' }, feuille: { fr: 'Feuille', en: 'Sheet' }, sur: { fr: 'sur', en: 'of' }, echelle: { fr: 'Sans échelle : un étage par service', en: 'Not to scale: one floor per service' },
   reprendre: { fr: 'Rouvrir cette estimation en ligne', en: 'Reopen this estimate online' }, metal: { fr: 'Métal', en: 'Metal' }, resume: { fr: 'En clair', en: 'In plain words' }, services: { fr: 'Ce que fait chaque service', en: 'What each service does' },
 }

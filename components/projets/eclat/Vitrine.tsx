@@ -14,7 +14,7 @@ import s from './Vitrine.module.css'
 const tailles = new Map<string, Promise<Lentille>>()
 const relief = (mot: string, note: number, etroit: boolean, police: string) => {
   const cle = [mot, note, etroit].join()
-  if (!tailles.has(cle)) tailles.set(cle, document.fonts.load(`900 40px ${police}`).then(() => tailler(encre(mot, police), 128, 72, { ...tailleSelon(note, etroit), m: [17, 25, 34][note] })))
+  if (!tailles.has(cle)) tailles.set(cle, document.fonts.load(`900 40px ${police}`).catch(() => {}).then(() => tailler(encre(mot, police), 128, 72, { ...tailleSelon(note, etroit), m: [17, 25, 34][note] })))
   return tailles.get(cle)!
 }
 const COINS = Array.from({ length: 6 }, (_, i) => [2.6 * Math.sin(Math.PI * (i / 3 + 1 / 6)), 2.6 * Math.cos(Math.PI * (i / 3 + 1 / 6))])
@@ -80,7 +80,7 @@ export function Vitrine({ mot, note = 0, jour, mur, actif, echelle = 1, marge = 
     lampe.current!.style.translate = `${lx}px ${ly}px`
     boite.current!.style.setProperty('--lx', px + (lx - px) * echelle + 'px'); boite.current!.style.setProperty('--ly', py + (ly - py) * echelle + 'px')
     // l'ombre : du pied du flacon jusqu'au bord de la table, entre les deux arêtes que la lampe voit le plus écartées
-    const A = COINS.map(([cx, cz]) => ({ cx, cz, a: Math.atan2(cx - x, cz - Z_LAMPE) })).sort((a, b) => a.a - b.a), g = A[0], r = A[5], loin = ({ cx, a }: typeof g, z: number) => versEcran(k, cx + Math.tan(a) * (z - 0), 0, z)
+    const A = COINS.map(([cx, cz]) => ({ cx, cz, a: Math.atan2(cx - x, cz - Z_LAMPE) })).sort((a, b) => a.a - b.a), g = A[0], r = A[5], loin = ({ cx, a }: typeof g, z: number) => versEcran(k, cx + Math.tan(a) * z, 0, z)
     ombre.current!.setAttribute('points', [versEcran(k, g.cx, 0, g.cz), loin(g, 32), loin(r, 32), versEcran(k, r.cx, 0, r.cz)].map(p => p.map(v => v.toFixed(1)).join()).join(' '))
     const i = titre.current!.children, h = titre.current!.offsetLeft - titre.current!.offsetWidth / 2
     for (const c of [...i] as HTMLElement[]) c.style.setProperty('--a', Math.atan2(e.sol * .55 - ly, h + c.offsetLeft + c.offsetWidth / 2 - lx).toFixed(3) + 'rad')

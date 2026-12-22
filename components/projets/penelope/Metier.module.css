@@ -77,7 +77,7 @@
 @container (max-width: 620px) {
   .phrase { line-height: 1.62; }
   .exemples { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); scrollbar-width: none; }
-  .exemples button { flex: 0 0 min(15.5rem, 70cqi); font-size: 1rem; }
+  .exemples button { flex: 0 0 min(15.5rem, 70cqi); }
   .contenu > * { padding-inline: 2.5rem; }
   .client { grid-template-columns: 1fr; gap: 1rem; }
   .client h3, .client > p, .client > fieldset { grid-column: 1; grid-row: auto; }

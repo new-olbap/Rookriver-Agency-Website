@@ -8,7 +8,7 @@ uniform sampler2D uA,uB,uP;           /* champs des deux lettres (avant, après,
 uniform vec4 uFonte;                  /* fonte de A, fonte de B, usure, descente sur le socle */
 uniform vec4 uLieu;                   /* demi-largeur A, demi-largeur B, rayon du socle, distance des murs */
 uniform vec3 uMatiere;                /* avant, après, hauteur du front */
-uniform vec3 uLampes,uCam,uFond,uAccent;uniform vec4 uVue;uniform mat3 uBase;uniform vec2 uGigue;uniform float uT;uniform ivec4 uPas;
+uniform vec3 uCam,uFond,uAccent;uniform vec4 uVue;uniform mat3 uBase;uniform vec2 uGigue;uniform float uT;uniform ivec4 uPas;
 #define USURE uFonte.z
 #define D uLieu.w
 const float HS=${f(SOCLE)},BIS=${f(BISEAU)};
@@ -67,9 +67,9 @@ float faisceau(vec2 q){return mix(.42,1.,smoothstep(2.5,.35,length((q-vec2(.05,.
 /* le studio, vu par ce qui brille : la lampe de face, celle de droite, la verrière, et l'ombre verte autour */
 vec3 studio(vec3 d,float flou){
   vec3 c=uFond*mix(.07,.42,smoothstep(-.5,.9,d.y));
-  if(d.z>.02){vec2 q=abs(d.xy/d.z-vec2(-.12,.22))-vec2(.34,.62);c+=L1*uLampes.x*2.6*(1.-smoothstep(-flou,flou+.03,max(q.x,q.y)))*smoothstep(1.05,-.25,d.y/d.z*.8-d.x/d.z*.7+.2);}
-  if(d.x>.02){vec2 q=abs(vec2(-d.z,d.y)/d.x-vec2(.1,.2))-vec2(.3,.55);c+=L2*uLampes.y*1.7*(1.-smoothstep(-flou,flou+.03,max(q.x,q.y)))*smoothstep(-.7,.75,d.y/d.x);}
-  if(d.y>.05){vec2 q=abs(d.xz/d.y-vec2(.45,.5));float b=1.-smoothstep(-flou,flou+.05,max(q.x-.75,q.y-.42));b*=.35+.65*smoothstep(.0,.05+flou,abs(q.x-.25));c+=LK*uLampes.z*2.2*b;}
+  if(d.z>.02){vec2 q=abs(d.xy/d.z-vec2(-.12,.22))-vec2(.34,.62);c+=L1*2.6*(1.-smoothstep(-flou,flou+.03,max(q.x,q.y)))*smoothstep(1.05,-.25,d.y/d.z*.8-d.x/d.z*.7+.2);}
+  if(d.x>.02){vec2 q=abs(vec2(-d.z,d.y)/d.x-vec2(.1,.2))-vec2(.3,.55);c+=L2*1.7*(1.-smoothstep(-flou,flou+.03,max(q.x,q.y)))*smoothstep(-.7,.75,d.y/d.x);}
+  if(d.y>.05){vec2 q=abs(d.xz/d.y-vec2(.45,.5));float b=1.-smoothstep(-flou,flou+.05,max(q.x-.75,q.y-.42));b*=.35+.65*smoothstep(.0,.05+flou,abs(q.x-.25));c+=LK*2.2*b;}
   return c;
 }
 /* la pièce : deux murs et un sol enduits à la chaux verte */
@@ -84,8 +84,8 @@ vec3 piece(vec3 ro,vec3 rd,float flou,bool fin){
     vec3 q=t==y?p*vec3(1.3,1.,1.3):p*vec3(1.,.55,1.);float b=fbm(q*2.1),g=bruit(p*vec3(38.,9.,38.)+b*6.),h=bruit(p*160.);
     al*=(.90+.17*b)*(.965+.07*g)*(.985+.03*h);
   }
-  if(t==z)lum=L1*uLampes.x*faisceau(p.xy)*ombreMur(true,p.xy,flou,p);
-  else if(t==x)lum=L2*uLampes.y*.97*faisceau(vec2(-p.z,p.y))*ombreMur(false,vec2(-p.z,p.y),flou,p);
+  if(t==z)lum=L1*faisceau(p.xy)*ombreMur(true,p.xy,flou,p);
+  else if(t==x)lum=L2*.97*faisceau(vec2(-p.z,p.y))*ombreMur(false,vec2(-p.z,p.y),flou,p);
   else{
     al*=.86;
     if(fin){
@@ -95,16 +95,16 @@ vec3 piece(vec3 ro,vec3 rd,float flou,bool fin){
       vec3 s=p+K*(HS/K.y);cle*=smoothstep(-.02,.03,socle(vec3(s.x,-HS*.5,s.z)));
       if(matiere(vec3(0.,.3,0.))==2)cle=mix(transmis(min(serre,0.)*.8-.01,vec3(p.xz,1.))*1.15,1.,cle);
     }
-    float r=length(p.xz);lum+=(L1*uLampes.x*.30/(1.+.06*max(D+3.-p.z,0.))+L2*uLampes.y*.24)*smoothstep(4.5,.4,r);
+    float r=length(p.xz);lum+=(L1*.30/(1.+.06*max(D+3.-p.z,0.))+L2*.24)*smoothstep(4.5,.4,r);
   }
   float kn=max(dot(n,K),0.);
-  lum+=LK*uLampes.z*cle*(t==y?.62*kn:.16*kn)+(vec3(.25,.29,.28)+.08*uLampes.z)*ao;
+  lum+=LK*cle*(t==y?.62*kn:.16*kn)+vec3(.33,.37,.36)*ao;
   vec3 c=al*lum*mix(1.,ao,.5);
   if(fin&&t==y){ /* sol ciré : les murs et leurs lettres s'y devinent */
     vec3 r=reflect(rd,n);float zz=r.z<0.?(-D-p.z)/r.z:1e5,xx=r.x<0.?(-D-p.x)/r.x:1e5,tt=min(zz,xx);
     if(tt<50.){vec3 q=p+r*tt;float s=zz<xx?ombreMur(true,q.xy,.07+.05*tt,q)*faisceau(q.xy):ombreMur(false,vec2(-q.z,q.y),.07+.05*tt,q)*faisceau(vec2(-q.z,q.y));
       vec2 b=cadre(p,r);float cache=1.;if(b.y>max(b.x,0.)){float u=max(b.x,.01),m=1.;for(int i=0;i<uPas.w;i++){float d=bloc(p+r*u);m=min(m,.5+.5*d/(.05*u+.01));u+=clamp(d,.02,.15);if(u>b.y||m<0.)break;}cache=clamp(m,0.,1.);}
-      float F=.05+.55*pow(1.-max(dot(-rd,n),0.),5.);c=mix(c,uFond*(.35+.85*s*uLampes.x)*mix(1.25,1.,cache),F*.75);}
+      float F=.05+.55*pow(1.-max(dot(-rd,n),0.),5.);c=mix(c,uFond*(.35+.85*s)*mix(1.25,1.,cache),F*.75);}
   }
   return c;
 }
@@ -138,12 +138,12 @@ Jour jour(vec3 p,vec3 n,vec3 g){ /* g : normale lisse */
   Jour j;vec3 q=p+g*.006;float x;j.s1=g.z>-.1?ombreLampe(true,q):0.;j.s2=g.x>-.1?ombreLampe(false,q):0.;j.sk=dot(g,K)>-.05?ombreCle(q,x):0.;j.ao=aoBloc(p,g);
   /* chaque lampe est large : un peu de sa lumière arrive en biais et accroche le grain */
   vec3 a=normalize(vec3(.42,.38,1.)),b=normalize(vec3(1.,.40,.36));
-  j.dif=L1*uLampes.x*faisceau(p.xy)*j.s1*max(.55*n.z+.62*dot(n,a),0.)*smoothstep(-.05,.25,g.z)*.82
-       +L2*uLampes.y*faisceau(vec2(-p.z,p.y))*j.s2*max(.55*n.x+.62*dot(n,b),0.)*smoothstep(-.05,.25,g.x)*.47
-       +LK*uLampes.z*j.sk*max(dot(n,K),0.)*.56
+  j.dif=L1*faisceau(p.xy)*j.s1*max(.55*n.z+.62*dot(n,a),0.)*smoothstep(-.05,.25,g.z)*.82
+       +L2*faisceau(vec2(-p.z,p.y))*j.s2*max(.55*n.x+.62*dot(n,b),0.)*smoothstep(-.05,.25,g.x)*.47
+       +LK*j.sk*max(dot(n,K),0.)*.56
        /* les murs éclairés renvoient leur vert par derrière */
-       +uFond*(L1*uLampes.x*max(-n.z*.6+.25,0.)+L2*uLampes.y*max(-n.x*.6+.25,0.))*.62*j.ao
-       +mix(uFond*.42,vec3(.36,.39,.38),n.y*.5+.5)*j.ao*(.32+.38*uLampes.z);
+       +uFond*(L1*max(-n.z*.6+.25,0.)+L2*max(-n.x*.6+.25,0.))*.62*j.ao
+       +mix(uFond*.42,vec3(.36,.39,.38),n.y*.5+.5)*j.ao*.7;
   return j;
 }
 vec3 pierre(vec3 p,vec3 g,vec3 v){
@@ -166,7 +166,7 @@ vec3 cuivre(vec3 p,vec3 g,vec3 v){
   /* le bloc se voit en lui-même */
   float t=.03,m=1.;for(int i=0;i<uPas.w;i++){float d=bloc(p+g*.008+r*t);m=min(m,.5+.5*d/(.10*t+.004));t+=clamp(d,.025,.15);if(m<0.||t>1.2)break;}m=clamp(m,0.,1.);
   env=mix(env,vec3(dot(env,vec3(.35,.5,.15))),.55);env=mix(mix(F0,vec3(.6),.45)*(.10+.62*j.dif),env,m)*mix(.55,1.,j.ao);
-  vec3 S=mix(F0,vec3(1),F)*env+F0*(ggx(n,v,normalize(vec3(.15,.25,1.)),.30)*L1*uLampes.x*j.s1*1.1+ggx(n,v,normalize(vec3(1.,.25,.15)),.30)*L2*uLampes.y*j.s2*.8+ggx(n,v,K,.28)*LK*j.sk*1.3)+F0*j.dif*.10;
+  vec3 S=mix(F0,vec3(1),F)*env+F0*(ggx(n,v,normalize(vec3(.15,.25,1.)),.30)*L1*j.s1*1.1+ggx(n,v,normalize(vec3(1.,.25,.15)),.30)*L2*j.s2*.8+ggx(n,v,K,.28)*LK*j.sk*1.3)+F0*j.dif*.10;
   vec3 vert=mix(vec3(.10,.30,.235),vec3(.33,.62,.50),fbm(p*13.))*j.dif;
   return mix(S,vert,ver*.93);
 }
@@ -183,20 +183,20 @@ vec3 eau(vec3 p,vec3 g,vec3 v,vec3 rd){
   }
   vec3 au=a+d*.02;
   /* dessous, le socle ; sinon la pièce */
-  if(d.y<0.&&-au.y/d.y>0.){vec3 s=au+d*(-au.y/d.y);if(max(max(abs(s.x),abs(s.z)),(abs(s.x)+abs(s.z))*.70711)<uLieu.z)c=vec3(.10,.20,.17)*(.5+1.2*bruit(vec3(s.xz*9.,uT*.3)))*uLampes.z;else c=piece(au,d,.03,false);}
+  if(d.y<0.&&-au.y/d.y>0.){vec3 s=au+d*(-au.y/d.y);if(max(max(abs(s.x),abs(s.z)),(abs(s.x)+abs(s.z))*.70711)<uLieu.z)c=vec3(.10,.20,.17)*(.5+1.2*bruit(vec3(s.xz*9.,uT*.3)));else c=piece(au,d,.03,false);}
   else c=piece(au,d,.03,false);
-  c*=exp(-chemin*vec3(2.3,.62,.62));c+=vec3(.012,.055,.05)*(1.-exp(-chemin*2.))*(uLampes.x+uLampes.y);
+  c*=exp(-chemin*vec3(2.3,.62,.62));c+=vec3(.012,.055,.05)*(1.-exp(-chemin*2.))*2.;
   float x;float s1=ombreLampe(true,p+g*.006);
   c=mix(c,refl*1.25,F);
-  c+=ggx(n,v,normalize(vec3(.1,.3,1.)),.12)*L1*uLampes.x*s1*.8+ggx(n,v,K,.10)*LK*uLampes.z*1.1+ggx(n,v,normalize(vec3(1.,.3,.1)),.12)*L2*uLampes.y*.6;
+  c+=ggx(n,v,normalize(vec3(.1,.3,1.)),.12)*L1*s1*.8+ggx(n,v,K,.10)*LK*1.1+ggx(n,v,normalize(vec3(1.,.3,.1)),.12)*L2*.6;
   /* le bord épais retient la lumière du fond */
-  return c+uFond*.35*pow(1.-max(dot(g,v),0.),3.)*uLampes.x;
+  return c+uFond*.35*pow(1.-max(dot(g,v),0.),3.);
 }
 vec3 dalle(vec3 p,vec3 g,vec3 v){ /* socle : pierre verte adoucie */
   vec3 w=vec3(bruit(p*60.),bruit(p*60.+7.),bruit(p*60.+15.))-.5,n=normalize(g+w*.05);Jour j=jour(p,n,g);
   float ve=pow(1.-abs(2.*fbm(p*3.+vec3(0.,0.,2.*bruit(p*2.)))-1.),9.),x=1.;
   vec3 al=mix(vec3(.036,.105,.082),vec3(.085,.185,.150),fbm(p*7.));al=mix(al,vec3(.32,.46,.40),ve*.42);
-  if(g.y>.5&&matiere(vec3(0.,.3,0.))==2){float s;float k=ombreCle(p+g*.01,s);j.dif+=LK*uLampes.z*transmis(-.04,vec3(p.xz*1.3,2.))*(1.-k)*.5;}
+  if(g.y>.5&&matiere(vec3(0.,.3,0.))==2){float s;float k=ombreCle(p+g*.01,s);j.dif+=LK*transmis(-.04,vec3(p.xz*1.3,2.))*(1.-k)*.5;}
   vec3 r=reflect(-v,n);float F=.045+.6*pow(1.-max(dot(n,v),0.),5.);
   return al*j.dif*1.15+F*piece(p+g*.02,r,.16,false)*j.ao*.8;
 }

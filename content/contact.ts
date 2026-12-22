@@ -39,7 +39,6 @@ export const contact = {
   encore: { fr: 'Réessayer', en: 'Try again' },
   estimation: { fr: 'Votre estimation est jointe', en: 'Your estimate is attached' },
   parMois: { fr: 'par mois', en: 'a month' },
-  uneFois: { fr: 'une fois', en: 'once' },
   vu: { fr: 'Page vue avant d’écrire', en: 'Page seen before writing' },
   acompte: {
     recu: { fr: 'Vous revenez de la page de paiement. Si votre paiement a abouti, vous recevrez la confirmation de la banque ou du prestataire. D’ici, nous ne pouvons pas le vérifier. Un doute ? Écrivez-nous.', en: 'You are back from the payment page. If your payment went through, the bank or payment provider will send you a confirmation. We cannot check it from here. Not sure? Write to us.' },

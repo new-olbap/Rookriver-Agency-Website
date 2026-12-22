@@ -8,7 +8,7 @@ import { studio } from '@/content/studio'
 import { useIci } from '@/lib/contexte'
 import { useAller, type Passage } from '@/lib/navigation'
 import { usePrefs } from '@/lib/prefs'
-import type { L } from '@/lib/i18n'
+import { deux, type L } from '@/lib/i18n'
 import { Icone, type NomIcone } from './Icone'
 import { demonter } from './Demontage'
 import { chercher } from './faq/lire'
@@ -35,7 +35,7 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
   const dlg = useRef<HTMLDialogElement>(null), [q, setQ] = useState(''), [i, setI] = useState(0)
   // déjà sur la page : on remonte, il n'y a pas de passage à attendre
   const aller = (url: string, passage?: Passage) => url === location.pathname ? defilerVers(0) : passer(url, passage)
-  const t = (l: L) => l[lang], deux = lang === 'fr' ? '\u00a0: ' : ': '
+  const t = (l: L) => l[lang]
 
   const toutes = useMemo<Commande[]>(() => {
     const autre = lang === 'fr' ? 'en' : 'fr'
@@ -44,10 +44,10 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
       ...projets.map(p => ({ nom: `${p.nom}, ${t(p.genre)}`, mots: `projet project ${p.reel ? 'reel real' : 'concept'}`, icone: 'image' as const, faire: () => aller(href(lang, 'creations', p.slug), 'projet') })),
       { nom: t(ui.autreLangue), mots: 'langue language english francais', icone: 'message', faire: () => aller(href(autre, route ?? 'accueil', slug)) },
       { nom: lang === 'fr' ? 'Son : activer ou couper' : 'Sound: on or off', mots: 'musique audio muet mute', icone: 'son', faire: () => regler({ son: !usePrefs.getState().son }) },
-      ...optionsPrefs.heure.map(o => ({ nom: t(ui.lumiere) + deux + t(o.l), mots: 'heure theme sombre clair dark light', icone: (o.v === 'nuit' ? 'nuit' : 'jour') as NomIcone, faire: () => regler({ heure: o.v }) })),
-      ...optionsPrefs.qualite.map(o => ({ nom: t(ui.qualite) + deux + t(o.l), mots: 'performance graphisme 3d quality', icone: 'reglages' as const, faire: () => regler({ qualite: o.v }) })),
-      { nom: lang === 'fr' ? 'Démonter cette page' : 'Take this page apart', mots: 'coulisses eclater 3d teardown inspect', icone: 'deplacer', faire: () => setTimeout(demonter, 60) },
-      ...(usePrefs.getState().webgl ? [{ nom: lang === 'fr' ? 'Couler du cuivre sur cette page' : 'Pour copper over this page', mots: 'dessiner verser metal creatif secret draw melt creative', icone: 'image' as const, faire: () => setTimeout(couler, 60), secret: true }] : []),
+      ...optionsPrefs.heure.map(o => ({ nom: t(ui.lumiere) + deux(lang) + t(o.l), mots: 'heure theme sombre clair dark light', icone: (o.v === 'nuit' ? 'nuit' : 'jour') as NomIcone, faire: () => regler({ heure: o.v }) })),
+      ...optionsPrefs.qualite.map(o => ({ nom: t(ui.qualite) + deux(lang) + t(o.l), mots: 'performance graphisme 3d quality', icone: 'reglages' as const, faire: () => regler({ qualite: o.v }) })),
+      { nom: lang === 'fr' ? 'Démonter cette page' : 'Take this page apart', mots: 'coulisses eclater 3d teardown inspect', icone: 'deplacer', faire: demonter },
+      ...(usePrefs.getState().webgl ? [{ nom: lang === 'fr' ? 'Couler du cuivre sur cette page' : 'Pour copper over this page', mots: 'dessiner verser metal creatif secret draw melt creative', icone: 'image' as const, faire: couler, secret: true }] : []),
       ...(studio.courriel ? [{ nom: lang === 'fr' ? 'Copier notre adresse e-mail' : 'Copy our email address', mots: 'mail contact', icone: 'copier' as const, faire: () => { navigator.clipboard.writeText(studio.courriel) } }] : []),
     ]
   }, [lang, route, slug]) // eslint-disable-line
@@ -62,7 +62,7 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
   useLayoutEffect(() => { const d = dlg.current!; d.showModal(); figer(true); return () => { d.close(); figer(false) } }, [])
   useEffect(() => setI(0), [q])
   useEffect(() => { document.getElementById(`${id}${i}`)?.scrollIntoView({ block: 'nearest' }) }, [i, id])
-  const lancer = (c?: Commande) => { if (!c) return; fermer(); c.faire() }
+  const lancer = (c?: Commande) => { if (!c) return; fermer(); setTimeout(c.faire) } // une fois fermée : tant qu'elle est ouverte, la page ne défile pas
 
   return (
     <dialog ref={dlg} className={s.cmd} data-theme="chaux" aria-label={t(ui.chercher)} onCancel={fermer} onClick={e => e.target === dlg.current && fermer()} data-lenis-prevent>

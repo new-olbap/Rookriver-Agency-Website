@@ -13,7 +13,7 @@ import s from './Etude.module.css'
 
 const ABSENTS = ['MN-2207', 'CAR-01', 'SAV-02', 'AFF-03']
 /** Tranche de carton ondulé : deux papiers, une vague. */
-const Tranche = ({ bas = false }) => <svg className={`${s.tranche} ${bas ? s.bas : ''}`} aria-hidden="true"><defs><pattern id={bas ? 'onde-b' : 'onde-h'} width="22" height="18" patternUnits="userSpaceOnUse"><path d="M0 1.5h22M0 16.5h22" strokeWidth="3" /><path d="M0 14C5.5 14 5.5 4 11 4s5.5 10 11 10" strokeWidth="2" /></pattern></defs><rect width="100%" height="18" fill={`url(#${bas ? 'onde-b' : 'onde-h'})`} /></svg>
+const Tranche = () => <svg className={s.tranche} aria-hidden="true"><defs><pattern id="onde-h" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M0 1.5h22M0 16.5h22" strokeWidth="3" /><path d="M0 14C5.5 14 5.5 4 11 4s5.5 10 11 10" strokeWidth="2" /></pattern></defs><rect width="100%" height="18" fill="url(#onde-h)" /></svg>
 
 export default function Etude({ lang }: { lang: Lang }) {
   const fr = lang === 'fr'

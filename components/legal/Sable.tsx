@@ -20,7 +20,7 @@ function empreinte(taille: number) {
 /** La grève : chaque pas laisse une trace, chaque vague l'efface. */
 export function Sable() {
   const ref = useRef<HTMLCanvasElement>(null), M = useRef<{ sol: HTMLCanvasElement; pas: HTMLCanvasElement; pied: HTMLCanvasElement; mouille: number; d: number; l: number; h: number; k: number } | null>(null)
-  const marche = useRef({ x: 0, y: 0, cote: 1, auto: 0, ax: 0, ay: 0 })
+  const marche = useRef({ x: 0, y: 0, cote: 1, auto: 0, ax: 0 })
   const reduit = useReduit()
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { borner, useImage, useProgression } from '@/lib/mouvement'
+import { borner, reveiller, useImage, useProgression } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { encre } from './encre'
 import { Fendu } from './Fendu'
@@ -24,8 +24,8 @@ export function Methode({ lang }: { lang: Lang }) {
     photos.push(P.slice())
     const io = new IntersectionObserver(async ([x]) => { // le film ne se calcule que si l'on s'en approche
       if (!x.isIntersecting) return
-      io.disconnect(); const police = getComputedStyle(titre.current!).fontFamily.split(',')[0]; await document.fonts.load(`900 40px ${police}`)
-      await rassembler(encre(mot, police), 128, 72, P, (Q, k, n) => { if (k % 2 === 0 && vivant) { photos.push(k < n ? Q.map((v, i) => v / (i % 2 ? 72 : 128)) : Q.slice()); /* en cours de calcul, les points sont en cases de l'image */ e.vu = -1 } })
+      io.disconnect(); const police = getComputedStyle(titre.current!).fontFamily.split(',')[0]; await document.fonts.load(`900 40px ${police}`).catch(() => {})
+      await rassembler(encre(mot, police), 128, 72, P, (Q, k, n) => { if (k % 2 === 0 && vivant) { photos.push(k < n ? Q.map((v, i) => v / (i % 2 ? 72 : 128)) : Q.slice()); /* en cours de calcul, les points sont en cases de l'image */ e.vu = -1; reveiller() } })
     }, { rootMargin: '100%' }); io.observe(section.current!)
     return () => { vivant = false; io.disconnect() }
   }, [mot])
@@ -36,7 +36,7 @@ export function Methode({ lang }: { lang: Lang }) {
 
   useImage(section, () => {
     const e = f.current, c = toile.current!, w = c.clientWidth, h = c.clientHeight, dpr = Math.min(1.5, devicePixelRatio)
-    if (e.vu === e.k && c.width === Math.round(w * dpr)) return
+    if (e.vu === e.k && c.width === Math.round(w * dpr)) return false
     e.vu = e.k; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
     const x = c.getContext('2d')!, n = e.photos.length - 1, u = Math.min(n, e.k ** .75 * 27), i = Math.min(Math.max(0, n - 1), u | 0), v = u - i, A = e.photos[i], B = e.photos[Math.min(n, i + 1)] // le film s'affiche pendant qu'il se calcule
     const L = c.width, H = c.height, g = L / e.grille[0] * .5

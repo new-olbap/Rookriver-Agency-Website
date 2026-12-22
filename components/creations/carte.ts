@@ -17,7 +17,7 @@ export const PLANS: Record<'large' | 'haut', Plan> = {
   haut: { cotes: 'gggggggggg', libre: [-14, -30, 14, -5.4], places: [[-7.4, -3], [.2, -2.6], [7.8, -3.2], [4.6, 5], [-4.2, 5.2], [-7.8, 12.8], [0, 12.6], [7.8, 12.4], [4.4, 17.6], [-5.3, 18]],
     fleuve: [[60, 3], [30, 1.8], [12, .8], [4, 1.2], [-4, 1], [-9.4, 1.9], [-10.8, 5.4], [-8.4, 8.7], [-2, 9], [5, 8.8], [12, 8.6], [30, 9.6], [60, 11]] },
 }
-export const MURS = ['#b98a55', '#d6c440', '#54240a', '#b7bcc4', '#e7cfb6', '#c4c2bb', '#1b1c20', '#cbe4eb', '#2c2bd1']
+const MURS = ['#b98a55', '#d6c440', '#54240a', '#b7bcc4', '#e7cfb6', '#c4c2bb', '#1b1c20', '#cbe4eb', '#2c2bd1']
 
 export const poser = (v: Vue, X: number, Y: number, Z = 0) => {
   const s = FOCALE * v.m / (v.a - Z), c = Math.cos(v.r), n = Math.sin(v.r), dx = (X - v.x) * s, dy = (Y - v.y) * s

@@ -8,13 +8,19 @@ export const melanger = (a: number, b: number, t: number) => a + (b - a) * t
 /** lissage indépendant de la fréquence d'images */
 export const suivre = (a: number, b: number, vitesse: number, dt: number) => melanger(a, b, 1 - Math.exp(-vitesse * dt))
 
-/** Une seule boucle d'animation pour toute la page. Un pas rend `false` quand il n'a plus rien à bouger : après 60 images où tous se taisent, la boucle dort jusqu'au prochain geste. */
+/** Une seule boucle d'animation pour toute la page. Un pas rend `false` quand il n'a plus rien à bouger, ou un texte qui dit ce qu'il vient de dessiner : le même deux fois de suite vaut `false`. Après 60 images où tous se taisent, la boucle dort jusqu'au prochain geste. */
 type Pas = (t: number, dt: number) => unknown
-const ecoute = new Set<Pas>()
+const ecoute = new Map<Pas, unknown>()
 let id = 0, avant = 0, calme = 0
 function boucle(t: number) {
   const dt = Math.min(.05, (t - avant) / 1000); avant = t; calme++
-  ecoute.forEach(f => { try { if (f(t / 1000, dt) !== false) calme = 0 } catch (e) { ecoute.delete(f); reportError(e) } }) // une scène en panne ne fige pas les autres
+  ecoute.forEach((vu, f) => {
+    try {
+      const r = f(t / 1000, dt)
+      if (r !== false && (typeof r !== 'string' || r !== vu)) calme = 0
+      if (ecoute.has(f)) ecoute.set(f, r) // un pas peut s'être arrêté lui-même
+    } catch (e) { ecoute.delete(f); reportError(e) } // une scène en panne ne fige pas les autres
+  })
   id = ecoute.size && calme < 60 ? requestAnimationFrame(boucle) : 0
 }
 export function reveiller() {
@@ -23,7 +29,7 @@ export function reveiller() {
 }
 if (typeof window !== 'undefined') for (const g of ['pointermove', 'pointerdown', 'pointerup', 'click', 'wheel', 'scroll', 'keydown', 'resize']) addEventListener(g, reveiller, { passive: true, capture: true })
 export function animer(f: Pas) {
-  ecoute.add(f); reveiller()
+  ecoute.set(f, null); reveiller()
   return () => { ecoute.delete(f) }
 }
 

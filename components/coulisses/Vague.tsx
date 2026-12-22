@@ -1,7 +1,7 @@
 'use client'
 import { useMemo, useRef, useState, type PointerEvent } from 'react'
 import { coulisses } from '@/content/coulisses'
-import type { Lang } from '@/lib/i18n'
+import { deux, type Lang } from '@/lib/i18n'
 import { borner, useImage, useReduit } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { jouer } from '@/lib/son'
@@ -22,7 +22,7 @@ export function Vague({ lang, code }: { lang: Lang; code: string }) {
 
   useImage(bloc, (t, dt) => {
     const M = m.current, C = toile.current!, l = C.clientWidth, h = C.clientHeight, d = Math.min(devicePixelRatio, 2), o = M.o, g = C.getContext('2d')!
-    if (l !== M.l || h !== M.h) { M.l = l; M.h = h; M.d = d; C.width = l * d; C.height = h * d }
+    if (l !== M.l || h !== M.h || d !== M.d) { M.l = l; M.h = h; M.d = d; C.width = l * d; C.height = h * d }
     M.calme += dt
     if (!reduit && M.calme > 3.2) { M.calme = .6; o.toucher(.18 + .5 * ((t * .37) % 1), 9 + 5 * Math.sin(t), .03) }
     for (M.acc = Math.min(M.acc + dt, .1); M.acc > 1 / 60; M.acc -= 1 / 60) { o.pas(); for (let i = 0; i < o.n; i++) o.h[i] = borner(o.h[i], -h * .42, h * .42) }
@@ -54,7 +54,7 @@ export function Vague({ lang, code }: { lang: Lang; code: string }) {
           <button type="button" aria-disabled={r === SITE} onClick={() => { setR(SITE); Object.assign(m.current.o, SITE) }}>{T.remettre[lang]}</button>
         </form>
         <figure>
-          <figcaption>{T.fichier[lang]}{lang === 'fr' ? '\u00a0: ' : ': '}<code>lib/onde.ts</code></figcaption>
+          <figcaption>{T.fichier[lang]}{deux(lang)}<code>lib/onde.ts</code></figcaption>
           <pre tabIndex={0} role="region" aria-label="lib/onde.ts"><code>{lignes.map((x, i) => <span key={i} data-vu={vu && x.includes(`this.${vu}`) ? '' : undefined}>{x || ' '}{'\n'}</span>)}</code></pre>
         </figure>
       </div>

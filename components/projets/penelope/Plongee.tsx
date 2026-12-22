@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, type ReactNode } from 'react'
-import { borner, lisser, observerTaille, quandPolices, progression, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, quandPolices, progression, reveiller, useImage, useReduit } from '@/lib/mouvement'
 import { useIci } from '@/lib/contexte'
 import { usePrefs } from '@/lib/prefs'
 import { carton, percer, TEINTES as T, tisser } from './tissu'
@@ -17,7 +17,7 @@ export function Plongee({ children }: { children: ReactNode }) {
       const w = t.clientWidth, pas = w < 700 ? 3 : 5, L = Math.ceil(w / pas), H = Math.ceil(t.clientHeight / pas), fam = getComputedStyle(t).getPropertyValue('--penelope-titre').split(',')[0], pol = `600 90px ${fam}`
       const m = Math.round(L * .07), h = Math.round(Math.min(H * .19, L * .098)), y = (k: number) => Math.round(H * .13 + k * h * 1.5)
       cible.current = [Math.round(L * .5), y(2) - 4]
-      vu.current = -1
+      vu.current = -1; reveiller()
       c.current = carton(L, H, T.lin, g => {
         percer(g, 'Louis Vidal', pol, m, y(0), 0, h, () => T.client)
         percer(g, '1', pol, m, y(1), 0, h, () => T.quantite); percer(g, fr ? 'ballon 200 L' : 'tank 200 L', pol, m + Math.round(h * .9), y(1), 0, h, () => T.article)
@@ -29,9 +29,9 @@ export function Plongee({ children }: { children: ReactNode }) {
     const ro = observerTaille(monter); ro.observe(toile.current!); return () => ro.disconnect()
   }, [fr])
   useImage(boite, () => {
-    if (!c.current) return
+    if (!c.current) return false
     const p = fixe ? .3 : progression(boite.current!, 'collant')
-    if (p === vu.current) return
+    if (p === vu.current) return false
     vu.current = p
     const t = toile.current!, w = t.clientWidth, pas = w < 700 ? 3 : 5, k = lisser(.02, .72, p), z = Math.exp(k * Math.log(w < 700 ? 30 : 27)) * (1 + .25 * borner((p - .72) / .28)), a = 1 - Math.pow(1 - k, 3), C = c.current
     tisser(t, C, { pas, chaine: '#f4f2ea', trame: T.lin, front: C.height, zoom: z, centre: [C.width / 2 + (cible.current[0] - C.width / 2) * a + p * 1.4, C.height / 2 + (cible.current[1] - C.height / 2) * a + p * .8], t: 1, relief: .8 + .2 * k, lum: [-.45 + p * .5, -.62] }, Math.min(devicePixelRatio, palier === 'cinema' ? 2 : 1.25))

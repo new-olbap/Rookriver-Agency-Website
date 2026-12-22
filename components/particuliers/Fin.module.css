@@ -1,7 +1,6 @@
 .fin { position: relative; min-height: min(100svh, 60rem); overflow: clip; padding: clamp(5rem, 9vw, 9rem) var(--marge) 17rem; }
 .texte { position: relative; z-index: 2; display: grid; gap: 1.8rem; justify-items: start; max-width: 58%; }
 .texte h2 { font-size: clamp(min(2.6rem, 13.5vw), 5vw, 7rem); }
-.texte .chapo { max-width: 27em; }
 .retour { min-height: 4.5rem; width: 100%; color: var(--fort); }
 .retour input { display: block; width: min(100%, 32rem); min-height: 2.75rem; margin-top: .4rem; padding: .4rem .7rem; background: var(--ecume); color: var(--encre); border: 0; border-bottom: 2px solid; }
 @media (scripting: none) { .texte > :not(h2) { display: none; } }

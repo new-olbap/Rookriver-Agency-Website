@@ -1,7 +1,6 @@
 import { TOUR } from '@/content/marque'
 import { hasard } from '@/lib/hasard'
 
-
 const toile = (l: number, h: number, d: number) => { const c = document.createElement('canvas'); c.width = Math.ceil(l * d); c.height = Math.ceil(h * d); const g = c.getContext('2d')!; g.scale(d, d); return [c, g] as const }
 
 /** Une bande de peupliers en contre-jour, dessinée une fois puis répétée sur toute la rive. */

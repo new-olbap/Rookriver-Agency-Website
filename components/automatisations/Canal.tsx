@@ -36,6 +36,7 @@ export function Canal({ lang }: { lang: Lang }) {
 
   useImage(scene, (_, dt) => {
     const q = k.current, c = q.c, el = piste.current!; if (!c) return
+    let agite = false
     const avant = q.p, coule = etat === 'coule'
     if (coule) {
       q.p = Math.min(q.cible ?? FIN, q.p + dt * VITESSES[vitesse])
@@ -46,7 +47,7 @@ export function Canal({ lang }: { lang: Lang }) {
     if (n !== actif) setActif(n)
     // la goutte touche l'eau : une gerbe, puis des vagues
     if (coule && avant - i < .2 && q.p - i >= .2) { const g = goutte(c, q.p, q.ondes); q.ondes[i].toucher(78 / largeur(c, i), -9, .06); jouer('goutte'); for (let a = 0; a < 9; a++) q.eclats.push({ x: g.x, y: g.y, vx: (a - 4) * 30 + Math.random() * 30, vy: -120 - Math.random() * 170 }) }
-    if (etat !== 'pause') { q.t += dt; if (!reduit) q.ondes.forEach(o => o.pas()); q.eclats = q.eclats.filter(e => { e.x += e.vx * dt; e.y += e.vy * dt; e.vy += 760 * dt; return e.vy < 150 }) }
+    if (etat !== 'pause') { if (!reduit) { q.t += dt; q.ondes.forEach(o => { if (o.pas() > .01) agite = true }) } q.eclats = q.eclats.filter(e => { e.x += e.vx * dt; e.y += e.vy * dt; e.vy += 760 * dt; return e.vy < 150 }) }
 
     // la caméra : le défilement horizontal de la page elle-même, donc le doigt, la molette et le clavier marchent aussi
     const max = el.scrollWidth - c.vw
@@ -59,6 +60,7 @@ export function Canal({ lang }: { lang: Lang }) {
     bande.current!.style.transform = `translateY(${-y.toFixed(1)}px)`
     bande.current!.querySelectorAll<HTMLElement>('[data-niveau]').forEach((b, j) => { const v = plein(j, q.p).toFixed(3); if (b.dataset.niveau !== v) { b.dataset.niveau = v; b.style.setProperty('--n', v) } })
     dessiner(toile.current!.getContext('2d')!, c, { x: q.x, y }, q.p, q.t, q.ondes, q.eclats, coule && !reduit)
+    return coule || agite || q.eclats.length || (etat === 'fini' && !reduit) ? true : `${q.x.toFixed(1)} ${q.p}`
   })
 
   const partir = (p: number, cible: number | null = null) => {

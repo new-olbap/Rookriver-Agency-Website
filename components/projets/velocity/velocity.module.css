@@ -1,4 +1,4 @@
-.velocity { --papier: #fdf0e8; --encre: #2b0b08; --rouge: #b41c06; --v: 0; --s: 0; --ligne-v: rgb(43 11 8 / .28); font-family: var(--anybody), 'Arial Narrow', sans-serif; font-size: clamp(1.125rem, 1.25vw, 1.4rem); line-height: 1.48; color: var(--encre); background: var(--papier); font-variation-settings: 'wdth' 92, 'wght' 440; -webkit-font-smoothing: antialiased; }
+.velocity { --papier: #fdf0e8; --encre: #2b0b08; --rouge: #b41c06; --v: 0; --s: 0; font-family: var(--anybody), 'Arial Narrow', sans-serif; font-size: clamp(1.125rem, 1.25vw, 1.4rem); line-height: 1.48; color: var(--encre); background: var(--papier); font-variation-settings: 'wdth' 92, 'wght' 440; -webkit-font-smoothing: antialiased; }
 .velocity section { position: relative; }
 .velocity h2 { font: inherit; font-variation-settings: 'wdth' calc(66 + var(--v) * 60), 'wght' 720; font-size: clamp(1.9rem, 4vw, 4.2rem); line-height: 1.02; margin: 0; color: inherit; text-wrap: balance; }
 .velocity p, .velocity dl, .velocity dd, .velocity figure { margin: 0; }
@@ -55,7 +55,7 @@
 .choix input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .choix svg { flex: none; width: 2.5rem; height: 2.5rem; transition: rotate .8s var(--riviere); }
 .choix label:hover svg { rotate: 90deg; }
-.pastille { flex: none; width: 3.6rem; height: 1.7rem; border-radius: 40% 60% 50% 30% / 70% 90% 40% 40%; background: linear-gradient(174deg, var(--b) 46%, var(--a) 47%); background: linear-gradient(90deg, var(--a) 44%, var(--b) 56%); box-shadow: 0 .35rem .5rem -.2rem rgb(0 0 0 / .35); }
+.pastille { flex: none; width: 3.6rem; height: 1.7rem; border-radius: 40% 60% 50% 30% / 70% 90% 40% 40%; background: linear-gradient(90deg, var(--a) 44%, var(--b) 56%); box-shadow: 0 .35rem .5rem -.2rem rgb(0 0 0 / .35); }
 .bulle { flex: none; width: 3.4rem; height: 1.6rem; border-radius: 45% 55% 12% 12% / 95% 95% 12% 12%; border: 1.5px solid currentColor; }
 .lame { flex: none; width: 3.6rem; height: .5rem; border-radius: 1rem 50% 50% 1rem; box-shadow: 0 0 0 1.5px currentColor; }
 .heure { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 2.4rem; }
@@ -199,7 +199,7 @@
   .compteur { font-size: 2.8rem; padding-block: 0 .4rem; }
   .colonnes, .fiche, .poche { grid-template-columns: minmax(0, 1fr); }
   .colonnesCiel { flex-direction: column; height: auto; } .colonnesCiel button { flex: none; height: 4.6rem; flex-direction: row; align-items: start; padding-block: .6rem; transition: height .8s var(--riviere); } .colonnesCiel button[aria-pressed='true'] { height: 11rem; }
-  .ecran { aspect-ratio: 10 / 8; border-radius: 24% 24% 40% 40% / 16% 16% 30% 30%; } .heureBord { left: 10%; top: 9%; } .reste { right: 10%; top: 9%; } .allure { font-size: 27vw; bottom: 11%; } .ecran svg { top: 34%; height: 66%; }
+  .ecran { aspect-ratio: 10 / 8; border-radius: 24% 24% 40% 40% / 16% 16% 30% 30%; } .heureBord { left: 10%; top: 9%; } .reste { top: 9%; } .allure { font-size: 27vw; bottom: 11%; } .ecran svg { top: 34%; height: 66%; }
   .courbe text { font-size: 28px; } .courbe .dit { font-size: 34px; }
   .nuit { height: 200svh; } .nuit p { font-size: 15vw; } .passage { width: 150vw; }
   .grand { display: none; } .petit { display: block; }
@@ -213,5 +213,6 @@
   .panneau { top: 4.6rem; bottom: auto; } .scene[data-regle] .nom { opacity: 0; }
 }
 @media (max-width: 860px) and (max-height: 560px) { .regle { bottom: 4.6rem; } .entree { bottom: 8.6rem; } }
+@media (max-height: 480px) { .scene .regle { bottom: 1rem; } .scene .entree { bottom: 5rem; } .scene .compteur { font-size: 2.2rem; padding-block: 0 .1rem; } }
 /* sans JavaScript : ni étapes à parcourir, ni réglages qui ne répondent pas */
 @media (scripting: none) { :is(.piste, .nuit) { height: auto; } .piste :is(.geste, .bouton, .panneau, .regle), .volet > button { display: none; } }

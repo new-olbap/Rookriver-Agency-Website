@@ -58,7 +58,7 @@ export default function Coulee({ fermer }: { fermer: () => void }) {
 
   // useLayoutEffect : le dialogue se ferme avant de quitter le DOM, sinon le focus ne revient pas
   useLayoutEffect(() => {
-    const d = dlg.current!, c = toile.current!, g = plein(c, FRAG, { alpha: true })
+    const d = dlg.current!, c = toile.current!, g = plein(c, FRAG)
     d.showModal(); figer(true)
     if (!g) { setEteint(true); d.querySelector<HTMLElement>('.' + s.quitter)!.focus(); return () => { d.close(); figer(false) } }
     const matiere = document.createElement('canvas'), mc = matiere.getContext('2d')!, pate = document.createElement('canvas')
@@ -126,7 +126,7 @@ export default function Coulee({ fermer }: { fermer: () => void }) {
     }
     tailler(); m.current.mouler()
     // au repos depuis six secondes, tout est froid : on ne redessine plus
-    const stop = animer((_, dt) => { if (main || gouttes.length || file.length || bain >= 0) repos = 0; repos += dt; if (repos < 6) dessiner(Math.min(dt, .05)) })
+    const stop = animer((_, dt) => { if (main || gouttes.length || file.length || bain >= 0) repos = 0; repos += dt; return repos < 6 && dessiner(Math.min(dt, .05)) })
     const glisser = (e: globalThis.PointerEvent) => { if (!main) return; const tous = e.getCoalescedEvents?.() ?? []; (tous.length ? tous : [e]).forEach(p => trait(p.clientX, p.clientY)) }
     c.addEventListener('pointermove', glisser); addEventListener('resize', tailler)
     const perdu = () => fermer(); c.addEventListener('webglcontextlost', perdu)

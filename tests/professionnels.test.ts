@@ -30,5 +30,6 @@ test('annuler rend la place et n’ajoute rien au tableau', () => {
 test('dates, durées et adresse', () => {
   assert.equal(moment('hotel', 4, { ...depart('hotel'), jour: 0 }, 'fr').jour, 'mercredi'); assert.equal(moment('artisan', 6, { ...depart('artisan'), jour: 2 }, 'fr').jour, 'dimanche')
   assert.equal(dureeHeures(1.575, 'fr'), '1\u00a0h\u00a035'); assert.equal(dureeHeures(.5, 'fr'), '30\u00a0min')
+  assert.equal(dureeHeures(1.575, 'en'), '1\u00a0hr\u00a035\u00a0min'); assert.equal(dureeHeures(2, 'en'), '2\u00a0hr')
   assert.equal(lireMetier('?metier=hotel'), 'hotel'); assert.equal(lireMetier('?metier=<x>'), 'restaurant')
 })

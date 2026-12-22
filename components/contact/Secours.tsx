@@ -1,7 +1,7 @@
 'use client'
 import { useActionState } from 'react'
 import { contact as T, livre, pannes } from '@/content/contact'
-import { studio } from '@/content/studio'
+import { appel, studio } from '@/content/studio'
 import { erreur } from '@/lib/contact'
 import type { Lang } from '@/lib/i18n'
 import { envoyerSans, type Sans } from './action'
@@ -17,7 +17,7 @@ export function Secours({ lang, ouvert, sujet, estimation }: { lang: Lang; ouver
   return (
     <form action={action} className={s.secours}>
       {panne && <div role="alert"><h2>{panne.t[lang]}</h2><p>{panne.p[lang]}</p></div>}
-      {r?.etat === 'invalide' && <p role="alert" className={s.faute}>{Object.keys(fautes).map(k => erreur(k, lang)).join(' ')}</p>}
+      {r?.etat === 'invalide' && <p role="alert" className={s.faute}>{Object.values(fautes).map(c => erreur(c, lang)).join(' ')}</p>}
       <div className={s.champs}>
         <Champs v={e?.v ?? { ...vide, sujet }} lang={lang} fautes={fautes} id="sans" />
         <div className={s.large}><label htmlFor="sans-fichiers">{nomChamp('fichiers', lang)}</label><input id="sans-fichiers" type="file" name="fichiers" multiple />{fautes.fichiers && <p className={s.faute}>{erreur('fichiers', lang)}</p>}</div>
@@ -26,6 +26,7 @@ export function Secours({ lang, ouvert, sujet, estimation }: { lang: Lang; ouver
       <p className={s.piege} aria-hidden="true"><label>Site <input name="rr_site" tabIndex={-1} autoComplete="off" /></label></p>
       <button className={s.envoi}>{T.envoyer[lang]}</button>
       {studio.courriel && <p><a href={`mailto:${studio.courriel}`}>{studio.courriel}</a></p>}
+      {studio.telephone && <p><a href={appel}>{studio.telephone}</a></p>}
     </form>
   )
 }

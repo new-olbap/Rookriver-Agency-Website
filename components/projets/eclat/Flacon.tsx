@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import * as T from 'three'
 import { prechargerModele, useModele } from '@/lib/modele'
-import { quandPolices, suivre } from '@/lib/mouvement'
+import { borner, quandPolices, suivre } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import flacon from './flacon.json'
 import type { Lentille } from './lentille'
@@ -96,7 +96,7 @@ export function Flacon({ etat }: { etat: RefObject<Etat> }) {
     // le liquide : une nappe qui penche avec l'élan du flacon, puis se calme
     const w = penche.current, acc = (e.rot - w.r) / Math.max(dt, .001); w.r = e.rot
     w.vx += (-w.x * 60 - w.vx * 2.6 + acc * 1.6) * dt; w.x += w.vx * dt; w.vz += (-w.z * 52 - w.vz * 2.4 + acc * 1.1) * dt; w.z += w.vz * dt
-    U.uN.value.set(Math.max(-.3, Math.min(.3, w.x)), Math.max(-.3, Math.min(.3, w.z)))
+    U.uN.value.set(borner(w.x, -.3, .3), borner(w.z, -.3, .3))
 
     U.uDens.value = e.dens; U.uJ.value = e.fixe ? +e.jour : suivre(U.uJ.value, +e.jour, 6, dt); const j = U.uJ.value, mix = (a: number, b: number) => a + (b - a) * j
     U.uTa.value.set(mix(.2, .74), mix(.1, .66), mix(.052, .54)); U.uAmb.value.set(mix(.16, .5), mix(.08, .45), mix(.04, .38)); U.uK.value = mix(120, 110) * e.feu; U.uMurD.value = mix(26, 1.3); U.uEcrD.value = mix(1.7, 9)

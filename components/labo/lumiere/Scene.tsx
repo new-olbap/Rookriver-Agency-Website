@@ -3,6 +3,7 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Poi
 import { lisser, observerTaille, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
+import { alleger, finesse, lineaire } from '../rendu'
 import type { PropsExperience } from '../types'
 import { NX, NY, REGLAGE, lentille, viser } from './calcul'
 import { dessinerMot, peindrePlat } from './mot'
@@ -12,7 +13,6 @@ import s from './Scene.module.css'
 /** définition au plus, millions de points au plus, largeur de la carte de lumière, de la grille de rayons */
 const BUDGET = { performance: [1, .9, 512, 224], equilibre: [1.5, 1.6, 768, 320], cinema: [2, 3.2, 1024, 448] } as const
 const SOLS = { chaux: ['de chaux', 'limewashed'], carreaux: ['de carreaux verts', 'green tiled'], ardoise: ['d’ardoise', 'slate'] } as const
-const lineaire = (hex: string) => [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 })
 const FEUILLE = [1.07, .6, .5]
 
 export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
@@ -30,15 +30,12 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
 
   const vue = useCallback((): Vue => {
     const m = e.current, c = cadre.current!, f = m.feuille
-    if (!couleurs.current) { const css = getComputedStyle(c), l = (n: string) => lineaire(css.getPropertyValue(n).trim()); couleurs.current = { pierre: l('--fond'), accent: l('--accent') } }
+    if (!couleurs.current) { const css = getComputedStyle(c); couleurs.current = { pierre: lineaire(css, '--fond'), accent: lineaire(css, '--accent') } }
     // le panneau de réglages couvre la droite sauf en plein écran, où il se replie
     const panneau = c.clientWidth > 860 && !c.closest('[data-plein]')?.querySelector('[data-ferme]') ? 370 : 0
     return { t: m.t, vent, profondeur, soleil, sol: Object.keys(SOLS).indexOf(fond), feuille: [f.x, f.y, f.a, .12], panneau, carte: BUDGET[palier][2], rayons: BUDGET[palier][3], ...couleurs.current }
   }, [palier, vent, profondeur, soleil, fond])
-  const definition = useCallback(() => {
-    const c = cadre.current!, [max, points] = BUDGET[palier], net = palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio
-    return Math.max(.5, Math.min(net, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * e.current.ech)
-  }, [palier])
+  const definition = useCallback(() => finesse(cadre.current!, palier, BUDGET[palier], e.current.ech), [palier])
 
   useEffect(() => {
     if (!webgl) return
@@ -48,6 +45,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     // l'arrivée : l'eau vient d'être remuée
     moteur.current.former(m.h); m.vu = ''; m.agite = 6
     for (let i = 0; i < 3; i++) moteur.current.onduler(5, [0, 1, 2, 3].map(j => { const a = i * 4 + j, p: [number, number] = [1.45 * Math.sin(a * 2.4), .85 * Math.sin(a * 1.7 + 1)]; return { a: p, b: p, force: .0065, rayon: .05 + .02 * (a % 3) } }))
+    // sans `surveiller` : il montrerait un instant le bassin de repli, une seconde de calcul
     const perdu = (x: Event) => x.preventDefault(), rendu = () => setEssai(n => n + 1)
     c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu)
     return () => { c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); moteur.current?.detruire(); moteur.current = null }
@@ -103,9 +101,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     if (cle === m.vu && !vent && m.agite < 0) return // eau immobile : la carte graphique se repose
     m.vu = cle; m.reste += dt; const pas = Math.min(7, Math.max(m.touches.length ? 1 : 0, Math.floor(m.reste / PAS))); m.reste = Math.max(0, Math.min(PAS, m.reste - pas * PAS))
     g.onduler(pas, m.touches.splice(0, 4)); g.dessiner(w, definition())
-    // plus de 24 ms par image pendant deux secondes : moins de points, jamais moins de la moitié
-    m.duree += dt; m.lent += (dt - m.lent) * .05
-    if (m.duree > 2) { if (m.lent > .024 && m.ech > .5) m.ech = Math.max(.5, m.ech * .8); m.duree = 0 }
+    alleger(m, dt)
   }, actif && !immobile)
 
   const retour = useRef<ReturnType<typeof setTimeout>>(undefined)

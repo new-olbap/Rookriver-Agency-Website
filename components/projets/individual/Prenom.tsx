@@ -58,7 +58,7 @@ export function Prenom({ lang }: { lang: Lang }) {
             {l.c.toLocaleUpperCase(lang)}{us[i] && us[i].l * dim!.F > 52 && <small style={{ left: blanc(l.c.toLocaleUpperCase(lang).normalize('NFD')[0], us[i].u) * dim!.F }}>{l.t.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s</small>}
           </span>
         ))}
-        <i data-point="" className={s.point} style={{ fontSize: dim?.F }} />
+        <i className={s.point} style={{ fontSize: dim?.F }} />
       </p>
       <div className={s.saisie}>
         <label htmlFor="champ-prenom">{t.champ}</label>

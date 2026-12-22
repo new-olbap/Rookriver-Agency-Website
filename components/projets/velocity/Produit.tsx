@@ -11,7 +11,6 @@ import { textes } from './textes'
 import s from './velocity.module.css'
 
 /** La route vue du siège : dix traits de chaque côté, en vraie perspective. */
-const TRAITS = Array.from({ length: 10 }, (_, i) => i)
 export function Bord({ lang }: { lang: Lang }) {
   const t = textes[lang].bord, ref = useRef<HTMLDivElement>(null), g = useRef<SVGGElement>(null), nb = useRef<HTMLSpanElement>(null), km = useRef<HTMLSpanElement>(null), min = useRef<HTMLSpanElement>(null), h = useRef<HTMLSpanElement>(null)
   useImage(ref, () => {
@@ -28,7 +27,7 @@ export function Bord({ lang }: { lang: Lang }) {
     <section className={s.bord} data-theme="chaux" aria-labelledby="v-bord">
       <div className={s.propos}><h2 id="v-bord">{t.titre}</h2><p>{t.texte}</p></div>
       <div ref={ref} className={s.ecran} role="img" aria-label={t.label}>
-        <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice"><g ref={g}>{[...TRAITS, ...TRAITS].map((_, i) => <path key={i} />)}</g></svg>
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice"><g ref={g}>{Array.from({ length: 20 }, (_, i) => <path key={i} />)}</g></svg>
         <p className={s.heureBord}><span ref={h} /></p>
         <p className={s.allure}><span ref={nb}>0</span><small>km/h</small></p>
         <p className={s.reste}><strong><span ref={km} /> km</strong><span>{t.reste}</span><strong><span ref={min} /></strong><span>{t.vide}</span></p>

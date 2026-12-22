@@ -1,14 +1,14 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--nuit); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--nuit); padding-right: var(--barre, 0px); }
 html.lenis { height: auto; }
-.lenis-stopped { overflow: clip; }
 body { background: var(--fond); color: var(--avant); font: 400 var(--t-corps)/1.55 var(--texte); font-feature-settings: 'lnum', 'pnum'; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, svg, canvas, video { display: block; max-width: 100%; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 ul, ol { list-style: none; padding: 0; }
 a { color: inherit; text-decoration: none; }
+a[href^='tel:'] { white-space: nowrap; }
 p { text-wrap: pretty; }
 [hidden] { display: none !important; }
 ::selection { background: var(--accent); color: var(--fond); }

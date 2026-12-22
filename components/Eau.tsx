@@ -39,10 +39,10 @@ export function LigneEau({ calme }: { calme?: boolean }) {
 }
 
 /** Section de page avec son climat de couleur ; `eau` pose une surface vivante sur son bord haut. */
-export function Section({ theme = 'chaux', eau, calme, className = '', style, children, id, label }: { theme?: Theme; eau?: boolean; calme?: boolean; className?: string; style?: CSSProperties; children: ReactNode; id?: string; label?: string }) {
+export function Section({ theme = 'chaux', eau, className = '', style, children, id, label }: { theme?: Theme; eau?: boolean; className?: string; style?: CSSProperties; children: ReactNode; id?: string; label?: string }) {
   return (
     <section id={id} data-theme={theme} className={`${s.section} ${className}`} style={style} aria-label={label}>
-      {eau && <LigneEau calme={calme} />}
+      {eau && <LigneEau />}
       {children}
     </section>
   )

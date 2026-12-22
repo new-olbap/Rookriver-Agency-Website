@@ -81,6 +81,7 @@
 .panne { border-left: 4px solid var(--cuivre); padding: .2rem 0 .2rem 1.2rem; }
 .panneTitre { font: 400 1.35rem/1.15 var(--affiche); letter-spacing: -.02em; color: var(--fort); margin-bottom: .4rem; }
 .secoursActions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .3rem; }
+.secoursActions a { display: inline-flex; align-items: center; } /* un bouton centre son texte, un lien le laisse en haut */
 
 /* tout d'un coup */
 .formulaire { grid-area: 1 / 5 / 4 / 9; padding-left: 2.5rem; }

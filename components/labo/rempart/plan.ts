@@ -77,7 +77,7 @@ export function tracer(brut: P[], fini: boolean): Chemin {
   let L = 0; for (let i = 1; i < n; i++) L += Math.hypot(x[i] - x[i - 1], z[i] - z[i - 1])
   return { x, z, n, L, pas: L / (n - 1), ferme: b.ferme, depart: b.depart }
 }
-export type Repere = P & { tx: number; tz: number }
+type Repere = P & { tx: number; tz: number }
 export function au(c: Chemin, s: number): Repere {
   if (c.ferme) s = (s % c.L + c.L) % c.L
   const u = Math.min(c.n - 1.001, Math.max(0, s / c.pas)), i = Math.floor(u), f = u - i, a = c.ferme ? (i - 1 + c.n - 1) % (c.n - 1) : Math.max(0, i - 1), b = c.ferme ? (i + 2) % (c.n - 1) : Math.min(c.n - 1, i + 2)
@@ -128,7 +128,7 @@ export function decouper(c: Chemin, fini: boolean): Decoupe {
 
 /* Les pierres. Chaque instance : position 3, lacet, taille 3, roulis, instant (mètres), rang, rangs en plus, seuil d'usure, teinte ou matière, place 0-1, genre, hasard. */
 export const GENRE = { corps: 0, crete: 1, noyau: 2, eboulis: 3, fixe: 4, maison: 5 } as const
-export const MATIERE = { blocage: 0, fente: 1, bois: 2, cuivre: 3, claire: 4, tuile: 5, vert: 6 } as const
+const MATIERE = { blocage: 0, fente: 1, bois: 2, cuivre: 3, claire: 4, tuile: 5, vert: 6 } as const
 /** au-delà, l'instant se lit en centièmes de seconde après la fermeture du mur */
 export const APRES = 1e5
 export type Lot = number[]
@@ -136,7 +136,7 @@ export type Lots = { pierres: Lot[]; blocs: Lot; octos: Lot; murs: Lot; toits: L
 export const lotsVides = (): Lots => ({ pierres: [[], [], [], []], blocs: [], octos: [], murs: [], toits: [] })
 export const nombre = (l: Lots) => l.pierres.reduce((n, p) => n + p.length / PAS, 0)
 
-export type Reglage = { front: number; fini: boolean; /** rangs voulus ; le dernier est retaillé pour tomber pile à la hauteur demandée */ rangs: number; /** rangs à poser, plus nombreux pendant que le mur descend */ cap: number; h: number; l: number; pierre: Pierre }
+type Reglage = { front: number; fini: boolean; /** rangs voulus ; le dernier est retaillé pour tomber pile à la hauteur demandée */ rangs: number; /** rangs à poser, plus nombreux pendant que le mur descend */ cap: number; h: number; l: number; pierre: Pierre }
 
 export function batir(c: Chemin, d: Decoupe, o: Reglage): Lots {
   const L = lotsVides(), { h, l } = o, R = Math.ceil(o.rangs), bout = c.ferme || o.fini ? Infinity : o.front

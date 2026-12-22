@@ -20,7 +20,6 @@ export const usure = {
   chapo: { fr: 'Elle s’appelle Berge. À zéro, chaque lettre est taillée à facettes. À cent, l’eau est passée et les angles ont fondu. Entre les deux, il y a toutes les positions.', en: 'It is called Berge, French for riverbank. At zero, every letter is cut in facets. At a hundred, the water has been through and the corners are gone. Every position in between exists.' },
   mot: { fr: 'Votre mot', en: 'Your word' },
   exemple: { fr: 'Rivage', en: 'Riverbed' },
-  frotter: { fr: 'Frottez les lettres pour les user.', en: 'Rub the letters to wear them down.' },
   curseur: { fr: 'Usure de tout le mot', en: 'Wear on the whole word' },
   retailler: { fr: 'Retailler', en: 'Cut it fresh' },
   geste: { fr: 'Frotter', en: 'Rub' },

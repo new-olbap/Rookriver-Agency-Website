@@ -57,6 +57,7 @@ export function Traversee({ lang }: { lang: Lang }) {
     const v = borner(cible(e), R.min, R.max), dit = lire(e, e > 2 && reduit ? arretA(v) : v, port, lang)
     if (!tenue.current && curseur.current) curseur.current.value = String(v)
     if (sortie.current && sortie.current.textContent !== dit) { sortie.current.textContent = dit; curseur.current?.setAttribute('aria-valuetext', dit) }
+    return `${t} ${v} ${p}`
   })
 
   const glisser = (dx: number, dy: number) => {
@@ -96,7 +97,7 @@ export function Traversee({ lang }: { lang: Lang }) {
             {T.etapes.map((x, i) => (
               <div key={i} className={s.volet} data-la={etape === i + 1 ? '' : undefined}>
                 <h2>{x[lang][0]}</h2>
-                {x[lang].slice(1, webgl || i !== 1 ? 3 : 2).map(p => p && <p key={p}>{p}</p>)}{/* sans 3D, le plateau ne tourne pas */}
+                {x[lang].slice(1, webgl || i !== 1 ? 3 : 2).map(p => <p key={p}>{p}</p>)}{/* sans 3D, le plateau ne tourne pas */}
               </div>
             ))}
           </div>
