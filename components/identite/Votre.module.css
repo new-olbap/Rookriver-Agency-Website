@@ -23,13 +23,15 @@
 .table { position: relative; display: grid; grid-template: 'logo lettres interface couleurs' auto 'mouvement lettres interface boite' 1fr / 4.2fr 3.2fr 2.3fr 3fr; gap: clamp(2.4rem, 4vw, 4.5rem) clamp(1.6rem, 3vw, 3.6rem); align-items: start; padding: clamp(3rem, 6vw, 6.5rem) var(--marge) 0; }
 .table figure { margin: 0; container-type: inline-size; }
 .logo { grid-area: logo; } .lettres { grid-area: lettres; margin-top: clamp(0rem, 3vw, 3.4rem) !important; } .couleurs { grid-area: couleurs; } .interface { grid-area: interface; } .mouvement { grid-area: mouvement; } .boite { grid-area: boite; }
-.table button { position: relative; display: block; width: 100%; cursor: pointer; filter: drop-shadow(0 1.4rem 1.5rem rgb(8 23 20 / .2)) drop-shadow(0 .15rem .15rem rgb(8 23 20 / .16)); transition: filter .5s var(--riviere), translate .5s var(--riviere); }
-.table button:hover { translate: 0 -.3rem; filter: drop-shadow(0 2rem 1.8rem rgb(8 23 20 / .22)) drop-shadow(0 .15rem .15rem rgb(8 23 20 / .14)); }
+.table button { position: relative; display: block; width: 100%; cursor: pointer; border-radius: var(--r, 3px); --ombre: 0 1.4rem 1.5rem rgb(8 23 20 / .2), 0 .15rem .15rem rgb(8 23 20 / .16); box-shadow: var(--ombre); transition: box-shadow .5s var(--riviere), translate .5s var(--riviere); }
+.table button:hover { translate: 0 -.3rem; --ombre: 0 2rem 1.8rem rgb(8 23 20 / .22), 0 .15rem .15rem rgb(8 23 20 / .14); }
+/* ces deux-là ne sont pas des rectangles : l'ombre suit leurs pièces, sans filtre, que WebKit compose mal autour d'une scène en relief */
+.table :is(.couleurs, .boite) button { box-shadow: none; } .boite button::before { content: ''; position: absolute; inset: 56% -2% -14%; background: radial-gradient(closest-side, rgb(8 23 20 / .36), rgb(8 23 20 / .2) 32%, rgb(8 23 20 / .07) 66%, transparent); }
 .table button:focus-visible { outline: 3px solid var(--accent); outline-offset: .8rem; }
 .logo button { aspect-ratio: 1.62; rotate: -2.5deg; } .lettres button { aspect-ratio: .69; rotate: 1.2deg; } .couleurs button { aspect-ratio: 1.5; } .interface button { aspect-ratio: .49; } .mouvement button { aspect-ratio: 1.78; } .boite button { aspect-ratio: 1.12; }
 .blanc, .peint { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--r, 3px); }
 .blanc { background: linear-gradient(160deg, #fff, var(--platre) 40%, #dfe7e3); box-shadow: inset 0 0 0 1px var(--bord), inset 0 -2px 3px rgb(8 23 20 / .08); }
-.interface { --r: 11cqw; } .interface button { border-radius: 2.2rem; }
+.interface { --r: 11cqw; }
 /* la couleur s'étale depuis le point frappé */
 .peint { visibility: hidden; background: var(--papier); color: var(--encre-v); }
 [data-fait] .peint { visibility: visible; animation: couler .9s cubic-bezier(.16, 1, .3, 1) both; }
@@ -58,7 +60,7 @@
 .lettres b { margin: 0 7cqw; padding: 4cqw 0 6cqw; border-top: 1cqw solid; font-size: min(15cqw, calc(84cqw / var(--n) / var(--l))); }
 
 .couleurs .blanc, .couleurs .peint { display: flex; padding-inline: 9cqw; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
-.couleurs i { position: relative; flex: 1; border-radius: 3px; background: linear-gradient(170deg, #fff, var(--platre) 40%, #dfe7e3); box-shadow: inset 0 0 0 1px var(--bord), -.6cqw 0 1.4cqw rgb(8 23 20 / .16); transform-origin: 50% 140%; }
+.couleurs i { position: relative; flex: 1; border-radius: 3px; background: linear-gradient(170deg, #fff, var(--platre) 40%, #dfe7e3); box-shadow: inset 0 0 0 1px var(--bord), -.6cqw 0 1.4cqw rgb(8 23 20 / .16), var(--ombre); transform-origin: 50% 140%; }
 .couleurs i:nth-child(1) { rotate: -6deg; } .couleurs i:nth-child(2) { rotate: -2deg; } .couleurs i:nth-child(3) { rotate: 2deg; } .couleurs i:nth-child(4) { rotate: 6deg; }
 .couleurs small { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4cqw 1cqw; background: #fff; color: #15110e; font: 400 max(4cqw, .7rem)/1 var(--texte); font-style: normal; }
 

@@ -59,9 +59,12 @@
   & .niveau, & .fond { position: relative; background: none; }
   & .niveau:first-of-type { padding-top: 12vh; }
   /* le bout de ligne qui traverse la surface, par-dessus la vague */
-  & .eau::before { content: ''; position: absolute; z-index: 1; left: calc(80% - 1.2px); top: -8rem; width: 2.4px; height: 9rem; background: #4a3a20; }
+  & .eau::before { content: ''; position: absolute; z-index: 2; left: calc(80% - 1.2px); top: -8rem; width: 2.4px; height: 12rem; background: #4a3a20; }
   & .bouteille { animation: tangue 7s ease-in-out infinite alternate; }
 }
+/* la nuit, la corde s'éclaircit au-dessus de l'eau */
+:global([data-heure='nuit']) .corde { stroke: #c9b48c; }
+:global(html.js[data-heure='nuit']:not([data-reduit])) .eau::before { background: linear-gradient(#c9b48c 7rem, #4a3a20 7.6rem); }
 @keyframes tangue { from { rotate: -11deg; } to { rotate: -5deg; } }
 @media (max-width: 860px) {
   .rive { min-height: 0; }

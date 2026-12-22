@@ -1,5 +1,7 @@
 .plage { position: relative; min-height: 100svh; display: grid; align-content: start; padding-top: clamp(7.5rem, 17vh, 11rem) !important; background: #ded9c8 !important; overflow: clip; }
 .sable { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* la nuit, les lettres sont claires : la plage s'éteint avec le ciel */
+:global([data-heure='nuit']) .plage { background: var(--ciel-haut) !important; } :global([data-heure='nuit']) .sable { opacity: .3; }
 .plage > :not(canvas) { position: relative; pointer-events: none; }
 .titre { grid-column: 1 / -1; font-size: var(--t-1); }
 .texte { grid-column: 1 / 5; margin-top: 1.4rem; text-wrap: balance; }

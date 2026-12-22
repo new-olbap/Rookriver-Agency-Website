@@ -62,6 +62,15 @@ export function detecter(): { palierAuto: Palier; webgl: boolean } {
   return { palierAuto: 'cinema', webgl: true }
 }
 
+/** Compte, avant la 3D, les images venues en moins de 25 ms ; deux secondes au plus. */
+let vives = 0
+export function chronometrer(t: number, avant = 0, reste = 120) {
+  if (t - avant < 25) vives++
+  if (reste && vives < 5) requestAnimationFrame(u => chronometrer(u, t, reste - 1))
+}
+/** Vrai si le navigateur s'en tient à 30 images par seconde, comme un iPhone en économie d'énergie : baisser la définition ne rendrait rien de plus fluide. */
+export const bride = () => vives < 5
+
 export function heureLocale(d = new Date()): Heure {
   const h = d.getHours()
   return h < 6 || h >= 21 ? 'nuit' : h < 9 ? 'aube' : h < 17 ? 'jour' : 'soir'

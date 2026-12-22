@@ -1,7 +1,7 @@
 .maree { position: relative; }
 /* sans mouvement : la marée est déjà basse, la tour reste à l'écran et les trois chiffres passent à côté d'elle */
 .colle { display: grid; grid-template-columns: minmax(0, 1fr); }
-.monde { grid-area: 1 / 1 / 3 / 2; position: sticky; top: 0; height: 100svh; }
+.monde { --horizon: 60%; grid-area: 1 / 1 / 3 / 2; position: sticky; top: 0; height: 100svh; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon)); }
 /* un voile de ciel derrière l'en-tête : il reste lisible devant le cuivre */
 .monde::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 8rem; background: linear-gradient(var(--ciel-haut) 45%, transparent); opacity: .86; pointer-events: none; }
 .tete { grid-area: 1 / 1; position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-content: start; padding: 8.5rem var(--marge) 0; pointer-events: none; }
@@ -30,7 +30,7 @@
 @media (max-aspect-ratio: 17/20) {
   .tete { padding-top: 6.2rem; gap: 1rem; } .tete h1 { font-size: 8.9vw; }
   /* au téléphone, l'image a sa place à elle ; les chiffres suivent, sur l'eau profonde */
-  .monde { grid-area: 2 / 1; position: relative; height: 150vw; margin-top: -6rem; }
+  .monde { --horizon: 70%; grid-area: 2 / 1; position: relative; height: 150vw; margin-top: -6rem; }
   .monde::after { content: ''; position: absolute; inset: 74% 0 0; background: linear-gradient(transparent, var(--eau-fond)); pointer-events: none; }
   .faits { grid-area: 3 / 1; max-width: none; padding-block: 1rem 8rem; gap: 3.4rem; background: var(--eau-fond); color: var(--ecume); }
   .maree[data-plat] .faits strong, .faits strong { font-size: 19.5vw; }

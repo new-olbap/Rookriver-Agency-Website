@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import { animer, reveiller } from '@/lib/mouvement'
 import { ArriveePage } from '@/lib/navigation'
-import { detecter, heureLocale, usePrefs } from '@/lib/prefs'
+import { chronometrer, detecter, heureLocale, usePrefs } from '@/lib/prefs'
 import { reglerSon } from '@/lib/son'
 
 let lenis: Lenis | null = null
@@ -35,6 +35,7 @@ export function Vie() {
   useEffect(() => {
     const p = usePrefs.getState(), u = new URLSearchParams(location.search).get('qualite')
     p.regler({ ...detecter(), ...(u && { qualite: u as never }), visites: p.visites + 1, pret: true })
+    requestAnimationFrame(t => chronometrer(t))
   }, [])
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)')

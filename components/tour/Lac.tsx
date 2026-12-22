@@ -13,6 +13,7 @@ export class Rides {
   vie = 0
   constructor() {
     this.tex.magFilter = this.tex.minFilter = LinearFilter
+    this.tex.internalFormat = 'R16F' // un iPhone ne sait pas lisser du 32 bits : le lac y resterait plat
     this.pied(2.35)
     this.tex.needsUpdate = true
   }

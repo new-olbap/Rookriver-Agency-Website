@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree, type CanvasProps } from '@react-three/fiber
 import { NeutralToneMapping } from 'three'
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { surveiller } from '@/lib/gl'
-import { usePrefs, type Palier } from '@/lib/prefs'
+import { bride, usePrefs, type Palier } from '@/lib/prefs'
 import s from './Scene.module.css'
 
 /** Une erreur 3D ne casse jamais la page : on garde l'image de repli. */
@@ -27,14 +27,14 @@ function Gouverneur() {
     const k = m.current; if (++k.n <= 0) return
     k.somme += dt
     if (k.n < 50) return
-    const ips = k.n / k.somme; k.somme = k.n = 0
+    const reel = k.n / k.somme, ips = bride() ? reel * 2 : reel; k.somme = k.n = 0
     const max = Math.min(devicePixelRatio, DPR[palier][1]); k.bien = ips > 57 ? k.bien + 1 : 0
     if (k.bien >= k.patience && k.dpr < max) { k.bien = 0; k.dpr = Math.min(k.dpr * 1.15, max); setDpr(k.dpr) }
     if (ips > 42) return
     k.lent++; k.patience = Math.min(48, k.patience * 2)
     if (k.dpr > DPR[palier][0] + .05) { k.dpr = Math.max(DPR[palier][0], k.dpr * .82); setDpr(k.dpr) }
     else if (palier !== 'performance') regler({ palierAuto: palier === 'cinema' ? 'equilibre' : 'performance' })
-    else if (ips < 14 && k.lent > 5) regler({ webgl: false })
+    else if (reel < 14 && k.lent > 5) regler({ webgl: false })
   })
   return null
 }

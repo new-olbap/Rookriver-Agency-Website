@@ -21,10 +21,10 @@ export function riviere(police: string) {
       const metre = (yy: number) => { const i = Math.max(1, cotes.findIndex(c => c.y > yy)), a = cotes[i - 1] ?? cotes[cotes.length - 2], b = cotes[i] ?? cotes[cotes.length - 1]; return a.m + (yy - a.y) / (b.y - a.y) * (b.m - a.m) }
       g.setTransform(d, 0, 0, d, 0, 0)
       const f = g.createLinearGradient(0, 0, 0, h); for (let k = 0; k <= 8; k++) f.addColorStop(k / 8, teinte(metre(haut + h * k / 8))); g.fillStyle = f; g.fillRect(0, 0, l, h)
-      // la lumière entre par la surface et se perd
+      // la lumière entre par la surface et se perd ; la vague couvre les 56 premiers pixels
       const jour = 1 - lisser(.4, 3.4, metre(haut))
       if (jour > 0) for (let k = 0; k < 6; k++) {
-        const b = l * (.08 + k * .19) + Math.sin(t * .13 + k * 2) * l * .05, w = l * (.03 + (k * 37 % 5) * .012), n = h * 1.1, i = g.createLinearGradient(0, 0, 0, n); i.addColorStop(0, 'rgb(244 255 248 / 0)'); i.addColorStop(.14, `rgb(244 255 248 / ${(jour * (.2 + .08 * Math.sin(t * .4 + k * 1.7))).toFixed(3)})`); i.addColorStop(1, 'rgb(244 255 248 / 0)')
+        const b = l * (.08 + k * .19) + Math.sin(t * .13 + k * 2) * l * .05, w = l * (.03 + (k * 37 % 5) * .012), n = h * 1.1, i = g.createLinearGradient(0, Math.max(0, 56 - haut), 0, n); i.addColorStop(0, 'rgb(244 255 248 / 0)'); i.addColorStop(.14, `rgb(244 255 248 / ${(jour * (.2 + .08 * Math.sin(t * .4 + k * 1.7))).toFixed(3)})`); i.addColorStop(1, 'rgb(244 255 248 / 0)')
         g.fillStyle = i; g.beginPath(); g.moveTo(b, 0); g.lineTo(b + w, 0); g.lineTo(b + w * 2.6 + h * .32, n); g.lineTo(b + h * .32 - w * .6, n); g.fill()
       }
       g.save(); g.translate(0, -haut)

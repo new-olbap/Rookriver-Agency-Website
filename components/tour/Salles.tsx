@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, InstancedMesh, Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
 import { useModele } from '@/lib/modele'
-import { lisser } from '@/lib/mouvement'
+import { lisser, suivre } from '@/lib/mouvement'
 import { reduit } from '@/lib/prefs'
 import type { Etat } from './etat'
 import { aplatir } from './geometrie'
@@ -67,7 +67,7 @@ export function Salle({ i, etat, eau }: { i: 0 | 1 | 2 | 3; etat: Etat; eau: Mes
         o.position.set(r.x, r.y + h * (1.62 - r.y), r.z + Math.min(1, h * 3) * .11); o.scale.setScalar(1 - h * .55); o.visible = h < .985
         const w = Math.exp(-(((q - (.75 + k * .62)) / .34) ** 2)); x += r.x * w; n += w
       }
-      p.C_chariot.position.x += ((n > .05 ? x / n : -.17) - p.C_chariot.position.x) * .12
+      p.C_chariot.position.x = suivre(p.C_chariot.position.x, n > .05 ? x / n : -.17, 7.7, dt)
     } else {
       const q = t % 4.2, f = lisser(.4, 1.25, q) ** 1.6 * (1 - lisser(1.7, 3.4, q)); p.D_vis.rotation.y = -f * 4.4; p.D_vis.position.y = repos.D_vis.y - f * .128
     }

@@ -20,7 +20,8 @@ export function Lois({ lang }: { lang: Lang }) {
       <div className={s[k]}>
         <div className={s.dit}><h3>{T[k].nom[lang]}</h3><p>{T[k].dit[lang]}</p><p className={s.code}>{css[k]}</p></div>
         <div className={s.piste} data-loin={loin || undefined} style={{ '--allure': css[k] } as CSSProperties} aria-hidden="true">
-          {Array.from({ length: POSES + 1 }, (_, i) => { const x = f(i / POSES); return <i key={`${i} ${parti}`} style={{ '--x': loin ? x : 1 - x, '--i': i / POSES } as CSSProperties} /> })}
+          {/* arrondi : le dernier chiffre d'une courbe diffère entre le serveur et Safari */}
+          {Array.from({ length: POSES + 1 }, (_, i) => { const x = +f(i / POSES).toFixed(4); return <i key={`${i} ${parti}`} style={{ '--x': loin ? x : 1 - x, '--i': +(i / POSES).toFixed(4) } as CSSProperties} /> })}
           <b />
         </div>
       </div>
