@@ -1,5 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
+import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { Icone } from '@/components/Icone'
@@ -13,19 +14,23 @@ import { erreur, FICHIERS, reponses, sujets, type Retour, type Sujet } from '@/l
 import { deux, type Lang } from '@/lib/i18n'
 import { chiffrer, devisOffre, euros, fourchette, type Choix } from '@/lib/prix'
 import { jouer } from '@/lib/son'
+import { statique } from '@/lib/statique'
 import type { Chute } from './Bassin'
 import { Champs } from './Champs'
-import { estSujet, facultatifs, fautes as verifierTout, fichiersBons, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Fautes, type Question, type Valeurs } from './lettre'
+import { estSujet, facultatifs, fautes as verifierTout, fichiersBons, lireDepart, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Depart, type Fautes, type Question, type Valeurs } from './lettre'
 import s from './Conversation.module.css'
 
 const Bassin = dynamic(() => import('./Bassin').then(m => m.Bassin), { ssr: false })
 const CLE = 'rr-contact'
-export type Depart = { sujet: string; choix: Choix | null; vu: string | null; acompte: keyof typeof T.acompte | null }
 type Etat = 'ecrit' | 'envoi' | 'livre' | keyof typeof pannes
 type Ici = Question | 'fin'
 const oublier = () => { try { localStorage.removeItem(CLE) } catch { /* stockage interdit : rien à effacer */ } }
 
-export function Conversation({ lang, depart, secours }: { lang: Lang; depart: Depart; secours: ReactNode }) {
+type Props = { lang: Lang; secours: ReactNode }
+/** Sans serveur, c'est le navigateur qui lit l'adresse. */
+export function ConversationLue({ pages, ...p }: Props & { pages: Record<string, string> }) { return <Conversation {...p} depart={lireDepart(useSearchParams(), pages)} /> }
+
+export function Conversation({ lang, depart, secours }: Props & { depart: Depart }) {
   const [v, setV] = useState<Valeurs>({ ...vide, sujet: depart.sujet, budget: depart.choix?.budget ? euros(depart.choix.budget, lang) : '' })
   const [faits, setFaits] = useState<string[]>(depart.sujet ? ['sujet'] : [])
   const [ici, setIci] = useState<Ici>(depart.sujet ? 'nom' : 'sujet')
@@ -94,7 +99,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   const choisir = (c: Question, x: string, de: Element) => { const w = { ...v, [c]: x }; poser(c, x); valider(c, w, de) }
 
   const envoyer = async () => {
-    if (etat === 'envoi') return
+    if (etat === 'envoi' || statique) return
     const f: Fautes = { ...verifierTout(v), ...(!fichiersBons(fichiers) && { fichiers: 'fichiers' }) }
     const fautif = (f: Fautes) => {
       jouer('erreur'); setEtat('ecrit'); bouge.current = true
@@ -118,7 +123,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     setEtat(r.etat === 'livre' || r.etat in pannes ? r.etat : 'echec')
   }
   const texte = texteLettre(v, lang, [fichiers.length && T.aJoindre[lang] + deux(lang) + fichiers.map(f => f.name).join(', '), joint].filter(Boolean).join('\n\n'))
-  const copier = () => navigator.clipboard.writeText(texte).then(() => setCopie('oui'), () => setCopie('rate'))
+  const longue = texte.length > 1800, copier = () => navigator.clipboard.writeText(texte).then(() => setCopie('oui'), () => setCopie('rate'))
   const ajouter = (l: FileList | null) => { if (!l?.length) return; const n = [...fichiers, ...l]; if (fichiersBons(n)) { setFichiers(n); setFautes(({ fichiers: _, ...r }) => r) } else setFautes(f => ({ ...f, fichiers: 'fichiers' })) }
 
   const pieces = (
@@ -128,21 +133,23 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
       {fichiers.length > 0 && <ul>{fichiers.map((f, i) => <li key={i}><span>{f.name}</span><button type="button" onClick={() => { setFichiers(fichiers.filter((_, k) => k !== i)); document.getElementById('tout-fichiers')?.focus() }} aria-label={`${T.retirer[lang]} ${f.name}`}><Icone nom="fermer" /></button></li>)}</ul>}
     </div>
   )
-  const panne = etat in pannes ? pannes[etat as keyof typeof pannes] : null
+  // sans serveur, rien ne peut partir : la lettre s'emporte au lieu de s'envoyer
+  const trouble = etat in pannes ? pannes[etat as keyof typeof pannes] : null, panne = statique ? T.sansServeur : trouble
   const depot = (
     <div className={s.depot}>
       {panne && (
-        <div className={s.panne} role="alert">
+        <div className={s.panne} role={trouble ? 'alert' : undefined}>
           <p className={s.panneTitre}>{panne.t[lang]}</p><p>{panne.p[lang]}</p>
           <div className={s.secoursActions}>
             <button type="button" className={s.trait} onClick={copier}>{copie === 'oui' ? T.copie[lang] : T.copier[lang]}</button>
-            {studio.courriel && <a className={s.trait} href={`mailto:${studio.courriel}?subject=${encodeURIComponent(v.nom)}&body=${encodeURIComponent(texte.slice(0, 1800))}`}>{T.parCourriel[lang]}</a>}
+            {studio.courriel && <a className={s.trait} onClick={longue ? copier : undefined} href={`mailto:${studio.courriel}?subject=${encodeURIComponent(v.nom)}&body=${encodeURIComponent(texte.slice(0, 1800))}`}>{T.parCourriel[lang]}</a>}
             {studio.telephone && <a className={s.trait} href={appel}>{studio.telephone}</a>}
           </div>
+          {longue && studio.courriel && <p>{T.longue[lang]}</p>}
           {copie === 'rate' && <><p role="status">{T.copieRatee[lang]}</p><textarea className={s.saisie} readOnly rows={7} value={texte} aria-label={T.lettre[lang]} onFocus={e => e.target.select()} /></>}
         </div>
       )}
-      <Bouton type="submit" grand aria-disabled={etat === 'envoi'}>{etat === 'envoi' ? T.enCours[lang] : panne ? T.encore[lang] : T.envoyer[lang]}</Bouton>
+      {!statique && <Bouton type="submit" grand aria-disabled={etat === 'envoi'}>{etat === 'envoi' ? T.enCours[lang] : trouble ? T.encore[lang] : T.envoyer[lang]}</Bouton>}
       <p className="petit">{T.donnees[lang][0]}<Lien vers="confidentialite">{T.donnees[lang][1]}</Lien>{T.donnees[lang][2]}</p>
     </div>
   )
@@ -154,7 +161,8 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     <button key={x} type="button" className={s.option} aria-pressed={v[c] === x} onClick={e => avance ? choisir(c, x, e.currentTarget) : poser(c, x)}>{texte}</button>
   )
 
-  const P = phrases(v, lang), vers = (q: Question) => (e: { preventDefault: () => void }) => { e.preventDefault(); aller(q) }
+  // à l'écran, « ? » et « ! » restent collés au mot qui précède
+  const P = phrases({ ...v, description: v.description.replace(/ (?=[?!:;»])/g, '\u00a0') }, lang), vers = (q: Question) => (e: { preventDefault: () => void }) => { e.preventDefault(); aller(q) }
   const ecrire = (liste: Question[]) => {
     const l = P.filter(p => liste.includes(p.champ) && (p.mot || (p.champ === ici && !tout)))
     return l.length > 0 && <p>{l.map(p => <span key={p.champ} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot && etat === 'livre' ? <strong data-recit={p.champ === 'description' || undefined}>{p.mot}</strong> : p.mot
@@ -170,7 +178,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
       {choix && <Estimation {...{ choix, lang }} retirer={() => setChoix(null)} />}
     </div>
   </>
-  const phase = etat === 'livre' || etat === 'envoi' ? etat : panne ? 'trouble' : 'ecrit', poses = suite.filter(c => faits.includes(c)).length, reste = suite.length - rang, libres = suite.slice(rang).filter(q => facultatifs.includes(q)).length
+  const phase = etat === 'livre' || etat === 'envoi' ? etat : trouble ? 'trouble' : 'ecrit', poses = suite.filter(c => faits.includes(c)).length, reste = suite.length - rang, libres = suite.slice(rang).filter(q => facultatifs.includes(q)).length
 
   return (
     <section ref={scene} className={s.scene} data-theme="nuit" data-etat={etat === 'livre' ? 'livre' : undefined} data-tout={tout || undefined} aria-label={T.lettre[lang]}>
@@ -178,7 +186,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
       <div className={s.plan}>
         <div className={s.titre}>
           <Titre niveau={1} className={etat === 'livre' ? 'vh' : s.h1} sortie={false}>{T.titre[lang]}</Titre>
-          {etat !== 'livre' && (tout || rang === 0 || depart.acompte) && <p className={s.intro} role={depart.acompte ? 'status' : undefined}>{depart.acompte ? T.acompte[depart.acompte][lang] : T.intro[lang]}</p>}
+          {etat !== 'livre' && (tout || rang === 0 || depart.acompte || statique) && <p className={s.intro} role={depart.acompte ? 'status' : undefined}>{[depart.acompte ? T.acompte[depart.acompte][lang] : (tout || rang === 0) && T.intro[lang], statique && T.sansServeur.debut[lang]].filter(Boolean).join(' ')}</p>}
         </div>
         <noscript className={s.sans}>{secours}</noscript>
 

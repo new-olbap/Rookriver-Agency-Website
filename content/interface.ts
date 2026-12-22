@@ -1,4 +1,5 @@
 import type { L } from '@/lib/i18n'
+import { statique } from '../lib/statique.ts'
 import type { Route } from './routes'
 
 /** Textes communs à toutes les pages. */
@@ -10,7 +11,9 @@ export const ui = {
   reprendre: { fr: 'Reprendre mon estimation', en: 'Resume my estimate' },
   ecrire: { fr: 'Nous écrire', en: 'Write to us' },
   autreLangue: { fr: 'Read this page in English', en: 'Lire cette page en français' },
-  sansJs: { fr: 'JavaScript est coupé dans ce navigateur. Tout se lit et le formulaire de contact fonctionne, mais les essais ne répondent pas.', en: 'JavaScript is off in this browser. Everything can be read and the contact form works, but the demos will not respond.' },
+  sansJs: statique
+    ? { fr: 'JavaScript est coupé dans ce navigateur. Tout se lit, mais les essais ne répondent pas.', en: 'JavaScript is off in this browser. Everything can be read, but the demos will not respond.' }
+    : { fr: 'JavaScript est coupé dans ce navigateur. Tout se lit et le formulaire de contact fonctionne, mais les essais ne répondent pas.', en: 'JavaScript is off in this browser. Everything can be read and the contact form works, but the demos will not respond.' },
   chercher: { fr: 'Chercher une page ou une action', en: 'Search for a page or an action' },
   rienTrouve: { fr: 'Rien ne correspond. Essayez « tarifs », « restaurant » ou « nuit ».', en: 'Nothing matches. Try “pricing”, “restaurant” or “night”.' },
   sonOn: { fr: 'Activer le son', en: 'Turn sound on' },

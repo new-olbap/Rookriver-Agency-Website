@@ -9,6 +9,7 @@ import { erreur, verifier, type Champ, type Retour } from '@/lib/contact'
 import type { Lang } from '@/lib/i18n'
 import { euros, versAdresse } from '@/lib/prix'
 import { jouer } from '@/lib/son'
+import { statique } from '@/lib/statique'
 import type { Tour } from './calcul'
 import s from './Resultat.module.css'
 
@@ -46,6 +47,9 @@ export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resu
   const champ = (id: 'nom' | 'courriel' | 'description') => ({ name: id, id: 'd-' + id, 'aria-invalid': champs[id] ? true : undefined, 'aria-describedby': champs[id] ? `d-${id}-e` : undefined })
   const Faute = ({ id }: { id: Champ }) => champs[id] ? <p id={`d-${id}-e`} className={s.faute}>{erreur(champs[id]!, lang)}</p> : null
 
+  const outils = <div className={s.outils}><button type="button" onClick={pdf}>{R.pdf[lang]}</button><button type="button" onClick={() => copier(lettre())}>{R.copier[lang]}</button>{studio.courriel && <a href={`mailto:${studio.courriel}?subject=${encodeURIComponent('Rook & River')}&body=${encodeURIComponent(lettre())}`}>{R.ecrire[lang].replace('{c}', studio.courriel)}</a>}{studio.telephone && <a href={appel}>{studio.telephone}</a>}</div>
+
+  if (statique) return <section className={s.demande} data-theme="nuit"><Titre niveau={3} taille={2}>{R.demander[lang]}</Titre><p>{R.sansEnvoi[lang]}</p><div className={s.panne}>{outils}{dit && <p role="status">{dit}</p>}</div></section>
   if (suivi === 'livre') return <section className={s.demande} data-theme="vert"><div ref={fin} tabIndex={-1} role="status"><Titre niveau={3} taille={1}>{R.livre[lang]}</Titre><p className="chapo">{R.livreTexte[lang].replace('{ref}', reference)}</p></div><Bouton onClick={pdf}>{R.pdf[lang]}</Bouton></section>
   return (
     <section className={s.demande} data-theme="nuit">
@@ -54,7 +58,7 @@ export function Demande({ lang, tour, nommer, pdf, copier, estimation, dit, resu
       {suivi !== 'repos' && suivi !== 'envoi' && (
         <div ref={fin} tabIndex={-1} role="alert" className={s.panne}>
           <p><b>{R.ko[suivi][lang]}</b></p><p>{R.garder[lang]}</p>
-          <div className={s.outils}><button type="button" onClick={pdf}>{R.pdf[lang]}</button><button type="button" onClick={() => copier(lettre())}>{R.copier[lang]}</button>{studio.courriel && <a href={`mailto:${studio.courriel}?subject=${encodeURIComponent('Rook & River')}&body=${encodeURIComponent(lettre())}`}>{R.ecrire[lang].replace('{c}', studio.courriel)}</a>}{studio.telephone && <a href={appel}>{studio.telephone}</a>}</div>
+          {outils}
           {dit && <p role="status">{dit}</p>}
         </div>
       )}

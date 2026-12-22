@@ -2,9 +2,12 @@
 import { useCallback, useLayoutEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { reduit } from './prefs'
+import { BASE } from './statique'
 
 let liberer: (() => void) | null = null, enCours: ViewTransition | null = null, patience: ReturnType<typeof setTimeout> | undefined, passages = 0
 export type Passage = 'eau' | 'projet'
+/** Cette adresse est-elle celle de la page affichée ? */
+export const dejaLa = (url: string) => BASE + url.split(/[?#]/)[0] === location.pathname
 
 /** Contour d'une surface d'eau à la hauteur y (en %), partie gardée au-dessus ou en dessous. */
 function surface(y: number, amp: number, phase: number, dessous: boolean) {
@@ -35,7 +38,7 @@ export function useAller() {
   const router = useRouter()
   return useCallback((url: string, passage: Passage = 'eau') => {
     const racine = document.documentElement
-    if (url.split(/[?#]/)[0] === location.pathname) return router.push(url) // déjà sur la page : rien à attendre
+    if (dejaLa(url)) return router.push(url) // déjà sur la page : rien à attendre
     clearTimeout(patience)
     // réseau lent : l'écran n'est jamais figé plus d'une seconde, puis un filet d'eau dit que la page arrive
     patience = setTimeout(() => { racine.dataset.attente = ''; liberer?.(); enCours?.skipTransition() }, 1000)

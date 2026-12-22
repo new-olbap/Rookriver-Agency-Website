@@ -13,7 +13,7 @@ import { jsonLd, meta, SITE } from '@/lib/seo'
 type Props = { params: Promise<{ lang: string }> }
 const trouver = (slug: string) => projets.find(p => p.slug === slug)!
 /** Quatre images de partage montrent du texte : elles existent aussi en anglais. */
-const partage = (slug: string, lang: Lang) => `/img/projets/${slug}/partage${lang === 'en' && ['eclat', 'orbit', 'flow', 'individual'].includes(slug) ? '-en' : ''}.jpg`
+const partage = (slug: string, lang: Lang) => `${SITE}/img/projets/${slug}/partage${lang === 'en' && ['eclat', 'orbit', 'flow', 'individual'].includes(slug) ? '-en' : ''}.jpg`
 
 export const metaProjet = (slug: string) => async ({ params }: Props): Promise<Metadata> => {
   const p = trouver(slug), lang = (await params).lang as Lang
@@ -27,7 +27,7 @@ export const pageProjet = (slug: string, Etude: ComponentType<{ lang: Lang; prix
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
       '@type': 'CreativeWork', name: p.nom, headline: `${p.nom}, ${p.genre[lang]}`, description: `${p.resume[lang]} ${marqueLongue(p)[lang]}`, inLanguage: lang,
-      url: SITE + href(lang, 'creations', slug), image: SITE + partage(slug, lang), creator: { '@id': `${SITE}/#studio` }, genre: marque(p)[lang],
+      url: SITE + href(lang, 'creations', slug), image: partage(slug, lang), creator: { '@id': `${SITE}/#studio` }, genre: marque(p)[lang],
     })} />
     <Etude lang={lang} prix={prix} pages={c.pages} />
     <Suite lang={lang} slug={slug} prix={prix}

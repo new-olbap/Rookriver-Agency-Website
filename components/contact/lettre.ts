@@ -1,8 +1,8 @@
-import { champs as noms } from '../../content/contact.ts'
+import { champs as noms, contact } from '../../content/contact.ts'
 import { mention } from '../../content/tarifs.ts'
 import { FICHIERS, reponses, sujets, verifier, type Champ, type Sujet } from '../../lib/contact.ts'
 import { deux, type Lang } from '../../lib/i18n.ts'
-import { chiffrer, duree, fourchette, type Choix } from '../../lib/prix.ts'
+import { chiffrer, depuisAdresse, duree, fourchette, type Choix } from '../../lib/prix.ts'
 
 export type Valeurs = Record<'nom' | 'sujet' | 'description' | 'budget' | 'date' | 'entreprise' | 'reponse' | 'telephone' | 'courriel', string>
 export type Question = Exclude<keyof Valeurs, 'telephone'>
@@ -22,6 +22,13 @@ export const estSujet = (x: unknown): x is Sujet => typeof x === 'string' && Obj
 /** On demande d'abord le sujet : lui seul dit combien de questions suivent. Qui veut un appel n'a pas d'e-mail à donner. */
 export const parcours = ({ sujet, reponse }: Pick<Valeurs, 'sujet' | 'reponse'>): Question[] => ['sujet', 'nom', ...suites[estSujet(sujet) ? sujet : 'projet'].filter(q => q !== 'courriel' || reponse !== 'telephone')]
 export const suivante = (v: Valeurs, faits: string[]) => parcours(v).find(q => !faits.includes(q)) ?? 'fin'
+
+export type Depart = { sujet: string; choix: Choix | null; vu: string | null; acompte: keyof typeof contact.acompte | null }
+/** Ce que l'adresse dit déjà : le sujet, une estimation, la page d'où l'on vient. `pages` : celles qui peuvent nous envoyer quelqu'un. */
+export function lireDepart(q: URLSearchParams, pages: Record<string, string>): Depart {
+  const sujet = q.get('sujet'), choix = depuisAdresse(q.toString()), acompte = q.get('acompte') ?? '', vu = q.get('depuis') ?? ''
+  return { sujet: estSujet(sujet) ? sujet : choix ? 'devis' : '', choix, acompte: Object.hasOwn(contact.acompte, acompte) ? acompte as keyof typeof contact.acompte : null, vu: Object.hasOwn(pages, vu) ? pages[vu] : null }
+}
 
 const permis = { nom: 'Camille', sujet: 'projet', description: 'x'.repeat(20), courriel: 'a@exemple.fr' }
 /** Chaque champ est vérifié seul : le schéma commun tait l'erreur de téléphone tant qu'un autre champ est faux. */

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
-import { Conversation } from '@/components/contact/Conversation'
-import { estSujet, resumer } from '@/components/contact/lettre'
+import { Suspense } from 'react'
+import { Conversation, ConversationLue } from '@/components/contact/Conversation'
+import { lireDepart, resumer } from '@/components/contact/lettre'
 import { Secours } from '@/components/contact/Secours'
 import { Phrase, Reponse } from '@/components/contact/Suites'
 import s from '@/components/contact/Suites.module.css'
@@ -10,8 +11,8 @@ import { Titre } from '@/components/Titre'
 import { apres, contact, refus } from '@/content/contact'
 import { projets } from '@/content/projets'
 import { estLangue } from '@/lib/i18n'
-import { depuisAdresse } from '@/lib/prix'
 import { meta } from '@/lib/seo'
+import { statique } from '@/lib/statique'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>) {
   const { lang } = await params
@@ -23,14 +24,12 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/contact'>)
 export default async function PageContact({ params, searchParams }: PageProps<'/[lang]/contact'>) {
   const [{ lang }, q] = await Promise.all([params, searchParams])
   if (!estLangue(lang)) notFound()
-  const un = (k: string) => { const x = q[k]; return typeof x === 'string' ? x : '' }
-  const choix = depuisAdresse(new URLSearchParams(Object.entries(q).flatMap(([k, x]) => typeof x === 'string' ? [[k, x]] : [])).toString())
-  const depart = {
-    sujet: estSujet(un('sujet')) ? un('sujet') : choix ? 'devis' : '', choix, acompte: Object.hasOwn(contact.acompte, un('acompte')) ? un('acompte') as keyof typeof contact.acompte : null,
-    vu: projets.find(p => p.slug === un('depuis'))?.nom ?? experiences.find(e => e.slug === un('depuis'))?.nom[lang] ?? null,
-  }
+  const pages = Object.fromEntries([...projets.map(p => [p.slug, p.nom]), ...experiences.map(e => [e.slug, e.nom[lang]])])
+  const depart = lireDepart(new URLSearchParams(Object.entries(q).flatMap(([k, x]) => typeof x === 'string' ? [[k, x]] : [])), pages)
+  const p = { lang, secours: statique ? <p className="chapo">{contact.sansServeur.debut[lang]}</p> : <Secours lang={lang} ouvert={await maintenant()} sujet={depart.sujet} estimation={depart.choix ? resumer(depart.choix, lang) : ''} /> }
+  const lettre = <Conversation {...p} depart={depart} />
   return <>
-    <Conversation lang={lang} depart={depart} secours={<Secours lang={lang} ouvert={await maintenant()} sujet={depart.sujet} estimation={choix ? resumer(choix, lang) : ''} />} />
+    {statique ? <Suspense fallback={lettre}><ConversationLue {...p} pages={pages} /></Suspense> : lettre}
     <Section theme="chaux" eau className={s.apres}>
       <div className={`grille ${s.annonce}`}>
         <Titre taille="geant" className={`par ${s.geant}`}>{apres.titre[lang]}</Titre>

@@ -1,4 +1,5 @@
 import type { L, Lang } from '@/lib/i18n'
+import { statique } from '../lib/statique.ts'
 
 /** Une seule table de routes : menu, liens, plan du site, réécritures d'URL et changement de langue en découlent. */
 export const routes = {
@@ -43,15 +44,8 @@ export const nomsRoutes: Record<Route, L> = {
   confidentialite: { fr: 'Confidentialité', en: 'Privacy' },
 }
 
-/** Le français n'a pas de préfixe, l'anglais vit sous /en avec ses propres mots. */
-export const href = (lang: Lang, route: Route = 'accueil', slug = '') =>
-  '/' + [lang === 'fr' ? '' : lang, routes[route][lang], slug].filter(Boolean).join('/')
-
-/** Retrouve la route et la langue d'une URL publique. */
-export function lire(pathname: string): { lang: Lang; route: Route; slug: string } {
-  const p = pathname.split('/').filter(Boolean)
-  const lang: Lang = p[0] === 'en' ? 'en' : 'fr'
-  if (p[0] === lang) p.shift()
-  const route = (Object.keys(routes) as Route[]).find(r => routes[r][lang] === (p[0] ?? '')) ?? 'accueil'
-  return { lang, route, slug: p.slice(1).join('/') }
+/** Le français n'a pas de préfixe, l'anglais vit sous /en avec ses propres mots. Un hébergeur de fichiers range chaque page dans un dossier : là, l'adresse finit par « / ». */
+export const href = (lang: Lang, route: Route = 'accueil', slug = '') => {
+  const p = [lang === 'fr' ? '' : lang, routes[route][lang], slug].filter(Boolean).join('/')
+  return '/' + p + (statique && p ? '/' : '')
 }

@@ -6,7 +6,7 @@ import { faq } from '@/content/faq'
 import { projets } from '@/content/projets'
 import { studio } from '@/content/studio'
 import { useIci } from '@/lib/contexte'
-import { useAller, type Passage } from '@/lib/navigation'
+import { dejaLa, useAller, type Passage } from '@/lib/navigation'
 import { usePrefs } from '@/lib/prefs'
 import { deux, type L } from '@/lib/i18n'
 import { Icone, type NomIcone } from './Icone'
@@ -34,7 +34,7 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
   const passer = useAller(), regler = usePrefs(p => p.regler), id = useId()
   const dlg = useRef<HTMLDialogElement>(null), [q, setQ] = useState(''), [i, setI] = useState(0)
   // déjà sur la page : on remonte, il n'y a pas de passage à attendre
-  const aller = (url: string, passage?: Passage) => url === location.pathname ? defilerVers(0) : passer(url, passage)
+  const aller = (url: string, passage?: Passage) => dejaLa(url) ? defilerVers(0) : passer(url, passage)
   const t = (l: L) => l[lang]
 
   const toutes = useMemo<Commande[]>(() => {
@@ -56,7 +56,7 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
   const vues = useMemo(() => {
     const m = simple(q).split(/\s+/).filter(Boolean), long = m.some(x => x.length > 3), page = href(lang, 'faq')
     return [...toutes.filter(c => (!c.secret || long) && m.every(x => simple(c.nom + ' ' + c.mots).includes(x))),
-      ...(long ? chercher(faq.niveaux.flatMap(n => n.questions), q, lang).slice(0, 4).map(x => ({ nom: t(x.q), mots: '', icone: 'message' as const, faire: () => { if (page === location.pathname) location.hash = x.id; else passer(`${page}#${x.id}`) } })) : [])]
+      ...(long ? chercher(faq.niveaux.flatMap(n => n.questions), q, lang).slice(0, 4).map(x => ({ nom: t(x.q), mots: '', icone: 'message' as const, faire: () => { if (dejaLa(page)) location.hash = x.id; else passer(`${page}#${x.id}`) } })) : [])]
   }, [q, toutes]) // eslint-disable-line
   // avant le retrait du DOM : seul un dialogue encore en place rend le focus à l'élément d'avant
   useLayoutEffect(() => { const d = dlg.current!; d.showModal(); figer(true); return () => { d.close(); figer(false) } }, [])

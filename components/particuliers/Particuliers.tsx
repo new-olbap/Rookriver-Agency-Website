@@ -1,4 +1,5 @@
 'use client'
+import { useSearchParams } from 'next/navigation'
 import { useMemo, useState, type ReactNode } from 'react'
 import { projets } from '@/content/particuliers'
 import { courte, type IdFonction } from '@/content/tarifs'
@@ -6,7 +7,7 @@ import type { Lang } from '@/lib/i18n'
 import { chiffrer } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import { Argent } from './Argent'
-import { choixDe, type Vise } from './calcul'
+import { choixDe, lireAdresse, type Vise } from './calcul'
 import { Etabli } from './Etabli'
 import { Fabrique } from './Fabrique'
 import { Fiche } from './Fiche'
@@ -17,8 +18,12 @@ export type Leviers = { pages: number; souple: boolean; tard: IdFonction[]; pret
 export type Commun = { vise: Vise; lang: Lang; dit: string }
 const auDepart = (v: Vise): Leviers => ({ pages: choixDe(v).pages, souple: false, tard: [], prets: [] })
 
+type Props = { lang: Lang; dit: string; children: ReactNode }
+/** Sans serveur, c'est le navigateur qui lit l'adresse. */
+export function ParticuliersLus(p: Props) { return <Particuliers {...p} depart={lireAdresse(Object.fromEntries(useSearchParams()))} /> }
+
 /** Toute la page dépend d'un seul choix : la tour prise sur la table. `children` : les questions, rendues par le serveur. */
-export function Particuliers({ depart, lang, dit, children }: { depart: Vise; lang: Lang; dit: string; children: ReactNode }) {
+export function Particuliers({ depart, lang, dit, children }: Props & { depart: Vise }) {
   const [vise, setVise] = useState(depart)
   const [l, setL] = useState(() => auDepart(depart))
   const choisir = (v: Vise) => {

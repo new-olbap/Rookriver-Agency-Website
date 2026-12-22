@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { titreVisible } from './outils'
+import { adresse, titreVisible } from './outils'
 import { manques } from '@/content/legal'
 import { projets } from '@/content/projets'
 import { href, routes, type Route } from '@/content/routes'
+import { statique } from '@/lib/statique'
 
 const pages = (['fr', 'en'] as const).flatMap(l => [
   ...(Object.keys(routes) as Route[]).map(r => ({ l, chemin: href(l, r) })),
@@ -14,7 +15,7 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
   page.on('pageerror', e => erreurs.push(e.message))
   page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()) })
   page.on('response', r => { if (r.status() >= 400) erreurs.push(`${r.status()} ${r.url()}`) })
-  const r = await page.goto(chemin)
+  const r = await page.goto('.' + chemin)
   expect(r!.status()).toBe(200)
   await expect(page.locator('h1')).toHaveCount(1)
   await expect(page.locator('html')).toHaveAttribute('lang', l)
@@ -34,7 +35,8 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
 })
 
 test('le plan du site ne liste que des pages qui répondent', async ({ request }) => {
-  const plan = await (await request.get('/sitemap.xml')).text(), adresses = [...plan.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
+  test.skip(statique, 'pas de plan : les moteurs ne lisent celui-ci qu’à la racine d’un domaine')
+  const plan = await (await request.get('./sitemap.xml')).text(), adresses = [...plan.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
   expect(adresses.length).toBe(pages.length - (manques.length ? 4 : 0))
   const mortes = []
   for (const a of adresses) { const r = await request.get(a, { maxRedirects: 0 }); if (r.status() !== 200) mortes.push(`${r.status()} ${a}`) }
@@ -42,14 +44,15 @@ test('le plan du site ne liste que des pages qui répondent', async ({ request }
 })
 
 test('une adresse inconnue répond 404 et garde une sortie', async ({ page }) => {
-  for (const [a, l] of [['/nulle-part', 'fr'], ['/en/nowhere', 'en']] as const) {
-    expect((await page.goto(a))!.status()).toBe(404)
+  for (const [a, l] of [['./nulle-part', 'fr'], ['./en/nowhere', 'en']] as const) {
+    const r = await page.goto(a); if (!statique || l === 'fr') expect(r!.status()).toBe(404) // sans serveur, l'anglais passe par une redirection
     await expect(page.locator('html')).toHaveAttribute('lang', l)
-    await expect(page.locator(`main a[href="${href(l, 'accueil')}"]`).first()).toBeVisible()
+    await expect(page.locator(`main a[href="${adresse(l, 'accueil')}"]`).first()).toBeVisible()
   }
 })
 
 test('les anciennes formes d’adresse mènent à la bonne page', async ({ request }) => {
+  test.skip(statique, 'GitHub Pages ne sait pas rediriger')
   for (const [de, vers] of [['/fr/tarifs', '/tarifs'], ['/en/tarifs', '/en/pricing'], ['/fr', '/']]) {
     const r = await request.get(de, { maxRedirects: 0 })
     expect([301, 308]).toContain(r.status()); expect(new URL(r.headers().location, 'http://x').pathname).toBe(vers)
@@ -59,9 +62,9 @@ test('les anciennes formes d’adresse mènent à la bonne page', async ({ reque
 test.describe('sans JavaScript', () => {
   test.use({ javaScriptEnabled: false })
   for (const r of Object.keys(routes) as Route[]) test(`${href('fr', r)} se lit`, async ({ page }) => {
-    await page.goto(href('fr', r))
+    await page.goto('.' + href('fr', r))
     await titreVisible(page)
     expect((await page.locator('main').innerText()).length).toBeGreaterThan(400)
-    await expect(page.locator(`footer a[href="${href('fr', 'contact')}"]`).first()).toBeVisible()
+    await expect(page.locator(`footer a[href="${adresse('fr', 'contact')}"]`).first()).toBeVisible()
   })
 })

@@ -1,5 +1,6 @@
 'use client'
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { labo as T } from '@/content/labo'
 import { observerTaille } from '@/lib/mouvement'
@@ -12,7 +13,7 @@ import { Icone, type NomIcone } from '../Icone'
 import { Lien } from '../Lien'
 import { Titre } from '../Titre'
 import { auHasard, defauts, ecrire } from './adresse'
-import { experiences } from './index'
+import { demandee, experiences } from './index'
 import { scenes } from './scenes'
 import type { Param, Poignee, Valeurs } from './types'
 import s from './Atelier.module.css'
@@ -34,6 +35,9 @@ function Commande({ p, v, lang, changer, agir }: { p: Param; v: number | string;
   )
   return <label className={p.type === 'couleur' ? s.couleur : s.texte}><span>{p.nom[lang]}</span><input type={p.type === 'couleur' ? 'color' : 'text'} value={v} maxLength={p.type === 'texte' ? p.max : undefined} onFocus={e => e.target.select()} onChange={e => changer(e.target.value)} autoComplete="off" spellCheck={false} /></label>
 }
+
+/** Sans serveur, c'est le navigateur qui lit l'adresse. */
+export function AtelierLu({ lang }: { lang: Lang }) { const q = useSearchParams(); return <Atelier lang={lang} {...useMemo(() => demandee(q), [q])} /> }
 
 /** L'atelier : une scène à la fois, ses réglages fabriqués depuis sa fiche, et de quoi l'emporter. */
 export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string; reglages: Valeurs }) {

@@ -10,6 +10,7 @@ import { delais, directions, fonctions, mention, provisoire, valide, type IdFonc
 import type { Lang } from '@/lib/i18n'
 import { aDesPages, chiffrer, duree, fourchette, type Choix } from '@/lib/prix'
 import { jouer } from '@/lib/son'
+import { BASE } from '@/lib/statique'
 import { adresseTour, brief, hypotheses, mini, nomComplet, pages as enPages, nomStyle, prixLigne, resumer, styleConseille, suggerer, visuel, type Conseil, type Tour } from './calcul'
 import { Demande } from './Demande'
 import { Exemple } from './Questions'
@@ -21,7 +22,7 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
   if (!choix.projets.length) return (
     <div className={s.vide}><Titre niveau={2} taille={1} id="question" sortie={false}>{R.vide[lang]}</Titre><p className="chapo">{R.videTexte[lang]}</p><Bouton grand onClick={() => aller(1)}>{R.videBouton[lang]}</Bouton></div>
   )
-  const lien = () => location.origin + href(lang, 'configurateur') + '?' + adresseTour(tour), mentions = [mention[lang], ...(valide ? [] : [provisoire[lang]])], texte = () => brief(tour, lang, lien(), mentions)
+  const lien = () => location.origin + BASE + href(lang, 'configurateur') + '?' + adresseTour(tour), mentions = [mention[lang], ...(valide ? [] : [provisoire[lang]])], texte = () => brief(tour, lang, lien(), mentions)
   const ecrirePresse = async (x: string, ok: string) => { setALaMain(''); try { await navigator.clipboard.writeText(x); setDit(ok) } catch { setDit(R.copieKo[lang]); setALaMain(x) } }
   const pdf = async () => {
     setDit(R.pdfCours[lang])

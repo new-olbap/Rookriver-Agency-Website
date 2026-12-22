@@ -1,5 +1,7 @@
 import type { Sujet } from '@/lib/contact'
 import type { L } from '@/lib/i18n'
+import { statique } from '../lib/statique.ts'
+import { studio } from './studio.ts'
 
 /**
  * Textes de la page Contact. À relire par l'équipe : ce qui est écrit ici engage le studio
@@ -11,6 +13,21 @@ export const contact = {
     fr: 'Répondez à votre rythme, votre lettre s’écrit toute seule.',
     en: 'Answer at your own pace and your letter writes itself.',
   },
+  /**
+   * Version sans serveur (GitHub Pages). Avec une adresse dans NEXT_PUBLIC_CONTACT_EMAIL, la lettre s'ouvre dans la messagerie du visiteur ; sans adresse, il ne peut que l'emporter.
+   * `debut` s'affiche dès l'arrivée : personne ne le découvre après trois minutes d'écriture.
+   */
+  sansServeur: studio.courriel ? {
+    debut: { fr: 'À la fin, elle s’ouvre dans votre messagerie et c’est vous qui l’envoyez.', en: 'At the end it opens in your own email app, and you send it yourself.' },
+    t: { fr: 'Votre lettre est prête.', en: 'Your letter is ready.' },
+    p: { fr: 'Elle s’ouvre dans votre messagerie, déjà écrite. Rien ne part tant que vous n’avez pas appuyé sur Envoyer.', en: 'It opens in your email app, already written. Nothing is sent until you press Send.' },
+  } : {
+    debut: { fr: 'Ce formulaire n’est pas encore relié à notre boîte : à la fin, vous pourrez emporter votre lettre.', en: 'This form is not connected to our inbox yet: at the end, you can take your letter with you.' },
+    t: { fr: 'Votre lettre est prête.', en: 'Your letter is ready.' },
+    p: { fr: 'Ce formulaire n’est pas encore relié à notre boîte : rien ne part d’ici. Emportez-la.', en: 'This form is not connected to our inbox yet, so nothing leaves from here. Take it with you.' },
+  },
+  /** une messagerie peut couper un long message ouvert depuis un lien */
+  longue: { fr: 'Elle est longue, votre messagerie peut la couper. Ouvrir la messagerie copie aussi la lettre entière : vous n’aurez qu’à la coller.', en: 'It is a long one, so your email app may cut it short. Opening the app also copies the whole letter: just paste it in.' },
   tout: { fr: 'Tout voir d’un coup', en: 'Show me everything at once' },
   parPas: { fr: 'Revenir aux questions une par une', en: 'Go back to one question at a time' },
   brouillon: { fr: 'Votre brouillon est resté sur cet appareil.', en: 'Your draft was kept on this device.' },
@@ -56,7 +73,7 @@ export const questions: Record<'nom' | 'sujet' | 'budget' | 'date' | 'entreprise
   entreprise: { q: { fr: 'Pour qui travaillez-vous ?', en: 'Who do you work for?' }, aide: { fr: 'Facultatif. Votre entreprise, votre association, votre école.', en: 'Optional. Your company, your charity, your school.' } },
   reponse: { q: { fr: 'Comment voulez-vous qu’on vous réponde ?', en: 'How should we get back to you?' }, aide: { fr: 'On s’en tient à votre choix.', en: 'We will stick to what you choose.' } },
   courriel: { q: { fr: 'À quelle adresse vous écrire ?', en: 'What is your email address?' }, aide: { fr: 'Relisez-la bien : c’est là que partira notre réponse.', en: 'Do check it: this is where our reply will go.' } },
-  fin: { q: { fr: 'Relisez, puis envoyez.', en: 'Read it over, then send it.' }, aide: { fr: 'Un passage ne va pas ? Touchez-le dans la lettre pour le changer.', en: 'Something off? Tap it in the letter to change it.' } },
+  fin: { q: statique ? { fr: 'Relisez votre lettre.', en: 'Read your letter over.' } : { fr: 'Relisez, puis envoyez.', en: 'Read it over, then send it.' }, aide: { fr: 'Un passage ne va pas ? Touchez-le dans la lettre pour le changer.', en: 'Something off? Tap it in the letter to change it.' } },
 }
 export const descriptions: Record<Sujet, { q: L; aide: L }> = {
   projet: { q: { fr: 'Quelle est votre idée ?', en: 'Tell us your idea.' }, aide: { fr: 'Ce que c’est, à qui ça sert. Même en désordre.', en: 'What it is and who it is for. Messy is fine.' } },

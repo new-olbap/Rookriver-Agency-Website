@@ -12,6 +12,7 @@ import { borner, melanger, observerTaille, progression, useImage } from '@/lib/m
 import { reduit } from '@/lib/prefs'
 import { repondre } from '@/lib/repondre'
 import { jouer } from '@/lib/son'
+import { statique } from '@/lib/statique'
 import s from './Ouverture.module.css'
 
 const LARGE = { part: .43, plan: surEtage(1, { z: 7.9, sx: .56, part: .43, tour: .1 }) }, ETROIT = { part: .56, plan: surEtage(1, { z: 6.4, part: .56, tour: .1 }) }
@@ -39,7 +40,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
   const [saisie, setSaisie] = useState(''), [vide, setVide] = useState(false), [actif, setActif] = useState(false), [transmis, setTransmis] = useState(false), [redige, setRedige] = useState(false), [trait, setTrait] = useState('')
   const m = useRef({ t: 0, face: 0, piece: 'horaires' as string | null, but: 'horaires' as string | null, q: 1, depart: 0, nouveau: false, attend: null as (() => void) | null })
 
-  useEffect(() => { fetch('/api/assistant').then(r => r.json()).then(r => setActif(!!r.actif)).catch(() => {}); return () => appel.current?.abort() }, [])
+  useEffect(() => { if (!statique) fetch('/api/assistant').then(r => r.json()).then(r => setActif(!!r.actif)).catch(() => {}); return () => appel.current?.abort() }, [])
 
   useImage(cadre, () => {
     // temps réel, pas celui de la boucle : sur une machine lente, la réponse n'attend pas l'image

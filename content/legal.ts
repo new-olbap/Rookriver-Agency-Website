@@ -1,4 +1,5 @@
 import type { L } from '@/lib/i18n'
+import { statique } from '../lib/statique.ts'
 import { studio } from './studio.ts'
 
 /** Pages légales. Les informations de l'entreprise viennent de content/studio.ts : un champ vide s'affiche « reste à graver ». */
@@ -20,13 +21,18 @@ export const editeur: Champ[] = [
   { nom: { fr: 'E-mail', en: 'Email' }, valeur: studio.courriel, lien: 'mailto:' },
   { nom: { fr: 'Téléphone', en: 'Phone' }, valeur: studio.telephone, lien: 'tel:' },
 ]
-export const hebergeur: Champ[] = [
+/** Sur GitHub Pages, l'hébergeur est connu. Adresse relevée dans la déclaration de confidentialité de GitHub, qui ne publie aucun téléphone. */
+export const hebergeur: Champ[] = statique ? [
+  { nom: { fr: 'Nom', en: 'Name' }, valeur: 'GitHub, Inc. (GitHub Pages)' },
+  { nom: { fr: 'Adresse', en: 'Address' }, valeur: '88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA' },
+  { nom: { fr: 'Contact', en: 'Contact' }, valeur: 'support.github.com' },
+] : [
   { nom: { fr: 'Nom', en: 'Name' }, valeur: l.hebergeurNom },
   { nom: { fr: 'Adresse', en: 'Address' }, valeur: l.hebergeurAdresse },
   { nom: { fr: 'Téléphone', en: 'Phone' }, valeur: l.hebergeurTelephone, lien: 'tel:' },
 ]
 export const mediation: Champ[] = [{ nom: { fr: 'Médiateur de la consommation', en: 'Consumer mediator' }, valeur: l.mediateur }]
-/** Ce qui empêche encore de publier le site. */
+/** Ce qui manque encore pour que les pages légales soient complètes. Tant qu'il en reste, le site demande aux moteurs de recherche de ne pas l'afficher. */
 export const manques = [...editeur, ...hebergeur, ...mediation].filter(c => !c.valeur && !c.selon)
 
 export const mentions = {
@@ -35,7 +41,7 @@ export const mentions = {
   description: { fr: 'Mentions légales de Rook & River : éditeur, hébergeur, médiation, propriété des contenus et crédits.', en: 'Legal notice for Rook & River: publisher, host, mediation, ownership of content and credits.' } satisfies L,
   vide: { fr: 'Reste à graver', en: 'Still to be carved' } satisfies L,
   selon: { fr: 'Reste à graver, si votre statut le prévoit', en: 'Still to be carved, if your legal form has one' } satisfies L,
-  chantier: { fr: 'Ce site n’est pas prêt à être publié : il manque {n} informations sur cette page.', en: 'This site is not ready to go public: {n} pieces of information are missing from this page.' } satisfies L,
+  chantier: { fr: 'Cette page n’est pas complète : il y manque {n} informations.', en: 'This page is not complete: {n} pieces of information are missing.' } satisfies L,
   editeur: { fr: 'L’éditeur', en: 'The publisher' } satisfies L,
   hebergeur: { fr: 'L’hébergeur', en: 'The host' } satisfies L,
   blocs: [
@@ -94,10 +100,12 @@ export const confidentialite = {
   acompteTexte: { fr: 'Le lien que nous vous envoyons ouvre une page de Stripe. Nous donnons à Stripe la référence du devis et le montant. Vous tapez votre carte chez Stripe, selon ses propres conditions : nous ne la voyons jamais.', en: 'The link we send you opens a Stripe page. We give Stripe the quote reference and the amount. You type your card details on Stripe, under its own terms: we never see them.' } satisfies L,
   hebergement: { fr: 'L’hébergeur', en: 'The host' } satisfies L,
   hebergementTexte: { fr: 'Comme tout serveur, celui qui livre ces pages note les connexions pour rester en sécurité : adresse IP, heure, adresse de la page. Un lien du configurateur contient vos choix, jamais votre nom. Le nom de l’hébergeur est dans les mentions légales.', en: 'Like any server, the one delivering these pages logs connections to stay secure: IP address, time, page address. A configurator link holds your choices, never your name. The host is named in the legal notice.' } satisfies L,
+  /** version GitHub Pages */
+  hebergementGithub: { fr: 'Ces pages sont livrées par GitHub Pages, aux États-Unis. GitHub garde l’adresse IP de chaque visiteur pour sa sécurité, selon sa propre politique :', en: 'These pages are delivered by GitHub Pages, in the United States. GitHub keeps each visitor’s IP address for its own security, under its own policy:' } satisfies L,
   droits: { fr: 'Vos droits', en: 'Your rights' } satisfies L,
   droitsTexte: { fr: 'Vous pouvez demander à voir vos données, à les corriger, à les effacer, à en limiter l’usage, à les récupérer, ou vous opposer à leur traitement. Écrivez-nous : nous répondons en un mois au plus. Aucune décision n’est prise automatiquement à votre sujet.', en: 'You can ask to see your data, correct it, erase it, limit its use, take it with you, or object to its processing. Write to us: we answer within one month at most. No decision about you is ever automatic.' } satisfies L,
   cnil: { fr: 'Pas satisfait de notre réponse ? Vous pouvez saisir la CNIL.', en: 'Not happy with our answer? You can turn to the CNIL, the French data protection authority.' } satisfies L,
   ecrire: { fr: 'Demander mes données', en: 'Ask for my data' } satisfies L,
-  relire: { fr: 'Les durées et les destinataires décrits ici sont des propositions tant que l’entreprise n’est pas identifiée. À faire relire avant la mise en ligne.', en: 'The durations and recipients described here are proposals until the company is identified. To be reviewed before going live.' } satisfies L,
+  relire: { fr: 'Les durées et les destinataires décrits ici sont des propositions tant que l’entreprise n’est pas identifiée.', en: 'The durations and recipients described here are proposals until the company is identified.' } satisfies L,
   jour: { fr: 'Mis à jour le', en: 'Updated on' } satisfies L,
 }

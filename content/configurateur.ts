@@ -1,5 +1,6 @@
 import type { L } from '../lib/i18n'
 import type { Choix } from '../lib/prix'
+import { studio } from './studio.ts'
 import type { Direction, IdFonction } from './tarifs'
 
 /** Textes du configurateur. Les montants, les noms de projets et de fonctions viennent de content/tarifs.ts. */
@@ -186,6 +187,8 @@ export const R = {
   modifier: { fr: 'Changer une réponse', en: 'Change an answer' },
   demander: { fr: 'Demandez votre devis.', en: 'Ask for your quote.' },
   demanderTexte: { fr: 'Votre tour part avec votre message, pas besoin de tout réécrire.', en: 'Your tower goes with your message, no need to write it all again.' },
+  /** version sans serveur */
+  sansEnvoi: studio.courriel ? { fr: 'Écrivez-nous depuis votre messagerie, votre estimation est déjà dans le message.', en: 'Write to us from your own email app: your estimate is already in the message.' } : { fr: 'L’envoi n’est pas encore branché sur ce site. Votre estimation est prête : emportez-la.', en: 'Messaging isn’t connected on this site yet. Your estimate is ready: take it with you.' },
   courriel: { fr: 'Votre e-mail', en: 'Your email' }, message: { fr: 'Un mot sur votre projet', en: 'A word about your project' }, option: { fr: 'facultatif', en: 'optional' },
   envoyer: { fr: 'Envoyer ma demande', en: 'Send my request' }, envoi: { fr: 'Envoi en cours…', en: 'Sending…' },
   contact: { fr: 'Je préfère la page contact', en: 'I’d rather use the contact page' },

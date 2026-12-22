@@ -7,7 +7,7 @@ export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export function meta(lang: Lang, route: Route, titre: L, description: L, o: { slug?: string; image?: string; absolu?: boolean } = {}): Metadata {
   const url = (l: Lang) => SITE + href(l, route, o.slug)
-  const image = { url: o.image ?? `/img/partage-${lang}.jpg`, width: 1200, height: 630, alt: o.image ? titre[lang] : lang === 'fr' ? 'Une tour d’échecs en cuivre dans un lac, de l’eau coule à son flanc. On les bâtit une fois. Ensuite, ça coule de source.' : 'A copper chess rook standing in a lake, water running down its side. We build them once. After that, they run like water.' }
+  const image = { url: o.image ?? `${SITE}/img/partage-${lang}.jpg`, width: 1200, height: 630, alt: o.image ? titre[lang] : lang === 'fr' ? 'Une tour d’échecs en cuivre dans un lac, de l’eau coule à son flanc. On les bâtit une fois. Ensuite, ça coule de source.' : 'A copper chess rook standing in a lake, water running down its side. We build them once. After that, they run like water.' }
   return {
     title: o.absolu ? { absolute: titre[lang] } : titre[lang],
     description: description[lang],

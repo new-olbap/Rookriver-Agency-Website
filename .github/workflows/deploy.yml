@@ -1,0 +1,116 @@
+# Met le site en ligne sur GitHub Pages à chaque envoi sur main : contrôles, construction, essais dans un navigateur, publication.
+# Si une étape échoue, rien n'est publié et la version en ligne reste celle d'avant.
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# un envoi plus récent annule la publication en cours
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  construire:
+    name: Contrôler et construire
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, pages: read }
+    outputs:
+      base: ${{ steps.pages.outputs.base_path }}
+      adresse: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: package.json, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run typo -- --verifie
+      - run: npm test
+      # échoue tant que Pages n'est pas activé : Settings > Pages > Source > GitHub Actions
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm run pages
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          NEXT_PUBLIC_CONTACT_PHONE: ${{ vars.CONTACT_PHONE }}
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: out }
+
+  # les fichiers essayés ici sont exactement ceux qui seront publiés
+  essayer:
+    name: Essais ${{ matrix.taille }}
+    needs: construire
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        taille: [ordinateur, telephone, '1920', '1280', '1024', '375']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: package.json, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - uses: actions/download-artifact@v8
+        with: { name: github-pages }
+      - run: mkdir out && tar -xf artifact.tar -C out
+      - run: npm run e2e -- --project=${{ matrix.taille }}
+        env:
+          NEXT_PUBLIC_STATIQUE: oui
+          NEXT_PUBLIC_BASE: ${{ needs.construire.outputs.base }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: 'traces ${{ matrix.taille }}', path: test-results, retention-days: 7 }
+
+  # la version avec serveur (formulaire, assistant, acomptes) n'est pas publiée ici, mais elle doit rester bonne
+  serveur:
+    name: Essais avec serveur, ${{ matrix.taille }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        taille: [ordinateur, telephone]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: package.json, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
+      - run: npm run e2e -- --project=${{ matrix.taille }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: 'traces serveur ${{ matrix.taille }}', path: test-results, retention-days: 7 }
+
+  publier:
+    name: Publier
+    needs: [construire, essayer, serveur]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { pages: write, id-token: write }
+    environment:
+      name: github-pages
+      url: ${{ steps.envoi.outputs.page_url }}
+    steps:
+      - id: envoi
+        uses: actions/deploy-pages@v5
+      - name: Attendre que cette version réponde en ligne
+        run: |
+          for i in $(seq 40); do
+            [ "$(curl -fsSL "$ADRESSE/version.txt?$i" || true)" = "$GITHUB_SHA" ] && echo "En ligne : $ADRESSE/" && exit 0
+            sleep 15
+          done
+          echo "::error::$ADRESSE ne montre pas encore la version $GITHUB_SHA"; exit 1
+        env:
+          ADRESSE: ${{ needs.construire.outputs.adresse }}

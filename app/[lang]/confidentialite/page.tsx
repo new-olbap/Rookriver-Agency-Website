@@ -11,6 +11,7 @@ import { nomsRoutes } from '@/content/routes'
 import { branches } from '@/lib/envoi'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
+import { statique } from '@/lib/statique'
 
 /** les services branchés se lisent à chaque visite : une page préparée à l'avance pourrait mentir après un changement de clé */
 export const dynamic = 'force-dynamic'
@@ -60,7 +61,7 @@ export default async function Page({ params }: PageProps<'/[lang]/confidentialit
         <section aria-labelledby="droits"><h2 id="droits">{T.droits[lang]}</h2><p>{T.droitsTexte[lang]}</p>
           <p>{T.cnil[lang]} <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">cnil.fr</a></p>
           <p className={s.gestes}><Bouton vers="contact" suite="?sujet=question">{T.ecrire[lang]}</Bouton></p></section>
-        <section aria-labelledby="heberge"><h2 id="heberge">{T.hebergement[lang]}</h2><p>{T.hebergementTexte[lang]}</p><p><Lien vers="mentions">{nomsRoutes.mentions[lang]}</Lien></p></section>
+        <section aria-labelledby="heberge"><h2 id="heberge">{T.hebergement[lang]}</h2><p>{T.hebergementTexte[lang]}</p>{statique && <p>{T.hebergementGithub[lang]} <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">docs.github.com</a></p>}<p><Lien vers="mentions">{nomsRoutes.mentions[lang]}</Lien></p></section>
       </div>
       {manques.length > 0 && <p className={s.note}>{T.relire[lang]}</p>}
       <p className={s.date}>{T.jour[lang]} <time dateTime={miseAJour}>{new Date(miseAJour).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
