@@ -1,0 +1,2 @@
+.lit { width: 100%; height: clamp(15rem, 30vw, 34rem); margin-top: clamp(2rem, 5vw, 5rem); background: var(--nuit); }
+@media (max-width: 700px) { .lit { height: 66vw; } }

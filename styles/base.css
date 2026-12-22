@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--nuit); }
+html.lenis { height: auto; }
+.lenis-stopped { overflow: clip; }
+body { background: var(--fond); color: var(--avant); font: 400 var(--t-corps)/1.55 var(--texte); font-feature-settings: 'lnum', 'pnum'; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+p { text-wrap: pretty; }
+[hidden] { display: none !important; }
+::selection { background: var(--accent); color: var(--fond); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+:where(h1, h2, h3, h4) { font: 400 var(--t-2)/.98 var(--affiche); letter-spacing: -.035em; color: var(--fort); text-wrap: balance; font-variation-settings: 'EROS' 0; }
+
+[data-theme] { background: var(--fond); color: var(--avant); }
+.grille { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); padding-inline: var(--marge); }
+.chapo { font-size: var(--t-chapo); line-height: 1.42; }
+.petit { font-size: var(--t-petit); line-height: 1.5; }
+.lecture { max-width: 34em; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evitement { position: fixed; z-index: 999; top: 0; left: 0; padding: 1rem 1.4rem; background: var(--ecume); color: var(--encre); translate: 0 -110%; }
+.evitement:focus { translate: 0; }
+
+/* Taillé au repos, usé au contact. Sans corner-shape, le coin reste droit puis s'arrondit. */
+.taille { border-radius: 0; transition: border-radius .5s var(--riviere), corner-shape .5s var(--riviere); }
+@supports (corner-shape: bevel) { .taille { border-radius: var(--biseau); corner-shape: bevel; } }
+@media (hover: hover) { .taille:hover, a:hover > .taille, button:hover > .taille { border-radius: calc(var(--biseau) * 1.6); corner-shape: round; } }
+.taille:active { border-radius: calc(var(--biseau) * 2); corner-shape: round; }
+
+/* Parallaxe native, sans JavaScript : --p est la profondeur (négatif = plus loin, positif = plus près). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .par { animation: par linear both; animation-timeline: view(); }
+    @keyframes par { from { translate: 0 calc(var(--p, .2) * 50vh); } to { translate: 0 calc(var(--p, .2) * -50vh); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

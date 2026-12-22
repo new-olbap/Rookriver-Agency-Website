@@ -1,0 +1,9 @@
+.pour { row-gap: 2.5rem; align-items: end; }
+.texte { grid-column: 1 / 6; display: grid; gap: 1.2rem; }
+.actions { grid-column: 6 / -1; display: grid; gap: 1.4rem; justify-items: start; }
+.suivant { display: grid; gap: 1rem; padding: clamp(4rem, 9vw, 9rem) var(--marge); }
+.mention { font-style: italic; }
+.nom { font: 400 var(--t-geant)/.9 var(--affiche); letter-spacing: -.035em; width: fit-content; transition: font-variation-settings .9s var(--riviere); font-variation-settings: 'EROS' 0; }
+.suivant:hover .nom, .suivant:focus-visible .nom { font-variation-settings: 'EROS' 100; }
+.suivant :global(.chapo) { max-width: 34em; }
+@media (max-width: 860px) { .texte, .actions { grid-column: 1 / -1; } }

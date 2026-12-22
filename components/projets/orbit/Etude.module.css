@@ -1,0 +1,15 @@
+.page {
+  --texte: var(--orbit); --fond: #d9dce0; --avant: #2a2d34; --fort: #15171c; --second: #50555f; --accent: #ff4b1f; --ligne: #15171c2e; --creux: #cbcfd5;
+  background: var(--fond); color: var(--avant); font: 400 1.0625rem/1.5 var(--texte); font-synthesis: none;
+}
+.page [data-theme] { --fond: #d9dce0; --avant: #2a2d34; --fort: #15171c; --second: #50555f; --accent: #ff4b1f; --ligne: #15171c2e; --creux: #cbcfd5; }
+.heros { position: absolute; inset: 0; padding: 6.6rem var(--marge) 0; color: var(--fort); opacity: calc(1 - var(--p, 0) * 6); }
+.heros h1 { font: 800 min(18.2vw, 34svh)/.8 var(--texte); font-stretch: 125%; letter-spacing: -.05em; margin-left: -.03em; color: var(--fort); translate: 0 calc(var(--p, 0) * -110vh); width: fit-content; }
+.resume { margin-top: 2.6rem; max-width: 17em; font-size: clamp(1.3rem, 1.95vw, 1.9rem); line-height: 1.24; letter-spacing: -.01em; }
+.heros p + p { margin-top: 1rem; }
+@media (max-width: 899px) {
+  .heros { padding-top: 5.2rem; }
+  .heros h1 { font-size: 24.4vw; }
+  .resume { margin-top: 1.3rem; font-size: 1.3rem; }
+  .heros p + p { margin-top: .5rem; }
+}

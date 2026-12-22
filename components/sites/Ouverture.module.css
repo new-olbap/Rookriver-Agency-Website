@@ -1,0 +1,23 @@
+.ouverture { --horizon: 56%; --p: 0; height: 210svh; background: none; }
+.ouverture[data-plat] { height: 100svh; min-height: 40rem; }
+.colle { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: clip; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 55%) calc(var(--horizon) + 14%), var(--ciel-haut)); }
+.monde { position: absolute; inset: 0; }
+.titre { position: absolute; left: calc(var(--marge) - .05em); bottom: calc(clamp(2rem, 6vh, 4rem) - .1em); font-size: clamp(3rem, min(10.4vw, 18.6vh), 13rem); line-height: .85; letter-spacing: -.05em; color: var(--ciel-lettres); pointer-events: none; white-space: nowrap; }
+.ligne, .debout { display: block; width: fit-content; }
+/* trois lignes partent tout droit, chacune à sa vitesse ; le dernier mot reste */
+.ligne { translate: calc(var(--p) * (-70vw - var(--i) * 22vw)) 0; }
+.debout { transform-origin: 0 100%; scale: calc(1 + var(--p) * .42); }
+.dit { position: absolute; left: var(--marge); top: clamp(5.6rem, 13vh, 8.5rem); width: min(31rem, 44vw); color: var(--ciel-lettres); opacity: calc(1 - var(--p) * 3); visibility: visible; }
+.chapo { font-size: var(--t-4); line-height: 1.4; }
+.actions { display: flex; align-items: center; gap: 1.7rem; margin-top: 1.1rem; }
+.actions a:last-child { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.actions a:last-child { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
+.prix { position: fixed; display: none; }
+@media (min-width: 861px) { .prix { position: absolute; display: block; left: calc(100vw - 2 * var(--marge) - 15rem); top: calc(100svh - clamp(5.6rem, 13vh, 8.5rem) - 9.4rem); width: 15rem; padding: .9rem 1rem; font-size: var(--t-petit); line-height: 1.45; background: var(--ciel-lettres); color: var(--ciel-haut); } }
+@media (max-width: 860px) {
+  .ouverture { --horizon: 31%; height: 190svh; }
+  .titre { font-size: min(17.4vw, 9.4svh); bottom: calc(5.4rem + 7.2rem + env(safe-area-inset-bottom)); }
+  .dit { top: auto; bottom: calc(5.8rem + env(safe-area-inset-bottom)); width: auto; right: var(--marge); }
+  .chapo { font-size: 1.0625rem; }
+  .actions { display: none; }
+}

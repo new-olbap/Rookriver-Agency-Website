@@ -1,0 +1,32 @@
+.compteur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; padding: clamp(4rem, 12svh, 8rem) var(--marge) clamp(5rem, 14svh, 9rem); overflow: clip; }
+.cadran { position: sticky; top: 14svh; width: min(100%, 36rem); justify-self: center; }
+.cadran svg { display: block; width: 100%; overflow: visible; }
+.filet { animation: filer 2.2s linear infinite; }
+@keyframes filer { to { stroke-dashoffset: -170; } }
+.etoile { transform: translateY(128px) rotate(var(--tour)); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.fenetre { position: absolute; left: 0; right: 0; top: 37%; display: flex; justify-content: center; align-items: center; gap: .18em; margin: 0; color: var(--encre); font-size: clamp(3.2rem, 7.4vw, 6.6rem); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fenetre i { font-style: normal; font-size: .5em; font-weight: 700; padding: 0 .1em; align-self: end; margin-bottom: .1em; }
+.heures, .minutes { display: flex; gap: .06em; padding: .06em; background: var(--encre); color: var(--papier); }
+.minutes { background: var(--minium); }
+.rouleau { display: block; width: .7em; height: 1.06em; overflow: hidden; background: var(--papier); color: var(--encre); text-align: center; box-shadow: inset 0 .12em .1em -.06em rgb(16 38 74 / .5), inset 0 -.12em .1em -.06em rgb(16 38 74 / .5); }
+.minutes .rouleau { color: var(--accent-fonce, #b22f10); }
+.rouleau > span { display: block; transform: translateY(calc(var(--d) * -1.06em)); transition: transform .8s cubic-bezier(.25, .9, .3, 1); }
+.rouleau b { display: block; height: 1.06em; line-height: 1.02em; font-weight: inherit; }
+.unite { position: absolute; left: 0; right: 0; top: 26%; margin: 0; color: var(--encre); font-size: clamp(1.1rem, 1.7vw, 1.6rem); font-weight: 600; text-align: center; }
+.calcul h2 { margin: 0 0 1rem; font-size: clamp(2.5rem, 1.3rem + 3.3vw, 4.6rem); line-height: .94; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.note { margin: 0 0 2.4rem; font-size: 1.35rem; }
+.bloc { padding: 1.3rem 0 1.2rem; border-top: 2px solid var(--avant); }
+.bloc h3 { margin: 0 0 .6rem; font-size: 1.5rem; font-weight: 700; }
+.nombre { display: grid; grid-template-columns: 48px 4.4rem 48px minmax(0, 1fr); align-items: center; min-height: 60px; }
+.nombre button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--minium); color: var(--papier); cursor: pointer; transition: scale .2s; }
+.nombre button:hover { scale: 1.08; } .nombre button:disabled { background: var(--eau-6); cursor: default; scale: 1; }
+.nombre svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 3.4; }
+.nombre input { appearance: textfield; width: 100%; height: 56px; padding: 0; border: 0; background: none; color: var(--papier); font: 800 2.9rem/1 var(--flux), sans-serif; font-variant-numeric: tabular-nums; text-align: center; }
+.nombre input::-webkit-inner-spin-button { appearance: none; }
+.nombre span { padding-left: 1rem; font-size: 1.6rem; line-height: 1.1; }
+.egal { display: block; margin-top: .8rem; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.egal strong { font-weight: 800; }
+.bilan { margin: 1.4rem 0 0; padding-top: 1.4rem; border-top: 2px solid var(--avant); font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); line-height: 1.18; font-weight: 600; text-wrap: pretty; }
+@media (max-width: 860px) { .compteur { grid-template-columns: minmax(0, 1fr); padding-top: 3.5rem; } .cadran { position: relative; top: 0; width: min(100%, 24rem); } .fenetre { font-size: 4.2rem; } .nombre span { font-size: 1.4rem; } }
+@media (prefers-reduced-motion: reduce) { .filet { animation: none; } }
+:global([data-reduit]) .filet { animation: none; }

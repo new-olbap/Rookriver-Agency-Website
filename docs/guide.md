@@ -1,0 +1,76 @@
+# Guide du site Rook & River
+
+À lire avant de créer ou de modifier une page. Le cahier des charges condensé est dans `docs/brief.md`.
+
+## L'idée
+
+Rook, la tour. River, l'eau. En français, cela fait un château d'eau : on le bâtit une fois, puis l'eau descend toute seule. C'est exactement ce que vend l'agence (des sites solides, des automatisations qui coulent de source).
+
+Tout le site obéit à deux lois :
+
+- **La tour** : lignes droites, angles vifs, mouvements rectilignes qui s'arrêtent net (`--tour`).
+- **La rivière** : une seule courbe à la fois, mouvements qui glissent et ralentissent longtemps (`--riviere`).
+
+Ce qui est taillé s'use au contact de l'eau : c'est l'axe `EROS` de la police, le coin des formes, la patine du cuivre.
+
+## Ce qu'on ne fait pas
+
+- Pas de fond crème avec serif et terracotta, pas de noir avec un seul accent fluo, pas de dégradé violet ou bleu, pas de verre dépoli.
+- Pas de grille de cartes identiques aux coins arrondis, pas de rangée de trois chiffres clés, pas de petites capitales espacées au-dessus des titres, pas de numéros 01 02 03 décoratifs, pas de petits textes en police à chasse fixe.
+- Pas de flèche collée aux liens, pas de mot isolé en italique ou en couleur dans un titre, pas de points médians entre des mentions.
+- Pas de fondu-glissé vers le haut sur chaque bloc : chaque arrivée a une raison (voir `Revele`).
+- Pas de sphères flottantes ni de particules sans fonction. Pas d'emoji. Pas de photo de stock.
+- Aucune phrase creuse. Une phrase dit ce que l'objet fait, avec des mots de tous les jours. Le bouton dit ce qui va se passer.
+- Aucun client, avis, chiffre de résultat ou membre d'équipe inventé. Un projet fictif porte « Concept studio ». Une donnée d'exemple est annoncée comme telle. Un prix est une estimation et vient de `content/tarifs.ts`.
+- Français : apostrophe typographique ’, guillemets « », espace insécable avant : ; ? !. L'anglais est réécrit, pas traduit mot à mot.
+
+## Organisation
+
+- `content/` : tout ce que l'équipe modifie (textes communs, routes, projets, tarifs, studio). Les textes sont des objets `{ fr, en }` (type `L`).
+- `app/[lang]/<nom français>/page.tsx` : une page. Elle exporte `generateMetadata` avec `meta(lang, route, titre, description)` de `lib/seo.ts`, puis un composant serveur asynchrone : `const { lang } = await params`. Les URL anglaises viennent de `content/routes.ts`.
+- `components/` : un composant, un fichier `.tsx`, un fichier `.module.css` à côté. CSS Modules et variables CSS, aucune bibliothèque de style.
+- `lib/` : outils sans interface.
+- Noms de variables, fichiers et commentaires en français. Un commentaire dit pourquoi, en une ligne, seulement si le code ne le montre pas.
+
+## Jetons (styles/jetons.css)
+
+Couleurs de marque `--nuit --encre --vert --oxyde --cuivre --bronze --chaux --ecume`. Dans une section `data-theme="nuit|chaux|vert|cuivre"`, utiliser les rôles : `--fond` (fond), `--avant` (texte), `--fort` (titres), `--accent`, `--ligne`, `--creux` (fond plus profond).
+Corps de texte `--t-geant --t-1 --t-2 --t-3 --t-4 --t-chapo --t-corps --t-petit`. Jamais moins de 15 px. Grille `.grille` de 8 colonnes, marges `--marge`, gouttière `--gouttiere`, respiration verticale `--respiration`.
+Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule graisse, toujours en `font-weight: 400`) et `--texte` (Literata, 400 à 700).
+
+## Briques
+
+- `<Section theme="chaux" eau label="…">` : section avec son climat ; `eau` pose une surface vivante sur son bord haut.
+- `<Titre niveau={2} taille={1}>Texte simple</Titre>` : titre gravé, usé par le pointeur. `\n` force un retour. Un seul `niveau={1}` par page.
+- `<Bouton vers="contact" | onClick={…} genre="plein|ligne|nu" grand icone="…">`.
+- `<Lien vers="tarifs" slug="" suite="#ancre" trait="eau|nav|nu">` : lien interne avec passage d'eau. Jamais de `<a href>` interne écrit à la main.
+- `<Revele mode="pose|monte|bascule|tire|trace" delai={120} comme="li">` : `pose` pour une pièce qu'on déplace, `monte` pour une image que l'eau découvre, `bascule` pour une dalle qu'on relève, `tire` pour un tiroir, `trace` pour un trait. Ne pas en mettre partout.
+- `<Icone nom="agenda" />` : des droites et une seule courbe.
+- `data-curseur="Glisser"` : le mot que porte la goutte du curseur quand un geste est possible.
+- Classe `.par` avec `--p: .2` : parallaxe native (négatif = plus loin, positif = plus près). Le parent doit masquer ce qui dépasse.
+- `lib/mouvement.ts` : `useImage(ref, (t, dt) => …)` boucle partagée qui s'arrête hors écran, `useProgression(ref, p => …, 'collant')` pour les séquences au défilement (avec `position: sticky`), `suivre`, `lisser`, `borner`, `melanger`, `pointeur`.
+- `lib/onde.ts` : ligne d'eau physique. `lib/gl.ts` : effet 2D plein cadre en WebGL2 sans three.js. `lib/son.ts` : `jouer('pierre' | 'goutte' | 'vague' | 'cuivre' | 'reussite' | 'erreur')`, muet par défaut.
+- `components/scene/Scene.tsx` : toile R3F avec repli, chargement à l'approche, suspension hors écran et réglage automatique. Toujours lui donner un `repli` soigné et une `etiquette`.
+- Le pied de page porte déjà un grand appel (« C'est votre tour. », estimer, écrire) sur toutes les pages sauf contact et configurateur : ne pas le répéter juste au-dessus. Une page se termine sur son propre geste, lié à ce que le visiteur vient de manipuler.
+- `usePrefs` : `palier` (performance, equilibre, cinema), `reduit`, `heure`, `son`. `useIci()` : `lang`, `route`, `slug`.
+
+## Moteurs partagés
+
+- **Prix** : `content/tarifs.ts` est la seule source, `lib/prix.ts` le seul calcul. `chiffrer(choix)` rend `{ lignes, cuivre, eau, semaines, offre }`, chaque montant est une fourchette `[bas, haut]`. `cuivre` se paie une fois, `eau` chaque mois. `devisOffre('signature')`, `devisProjet('site')`, `tenir(choix)` (tenir dans un budget), `versAdresse` / `depuisAdresse` (estimation dans l'URL), `euros`, `fourchette`, `duree`. Toujours afficher `mention` près d'un prix, et `provisoire` tant que `valide` est faux. Jamais un montant écrit à la main.
+- Lien vers le configurateur déjà rempli : `<Bouton vers="configurateur" suite={'?' + versAdresse(choix)}>`.
+- **Temps rendu** : `lib/roi.ts` (`calculerRoi`, `vases`, `taches`).
+- **Contact** : `lib/contact.ts` (`verifier`, `erreur`, `sujets`, `reponses`, `FICHIERS`, type `Retour`), envoi `POST /api/contact` en `FormData`. Seul `{ etat: 'livre', reference }` autorise à dire que le message est parti.
+- **Assistant** : `content/assistant.ts` (dossier d'exemple), `lib/repondre.ts` (recherche locale sans IA), `/api/assistant` (GET dit si une vraie IA est branchée, POST répond ligne par ligne en JSON).
+- **La tour en 3D** : `components/tour/Vue.tsx`, à charger avec `dynamic(() => import('@/components/tour/Vue'), { ssr: false })`. On crée `const etat = useMemo(creerEtat, [])` (`components/tour/etat.ts`) et `const plan = useRef<Plan>({ x: 0, h: 1.35, z: 25, fov: 30, sx: .4, sy: horizon(.66), tour: .12, niveau: .35 })` (`components/tour/cadrage.ts`), puis on modifie ces objets : la scène suit en douceur. Repères : la tour monte de 0 à 9,2 ; planchers à 2,2 / 3,9 / 5,6 / 7,3. `etat.ouverture[i]` écarte un étage (0 fermé, 1.7 ouvert) et découvre son mécanisme : 0 machinerie (automatisations), 1 archives (assistants IA), 2 atelier (sites), 3 balancier à médaille (identités). `etat.vanne` règle le débit de la machinerie, `etat.archives = { angle, ouvre, leve }` commande le fichier, `etat.u.uFront.value` (0 à 9.2, 99 = terminée) et `etat.u.uChaud.value` coulent la tour comme du métal en fusion, `uNu` / `uBrun` / `uPoli` / `uAge` changent la matière, `uNuit` allume les fenêtres. La toile est transparente : la section porte `data-theme="ciel"` et un fond `linear-gradient(var(--ciel-haut), var(--ciel-horizon) 66%, …)` dont l'horizon tombe au même endroit que `sy`.
+
+  Plan serré sur un étage : `surEtage(i, { z: 9, sx: .4, part: .5, tour: .2 })`. Image de repli obligatoire : `repli={<Repli nom="automatisations" part={.5} />}` (`components/tour/Repli.tsx`), rendue aux quatre lumières par `node scripts/replis.mjs /automatisations automatisations` quand le cadrage est définitif. `sx` décentre la tour (0 au milieu, .5 à droite, négatif à gauche). Sous un format portrait, prévoir un autre plan : la tour en haut, le texte en bas.
+
+## Règles techniques
+
+- Composant client seulement quand il y a une interaction. Le texte essentiel est rendu par le serveur et lisible sans JavaScript ni WebGL.
+- Un seul contexte WebGL actif par écran. Rien ne tourne hors écran. En mouvement réduit, l'état final est affiché directement.
+- Tout se fait au clavier et au doigt : cibles d'au moins 44 px, vrai `<button>`, vrai `<input>`, `aria-live` pour les résultats, focus visible, contraste AA.
+- Mobile (390 px) dessiné pour lui-même, pas réduit. Rien ne déborde en largeur. Une barre fixe occupe les 5 rem du bas de l'écran sous 860 px.
+- Images dans `public/img` en AVIF ou WebP, `width` et `height` renseignés, `loading="lazy"` sous la ligne de flottaison.
+- Pas de nouvelle dépendance npm sans nécessité absolue.
+- Un raccourci connu s'écrit `// shortcut: <limite>, <quand passer à mieux>`. Une logique non triviale laisse un petit test dans `tests/*.test.ts` (`npm test`). Un fichier testé par Node importe les autres avec un chemin relatif et l'extension `.ts`, sauf les imports de types.

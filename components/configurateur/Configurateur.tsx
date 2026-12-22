@@ -1,0 +1,132 @@
+'use client'
+import dynamic from 'next/dynamic'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Bouton } from '@/components/Bouton'
+import { Titre } from '@/components/Titre'
+import { defilerVers } from '@/components/Vie'
+import { departs, etapes, questions, T } from '@/content/configurateur'
+import { projets as concepts } from '@/content/projets'
+import { mention, provisoire, valide, type IdFonction } from '@/content/tarifs'
+import type { Lang } from '@/lib/i18n'
+import { animer, suivre } from '@/lib/mouvement'
+import { reduit } from '@/lib/prefs'
+import { chiffrer, choixVide, depuisAdresse, euros, fourchette, type Choix } from '@/lib/prix'
+import { jouer } from '@/lib/son'
+import { bornes, ecrire, etagesCoules, hauteurPrix, liste, relire, tourVide, type Tour } from './calcul'
+import { Chantier } from './Chantier'
+import { ecrans } from './Questions'
+import s from './Configurateur.module.css'
+
+const Resultat = dynamic(() => import('./Resultat').then(m => m.Resultat))
+const CLE = 'rr-tour'
+const lireEtape = () => { const i = (etapes as readonly string[]).indexOf(new URLSearchParams(location.search).get('etape') ?? ''); return i < 0 ? 0 : i }
+
+/** Un montant qui glisse jusqu'à sa nouvelle valeur. */
+function Glisse({ n, lang }: { n: number; lang: Lang }) {
+  const ref = useRef<HTMLSpanElement>(null), v = useRef(n)
+  useEffect(() => {
+    const poser = (x: number) => { ref.current!.textContent = euros(x, lang) }
+    if (reduit()) { v.current = n; return poser(n) }
+    const stop = animer((_, dt) => { v.current = suivre(v.current, n, 4.5, dt); const fin = Math.abs(v.current - n) < n * .004; if (fin) { v.current = n; stop() } poser(fin ? n : Math.round(v.current / 10) * 10) })
+    return stop
+  }, [n, lang])
+  return <span ref={ref} suppressHydrationWarning>{euros(n, lang)}</span>
+}
+
+export function Configurateur({ lang }: { lang: Lang }) {
+  const racine = useRef<HTMLElement>(null), panneau = useRef<HTMLDivElement>(null)
+  const [tour, setTour] = useState<Tour>(tourVide), [etape, setEtape] = useState(0), [recul, setRecul] = useState(false)
+  const [note, setNote] = useState<{ texte: string; mienne?: Tour } | null>(null), [garde, setGarde] = useState(true)
+  const etapeRef = useRef(0)
+
+  const garder = useCallback((t: Tour) => { try { localStorage.setItem(CLE, ecrire(t)); setGarde(true) } catch { setGarde(false) } }, [])
+  const changer = useCallback((f: (t: Tour) => Tour) => setTour(t => f(t)), [])
+  const montrer = useCallback((i: number, focus = true) => {
+    setRecul(i < etapeRef.current); etapeRef.current = i; setEtape(i); setTour(t => ({ ...t, atteint: Math.max(t.atteint, i) }))
+    if (scrollY > 4) defilerVers(0, { immediat: true })
+    if (focus) requestAnimationFrame(() => panneau.current?.focus({ preventScroll: true }))
+  }, [])
+  const aller = useCallback((i: number) => {
+    if (i === etapeRef.current) return
+    jouer(i === 6 ? 'reussite' : 'pierre')
+    history.pushState(null, '', `?etape=${etapes[i]}`); montrer(i)
+  }, [montrer])
+
+  // arrivée : un lien partagé, un concept du studio, ou la tour laissée la dernière fois
+  useEffect(() => {
+    let sauvee: Tour | null = null
+    try { sauvee = relire(localStorage.getItem(CLE)) } catch { setGarde(false) }
+    const u = new URLSearchParams(location.search), lien = depuisAdresse(location.search), slug = u.get('depuis') ?? '', concept = Object.hasOwn(departs, slug) ? departs[slug] : null
+    const mienne = sauvee?.fait.some(Boolean) ? sauvee : undefined
+    let i = lireEtape(), t = tourVide
+    if (lien) { t = { ...tourVide, choix: lien, fait: [!!lien.profil, true, true, true, !!lien.budget, true], atteint: 6 }; i = 6; setNote({ texte: T.duLien[lang], mienne }) }
+    else if (concept) { t = { ...tourVide, choix: { ...choixVide, ...concept }, fait: [false, true, true, true, false, false] }; i = 0; setNote({ texte: T.duProjet[lang].replace('{nom}', concepts.find(p => p.slug === slug)?.nom ?? slug), mienne }) }
+    else if (mienne) {
+      const reste = mienne.fait.filter(f => !f).length, trou = mienne.fait.indexOf(false)
+      t = mienne; if (!u.get('etape')) i = mienne.atteint === 6 || trou < 0 ? 6 : trou
+      setNote({ texte: T.reprise[lang].replace('{reste}', T.reste[lang][reste]) })
+    }
+    history.replaceState(null, '', `?etape=${etapes[i]}`)
+    setTour({ ...t, atteint: Math.max(t.atteint, i) }); etapeRef.current = i; setEtape(i)
+    const retour = () => montrer(lireEtape())
+    addEventListener('popstate', retour)
+    return () => removeEventListener('popstate', retour)
+  }, [lang, montrer])
+
+  // sauvegarde automatique, dès la première vraie réponse
+  useEffect(() => { if (tour.fait.some(Boolean)) garder(tour) }, [tour, garder])
+
+  const repondre = useCallback((i: number, p: Partial<Choix>, reportes: IdFonction[] = []) => changer(t => {
+    const choix = { ...t.choix, ...p }, fait = t.fait.map((f, k) => k === i ? (i === 1 ? choix.projets.length > 0 : i === 4 ? !!choix.budget : true) : f)
+    return { ...t, choix, fait, reportes: [...new Set([...t.reportes, ...reportes])].filter(f => !choix.fonctions.includes(f)) }
+  }), [changer])
+  const zero = () => { setNote(null); setTour(tourVide); try { localStorage.removeItem(CLE) } catch { /* rien à effacer */ } history.pushState(null, '', `?etape=${etapes[0]}`); etapeRef.current = 0; setEtape(0); setTour(tourVide) }
+
+  const { choix, fait } = tour, fin = etape === 6, q = questions[etape], Ecran = ecrans[etape]
+  const [bas, haut] = fin && choix.projets.length ? chiffrer(choix).cuivre : bornes(choix, fait)
+  const quoi = T.inconnus[lang].filter((x, i) => x && !fait[i])
+  const pourquoi = fin || !quoi.length ? T.ecartFin[lang] : !fait[1] ? T.ecartDepart[lang] : T.ecart[lang].replace('{quoi}', liste(quoi, lang))
+  const repondu = etape === 3 || fait[etape]
+  const suivant = () => { if (etape === 3) repondre(3, {}); aller(etape + 1) }
+
+  return (
+    <section ref={racine} className={s.app} data-theme="ciel" data-etape={etape} data-fin={fin || undefined} aria-label={T.application[lang]}>
+      <div className={`${s.h1} ${etape ? 'vh' : ''}`}><Titre niveau={1}>{T.h1[lang]}</Titre></div>
+      <div className={s.scene}>
+        <Chantier {...{ racine, lang, etape, choix }} coules={etagesCoules(tour)} quandBudget={b => repondre(4, { budget: b })} />
+        <nav className={s.niveaux} aria-label={T.etages[lang]}>
+          <ol>{questions.map((x, i) => <li key={i} style={{ '--y': [1.2, 2.95, 4.65, 6.3, 7.4, 8.3, 9.2][i], '--d': i < 2 ? 0 : i === 2 ? 'var(--o0)' : 'calc(var(--o0) + var(--o1))' } as CSSProperties}>
+            <button type="button" onClick={() => aller(i)} aria-current={i === etape ? 'step' : undefined} data-fait={i < 6 && fait[i] || undefined} aria-label={`${x.nom[lang]}, ${i === 6 ? '' : fait[i] ? T.fait[lang] : T.afaire[lang]}`.replace(/, $/, '')}><span>{x.nom[lang]}</span></button>
+          </li>)}</ol>
+        </nav>
+        <div className={s.reperes} aria-hidden="true">
+          <p style={{ '--y': hauteurPrix(haut) } as CSSProperties}><small>{T.auPlus[lang]}</small><Glisse n={haut} lang={lang} /></p>
+          <p style={{ '--y': hauteurPrix(bas) } as CSSProperties} className={s.bas}><small>{T.auMoins[lang]}</small><Glisse n={bas} lang={lang} /></p>
+          {choix.budget && etape > 3 && <p style={{ '--y': hauteurPrix(choix.budget) } as CSSProperties} className={s.votre}><small>{T.votreBudget[lang]}</small></p>}
+        </div>
+      </div>
+
+      <div ref={panneau} className={s.panneau} tabIndex={-1} data-theme={fin ? 'chaux' : undefined} role="group" aria-labelledby="question">
+        <p className="vh" aria-live="polite">{T.vocal[lang].replace('{f}', fourchette([bas, haut], lang))}</p>
+        <noscript><p className={s.note}>{T.noscript[lang]}</p></noscript>
+        {note && <div className={s.note} role="status"><p>{note.texte}</p>
+          {note.mienne ? <button onClick={() => { const m = note.mienne!; setTour(m); setNote(null); aller(m.atteint === 6 ? 6 : Math.max(0, m.fait.indexOf(false))) }}>{T.mienne[lang]}</button> : <button onClick={zero}>{T.zero[lang]}</button>}
+          <button onClick={() => setNote(null)}>{T.garder[lang]}</button></div>}
+        {fin ? <Resultat {...{ lang, tour, garde, aller, repondre }} nommer={nom => changer(t => ({ ...t, nom }))} /> : (
+          <form key={etape} className={s.question} data-recul={recul || undefined} onSubmit={e => { e.preventDefault(); suivant() }}>
+            <Titre niveau={2} taille={etape ? 2 : 3} id="question" sortie={false}>{q.titre[lang]}</Titre>
+            <p className={s.aide}>{q.aide[lang]}</p>
+            <Ecran {...{ lang, tour, repondre, aller }} />
+            <div className={s.pied}>
+              <p className={`petit ${s.pourquoi}`}>{pourquoi} <span className={s.mention}>{mention[lang]}{!valide && ` ${provisoire[lang]}`}</span></p>
+              <div className={s.actions}>
+                <Bouton type="submit" grand genre={repondu ? 'plein' : 'ligne'}>{!repondu ? T.passer[lang] : etape === 5 ? T.voir[lang] : T.suivant[lang]}</Bouton>
+                {etape > 0 && <Bouton genre="nu" onClick={() => aller(etape - 1)}>{T.retour[lang]}</Bouton>}
+              </div>
+            </div>
+          </form>
+        )}
+      </div>
+    </section>
+  )
+}

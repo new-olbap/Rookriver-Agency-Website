@@ -1,0 +1,126 @@
+.racine { position: relative; height: 320svh; background: none; }
+.scene {
+  position: sticky; top: min(0px, 100svh - 35rem); height: max(100svh, 35rem); overflow: clip; container: scene / inline-size;
+  background: radial-gradient(circle at var(--sx, 70%) var(--sy, 76%), #fff 0, #f3f4f6 calc(8rem + var(--p, 0) * 8rem), #d9dce0 calc(26rem + var(--p, 0) * 14rem)), var(--fond);
+}
+.toile, .toile canvas, .traits, .corps { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---- traits */
+.traits { opacity: var(--outil, 0); overflow: visible; }
+.traits path, .traits circle { fill: none; stroke: var(--ligne); vector-effect: non-scaling-stroke; }
+.echelle text { fill: var(--second); font: 400 .94rem/1 var(--texte); text-anchor: middle; paint-order: stroke; stroke: #eff0f3; stroke-width: 6px; }
+.echelle path { stroke: none !important; }
+.traits .seuil { stroke: var(--second); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.traits .trainee { fill: #15171c40; stroke: none; }
+.traits .trainee[data-actif] { fill: #15171cb3; }
+.traits .orbite { stroke: #15171c80; }
+.temps rect { fill: #fff; opacity: .75; }
+.traits .maintenant { stroke: #15171c; }
+.traits .viseur { stroke: var(--second); }
+.traits .courbe { stroke: #15171c; stroke-width: 2; stroke-linejoin: round; }
+.traits .courbeSujet { stroke: var(--accent); }
+.scene[data-tableau] :is(.echelle, .orbite, .trainee) { opacity: 0; }
+
+/* ---- les gouttes */
+.corps button { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: var(--outil, 0); font: 400 1rem/1.2 var(--texte); color: var(--second); cursor: grab; }
+.scene[data-ouvert] .corps button { pointer-events: auto; }
+.corps button:active { cursor: grabbing; }
+.corps button[data-sujet] { cursor: default; color: var(--fort); }
+.corps i { position: absolute; width: 100px; height: 100px; margin: -50px; border-radius: 50%; touch-action: none; scale: var(--e, 0); }
+.corps i::after { content: ''; position: absolute; inset: 50%; }
+.etiquette { position: absolute; left: 0; top: 0; min-width: 4rem; white-space: nowrap; transition: color .2s; text-shadow: 0 0 3px #f1f2f4, 0 0 3px #f1f2f4, 0 0 6px #f1f2f4; }
+.etiquette b { display: block; font-size: 1.5rem; line-height: 1; font-weight: calc(300 + 500 * var(--f)); font-stretch: calc(80% + 45% * var(--w)); letter-spacing: -.02em; }
+[data-fort] .etiquette, [data-actif] .etiquette, .corps button:focus-visible .etiquette { color: var(--fort); }
+.corps button:focus-visible { outline: 0; }
+.corps button:focus-visible i { outline: calc(3px / var(--e)) solid var(--fort); outline-offset: calc(4px / var(--e)); }
+.question { position: absolute; translate: -50% -50%; display: block; font-weight: 640; font-stretch: 104%; line-height: 1.06; letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+.scene[data-tableau] .corps { visibility: hidden; }
+/* sans WebGL, la goutte est dessinée ici */
+.scene[data-repli] .corps button { opacity: 1; }
+.scene[data-repli] .corps button > span { visibility: hidden; }
+.scene[data-repli][data-ouvert] .corps button > span { visibility: visible; }
+.scene[data-repli] .corps i { background: radial-gradient(circle at 38% 24%, #fff 0 7%, #eef0f2 16%, #a9aeb6 38%, #3f434b 52%, #b9bec5 66%, #eceef0 84%, #8c929b 100%); box-shadow: 0 14px 22px -8px #15171c59; }
+.scene[data-repli] .corps [data-sujet] i { background: radial-gradient(circle at 36% 24%, #ff7a52 0, var(--accent) 34%, #ef4219 82%, #d43610 100%); }
+
+/* ---- l'outil */
+.outil { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto / 22rem minmax(0, 1fr); column-gap: 2rem; padding: 4.6rem var(--marge) 0; opacity: var(--outil, 0); pointer-events: none; }
+.scene[data-ouvert] .outil :is(button, a, input, table) { pointer-events: auto; }
+.texte { align-self: center; display: grid; gap: 1.1rem; }
+.consigne { font: 700 clamp(2rem, 3.1vw, 2.9rem)/.98 var(--texte); font-stretch: 122%; letter-spacing: -.035em; text-wrap: balance; }
+.legende { color: var(--second); }
+.lecture { display: grid; gap: .7rem; padding-top: 1.1rem; border-top: 1px solid var(--ligne); font-size: 1.12rem; line-height: 1.42; min-height: 16.5rem; align-content: start; }
+.sujet { color: var(--second); }
+.r b { font-weight: 700; font-stretch: 115%; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.5rem; }
+.plein, .nu { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; font-weight: 560; }
+.plein { padding: 0 1.35rem; border-radius: 99px; background: var(--fort); color: #fff; transition: background .2s; }
+.nu { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+@media (hover: hover) { .plein:hover { background: #3a3e47; } .nu:hover { text-decoration-thickness: 2px; } }
+.zone { position: relative; min-width: 0; }
+
+.pied { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0 2rem; padding-bottom: 1rem; }
+.cle { display: flex; align-items: center; gap: .55rem; }
+.cle i { width: 1.4rem; height: 2px; background: var(--fort); }
+.cle i[data-de] { background: var(--accent); }
+.cle i:not(:first-child) { margin-left: .8rem; }
+.exemple { justify-self: end; color: var(--second); font-size: .94rem; }
+.bande { grid-column: 1 / -1; position: relative; height: 5.6rem; border-block: 1px solid var(--ligne); }
+.bande input { position: absolute; inset: 0 0 -1.8rem; width: 100%; height: calc(100% + 1.8rem); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.bande:has(input:focus-visible) { outline: 3px solid var(--fort); outline-offset: 3px; }
+.bulle { position: absolute; bottom: calc(100% + .5rem); translate: -50%; padding: .6rem .8rem; background: #fff; white-space: nowrap; font-size: .94rem; line-height: 1.35; box-shadow: 0 8px 24px -10px #15171c4d; pointer-events: none; }
+.bulle b { font-size: 1.05rem; font-weight: 680; }
+.bulle[data-bord] { translate: -100%; }
+.mois { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); padding-top: .3rem; color: var(--second); font-size: .94rem; }
+.mois li { min-width: 0; }
+.mois [data-ici] { color: var(--fort); font-weight: 700; }
+
+/* ---- le même contenu en tableau */
+.tableau { display: none; position: absolute; inset: 0; align-content: safe center; justify-items: start; gap: .6rem; overflow: hidden auto; overscroll-behavior: contain; }
+.scene[data-tableau] .tableau { display: grid; }
+:global(html:not(.js)) .tableau { display: grid; }
+.tableau table { width: 100%; border-collapse: collapse; }
+.tableau td { font-variant-numeric: tabular-nums; }
+.tableau caption { text-align: left; padding-bottom: .7rem; font: 680 1.5rem/1.1 var(--texte); font-stretch: 112%; letter-spacing: -.02em; color: var(--fort); }
+.tableau :is(td, th) { height: clamp(1.9rem, 4.6svh, 2.75rem); padding: 0 .8rem 0 0; text-align: right; font-weight: 400; border-top: 1px solid var(--ligne); white-space: nowrap; }
+.tableau thead th { color: var(--second); border: 0; }
+.tableau th:first-child { text-align: left; }
+/* quand les gouttes ne peuvent pas venir se poser en face des lignes */
+.scene:not([data-puces]) [data-puce] { background: radial-gradient(circle, var(--second) 5px, transparent 5.5px); }
+.scene:not([data-puces]) [data-sujet] [data-puce] { background: radial-gradient(circle, var(--accent) 5px, transparent 5.5px); }
+.tableau [data-puce] { display: inline-block; width: 1.9rem; height: 1rem; vertical-align: middle; margin-right: .5rem; }
+.tableau tbody button { height: 100%; }
+.tableau tbody button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.tableau [data-sujet] > * { font-weight: 680; }
+
+/* ---- petit écran : la question est sous le pouce, les gouttes tombent vers elle */
+@container scene (max-width: 899px) {
+  .outil { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); padding: 1rem var(--marge) 8.4rem; }
+  .texte { align-self: start; gap: .5rem; }
+  .consigne { font-size: 1.5rem; }
+  .exemple, .r { display: none; }
+  .legende { font-size: .95rem; line-height: 1.3; }
+  .scene[data-tableau] .texte > :not(.actions) { display: none; }
+  .lecture { padding: 0; border: 0; font-size: 1rem; line-height: 1.35; min-height: 5.6em; }
+  .sujet { display: none; }
+    .actions { position: absolute; z-index: 1; left: var(--marge); right: var(--marge); bottom: 5.3rem; flex-wrap: nowrap; justify-content: space-between; white-space: nowrap; }
+  .corps button { font-size: .95rem; }
+  .etiquette b { font-size: 1.3rem; }
+  .corps button:not([data-fort], [data-actif]) .etiquette b { display: none; }
+  .pied { gap: 0 1rem; padding-bottom: 0; grid-template-columns: minmax(0, 1fr) auto; }
+  .pied :is(p, button) { white-space: nowrap; }
+  .tableau { font-size: .95rem; }
+  .tableau caption { font-size: 1.15rem; }
+  .tableau :is(td, th) { padding-right: .5rem; height: clamp(1.9rem, 4.5svh, 2.75rem); }
+  .tableau :is(td, th):last-child { padding-right: 0; }
+  .tableau [data-puce] { width: 1.4rem; margin-right: .3rem; }
+  .bande { height: 3.6rem; }
+  .mois { font-size: .94rem; }
+  .mois span { display: none; }
+  .mois [data-ici] span { display: block; width: max-content; }
+  .large { display: none; }
+}
+@media (max-height: 740px) and (max-width: 899px) { .racine:not(.mini) .legende { display: none; } }
+@media (max-height: 780px) and (min-width: 900px) { .legende { display: none; } .bande { height: 4.4rem; } .lecture { min-height: 12rem; } }
+.mini { height: 100%; }
+.mini .scene { position: relative; top: 0; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .racine:not(.mini) { height: 220svh; } }

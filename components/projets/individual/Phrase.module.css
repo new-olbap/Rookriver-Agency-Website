@@ -1,0 +1,76 @@
+/* Une feuille réglée. Une ligne du papier = une ligne de texte ; les traits d'encre suivent ces lignes. */
+.cadre { container-type: inline-size; }
+.feuille { --marge-g: 26px; --pas: round(1.62em, 1px); --bas: 0px; position: relative; isolation: isolate; padding-left: var(--marge-g); font-size: 1.3125rem; }
+.feuille::before { content: ''; position: absolute; z-index: -1; inset: 0 -50vw; background: repeating-linear-gradient(transparent 0 calc(var(--pas) - 1px), var(--ligne) 0 var(--pas)) 0 calc(var(--pas) * -.13); }
+.corps { position: relative; min-height: calc(var(--pas) * 15); }
+.phrase { font-weight: 420; line-height: var(--pas); text-wrap: wrap; hyphens: manual; }
+.fort { font-weight: 680; color: var(--bleu); font-style: normal; }
+.mot { display: inline-block; font: inherit; font-weight: 680; line-height: var(--pas); text-align: inherit; touch-action: manipulation; }
+.mot i { display: inline-block; font-style: normal; transition: translate .3s cubic-bezier(.2, .9, .3, 1); }
+@media (hover: hover) { .mot:hover i:first-child { translate: -.09em 0; } .mot:hover i:last-child { translate: .12em 0; } .mot[aria-expanded='true']:hover { text-decoration: line-through .07em; } }
+.mot:focus-visible, .idee:focus-visible, .point:focus-visible { outline: 3px solid var(--point); outline-offset: 1px; }
+
+/* Fermée : hors du texte mais trouvable par la recherche du navigateur. Sans JavaScript, tout est ouvert. */
+:global(.js) .frag[data-ferme] { display: none; }
+@supports (content-visibility: hidden) { :global(.js) .frag[data-ferme][hidden] { display: block !important; content-visibility: hidden; position: absolute; width: 1px; height: 1px; overflow: clip; } }
+:global(html:not(.js)) .signe { display: none; }
+
+.idee { padding-bottom: .09em; background: linear-gradient(var(--bleu), var(--bleu)) 0 100% / 100% 1.6px no-repeat; }
+.repere { background: linear-gradient(color-mix(in srgb, var(--point) 38%, transparent) 0 0) 0 60% / 0% 74% no-repeat; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size .5s cubic-bezier(.6, 0, .2, 1); }
+.feuille[data-vue='recruteur'] .repere { background-size: 100% 74%; }
+
+/* Pendant que les mots coulent, le vrai texte est transparent et le calque joue sa place. */
+.phrase[data-coule], .phrase[data-coule] * { color: transparent !important; }
+.phrase[data-coule] .idee { background-size: 0 1.6px; }
+.phrase[data-coule] .repere { background-size: 0 74% !important; transition: none; }
+.calque { position: absolute; inset: 0; pointer-events: none; clip-path: inset(-100vh -.12em); font-weight: 420; }
+.calque span { position: absolute; white-space: pre; will-change: transform; transform-origin: 0 50%; }
+
+.point { position: relative; display: inline-block; width: .64em; height: .64em; margin-left: .14em; cursor: grab; touch-action: none; border-radius: 50%; }
+.point::after { content: ''; position: absolute; inset: calc(50% - 1.5rem); }
+.point i { position: absolute; inset: 0; border-radius: 50%; background: var(--point); }
+.point[data-tire] { cursor: grabbing; z-index: 3; }
+.point i::after { content: attr(data-temps); position: absolute; left: 50%; bottom: calc(100% + 1.1rem); translate: -50% 0; padding: .1em .5em; background: var(--encre); color: var(--papier); font-size: 1.0625rem; font-weight: 600; line-height: 1.6; white-space: nowrap; opacity: 0; }
+.point[data-tire] i::after { opacity: 1; }
+
+.svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; max-width: none; }
+.encre path { fill: none; stroke: var(--bleu); stroke-width: 1.5; stroke-dasharray: 1; transition: opacity .25s, stroke-width .25s; }
+.encre path[data-gras] { stroke-width: 3; stroke-linecap: butt; }
+.encre text { fill: var(--bleu); font-size: 1.0625rem; font-weight: 640; }
+.encre [data-neuf] path { animation: trait .8s calc(var(--n) * 70ms) cubic-bezier(.5, 0, .1, 1) both; }
+.encre [data-neuf] text { animation: apparait .3s calc(var(--n) * 70ms) both; }
+@keyframes trait { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes apparait { from { opacity: 0; } }
+.phrase[data-coule] { --x: 0; }
+.corps:has([data-coule]) .encre { opacity: 0; }
+.feuille[data-vise] .encre g:not([data-vif]) { opacity: .22; }
+.encre g { transition: opacity .25s; }
+.encre g[data-vif] path { stroke-width: 3.4; }
+.idee[data-vif] { background-size: 100% 100%; color: var(--papier); }
+.fil { fill: none; stroke: var(--bleu); stroke-width: 2; }
+.echelle { display: none; }
+
+.barre { position: sticky; z-index: 2; bottom: var(--bas); display: flex; align-items: center; margin-left: calc(var(--marge-g) * -1); padding-block: .5rem; }
+.barre::before { content: ''; position: absolute; z-index: -1; inset: 0 -50vw calc(var(--bas) * -1); background: var(--papier); }
+.barre::after { content: ''; position: absolute; inset: -2px 0 auto; height: 2px; background: var(--bleu); }
+.mesure { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.vues { display: flex; flex: 1; gap: .25rem; }
+.vues button { flex: 1 1 auto; min-height: 2.9rem; padding: 0 .55rem; font-size: 1.0625rem; font-weight: 560; font-stretch: 72%; white-space: nowrap; color: var(--bleu); touch-action: manipulation; transition: font-stretch .45s cubic-bezier(.2, .9, .2, 1), background .2s, color .2s; }
+.vues button[aria-pressed='true'] { background: var(--bleu); color: var(--papier); font-stretch: 92%; }
+@media (hover: hover) { .vues button:hover:not([aria-pressed='true']) { font-stretch: 84%; background: color-mix(in srgb, var(--bleu) 9%, transparent); } }
+@container (max-width: 759px) { .vues span { display: none; } }
+@media (max-width: 860px) { .feuille { --bas: calc(4.7rem + env(safe-area-inset-bottom)); } }
+
+@container (min-width: 760px) {
+  .feuille { --marge-g: 150px; --pas: round(1.54em, 1px); padding-right: 8.5rem; font-size: clamp(1.45rem, 2.42cqi, 2.5rem); }
+  .corps { min-height: calc(var(--pas) * 14); }
+  .echelle { display: block; }
+  .echelle path { fill: none; stroke: var(--bleu); stroke-width: 1.4; }
+  .echelle text { fill: var(--bleu); font-size: 1.0625rem; font-weight: 520; }
+  .barre { margin-right: -8.5rem; padding-block: .8rem; gap: 2rem; font-size: 1.125rem; }
+  .mesure { position: static; clip-path: none; width: auto; height: auto; flex: 1; font-weight: 640; color: var(--bleu); }
+  .vues { flex: 0 1 auto; gap: .4rem; }
+  .vues button { padding-inline: 1.1rem; font-size: 1.125rem; }
+}
+@container (min-width: 1100px) { .feuille { --marge-g: 190px; } }
+@media (forced-colors: active) { .point i { background: Highlight; forced-color-adjust: none; } .vues button { border: 1px solid ButtonText; } }

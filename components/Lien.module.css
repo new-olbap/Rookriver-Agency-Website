@@ -1,0 +1,7 @@
+/* La ligne sous le lien est tendue au repos et ondule au survol. */
+.eau { --o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6'%3E%3Cpath d='M0 3C4 0 8 0 12 3S20 6 24 3' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E"); position: relative; color: var(--fort); padding-bottom: .16em; }
+.eau::after { content: ''; position: absolute; inset: auto 0 -.06em; height: 6px; background: currentColor; mask: linear-gradient(#000, #000) 0 50% / 100% 1.5px no-repeat; }
+@media (hover: hover) { .eau:hover::after { mask: var(--o) 0 0 / 24px 6px repeat-x; animation: file .9s linear infinite; } }
+@keyframes file { to { mask-position: 24px 0; } }
+.nav::after { opacity: 0; transition: opacity .2s; }
+.nav:hover::after, .nav:focus-visible::after, .nav[aria-current]::after { opacity: 1; }

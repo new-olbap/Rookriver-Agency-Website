@@ -1,0 +1,4 @@
+.vase { padding-block: 0; }
+.essai { padding-block: clamp(5rem, 9vw, 9rem); }
+.titreEssai { padding-inline: var(--marge); margin-bottom: clamp(1.4rem, 3vw, 2.8rem); }
+.sansjs { padding-inline: var(--marge); } .sansjs dl { display: grid; gap: 1.4rem; margin-top: 1.4rem; } .sansjs dt { font: 400 var(--t-3) var(--affiche); }

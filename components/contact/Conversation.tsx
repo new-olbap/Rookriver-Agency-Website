@@ -1,0 +1,251 @@
+'use client'
+import dynamic from 'next/dynamic'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Bouton } from '@/components/Bouton'
+import { Icone } from '@/components/Icone'
+import { Lien } from '@/components/Lien'
+import { Nom } from '@/components/Marque'
+import { Titre } from '@/components/Titre'
+import { contact as T, descriptions, livre as L, pannes, questions, sansBudget } from '@/content/contact'
+import { studio } from '@/content/studio'
+import { mention, offres, provisoire, valide } from '@/content/tarifs'
+import { erreur, FICHIERS, reponses, sujets, type Retour, type Sujet } from '@/lib/contact'
+import type { Lang } from '@/lib/i18n'
+import { chiffrer, devisOffre, euros, fourchette, type Choix } from '@/lib/prix'
+import { jouer } from '@/lib/son'
+import type { Chute } from './Bassin'
+import { Champs } from './Champs'
+import { estSujet, facultatifs, fautes as verifierTout, fichiersBons, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Fautes, type Question, type Valeurs } from './lettre'
+import s from './Conversation.module.css'
+
+const Bassin = dynamic(() => import('./Bassin').then(m => m.Bassin), { ssr: false })
+const CLE = 'rr-contact'
+export type Depart = { sujet: string; choix: Choix | null; vu: string | null; acompte: 'recu' | 'annule' | null }
+type Etat = 'ecrit' | 'envoi' | 'livre' | keyof typeof pannes
+type Ici = Question | 'fin'
+
+export function Conversation({ lang, depart, secours }: { lang: Lang; depart: Depart; secours: ReactNode }) {
+  const [v, setV] = useState<Valeurs>({ ...vide, sujet: depart.sujet, budget: depart.choix?.budget ? euros(depart.choix.budget, lang) : '' })
+  const [faits, setFaits] = useState<string[]>(depart.sujet ? ['sujet'] : [])
+  const [ici, setIci] = useState<Ici>('nom')
+  const [tout, setTout] = useState(false)
+  const [fautes, setFautes] = useState<Fautes>({})
+  const [fichiers, setFichiers] = useState<File[]>([])
+  const [etat, setEtat] = useState<Etat>('ecrit')
+  const [reference, setReference] = useState('')
+  const [restaure, setRestaure] = useState(false)
+  const [copie, setCopie] = useState<'non' | 'oui' | 'rate'>('non')
+  const [choix, setChoix] = useState(depart.choix)
+  const scene = useRef<HTMLElement>(null), poste = useRef<HTMLDivElement>(null), gouttes = useRef<Chute[]>([]), ouvert = useRef(0), bouge = useRef(false), piege = useRef<HTMLInputElement>(null)
+
+  const suite = parcours(v.sujet), rang = ici === 'fin' ? suite.length : suite.indexOf(ici), nom = prenom(v.nom)
+  const joint = useMemo(() => [choix && resumer(choix, lang), depart.vu && `${T.vu[lang]} : ${depart.vu}`].filter(Boolean).join('\n\n'), [choix, depart.vu, lang])
+  const poser = (c: keyof Valeurs, x: string) => { setV(a => ({ ...a, [c]: x })); setFautes(({ [c]: _, ...reste }) => reste); if (etat !== 'envoi') setEtat('ecrit') }
+
+  const zero = () => { setV(vide); setFaits([]); setFichiers([]); setFautes({}); setRestaure(false); setChoix(null); setEtat('ecrit'); setIci('nom'); ouvert.current = Date.now(); localStorage.removeItem(CLE) }
+  // le brouillon vit sur l'appareil, jamais ailleurs
+  useEffect(() => {
+    ouvert.current = Date.now()
+    try {
+      const b = JSON.parse(localStorage.getItem(CLE) ?? 'null') as { v?: Record<string, unknown>; faits?: unknown[] } | null
+      if (b?.v) {
+        const w = { ...vide }
+        for (const c of Object.keys(vide) as (keyof Valeurs)[]) if (typeof b.v[c] === 'string') w[c] = b.v[c].slice(0, 6000)
+        if (depart.sujet) w.sujet = depart.sujet
+        const f = [...new Set([...(Array.isArray(b.faits) ? b.faits : []), ...(depart.sujet ? ['sujet'] : [])])].filter(c => typeof c === 'string' && c in vide) as string[]
+        setV(w); setFaits(f); setIci(suivante(w, f)); setRestaure(true)
+      }
+    } catch { /* brouillon illisible : on repart d'une page blanche */ }
+    addEventListener('rr-effacer', zero)
+    return () => removeEventListener('rr-effacer', zero)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule lecture, à l'ouverture
+  }, [])
+  useEffect(() => { if (etat !== 'livre' && (v.nom || v.description || v.courriel)) try { localStorage.setItem(CLE, JSON.stringify({ v, faits })) } catch { /* stockage plein ou interdit : la lettre reste à l'écran */ } }, [v, faits, etat])
+  // une estimation jointe depuis le bas de la page arrive par l'adresse
+  const cleChoix = JSON.stringify(depart.choix)
+  useEffect(() => { if (!depart.choix) return; setChoix(depart.choix); setV(a => a.sujet ? a : { ...a, sujet: 'devis' }); setFaits(a => a.includes('sujet') ? a : [...a, 'sujet']) }, [cleChoix]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // le clavier du téléphone mange le bas de l'écran : le bouton remonte d'autant
+  useEffect(() => {
+    const vv = visualViewport; if (!vv) return
+    const f = () => scene.current?.style.setProperty('--clavier', `${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px`)
+    vv.addEventListener('resize', f); vv.addEventListener('scroll', f)
+    return () => { vv.removeEventListener('resize', f); vv.removeEventListener('scroll', f) }
+  }, [])
+  // après un geste, on place le curseur dans la question suivante
+  useEffect(() => {
+    if (!bouge.current) return
+    bouge.current = false
+    const p = poste.current; if (!p) return
+    p.querySelector<HTMLElement>('[data-champ]')?.focus({ preventScroll: true })
+    if (p.getBoundingClientRect().top < 70 || p.getBoundingClientRect().top > innerHeight * .6) p.scrollIntoView({ block: 'start' })
+  }, [ici, tout, etat])
+
+  const aller = (q: Ici) => { bouge.current = true; setTout(false); setFautes({}); if (etat !== 'envoi') setEtat('ecrit'); setIci(q) }
+  const valider = (c: Ici, w: Valeurs, de: Element | null) => {
+    if (c === 'fin') return
+    const f = verifierTout(w, c === 'reponse' ? ['reponse', 'telephone'] : [c])
+    if (Object.keys(f).length) { setFautes(f); jouer('erreur'); return poste.current?.querySelector<HTMLElement>(f.telephone ? '#pas-telephone' : '[data-champ]')?.focus() }
+    const r = de?.getBoundingClientRect(); if (r) gouttes.current.push({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+    const g = [...new Set([...faits, c])]
+    bouge.current = true; setFautes({}); setFaits(g); setIci(suivante(w, g))
+  }
+  const choisir = (c: Question, x: string, de: Element) => { const w = { ...v, [c]: x }; poser(c, x); valider(c, w, de) }
+
+  const envoyer = async () => {
+    if (etat === 'envoi') return
+    const f: Fautes = { ...verifierTout(v), ...(!fichiersBons(fichiers) && { fichiers: 'fichiers' }) }
+    const fautif = (f: Fautes) => {
+      jouer('erreur'); setEtat('ecrit'); bouge.current = true
+      const premier = [...suite, 'entreprise', 'budget', 'date'].find(q => f[q as Question] || (q === 'description' && f.fichiers) || (q === 'reponse' && f.telephone)) as Question | undefined
+      if (!tout) setIci(premier ?? 'nom')
+      setFautes(f)
+      if (tout) document.getElementById(`tout-${Object.keys(f).sort((a, b) => ordreEcran.indexOf(a) - ordreEcran.indexOf(b))[0]}`)?.focus()
+    }
+    if (Object.keys(f).length) return fautif(f)
+    if (!navigator.onLine) return setEtat('hors_ligne')
+    bouge.current = false; setEtat('envoi')
+    const corps = new FormData()
+    for (const [k, x] of Object.entries(v)) if (x && (k !== 'telephone' || v.reponse === 'telephone')) corps.append(k, x)
+    for (const x of fichiers) corps.append('fichiers', x)
+    corps.append('langue', lang); corps.append('estimation', joint.slice(0, 8000)); corps.append('rr_site', piege.current?.value ?? ''); corps.append('rr_duree', String(Date.now() - ouvert.current))
+    let r: Retour
+    try { r = await (await fetch('/api/contact', { method: 'POST', body: corps, signal: AbortSignal.timeout(45e3) })).json() } catch { jouer('erreur'); return setEtat(navigator.onLine ? 'coupe' : 'hors_ligne') }
+    if (r.etat === 'invalide') return fautif(r.champs)
+    if (r.etat === 'livre') { localStorage.removeItem(CLE); setReference(r.reference); jouer('reussite'); bouge.current = true; scrollTo({ top: 0, behavior: 'instant' }) } else jouer('erreur')
+    setEtat(r.etat)
+  }
+  const texte = texteLettre(v, lang, [fichiers.map(f => f.name).join(', '), joint].filter(Boolean).join('\n\n'))
+  const copier = () => navigator.clipboard.writeText(texte).then(() => setCopie('oui'), () => setCopie('rate'))
+  const ajouter = (l: FileList | null) => { if (!l?.length) return; const n = [...fichiers, ...l]; if (fichiersBons(n)) { setFichiers(n); setFautes(({ fichiers: _, ...r }) => r) } else setFautes(f => ({ ...f, fichiers: 'fichiers' })) }
+
+  const pieces = (
+    <div className={s.pieces}>
+      <label className={s.fichier}><Icone nom="jointe" />{T.joindre[lang]}<input id="tout-fichiers" type="file" className="vh" multiple accept={FICHIERS.types.map(x => '.' + x).join()} aria-describedby="aide-fichiers" onChange={e => { ajouter(e.target.files); e.target.value = '' }} /></label>
+      <p id="aide-fichiers" className={fautes.fichiers ? s.faute : 'petit'} role={fautes.fichiers ? 'alert' : undefined}>{fautes.fichiers ? erreur('fichiers', lang) : T.joindreAide[lang]}</p>
+      {fichiers.length > 0 && <ul>{fichiers.map((f, i) => <li key={i}><span>{f.name}</span><button type="button" onClick={() => setFichiers(fichiers.filter((_, k) => k !== i))} aria-label={`${T.retirer[lang]} ${f.name}`}><Icone nom="fermer" /></button></li>)}</ul>}
+    </div>
+  )
+  const panne = etat in pannes ? pannes[etat as keyof typeof pannes] : null
+  const depot = (
+    <div className={s.depot}>
+      {panne && (
+        <div className={s.panne} role="alert">
+          <p className={s.panneTitre}>{panne.t[lang]}</p><p>{panne.p[lang]}</p>
+          <div className={s.secoursActions}>
+            <button type="button" className={s.trait} onClick={copier}>{copie === 'oui' ? T.copie[lang] : T.copier[lang]}</button>
+            {studio.courriel && <a className={s.trait} href={`mailto:${studio.courriel}?subject=${encodeURIComponent(v.nom)}&body=${encodeURIComponent(texte.slice(0, 1800))}`}>{T.parCourriel[lang]}</a>}
+          </div>
+          {copie === 'rate' && <p>{T.copieRatee[lang]}</p>}
+        </div>
+      )}
+      <Bouton type="submit" grand aria-disabled={etat === 'envoi'}>{etat === 'envoi' ? T.enCours[lang] : panne ? T.encore[lang] : T.envoyer[lang]}</Bouton>
+      <p className="petit">{T.donnees[lang][0]}<Lien vers="confidentialite">{T.donnees[lang][1]}</Lien>{T.donnees[lang][2]}</p>
+    </div>
+  )
+
+  const f = fautes[ici as Question], passe = facultatifs.includes(ici as keyof Valeurs) && !v[ici as Question].trim()
+  const { q, aide } = ici === 'description' ? descriptions[(estSujet(v.sujet) ? v.sujet : 'projet') as Sujet] : questions[ici]
+  const enListe = ici === 'sujet' || ici === 'reponse', sansSaisie = enListe || ici === 'fin' || ici === 'budget', champ = { id: 'pas-champ', 'data-champ': sansSaisie ? undefined : true, 'aria-describedby': f ? 'pas-aide pas-faute' : 'pas-aide', 'aria-invalid': !!f || undefined }
+  const option = (c: Question, x: string, texte: ReactNode, avance = true) => (
+    <button key={x} type="button" className={s.option} aria-pressed={v[c] === x} onClick={e => avance ? choisir(c, x, e.currentTarget) : poser(c, x)}>{texte}</button>
+  )
+
+  const P = phrases(v, lang), vers = (q: Question) => (e: { preventDefault: () => void }) => { e.preventDefault(); aller(q) }
+  const ecrire = (liste: Question[]) => {
+    const l = P.filter(p => liste.includes(p.champ) && (p.mot || (p.champ === ici && !tout)))
+    return l.length > 0 && <p>{l.map(p => <span key={p.champ} className={s.phrase} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot
+      ? <a href="#lettre-question" className={p.champ === 'description' ? s.recit : s.mot} data-mot={p.champ === 'description' ? undefined : ''} onClick={vers(p.champ)}>{p.champ === 'description' && p.mot.length > 230 ? p.mot.slice(0, 220).trimEnd() + '…' : p.mot}<span className="vh">, {T.modifier[lang]}</span></a>
+      : <span className={s.blanc} />}{p.mot && p.apres} </span>)}</p>
+  }
+  const lettre = <>
+    <p className={s.enseigne}><Nom />{nom && <span className={s.avec}> &amp; {nom}</span>}</p>
+    <div className={s.corps}>
+      {ecrire(['nom', 'entreprise', 'sujet'])}{ecrire(['description'])}{ecrire(['budget', 'date'])}{ecrire(['reponse', 'courriel'])}
+      {fichiers.length > 0 && <p className={s.annexe}><Icone nom="jointe" /> {fichiers.map(x => x.name).join(', ')}</p>}
+      {depart.vu && <p className={s.annexe}>{T.vu[lang]} : {depart.vu}</p>}
+      {choix && <Estimation {...{ choix, lang }} retirer={() => setChoix(null)} />}
+    </div>
+  </>
+  const phase = etat === 'livre' || etat === 'envoi' ? etat : panne ? 'trouble' : 'ecrit', poses = suite.filter(c => faits.includes(c)).length, reste = suite.length - rang
+
+  return (
+    <section ref={scene} className={s.scene} data-theme="nuit" data-etat={etat === 'livre' ? 'livre' : undefined} data-tout={tout || undefined} aria-label={T.lettre[lang]}>
+      <div className={s.eau}><Bassin faits={tout ? 0 : poses} total={suite.length} {...{ phase, gouttes, scene }} /></div>
+      <div className={s.plan}>
+        <div className={s.titre}>
+          <Titre niveau={1} className={etat === 'livre' ? 'vh' : s.h1} sortie={false}>{T.titre[lang]}</Titre>
+          {etat !== 'livre' && (tout || rang === 0 || depart.acompte) && <p className={s.intro} role={depart.acompte ? 'status' : undefined}>{depart.acompte ? T.acompte[depart.acompte][lang] : T.intro[lang]}</p>}
+        </div>
+        <noscript className={s.sans}>{secours}</noscript>
+
+        {etat === 'livre' ? (
+          <div className={s.arrivee} ref={poste} data-zone>
+            <h2 tabIndex={-1} data-champ>{L.titre[lang]}</h2>
+            <p className="chapo">{L.texte[lang]}</p>
+            <p className={s.reference}>{reference}</p>
+            <p>{L.suite[(v.reponse || 'courriel') as 'courriel'][lang]} <strong>{v.reponse === 'telephone' ? v.telephone : v.courriel}</strong>.</p>
+            <details className={s.relire}><summary>{L.relire[lang]}</summary>{lettre}</details>
+            <Bouton genre="ligne" onClick={() => { bouge.current = true; zero() }}>{L.autre[lang]}</Bouton>
+          </div>
+        ) : tout ? (
+          <form className={s.formulaire} noValidate data-zone onSubmit={e => { e.preventDefault(); envoyer() }}>
+            <div ref={poste} className={s.entete}><h2 tabIndex={-1} data-champ>{T.lettre[lang]}</h2><button type="button" className={s.trait} onClick={() => aller(suivante(v, faits))}>{T.parPas[lang]}</button></div>
+            {Object.keys(fautes).length > 0 && <p className="vh" role="alert">{Object.values(fautes).map(c => erreur(c, lang)).join(' ')}</p>}
+            <div className={s.champs}><Champs {...{ v, lang, fautes, poser }} /></div>
+            {pieces}{choix && <Estimation {...{ choix, lang }} retirer={() => setChoix(null)} />}{depot}
+          </form>
+        ) : <>
+          <form className={s.question} noValidate id="lettre-question" aria-busy={etat === 'envoi'} onSubmit={e => { e.preventDefault(); if (ici === 'fin') envoyer(); else valider(ici, v, (e.nativeEvent as SubmitEvent).submitter) }}>
+            <div className={s.poste} ref={poste} key={ici} data-zone role={enListe ? 'group' : undefined} aria-labelledby={enListe ? 'pas-question' : undefined}>
+              <h2 id="pas-question" {...(sansSaisie && { tabIndex: -1, 'data-champ': true })}>{enListe || ici === 'fin' ? q[lang] : <label htmlFor="pas-champ">{q[lang]}</label>}</h2>
+              <p id="pas-aide" className={s.aide}>{aide[lang]}</p>
+              {ici === 'sujet' && <div className={s.options}>{(Object.keys(sujets) as Sujet[]).map(k => option('sujet', k, sujets[k][lang]))}</div>}
+              {ici === 'reponse' && <div className={s.options}>
+                {(Object.keys(reponses) as (keyof typeof reponses)[]).map(k => option('reponse', k, reponses[k][lang], k !== 'telephone'))}
+                {v.reponse === 'telephone' && <div className={s.tel}><label htmlFor="pas-telephone">{TEL[lang]}</label><input id="pas-telephone" className={s.saisie} type="tel" autoComplete="tel" enterKeyHint="next" value={v.telephone} onChange={e => poser('telephone', e.target.value)} aria-invalid={!!fautes.telephone || undefined} aria-describedby={fautes.telephone ? 'pas-faute' : undefined} /></div>}
+              </div>}
+              {ici === 'budget' && <div className={`${s.options} ${s.serre}`}>
+                {(['essentiel', 'signature', 'immersion'] as const).map(k => { const prix = fourchette(devisOffre(k)!.cuivre, lang); return option('budget', `${offres[k].nom[lang]}, ${prix}`, <><span>{offres[k].nom[lang]}</span> <small>{prix}</small></>) })}
+                {option('budget', sansBudget[lang].replace(/^J/, 'j'), sansBudget[lang])}
+                <p className="petit">{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+              </div>}
+              {ici === 'description' ? <textarea {...champ} className={`${s.saisie} ${s.long}`} rows={3} maxLength={6000} value={v.description} onChange={e => poser('description', e.target.value)} />
+                : ici !== 'fin' && !enListe && <input {...champ} key={ici} className={`${s.saisie} ${ici === 'nom' ? s.grand : ''}`} enterKeyHint="next" value={v[ici]} onChange={e => poser(ici, e.target.value)}
+                  {...{ nom: { type: 'text', autoComplete: 'name' }, courriel: { type: 'email', autoComplete: 'email', inputMode: 'email' as const, spellCheck: false }, entreprise: { type: 'text', autoComplete: 'organization' }, date: { type: 'date' }, budget: { type: 'text', placeholder: T.montant[lang] } }[ici]} />}
+              {(f || fautes.telephone) && <p id="pas-faute" className={s.faute} role="alert">{erreur((f || fautes.telephone)!, lang)}</p>}
+              {ici === 'description' && pieces}
+              {ici === 'fin' && depot}
+            </div>
+            <div className={s.gestes} data-ancre="etroit">
+              {ici !== 'fin' && (!enListe || (ici === 'reponse' && v.reponse === 'telephone')) && <button key={ici} className={s.goutte}><svg viewBox="0 0 100 124" aria-hidden="true"><path d="M50 2C56 26 96 48 96 78C96 104 75 122 50 122S4 104 4 78C4 48 44 26 50 2Z" /></svg><span>{passe ? T.passer[lang] : T.suivant[lang]}</span></button>}
+              <p className={s.compte} aria-live="polite">{ici !== 'fin' && (lang === 'fr' ? `Encore ${reste === 1 ? 'une question' : `${reste} questions`}` : `${reste === 1 ? 'One question' : `${reste} questions`} to go`)}</p>
+              {rang > 0 && <button type="button" className={s.trait} onClick={() => aller(suite[rang - 1])}>{T.revenir[lang]}</button>}
+            </div>
+          </form>
+          <aside className={s.puits} data-ancre="large" data-zone aria-label={T.lettre[lang]}>{lettre}</aside>
+          <div className={s.autres}>
+            <button type="button" className={s.trait} onClick={() => { bouge.current = true; setFautes({}); setTout(true) }}>{T.tout[lang]}</button>
+            {(v.nom || v.description || restaure) && <button type="button" className={s.trait} onClick={() => { bouge.current = true; zero() }}>{T.effacer[lang]}</button>}
+            {restaure && <p className="petit" role="status">{T.brouillon[lang]}</p>}
+          </div>
+        </>}
+        <input ref={piege} className={s.piege} name="rr_site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      </div>
+    </section>
+  )
+}
+const ordreEcran = ['nom', 'courriel', 'sujet', 'entreprise', 'description', 'budget', 'date', 'reponse', 'telephone', 'fichiers']
+const TEL = { fr: 'À quel numéro ?', en: 'On which number?' }
+
+function Estimation({ choix, lang, retirer }: { choix: Choix; lang: Lang; retirer: () => void }) {
+  const d = chiffrer(choix)
+  return (
+    <details className={s.estimation}>
+      <summary>{T.estimation[lang]} : {fourchette(d.cuivre, lang)}</summary>
+      <ul>{d.lignes.map(l => <li key={l.id}><span>{l.nom[lang]}</span><span>{l.compris ? (lang === 'fr' ? 'compris' : 'included') : [l.cuivre[1] && fourchette(l.cuivre, lang), l.eau[1] && `${fourchette(l.eau, lang)} ${T.parMois[lang]}`].filter(Boolean).join(', ')}</span></li>)}</ul>
+      <p className="petit">{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
+      <button type="button" className={s.trait} onClick={retirer}>{T.retirer[lang]}</button>
+    </details>
+  )
+}

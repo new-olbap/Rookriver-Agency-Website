@@ -1,0 +1,13 @@
+.panneau { position: relative; padding: 1.5rem 1.6rem 1.4rem; background: var(--papier); color: var(--encre); box-shadow: 0 0 0 2.5px var(--encre), 10px 12px 0 rgb(16 38 74 / .16); }
+.panneau > p { margin: 1.1rem 0 0; padding-top: .9rem; border-top: 2px solid var(--encre); font-size: 1.2rem; line-height: 1.32; }
+.feuille h3 { margin: 0 2.5rem .7rem 0; font: 800 1.9rem/1 var(--flux), sans-serif; color: var(--encre); letter-spacing: -.01em; }
+.feuille dl { display: grid; gap: .55rem; margin: 0; }
+.feuille dt { font: 500 1.05rem/1.2 var(--flux), sans-serif; opacity: .78; }
+.feuille dd { margin: 0; font-size: 1.45rem; line-height: 1.22; overflow-wrap: anywhere; }
+.panneau[data-mode='avant'] dd { font-family: var(--main), cursive; font-size: 1.28rem; color: var(--accent); }
+.panneau[data-mode='avant'] [data-neuf] dd { color: var(--encre); }
+.panneau[data-mode='apres'] dd { color: var(--eau-6); font-weight: 600; font-variation-settings: 'slnt' 14; }
+.panneau[data-mode='apres'] [data-neuf] dd { font-family: var(--main), cursive; font-size: 1.28rem; font-variation-settings: normal; color: var(--encre); }
+.feuille s { text-decoration-thickness: 2px; opacity: .8; }
+.fermer { position: absolute; top: .6rem; right: .6rem; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--accent); cursor: pointer; }
+.fermer svg { width: 20px; }

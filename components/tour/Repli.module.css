@@ -1,0 +1,11 @@
+/* une seule image est téléchargée : celle de la lumière et du format en cours */
+.r { width: 100%; height: 100%; background: var(--jour) 50% var(--p, 66%) / cover no-repeat; }
+:global([data-heure='aube']) .r { background-image: var(--aube); }
+:global([data-heure='soir']) .r { background-image: var(--soir); }
+:global([data-heure='nuit']) .r { background-image: var(--nuit); }
+@media (max-aspect-ratio: 17/20) {
+  .r { background-image: var(--jour-e); background-position-y: var(--pe, var(--p, 66%)); }
+  :global([data-heure='aube']) .r { background-image: var(--aube-e); }
+  :global([data-heure='soir']) .r { background-image: var(--soir-e); }
+  :global([data-heure='nuit']) .r { background-image: var(--nuit-e); }
+}

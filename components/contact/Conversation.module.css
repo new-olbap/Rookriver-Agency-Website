@@ -1,0 +1,136 @@
+/* L'étang reste en place pendant que la lettre défile devant lui. */
+.scene { --clavier: 0px; --colonne: min(34vw, 62svh, 42rem); position: relative; isolation: isolate; overflow: clip; }
+.eau { position: absolute; inset: 0; z-index: -1; }
+.etang { height: 100%; }
+.toile { position: sticky; top: 0; width: 100%; height: 100svh; max-width: none; background: var(--nuit); }
+.plan { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--gouttiere); min-height: 100svh; padding: clamp(5.8rem, 12svh, 8rem) var(--marge) 1.8rem; }
+
+.titre { grid-area: 1 / 1 / 2 / 5; }
+.h1 { font-size: clamp(3.4rem, min(6.9vw, 14svh), 9rem); line-height: .84; white-space: nowrap; letter-spacing: -.045em; margin-left: -.05em; }
+.intro { max-width: 30em; margin-top: 1.4rem; }
+
+/* la question */
+.question { grid-area: 2 / 1 / 3 / 5; display: flex; flex-direction: column; justify-content: center; max-width: 38rem; padding-block: 1.6rem 1rem; scroll-margin-top: 6rem; }
+.poste { scroll-margin-top: 5.5rem; animation: venir .7s var(--riviere) both; }
+@keyframes venir { from { translate: 0 1.1rem; clip-path: inset(0 0 100% 0); } to { translate: 0; clip-path: inset(-1rem); } }
+.poste h2, .entete h2, .arrivee h2 { outline: none; }
+.poste h2 { font-size: clamp(1.5rem, 2.35vw, 2.6rem); line-height: 1.04; letter-spacing: -.028em; }
+.aide { margin-top: .5rem; }
+.saisie { width: 100%; min-height: 3.25rem; margin-top: .4rem; padding: .3rem 0 .45rem; background: none; border: 0; border-bottom: 2px solid var(--vert); border-radius: 0; color: var(--fort); caret-color: var(--cuivre); font-size: max(1.0625rem, 16px); line-height: 1.4; accent-color: var(--cuivre); }
+.saisie::placeholder { color: var(--avant); opacity: .75; }
+.saisie:focus { outline: none; border-color: var(--cuivre); box-shadow: 0 2px 0 var(--cuivre); }
+.saisie[aria-invalid] { border-bottom-style: dashed; border-color: var(--cuivre); }
+.saisie option { background: var(--nuit); color: var(--ecume); }
+.poste .saisie { margin-top: .9rem; font-size: clamp(1.35rem, 2.1vw, 2.2rem); }
+.poste .grand { font: 400 clamp(2rem, 4vw, 4.2rem)/1.15 var(--affiche); letter-spacing: -.035em; }
+.poste .long { font-size: clamp(1.15rem, 1.45vw, 1.5rem); field-sizing: content; min-height: 6.4rem; max-height: 15rem; resize: none; }
+.faute { margin-top: .6rem; color: var(--cuivre); font-weight: 600; }
+
+.options { margin-top: .8rem; }
+.option { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; padding: .55rem 0 .6rem; border-bottom: 1px solid var(--ligne); font: 400 clamp(1.15rem, 1.5vw, 1.6rem)/1.15 var(--affiche); letter-spacing: -.02em; color: var(--fort); text-align: left; font-variation-settings: 'EROS' 0; transition: font-variation-settings .5s var(--riviere), padding .3s var(--tour), border-color .3s; }
+.option small { font: 400 1rem/1.3 var(--texte); letter-spacing: 0; color: var(--avant); }
+.option[aria-pressed='true'] { border-bottom: 2px solid var(--cuivre); padding-left: 1rem; }
+@media (hover: hover) { .option:hover { font-variation-settings: 'EROS' 100; border-color: var(--cuivre); padding-left: 1rem; } }
+.serre .option { min-height: 2.75rem; padding-block: .4rem .45rem; }
+.options > .petit { margin-top: .7rem; }
+.tel { margin-top: 1rem; }
+
+.pieces { margin-top: .9rem; }
+.fichier { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding-right: .4rem; color: var(--fort); cursor: pointer; }
+.fichier:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pieces li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ligne); overflow-wrap: anywhere; }
+.pieces li button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; }
+
+/* la goutte : le bouton qui tombe dans l'eau */
+.gestes { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.3rem; min-height: 7rem; }
+.goutte { position: relative; display: grid; place-items: center; flex: none; width: 5.9rem; height: 7rem; padding-top: 1.7rem; color: var(--encre); font: 400 1rem/1 var(--affiche); letter-spacing: -.02em; touch-action: manipulation; -webkit-tap-highlight-color: transparent; animation: perler .9s var(--remous) both; transform-origin: 50% 0; }
+.goutte svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ecume); transition: fill .3s; }
+.goutte span { position: relative; }
+.goutte:active svg { scale: .92 1.06; }
+@media (hover: hover) { .goutte:hover svg { fill: var(--vert); } }
+@keyframes perler { from { scale: 0; } to { scale: 1; } }
+.trait { min-height: 2.75rem; color: var(--avant); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; text-align: left; }
+.trait:hover { color: var(--fort); text-decoration-thickness: 2px; }
+.compte:empty { display: none; }
+
+/* la lettre, à l'intérieur du mur */
+.puits { grid-area: 1 / 5 / 4 / 9; place-self: start center; position: sticky; top: calc(51svh - var(--colonne) / 2); margin-top: calc(51svh - var(--colonne) / 2 - clamp(5.8rem, 12svh, 8rem)); display: flex; flex-direction: column; justify-content: center; width: var(--colonne); min-height: var(--colonne); padding: 0 1rem; }
+.enseigne { font-size: clamp(1.5rem, 2.3vw, 2.6rem); line-height: 1.05; color: var(--fort); }
+.enseigne, .enseigne > span { overflow-wrap: anywhere; }
+.avec { font-family: var(--affiche); letter-spacing: -.035em; font-variation-settings: 'EROS' 50; animation: couler .9s var(--riviere) both; }
+@keyframes couler { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20%); } }
+.corps { margin-top: 1.2rem; font-size: clamp(1.1rem, 1.42vw, 1.55rem); line-height: 1.5; }
+.corps p + p { margin-top: .7em; }
+.mot { font-family: var(--affiche); font-size: .97em; letter-spacing: -.015em; color: var(--fort); text-decoration: underline; text-decoration-color: var(--cuivre); text-decoration-thickness: 1.5px; text-underline-offset: .22em; overflow-wrap: anywhere; font-variation-settings: 'EROS' 0; }
+.recit { color: var(--fort); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cuivre) 70%, transparent); text-decoration-thickness: 1px; text-underline-offset: .28em; overflow-wrap: anywhere; white-space: pre-line; }
+@media (hover: hover) { .mot:hover, .recit:hover { text-decoration-thickness: 3px; } }
+.blanc { display: inline-block; width: 5.5em; height: 1.05em; vertical-align: -.2em; border-bottom: 1.5px dashed var(--vert); }
+.annexe { display: flex; gap: .4em; align-items: baseline; font-size: var(--t-petit); }
+.estimation { margin-top: 1rem; border-top: 1px solid var(--ligne); font-size: 1rem; }
+.estimation summary, .relire summary { min-height: 2.75rem; padding-block: .6rem; cursor: pointer; color: var(--fort); }
+.estimation li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .3rem; border-bottom: 1px solid var(--ligne); }
+.estimation li span + span { text-align: right; }
+.estimation .petit { margin-top: .5rem; }
+
+.autres { grid-area: 3 / 1 / 4 / 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.6rem; }
+.autres p { flex-basis: 100%; }
+
+/* envoi et pannes */
+.depot { display: grid; gap: 1.1rem; justify-items: start; margin-top: 1.4rem; }
+.panne { border-left: 4px solid var(--cuivre); padding: .2rem 0 .2rem 1.2rem; }
+.panneTitre { font: 400 1.35rem/1.15 var(--affiche); letter-spacing: -.02em; color: var(--fort); margin-bottom: .4rem; }
+.secoursActions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .3rem; }
+
+/* tout d'un coup */
+.formulaire { grid-area: 1 / 5 / 4 / 9; }
+.scene[data-tout] .plan { grid-template-rows: auto; padding-bottom: 5rem; }
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; margin-bottom: 1.4rem; scroll-margin-top: 6rem; }
+.entete h2 { font-size: var(--t-3); }
+.champs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gouttiere); }
+.champs > div { display: flex; flex-direction: column; justify-content: flex-end; }
+.champs > .large { grid-column: 1 / -1; }
+.champs label { color: var(--fort); font-weight: 600; }
+.champs textarea { resize: vertical; min-height: 9rem; }
+.champs .petit { margin-top: .4rem; }
+
+/* arrivée : on a pris de la hauteur, la tour est debout */
+.arrivee { grid-area: 1 / 1 / 4 / 4; align-self: end; display: grid; gap: 1rem; justify-items: start; padding-bottom: 2rem; }
+.arrivee h2 { font-size: clamp(3.4rem, min(7.4vw, 14svh), 9rem); line-height: .86; letter-spacing: -.045em; margin-left: -.05em; white-space: nowrap; animation: couler 1.4s .3s var(--riviere) both; }
+.reference { font: 400 clamp(1.5rem, 2.3vw, 2.4rem)/1.1 var(--affiche); color: var(--fort); border-block: 1px solid var(--ligne); padding-block: .7rem; user-select: all; }
+.arrivee strong { color: var(--fort); overflow-wrap: anywhere; }
+.relire { width: 100%; }
+
+/* sans JavaScript */
+:global(html:not(.js)) :is(.question, .puits, .autres, .eau) { display: none; }
+.sans { grid-area: 1 / 5 / 4 / 9; }
+.secours { display: grid; gap: 1.4rem; }
+.envoi { justify-self: start; min-height: 3.5rem; padding: .8rem 1.8rem; background: var(--ecume); color: var(--encre); font: 400 1.15rem/1 var(--affiche); }
+.piege { position: absolute; left: -200vw; width: 1px; height: 1px; opacity: 0; }
+
+@media (min-width: 861px) and (max-height: 760px) { .intro { display: none; } .plan { padding-top: 5.4rem; } .goutte { width: 5rem; height: 6rem; font-size: .9rem; } .gestes { min-height: 6rem; margin-top: .8rem; } }
+
+/* au téléphone : la question en haut, la lettre au milieu, la goutte sous le pouce */
+@media (max-width: 860px) {
+  .plan { display: flex; flex-direction: column; min-height: 100svh; padding: 5rem var(--marge) calc(5.6rem + env(safe-area-inset-bottom)); }
+  .h1 { font-size: min(13.5vw, 6rem); }
+  .intro { margin-top: .9rem; }
+  .question { display: contents; }
+  .poste { margin-top: 1.7rem; }
+  .poste h2 { font-size: 1.65rem; }
+  .poste .grand { font-size: 2.3rem; }
+  .option { min-height: 3.1rem; font-size: 1.2rem; }
+  .puits { order: 1; position: static; align-self: stretch; width: 100%; min-height: 0; margin-top: 2rem; padding: 0; justify-content: flex-start; }
+  .enseigne { font-size: 1.3rem; }
+  .corps { margin-top: .5rem; font-size: 1.08rem; }
+  .gestes { order: 2; position: sticky; bottom: max(5.2rem + env(safe-area-inset-bottom), var(--clavier) + .5rem); display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; margin-top: auto; padding-top: 1.2rem; min-height: 9.4rem; pointer-events: none; }
+  .gestes > * { pointer-events: auto; }
+  .goutte { grid-area: 1 / 2; }
+  .compte { grid-area: 1 / 3; justify-self: end; text-align: right; font-size: var(--t-petit); max-width: 6em; }
+  .gestes .trait { grid-area: 1 / 1; justify-self: start; max-width: 6em; font-size: var(--t-petit); }
+  .autres { order: 3; justify-content: space-between; gap: 0 1rem; }
+  .formulaire { margin-top: 1.8rem; }
+  .champs { grid-template-columns: 1fr; }
+  .arrivee { margin-top: auto; padding-top: 46svh; padding-bottom: 1rem; }
+  .arrivee h2 { font-size: min(16.4vw, 6rem); }
+}
+@media (forced-colors: active) { .goutte { border: 2px solid ButtonText; } }

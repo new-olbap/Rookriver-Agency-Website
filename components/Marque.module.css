@@ -1,0 +1,10 @@
+.mono { height: 1em; width: auto; overflow: visible; }
+.tour { fill: var(--marque-tour, currentColor); }
+.riviere { fill: var(--marque-riviere, currentColor); }
+.lit { fill: none; stroke: #fff; stroke-width: 26; stroke-dasharray: 1; }
+.anime .tour { animation: batir .9s steps(6, end) both; }
+.anime .lit { animation: couler 1.5s .75s cubic-bezier(.5, 0, .1, 1) both; }
+@keyframes batir { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes couler { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.nom { font: 400 1em/1 var(--affiche); letter-spacing: -.035em; white-space: nowrap; display: inline-flex; gap: .24em; }
+.et { font-variation-settings: 'EROS' 50; }

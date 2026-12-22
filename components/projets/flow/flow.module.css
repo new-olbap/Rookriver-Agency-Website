@@ -1,0 +1,11 @@
+.flow[data-theme] {
+  --ciel: #cfe9f1; --papier: #fbfefe; --encre: #10264a; --minium: #e2411c;
+  --eau-1: #eaf6fa; --eau-2: #d3eaf2; --eau-3: #b0d7e5; --eau-4: #83c1d8; --eau-5: #2f8db5; --eau-6: #1a5a86;
+  --lampe: #fbfefe; --fenetres: #b9dbe8;
+  --fond: #cfe9f1; --avant: #10264a; --fort: #10264a; --accent: #b22f10; --ligne: rgb(16 38 74 / .22); --creux: #b0d7e5;
+  background: var(--fond); color: var(--avant); font-family: var(--flux), sans-serif;
+}
+.flow h2, .flow h3 { font-family: inherit; }
+/* sous terre : mêmes rôles, valeurs inversées */
+.flow[data-theme='nuit'] { --fond: #10264a; --avant: #eaf6fa; --fort: #fbfefe; --accent: #ff8f73; --ligne: rgb(234 246 250 / .3); --creux: #0b1b37; }
+.flow[data-theme='nuit'] ::selection, .flow[data-theme] ::selection { background: var(--minium); color: var(--papier); }

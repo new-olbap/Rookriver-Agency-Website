@@ -1,0 +1,63 @@
+.supports { position: relative; padding: clamp(5rem, 10vw, 10rem) 0 0; overflow-x: clip; }
+.scene { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: start; padding-inline: var(--marge-i); }
+.dire { grid-column: 1 / 5; grid-row: 1; font-size: 1.125rem; line-height: 1.45; }
+.dire h2 { margin: 0 0 1.1rem; font-family: inherit; font-size: clamp(1.75rem, 3.1vw, 3.4rem); font-weight: 560; line-height: 1.12; letter-spacing: -.01em; color: var(--encre); text-wrap: balance; }
+.dire h3, .legende h3 { margin: 2.2rem 0 .35rem; font-family: inherit; font-size: 1.375rem; font-weight: 680; line-height: 1.2; letter-spacing: 0; color: var(--bleu); }
+.dire button, .legende button { min-height: 3.1rem; margin-top: 1.2rem; padding: 0 1.4rem; background: var(--bleu); color: var(--papier); font-weight: 620; font-stretch: 78%; transition: font-stretch .45s cubic-bezier(.2, .9, .2, 1); }
+@media (hover: hover) { .dire button:hover, .legende button:hover { font-stretch: 104%; } }
+.etroit { display: none; }
+
+/* L'échelle d'écran de la feuille : la mise en page, elle, est toujours celle de 210 × 297 mm. */
+.a4place { --e: .6; grid-column: 6 / 10; grid-row: 1; margin-top: 7rem; z-index: 1; }
+.papier { width: calc(210mm * var(--e)); height: calc(297mm * var(--e)); background: #fffefa; box-shadow: 0 0 0 1px var(--ligne), 0 2.5rem 4rem -2.5rem rgb(29 26 58 / .4); }
+.a4 { position: relative; width: 210mm; height: 297mm; padding: 17mm 17mm 0 38mm; scale: var(--e); transform-origin: 0 0; color: var(--encre); font-family: var(--police-individual), Arial, sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.corps { position: relative; height: 256mm; }
+.corps > p { font-weight: 420; line-height: 1.42; text-wrap: wrap; }
+.corps b { font-weight: 680; color: var(--bleu); }
+.corps [data-lien] { box-decoration-break: clone; }
+.corps mark { background: none; color: inherit; }
+.a4[data-recruteur] mark { background: linear-gradient(color-mix(in srgb, var(--point) 38%, transparent) 0 0) 0 60% / 100% 74% no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.corps svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.corps path { fill: none; stroke: var(--bleu); stroke-width: 1.4; }
+.corps path[data-gras] { stroke-width: 2.6; }
+.corps text { fill: var(--bleu); font-size: 15px; font-weight: 640; }
+.pointA4 { display: inline-block; width: .6em; height: .6em; margin-left: .12em; border-radius: 50%; background: var(--point); }
+.pied { position: absolute; left: 38mm; right: 17mm; bottom: 9mm; font-size: 12px; line-height: 1.4; }
+
+.telplace { grid-column: 9 / -1; grid-row: 1; justify-self: end; width: 414px; min-height: 800px; z-index: 2; }
+.tel { padding: 12px; border: 2px solid var(--bleu); border-radius: 46px; background: var(--papier); box-shadow: 0 3rem 5rem -2.5rem rgb(29 26 58 / .45); }
+.ecran { height: 772px; padding: 2.6rem 18px 0; border-radius: 32px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--papier); }
+.passer { position: absolute; z-index: 3; top: 1.5rem; left: 1.5rem; padding: .7rem 1rem; background: var(--encre); color: var(--papier); }
+.passer:not(:focus) { clip-path: inset(50%); }
+
+.oreille { margin-top: clamp(4rem, 8vw, 8rem); padding: clamp(3rem, 5vw, 5rem) 0; background: var(--bleu); color: var(--papier); }
+.legende { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; align-items: center; padding-inline: var(--marge-i); font-size: 1.125rem; line-height: 1.45; }
+.legende h3 { grid-column: 1 / 4; margin: 0; color: inherit; }
+.legende p { grid-column: 4 / 9; }
+.legende button { grid-column: 9 / -1; justify-self: end; margin: 0; background: var(--papier); color: var(--bleu); }
+.legende .etat { grid-column: 4 / -1; }
+.bande { margin-top: 2rem; overflow: auto hidden; scrollbar-width: none; }
+.bande p { width: max-content; padding: .15em var(--marge-i) .2em 45vw; font-size: clamp(3rem, 7.6vw, 8rem); font-weight: 460; line-height: 1.2; letter-spacing: -.01em; white-space: pre; }
+.bande small { font-size: .5em; font-weight: 300; font-stretch: 58%; }
+.bande [data-son] { transition: color .2s; }
+.bande:has([data-ici]) [data-son]:not([data-ici]) { color: rgb(247 245 239 / .5); }
+.oreille :focus-visible { outline: 3px solid var(--papier); outline-offset: -3px; }
+
+@media (max-width: 1280px) { .a4place { --e: .5; } }
+@media (max-width: 999px) {
+  .dire { grid-column: 1 / -1; }
+  .large { display: none; } .etroit { display: block; }
+  .a4place { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: 2.5rem; --e: .8; }
+  .telplace { display: none; }
+  .legende { grid-template-columns: 1fr; row-gap: .8rem; }
+  .legende > * { grid-column: 1 !important; justify-self: start !important; }
+}
+@media (max-width: 700px) { .a4place { --e: calc((100vw - 2 * var(--marge-i)) / 794px); } }
+
+/* Imprimer : la feuille, et rien d'autre. */
+@page lou { size: A4; margin: 0; }
+@media print {
+  :global(html):has(.a4), :global(html):has(.a4) :global(body), :global(html):has(.a4) :global(body) *:has(.a4) { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: visible !important; background: none !important; box-shadow: none !important; transform: none !important; translate: none !important; animation: none !important; opacity: 1 !important; contain: none !important; }
+  :global(html):has(.a4) :global(body) *:not(:has(.a4), .a4, .a4 *) { display: none !important; }
+  .a4 { page: lou; scale: 1 !important; break-inside: avoid; overflow: hidden; }
+}

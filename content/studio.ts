@@ -1,0 +1,32 @@
+import type { L } from '@/lib/i18n'
+
+/**
+ * Identité et équipe du studio. À compléter par vos soins.
+ * Règle : un champ vide n'est jamais affiché comme s'il était rempli. Les pages légales listent ce qui manque.
+ */
+export const studio = {
+  nom: 'Rook & River',
+  annee: 2026,
+  courriel: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
+  telephone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? '',
+  legal: {
+    raisonSociale: '',
+    formeJuridique: '',
+    capital: '',
+    siret: '',
+    rcs: '',
+    tva: '',
+    adresse: '',
+    directeurPublication: '',
+    hebergeurNom: '',
+    hebergeurAdresse: '',
+    hebergeurTelephone: '',
+    mediateur: '',
+  },
+  /** Réseaux : n'ajoutez que des comptes qui existent. */
+  reseaux: [] as { nom: string; url: string }[],
+}
+
+/** L'équipe n'apparaît sur la page Studio que lorsque ce tableau contient au moins une vraie personne. */
+export type Membre = { nom: string; role: L; bio: L; photo?: string }
+export const equipe: Membre[] = []

@@ -1,0 +1,8 @@
+/* Changement de page : l'eau monte et révèle la page suivante (images clés calculées dans lib/navigation.ts). */
+::view-transition { pointer-events: none; background: var(--nuit); }
+::view-transition-group(root) { animation: none; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(entete) { z-index: 10; animation-duration: .3s; }
+::view-transition-group(projet) { z-index: 5; animation-duration: .9s; animation-timing-function: cubic-bezier(.76, 0, .14, 1); }
+::view-transition-old(projet), ::view-transition-new(projet) { height: 100%; width: 100%; object-fit: cover; overflow: clip; animation-duration: .9s; }

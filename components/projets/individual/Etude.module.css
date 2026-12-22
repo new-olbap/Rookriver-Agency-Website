@@ -1,0 +1,37 @@
+.monde { --encre: #1d1a3a; --bleu: #2c2bd1; --papier: #f7f5ef; --point: #ff3d5a; --marge-i: clamp(1.15rem, 3.6vw, 4.5rem); background: var(--papier); color: var(--encre); font-family: var(--police-individual), 'Arial Narrow', Arial, sans-serif; font-kerning: normal; font-feature-settings: normal; }
+/* L'en-tête du site lit ce thème et prend les couleurs du projet. */
+:global([data-theme='individual']) { --fond: #f7f5ef; --avant: #1d1a3a; --fort: #2c2bd1; --accent: #2c2bd1; --ligne: rgb(44 43 209 / .22); --creux: #eceaf4; color-scheme: light; }
+:global([data-theme='individual-encre']) { --fond: #2c2bd1; --avant: #f7f5ef; --fort: #f7f5ef; --accent: #f7f5ef; --ligne: rgb(247 245 239 / .4); --creux: #2322b0; color-scheme: dark; }
+
+.ouverture { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: clamp(1.2rem, 4vh, 3rem); height: 100svh; min-height: 34rem; padding: 6.6rem var(--marge-i) 1.6rem; overflow: clip; }
+.tete { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; font-size: clamp(1.0625rem, 1.3vw, 1.3rem); line-height: 1.35; }
+.concept { grid-column: 1 / 4; font-weight: 650; color: var(--bleu); }
+.accroche { grid-column: 4 / 8; text-wrap: balance; }
+.appoint { grid-column: 9 / -1; text-wrap: balance; }
+.nom { min-height: 0; font: inherit; letter-spacing: 0; line-height: 1; }
+@media (max-width: 860px) {
+  .ouverture { padding: 4.4rem var(--marge-i) 6.2rem; gap: 1rem; }
+  .tete { grid-template-columns: 1fr; row-gap: .5rem; }
+  .tete > * { grid-column: 1; }
+}
+.concept span { display: block; font-weight: 420; color: var(--encre); }
+
+.coeur { position: relative; padding: clamp(5rem, 9vw, 9rem) var(--marge-i) 0; overflow-x: clip; }
+.legende { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 2.4rem; margin-bottom: 2.4rem; font-size: 1.125rem; line-height: 1.4; }
+.legende h2 { font: inherit; font-weight: 680; color: var(--bleu); letter-spacing: 0; margin-right: auto; }
+.legende ul { display: flex; flex-wrap: wrap; gap: .4rem 2.4rem; }
+.legende b { font-weight: 680; color: var(--bleu); }
+.legende li:nth-child(2) b { text-decoration: underline .1em; text-underline-offset: .22em; }
+.legende li:nth-child(3) b { color: var(--point); }
+
+.raisons { padding: clamp(4rem, 9vw, 9rem) var(--marge-i) clamp(5rem, 10vw, 10rem); overflow-x: clip; }
+.raisons h2 { max-width: 22em; margin: 0 0 clamp(3rem, 6vw, 6rem); font-family: inherit; font-size: clamp(1.75rem, 3.1vw, 3.4rem); font-weight: 560; line-height: 1.12; letter-spacing: -.01em; color: var(--encre); text-wrap: balance; }
+.raisons dl > div { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; padding: 1.1rem 0 clamp(2rem, 4vw, 4rem); border-top: 2px solid var(--bleu); }
+.raisons dt { grid-column: 1 / -1; font-size: clamp(2.3rem, 7.4vw, 8.4rem); font-weight: 760; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; color: var(--bleu); }
+.raisons dd { grid-column: 7 / 12; margin: .6rem 0 0; font-size: clamp(1.125rem, 1.45vw, 1.45rem); line-height: 1.45; }
+/* Au milieu de l'écran, la ligne est grande ouverte ; en haut et en bas, elle se serre. */
+@supports (animation-timeline: view()) {
+  :global(html:not([data-reduit])) .raisons dt { animation: ouvrir linear both; animation-timeline: view(); }
+}
+@keyframes ouvrir { 0%, 12% { font-stretch: 50%; } 45%, 60% { font-stretch: 128%; } 95%, 100% { font-stretch: 50%; } }
+@media (max-width: 860px) { .raisons dd { grid-column: 1 / -1; } }

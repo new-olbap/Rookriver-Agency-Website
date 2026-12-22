@@ -1,0 +1,49 @@
+/* Jetons de design. La palette vient de la chimie : cuivre + eau + temps = vert-de-gris. */
+:root {
+  --nuit: #0b2320;        /* eau profonde */
+  --encre: #081714;       /* texte sur clair */
+  --vert: #8fc3b1;        /* vert-de-gris, la couleur de la marque */
+  --oxyde: #1f6355;       /* vert-de-gris profond, lisible sur clair */
+  --cuivre: #dd8f67;      /* métal nu */
+  --bronze: #7c3c20;      /* cuivre bruni, lisible sur clair */
+  --chaux: #e2eae6;       /* pierre à la chaux */
+  --ecume: #f4f8f6;
+
+  --affiche: var(--police-affiche), 'Arial Black', sans-serif;
+  --texte: var(--police-texte), Georgia, serif;
+
+  /* échelle typographique fluide */
+  --t-geant: clamp(3.1rem, 11.2vw, 13.5rem);
+  --t-1: clamp(2.6rem, 7.2vw, 8rem);
+  --t-2: clamp(2rem, 4.6vw, 5rem);
+  --t-3: clamp(1.45rem, 2.3vw, 2.4rem);
+  --t-4: clamp(1.15rem, 1.35vw, 1.4rem);
+  --t-chapo: clamp(1.25rem, 1.65vw, 1.7rem);
+  --t-corps: clamp(1.0625rem, 1.05vw, 1.2rem);
+  --t-petit: .9375rem;
+
+  /* grille : huit colonnes, comme les huit colonnes d'un échiquier */
+  --marge: clamp(1.15rem, 3.6vw, 4.5rem);
+  --gouttiere: clamp(.8rem, 1.5vw, 1.75rem);
+  --respiration: clamp(6rem, 13vw, 14rem);
+
+  /* mouvement : la tour se déplace en ligne droite et s'arrête net, la rivière glisse et ralentit longtemps */
+  --tour: cubic-bezier(.76, 0, .14, 1);
+  --riviere: cubic-bezier(.16, 1, .3, 1);
+  --remous: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+
+  /* coin taillé en biseau ; il s'arrondit au contact (corner-shape), voir .taille */
+  --biseau: .85rem;
+}
+
+[data-theme='nuit'] { --fond: var(--nuit); --avant: #d9e8e1; --fort: var(--ecume); --accent: var(--cuivre); --ligne: rgb(143 195 177 / .26); --creux: #071a17; color-scheme: dark; }
+[data-theme='chaux'] { --fond: var(--chaux); --avant: #1b3029; --fort: var(--encre); --accent: var(--oxyde); --ligne: rgb(8 23 20 / .2); --creux: #d3deda; color-scheme: light; }
+[data-theme='vert'] { --fond: var(--vert); --avant: #0c2520; --fort: var(--encre); --accent: #5a2711; --ligne: rgb(8 23 20 / .28); --creux: #7fb5a3; color-scheme: light; }
+[data-theme='cuivre'] { --fond: var(--cuivre); --avant: #2b1108; --fort: #1a0903; --accent: #0b2320; --ligne: rgb(26 9 3 / .3); --creux: #ce7f57; color-scheme: light; }
+
+/* Lumière du moment : ciel et eau de la scène 3D, et de son repli sans 3D. */
+:root, [data-heure='jour'] { --ciel-haut: #8fc3b1; --ciel-horizon: #d3e6dd; --eau-fond: #1d5a4e; --ciel-lettres: #0a211d; }
+[data-heure='aube'] { --ciel-haut: #9cc2bd; --ciel-horizon: #f3d2ba; --eau-fond: #2a5a56; --ciel-lettres: #12201f; }
+[data-heure='soir'] { --ciel-haut: #5f9d90; --ciel-horizon: #f0b189; --eau-fond: #173f39; --ciel-lettres: #0a1a17; }
+[data-heure='nuit'] { --ciel-haut: #0b2320; --ciel-horizon: #2b5c52; --eau-fond: #071715; --ciel-lettres: #dcebe4; }
+[data-theme='ciel'] { --fond: var(--ciel-haut); --avant: var(--ciel-lettres); --fort: var(--ciel-lettres); --accent: var(--ciel-lettres); --ligne: color-mix(in srgb, var(--ciel-lettres) 26%, transparent); --creux: var(--ciel-horizon); }

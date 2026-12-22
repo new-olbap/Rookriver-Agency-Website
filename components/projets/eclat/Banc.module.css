@@ -1,0 +1,92 @@
+.banc { --m: 26; --ecrit: color(srgb-linear calc(exp(-.08 * 1.7)) calc(exp(-.205 * 1.7)) calc(exp(-.58 * 1.7))); position: relative; height: 200svh; }
+:global(html:is([data-heure='aube'], [data-heure='jour'])) .banc { --m: 1.3; --ecrit: color(srgb-linear calc(exp(-.08 * 9)) calc(exp(-.205 * 9)) calc(exp(-.58 * 9))); }
+:global(html[data-reduit]) .banc { height: 100svh; min-height: 34rem; }
+.plateau {
+  --sol: calc(50.3svh); position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: clip;
+  /* le mur est une feuille d'ambre, plus mince autour de la lampe : même calcul que dans la scène 3D */
+  background: radial-gradient(circle at var(--lx, 38%) var(--ly, 20%),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.260)) calc(exp(-.205 * var(--m) * 0.260)) calc(exp(-.58 * var(--m) * 0.260))) calc(var(--cm, 1.6vw) * 0),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.310)) calc(exp(-.205 * var(--m) * 0.310)) calc(exp(-.58 * var(--m) * 0.310))) calc(var(--cm, 1.6vw) * 2),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.417)) calc(exp(-.205 * var(--m) * 0.417)) calc(exp(-.58 * var(--m) * 0.417))) calc(var(--cm, 1.6vw) * 4),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.551)) calc(exp(-.205 * var(--m) * 0.551)) calc(exp(-.58 * var(--m) * 0.551))) calc(var(--cm, 1.6vw) * 6),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.684)) calc(exp(-.205 * var(--m) * 0.684)) calc(exp(-.58 * var(--m) * 0.684))) calc(var(--cm, 1.6vw) * 8),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.835)) calc(exp(-.205 * var(--m) * 0.835)) calc(exp(-.58 * var(--m) * 0.835))) calc(var(--cm, 1.6vw) * 11),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.934)) calc(exp(-.205 * var(--m) * 0.934)) calc(exp(-.58 * var(--m) * 0.934))) calc(var(--cm, 1.6vw) * 15),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.969)) calc(exp(-.205 * var(--m) * 0.969)) calc(exp(-.58 * var(--m) * 0.969))) calc(var(--cm, 1.6vw) * 20),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.984)) calc(exp(-.205 * var(--m) * 0.984)) calc(exp(-.58 * var(--m) * 0.984))) calc(var(--cm, 1.6vw) * 28),
+    color(srgb-linear calc(exp(-.08 * var(--m) * 0.993)) calc(exp(-.205 * var(--m) * 0.993)) calc(exp(-.58 * var(--m) * 0.993))) calc(var(--cm, 1.6vw) * 40));
+}
+
+/* ---- le mot sur le mur */
+.titre { position: absolute; left: 50%; top: var(--sol); translate: -50% -100%; font: 900 min(29.5vw, calc((var(--sol) - 5.6rem) / .945))/.765 var(--ysabeau); letter-spacing: -.012em; white-space: nowrap; color: var(--ecrit); transform-origin: 50% 100%; }
+.titre i { font-style: normal; --f: .02em; --c: 50%; mask: linear-gradient(var(--a, 1.2rad), #000 calc(var(--c) - var(--f)), transparent calc(var(--c) - var(--f) + 1px) calc(var(--c) + var(--f) - 1px), #000 calc(var(--c) + var(--f))); }
+.toile { position: absolute !important; inset: 0; height: 100%; }
+.voile { position: absolute; inset: 0; pointer-events: none; background: color(srgb-linear .326 .0567 .0003); opacity: calc((var(--q, 0) - .72) * 4); }
+
+/* ---- la lampe */
+.lampe { position: absolute; left: var(--lx, -9rem); top: var(--ly, 0); width: 4.5rem; height: 4.5rem; margin: -2.25rem; touch-action: none; cursor: grab; color: var(--ecrit); border-radius: 50%; opacity: calc(1 - var(--q, 0) * 8); }
+.lampe svg { width: 100%; height: 100%; fill: currentColor; transition: rotate .5s, scale .5s; }
+.lampe circle { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.lampe input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.lampe:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: 4px; }
+.lampe:active svg { scale: .84; }
+
+/* ---- commandes : posées sur la table, elles s'en vont avec le défilement */
+.commandes { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 34rem; padding: 0 var(--marge) 2.2rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; pointer-events: none; }
+.commandes > * { pointer-events: auto; }
+.legende { width: 21rem; }
+.marque { margin-bottom: .5rem; font-size: 1.0625rem; }
+.marque strong { font-weight: 800; margin-right: .5em; }
+.resume { font-size: 1.45rem; line-height: 1.24; font-weight: 640; }
+.consigne { margin-top: .7rem; font-size: 1.0625rem; line-height: 1.35; min-height: 2.7em; }
+.lien { min-height: 2.75rem; margin-right: 1.2rem; font-size: 1.0625rem; font-weight: 700; text-decoration: underline 2px; text-underline-offset: .3em; transition: text-underline-offset .3s; }
+.lien:hover { text-underline-offset: .12em; }
+
+.reglages { width: 19rem; }
+.notes { border: 0; padding: 0; }
+.notes label { position: relative; display: flex; align-items: center; gap: .7rem; min-height: 3.1rem; border-bottom: 1px solid var(--ligne); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.notes label::before { content: ''; width: 1.15rem; height: 1.3rem; background: color(srgb-linear calc(exp(-.08 * var(--e))) calc(exp(-.205 * var(--e))) calc(exp(-.58 * var(--e)))); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: scale .4s; }
+.notes input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.notes b { font-weight: 300; transition: font-weight .45s; }
+.notes label:hover b { font-weight: 560; }
+.notes label:has(:checked) b { font-weight: 900; }
+.notes label:has(:checked)::before { scale: 1.3; }
+.notes label:has(:focus-visible) { outline: 3px solid var(--avant); outline-offset: 2px; }
+.notes em { margin-left: auto; font-style: normal; font-weight: 900; font-size: 1.15rem; }
+.notes label > span { margin-left: auto; width: calc(var(--n) * .8rem - .25rem); height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 .55rem, transparent 0 .8rem); }
+.mot { display: flex; align-items: center; border-bottom: 1px solid var(--ligne); }
+.mot:focus-within { border-color: currentColor; }
+.mot input { flex: 1; min-width: 0; min-height: 3.1rem; padding: 0; border: 0; background: none; font-size: 1.7rem; font-weight: 900; text-transform: uppercase; outline: none; }
+.mot input::placeholder { color: inherit; opacity: .8; font-weight: 300; text-transform: none; }
+.mot button { min-height: 2.75rem; padding-left: 1rem; font-size: 1.15rem; font-weight: 800; }
+.mot button:disabled { opacity: 0; }
+
+.repli { display: none; }
+.repli img { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50%; }
+:global(html:is([data-heure='soir'], [data-heure='nuit'])) .repli[data-h='nuit'], :global(html:is([data-heure='aube'], [data-heure='jour'])) .repli[data-h='jour'] { display: block; }
+
+@media (max-width: 1179px) {
+  .commandes { flex-direction: column; justify-content: flex-end; align-items: stretch; gap: .4rem; padding-bottom: 1rem; }
+  .legende { width: auto; display: flex; align-items: center; gap: 1rem; }
+  .resume { display: none; }
+  .marque { position: absolute; top: 5.4rem; left: var(--marge); margin: 0; }
+  .marque strong { display: block; }
+  .lien { position: absolute; top: 4.7rem; right: var(--marge); margin: 0; }
+  .lien:not(.heure) { top: 7.3rem; }
+  .consigne { margin: 0; min-height: 2.5em; line-height: 1.25; align-content: end; }
+  .reglages { width: auto; display: flex; gap: .9rem; position: relative; }
+  .reglages > * { min-width: 0; }
+  .notes { flex: 3.3; display: flex; gap: .9rem; }
+  .notes label { flex: 1; font-size: 1.3rem; gap: .5rem; min-height: 3rem; }
+  .notes em, .notes label > span { display: none; }
+  .mot { flex: 1.25; }
+  .mot input { font-size: 1.3rem; min-height: 3rem; }
+}
+@media (max-width: 859px) {
+  .commandes { padding-bottom: 5.4rem; }
+  .plateau { --sol: 41svh; }
+  .repli img { height: auto; width: 100%; }
+  /* pendant la saisie, le champ prend toute la rangée */
+  .mot:focus-within { position: absolute; inset: 0; background: var(--fond); z-index: 1; }
+  .mot:not(:focus-within) button { display: none; }
+}

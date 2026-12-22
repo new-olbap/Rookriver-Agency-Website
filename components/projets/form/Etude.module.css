@@ -1,0 +1,4 @@
+/* FORM : plâtre, encre, et un outremer réservé à ce que la lame a coupé */
+.form { --papier: #e9e7e1; --encre: #1b1b19; --bleu: #1c2bdc; font-family: var(--jost), Futura, 'Century Gothic', sans-serif; color: var(--encre); background: var(--papier); font-feature-settings: 'lnum'; }
+.form [data-theme] { --fond: var(--papier); --avant: var(--encre); --fort: var(--encre); --accent: var(--bleu); --ligne: rgb(27 27 25 / .24); --creux: #dcd9d1; }
+.form [data-theme='nuit'] { --fond: #14151d; --avant: #eceaf4; --fort: #fff; --accent: #aab4ff; --ligne: rgb(255 255 255 / .3); }

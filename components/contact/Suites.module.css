@@ -1,0 +1,57 @@
+/* La réponse : une lettre annotée, la rivière entre ce qu'on fait et ce que vous lisez. */
+.apres { padding-bottom: calc(var(--respiration) * .8); overflow: clip; }
+.annonce { align-items: end; row-gap: 2rem; }
+.geant { --p: .16; grid-column: 1 / 7; margin-left: -.05em; }
+.qui { --p: -.05; grid-column: 5 / 9; }
+.exemple { grid-column: 5 / 9; font-weight: 600; color: var(--fort); }
+.reponse { position: relative; margin-top: clamp(3rem, 6vw, 6rem); padding-inline: var(--marge); }
+.reponse li { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-items: start; padding-block: clamp(1.8rem, 3.4vw, 3.6rem); }
+.note { grid-column: 1 / 4; font: 400 var(--t-3)/1.06 var(--affiche); letter-spacing: -.028em; color: var(--accent); max-width: 11em; }
+.passage { grid-column: 5 / 9; font-size: clamp(1.35rem, 2.15vw, 2.3rem); line-height: 1.36; color: var(--fort); }
+.passage small { display: block; margin-top: .8rem; font-size: var(--t-petit); line-height: 1.5; color: var(--avant); }
+.cours { pointer-events: none; position: absolute; left: calc(var(--marge) + (100% - 2 * var(--marge)) * .375); width: calc((100% - 2 * var(--marge)) * .11); top: 0; bottom: 0; }
+.cours svg { width: 100%; height: 100%; overflow: visible; fill: none; }
+.cours span { position: absolute; left: 50%; width: 1.5rem; height: 1.5rem; margin: -.75rem; border-radius: 50%; background: var(--oxyde); }
+.cours .dessus { position: absolute; inset: 0; }
+.reponse[data-fixe] .cours span { display: none; }
+.cours path { vector-effect: non-scaling-stroke; }
+.lit { stroke: var(--creux); stroke-width: 22; }
+.eau { stroke: var(--oxyde); stroke-width: 9; stroke-linecap: round; }
+.signature { padding-left: calc(50% + var(--gouttiere) / 2 - var(--marge) * 0); font: 400 1.5rem/1 var(--affiche); letter-spacing: -.035em; color: var(--fort); }
+
+/* Ce qu'on ne fait pas : quatre dalles, une barre droite. */
+.refus { padding: clamp(4rem, 8vw, 8rem) var(--marge); }
+.refus ul { margin-top: 2.2rem; }
+.refus li { display: grid; grid-template-columns: minmax(0, 5.6fr) minmax(0, 2.4fr); column-gap: var(--gouttiere); align-items: end; padding-block: 1.3rem 1.5rem; border-top: 2px solid var(--fort); }
+.barre { font: 400 clamp(1.7rem, 3.9vw, 4.5rem)/1.06 var(--affiche); letter-spacing: -.04em; color: var(--fort); text-wrap: balance; }
+.refus li > p + p { max-width: 24em; padding-bottom: .4em; }
+.barre span { background: linear-gradient(currentColor, currentColor) 0 58% / 100% .055em no-repeat; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { :global(html:not([data-reduit])) .barre span { animation: barrer linear both; animation-timeline: view(); animation-range: entry 90% cover 42%; } } }
+@keyframes barrer { from { background-size: 0 .055em; } to { background-size: 100% .055em; } }
+
+/* La phrase à trous. */
+.phrase { row-gap: 1.4rem; }
+.phraseTitre { grid-column: 1 / 5; }
+.phraseTexte { grid-column: 5 / 9; align-self: end; }
+.trous { grid-column: 1 / 9; margin-block: clamp(1.5rem, 4vw, 4rem) 1rem; font: 400 clamp(2rem, 5.6vw, 6.4rem)/1.14 var(--affiche); letter-spacing: -.042em; color: var(--fort); }
+.trous select { appearance: none; max-width: 100%; field-sizing: content; padding: 0 .06em; border: 0; border-bottom: .07em solid var(--accent); border-radius: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--accent); cursor: pointer; text-overflow: ellipsis; }
+.trous select option { font-size: 1.1rem; background: var(--ecume); color: var(--encre); }
+.prix { grid-column: 1 / 5; }
+.prix strong { font: 400 var(--t-3)/1.1 var(--affiche); letter-spacing: -.03em; color: var(--fort); }
+.prix .petit, .prix > p + p { margin-top: .5rem; }
+.phraseActions { grid-column: 5 / 9; display: flex; flex-wrap: wrap; gap: 1rem; align-self: start; }
+
+@media (max-width: 860px) {
+  .geant, .qui, .exemple, .phraseTitre, .phraseTexte, .prix, .phraseActions { grid-column: 1 / -1; }
+  .geant { --p: .16; font-size: 21vw; }
+  .reponse { padding-left: calc(var(--marge) + 3.4rem); }
+  .cours { left: calc(var(--marge) - .4rem); width: 2.8rem; }
+  .lit { stroke-width: 14; } .eau { stroke-width: 6; }
+  .reponse li { display: block; }
+  .passage { margin-top: .7rem; }
+  .signature { padding-left: 0; padding-top: 1rem; }
+  .refus li { display: block; }
+  .refus li > p + p { margin-top: .7rem; }
+  .trous { font-size: 2.35rem; }
+  .phraseActions > * { width: 100%; }
+}
