@@ -42,6 +42,7 @@ export function plein(canvas: HTMLCanvasElement, frag: string, o: { alpha?: bool
     dessiner(u: Record<string, Uniforme>) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(p); poser(u); gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
-    detruire() { gl.getExtension('WEBGL_lose_context')?.loseContext() },
+    /** libère le contexte seulement si la toile a quitté la page : un contexte perdu ne se récupère pas quand l'effet se relance */
+    detruire() { if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext() },
   }
 }

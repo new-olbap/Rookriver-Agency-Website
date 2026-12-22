@@ -8,7 +8,7 @@ import { articuler, Personne, reveiller, type Corps } from './gens'
 import { conduites, dansLaConduite, faites, FERME, gens, moment, OUVRE, papiers, place, recit, recopies, reperes, trajets, VANNE_PAULE, VANNE_SAMI, vannes, type Mode, type Objet, type Place, type Qui } from './journee'
 import { Papier, PictoGoutte } from './papiers'
 import { objets, tx } from './textes'
-import { avantApres, duree, useCalcul } from './calcul'
+import { avantApres, duree, useCalcul } from './compte'
 import { Document } from './Document'
 import s from './coupe.module.css'
 
@@ -161,7 +161,8 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
     const k = e.current, cam = camera.current!, sc = scene.current!
     k.jouets ??= { avant: monter(cam, 'avant'), apres: monter(cam, 'apres') }
     const p = progression(piste.current!, 'collant')
-    if (k.p >= 0 && !reduit && p !== k.p) k.but = borner(k.but + (p - k.p) * 2 * HEURES, 0, 2 * HEURES - .001)
+    if (k.p < 0 && !reduit) k.h = k.but = Math.min(p * 2 * HEURES, 2 * HEURES - .001) // page rouverte en plein milieu de la journée
+    else if (!reduit && p !== k.p) k.but = borner(k.but + (p - k.p) * 2 * HEURES, 0, 2 * HEURES - .001)
     k.p = p
     if (k.lecture) { k.but += dt / 4.2; if (k.but >= 2 * HEURES - .01) setLecture(false); k.but = Math.min(k.but, 2 * HEURES - .001) }
     k.h = reduit || Math.abs(k.but - k.h) < .002 ? k.but : suivre(k.h, k.but, 8, dt)
@@ -183,7 +184,7 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
 
     // sous-titre, curseur, compteur
     const i = moment(m, t); if (i !== k.ligne) { k.ligne = i; setLigne(i) }
-    const r = curseur.current!; if (document.activeElement !== r || k.lecture || k.h !== k.but) r.value = String(t)
+    const r = curseur.current!; r.value = String(document.activeElement === r || r.matches(':active') ? OUVRE + k.but - (k.but >= HEURES ? HEURES : 0) : t) // tenu, il garde la valeur visée : l'aiguille le rattrape
     r.style.setProperty('--v', ((t - OUVRE) / HEURES).toFixed(4)); r.setAttribute('aria-valuetext', heure(t, lang)); bulle.current!.value = heure(t, lang)
     const [av, ap] = avantApres(calc), min = m === 'avant' ? faites(recopies, t) / recopies.length * av : faites(vannes, t) / vannes.length * ap
     total.current!.textContent = duree(min, lang)
@@ -221,7 +222,7 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
     <div ref={piste} className={s.piste}>
       <div ref={scene} className={s.scene} data-mode="avant">
         <div className={s.soleil} />
-        <div className={s.fenetre} onPointerDown={jauge} onPointerMove={jauge} onPointerUp={jauge} onPointerCancel={jauge} onPointerLeave={jauge} onClick={ev => { const o = (ev.target as Element).closest<SVGElement>('[data-objet]')?.dataset.objet as Objet | undefined; if (o) { setObjet(o); jouer('goutte') } }}>
+        <div className={s.fenetre} onPointerDown={jauge} onPointerMove={jauge} onPointerUp={jauge} onPointerCancel={jauge} onPointerLeave={jauge} onClick={ev => { const o = (ev.target as Element).closest<SVGElement>('[data-objet]')?.dataset.objet as Objet | undefined; setObjet(o ?? null); if (o) jouer('goutte') }}>
           <div ref={camera} className={s.camera}>
             <svg {...calque}><g transform="translate(-60 0)">{fond}</g></svg>
             <svg {...calque}>

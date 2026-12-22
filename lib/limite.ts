@@ -1,11 +1,11 @@
-/** Limite de débit par clé, en mémoire. `true` : on laisse passer. */
+/** Limite de débit par clé, en mémoire vive. `true` : on laisse passer. Une adresse est oubliée dès que sa fenêtre est passée. */
 // shortcut: compteur propre à chaque instance du serveur, à remplacer par un stockage partagé (Redis, KV) si le site tourne sur plusieurs instances
-const vus = new Map<string, number[]>()
+const vus = new Map<string, { appels: number[]; fin: number }>()
 export function laisserPasser(cle: string, max: number, fenetre: number, t = Date.now()) {
-  const liste = (vus.get(cle) ?? []).filter(x => t - x < fenetre)
-  if (liste.length >= max) { vus.set(cle, liste); return false }
-  liste.push(t); vus.set(cle, liste)
-  if (vus.size > 5000) for (const [k, l] of vus) if (t - l[l.length - 1] > fenetre) vus.delete(k)
+  for (const [k, v] of vus) if (v.fin <= t) vus.delete(k)
+  const appels = (vus.get(cle)?.appels ?? []).filter(x => t - x < fenetre)
+  if (appels.length >= max) return false
+  appels.push(t); vus.set(cle, { appels, fin: t + fenetre })
   return true
 }
 export const adresse = (r: Request) => r.headers.get('x-real-ip') ?? r.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'inconnue'

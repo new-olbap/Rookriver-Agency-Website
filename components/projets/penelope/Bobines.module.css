@@ -1,0 +1,16 @@
+.table { position: relative; }
+.table > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bobines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 2.6vw, 3rem); }
+.bobines li:nth-child(2) { margin-top: clamp(3rem, 8vw, 9rem); }
+.bobines li:nth-child(3) { margin-top: clamp(1rem, 2.5vw, 3rem); }
+.bobines li:nth-child(4) { margin-top: clamp(5rem, 11vw, 12rem); }
+.bobines img { width: 116%; max-width: none; height: auto; margin-left: -12%; }
+.bobines h3 { width: fit-content; font: 600 clamp(1.9rem, 3.1vw, 3.3rem)/1.1 var(--penelope-titre); letter-spacing: 0; color: inherit; padding-bottom: .1em; margin-top: clamp(2rem, 4vw, 4.5rem); }
+.bobines p { margin-top: 1.5rem; max-width: 17em; }
+@media (max-width: 860px) {
+  .bobines { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .bobines li, .bobines li:nth-child(n) { margin-top: 0; display: grid; grid-template-columns: 46% minmax(0, 1fr); column-gap: 1.1rem; align-content: center; }
+  .bobines li:nth-child(even) { translate: 0 0; }
+  .bobines li > div { grid-row: 1 / 3; align-self: center; translate: none; animation: none; }
+  .bobines h3 { align-self: end; margin-top: 1rem; }
+}

@@ -104,7 +104,7 @@ function Tour({ lang }: P) {
     k.a = suivre(k.a, k.but, 5, dt)
     const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio); if (c.width !== Math.round(w * d)) { c.width = w * d; c.height = h * d; k.vu = 99 }
     if (Math.abs(k.a - k.vu) < 5e-4) return; k.vu = k.a
-    const x = c.getContext('2d')!, ech = Math.min(h * 1.5, w * 1.35), T = k.a, face: { z: number; p: number[][]; l: number }[] = []
+    const x = c.getContext('2d')!, ech = Math.min(h * 1.8, w * 1.6), T = k.a, face: { z: number; p: number[][]; l: number }[] = []
     const pt = (r: number, y: number, i: number, dedans = 1) => { const a = i / PANS * Math.PI * 2 + T; return [r * dedans * Math.sin(a), y - 1.32, r * dedans * Math.cos(a)] }
     const projeter = ([X, Y, Z]: number[]) => { const cy = Y * .955 - Z * .296, cz = Y * .296 + Z * .955, f = ech / (6.2 - cz); return [w / 2 + X * f * .92, h / 2 - cy * f * .92, cz] }
     const quad = (q: number[][]) => {
@@ -127,7 +127,7 @@ function Tour({ lang }: P) {
 }
 
 function Refonte({ lang }: P) {
-  const [x, setX] = useState(52), M = metiers.hotel
+  const [x, setX] = useState(36), M = metiers.hotel
   return (
     <div className={s.refonte} style={{ '--x': `${x}%` } as React.CSSProperties}>
       <div className={s.neuf}><Dessin metier="hotel" /><b>{M.exemple[lang]}</b><p>{M.accroche[lang]}</p></div>

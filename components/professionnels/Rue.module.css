@@ -1,0 +1,71 @@
+/* --l : largeur d'une maison. Toute la rue se règle avec --h, la hauteur du dessin. */
+.rue { --h: 53.5svh; --l: calc(var(--h) * .58); --sol: 15.5svh; height: 205svh; background: none; }
+:global([data-reduit]) .rue { height: 100svh; min-height: 40rem; }
+.colle { position: sticky; top: 0; height: 100svh; min-height: 38rem; overflow: clip; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) 74%); }
+.loin, .toits, .monde, .pres, .dit { position: absolute; will-change: transform; }
+.loin { left: 84vw; bottom: calc(var(--sol) + var(--h) * .13); height: 72svh; width: 28.3svh; transform-origin: 50% 80%; }
+.loin svg { height: 100%; }
+.loin svg { filter: saturate(.82); opacity: .92; }
+.toits { left: -2vw; bottom: calc(var(--sol) + var(--h) * .2); height: calc(var(--h) * .56); transform-origin: 30vw 100%; }
+.toits svg { height: 100%; max-width: none; fill: color-mix(in oklab, var(--ciel-horizon), var(--eau-fond) 34%); }
+.monde { inset: 0; transform-origin: 0 0; }
+.lac { position: absolute; inset: calc(100% - var(--sol) - var(--h) * .245) -20vw -60svh; background: var(--eau-fond); }
+.rail { position: absolute; inset: auto 0 var(--sol); height: var(--h); display: flex; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: 4vw; cursor: grab; user-select: none; }
+.rail:active { cursor: grabbing; }
+.rail::-webkit-scrollbar { display: none; }
+.maison { flex: none; width: var(--l); height: 100%; cursor: inherit; outline-offset: -6px; }
+.maison svg { width: 100%; height: 100%; overflow: hidden; }
+.maison:focus-visible { outline-color: var(--ciel-lettres); }
+@media (hover: hover) { .maison:not([aria-pressed='true']):hover svg { filter: brightness(1.07); } }
+
+.dit { z-index: 1; inset: clamp(5rem, 12svh, 8rem) 0 auto; padding-inline: var(--marge); color: var(--ciel-lettres); pointer-events: none; }
+.dit h1 { color: inherit; letter-spacing: -.05em; line-height: .86; margin-left: -.03em; }
+.dit h1 span { display: block; width: fit-content; }
+.dit h1 span:first-child { font-size: min(7.7vw, 14.4svh); }
+.dit h1:lang(en) span:first-child { font-size: min(6vw, 12svh); }
+.dit h1 span:last-child { font-size: min(3.3vw, 6.2svh); letter-spacing: -.035em; margin: .22em 0 0 .04em; font-variation-settings: 'EROS' 100; }
+.offre { margin-top: .9rem; font-size: 1.08rem; line-height: 1.36; max-width: 36em; }
+
+.pres { left: 0; bottom: calc(var(--sol) - 5svh); height: calc(var(--h) * .98); transform-origin: 50vw 100%; pointer-events: none; fill: #0b2320; }
+.pres svg { position: absolute; bottom: 0; height: 74%; overflow: visible; max-width: none; }
+.lanterne { fill: #b7d5c9; }
+:global(:is([data-heure='nuit'], [data-heure='soir'])) .lanterne { fill: #ffd394; filter: drop-shadow(0 0 1.2rem #ffb862); }
+.pres .barque { height: 11svh; left: calc(var(--l) * 5.3); bottom: -4svh; fill: #7c3c20; animation: tanguer 5s ease-in-out infinite alternate; }
+.lisse { fill: #dd8f67; }
+@keyframes tanguer { from { rotate: -.8deg; } to { rotate: .9deg; translate: 0 .3rem; } }
+.surface { --fond: color-mix(in oklab, var(--eau-fond), #8fc3b1 9%); position: absolute; inset: calc(100% - var(--sol) + 1svh) 0 0; background: var(--fond); pointer-events: none; }
+.bas { --fond: var(--eau-fond); --fort: #f4f8f6; --avant: #dcebe4; --accent: #f4f8f6; position: absolute; z-index: 2; inset: auto 0 0; min-height: calc(var(--sol) - .5svh); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 3vw, 3.5rem); padding: 0 var(--marge) 1rem; color: var(--avant); }
+.jai { font: 400 clamp(1.4rem, 2.15vw, 2.6rem)/1.1 var(--affiche); letter-spacing: -.03em; color: var(--fort); white-space: nowrap; }
+.choix { position: relative; display: inline-flex; align-items: center; border-bottom: 3px solid #dd8f67; }
+.choix select { appearance: none; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; field-sizing: content; padding: .15em 1.1em .15em 0; min-height: 2.75rem; cursor: pointer; }
+.choix option { background: #0b2320; color: #f4f8f6; font: 400 1.1rem var(--texte); }
+.choix svg { position: absolute; right: 0; pointer-events: none; }
+.prix { font-size: 1.08rem; line-height: 1.4; max-width: 38em; }
+.prix strong { font-weight: 650; color: var(--fort); }
+.prix small { display: block; font-size: var(--t-petit); }
+.prix .court { display: none; }
+.gestes { display: flex; align-items: center; gap: .3rem; }
+.gestes > button:not(:last-child) { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
+.gestes > :last-child { margin-left: .8rem; white-space: nowrap; }
+.nuit { position: absolute; z-index: 3; inset: 0; background: #0b2320; opacity: 0; pointer-events: none; }
+
+@media (max-width: 1200px) { .rue { --h: 52svh; } .prix { font-size: 1rem; } .jai { font-size: 1.3rem; } .prix small { display: none; } .prix .court { display: block; } }
+@media (max-width: 860px) {
+  /* au doigt : une maison à la fois, le pouce en bas */
+  .rue { --h: 38svh; --sol: 30.5svh; height: 185svh; }
+  .loin { left: 83vw; height: 45svh; width: 17.7svh; bottom: calc(var(--sol) + var(--h) * .16); }
+  .rail { scroll-snap-type: x mandatory; padding-inline: calc(50vw - var(--l) / 2); }
+  .maison { scroll-snap-align: center; }
+  .dit { inset: 4.8rem 0 auto; }
+  .dit h1 span:first-child, .dit h1:lang(en) span:first-child { font-size: min(11.6vw, 7.6svh); }
+  .dit h1 span:last-child { font-size: min(6.9vw, 4.2svh); line-height: .95; max-width: 11em; }
+  .offre { margin-top: .5rem; font-size: .97rem; line-height: 1.33; max-width: 83vw; }
+  .bas { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); align-content: end; }
+  .jai { font-size: min(4.8vw, 1.9rem); }
+  .prix { font-size: 1rem; line-height: 1.3; } .prix small { display: none; } .prix .court { display: block; }
+  .gestes > :last-child { flex: 1; }
+  .pres svg { height: 66%; }
+}
+@media (max-width: 860px) and (max-height: 720px) { .rue { --h: 31svh; --sol: 15.9rem; } .offre { display: none; } }
+@media (scripting: none) { .rue { height: 100svh; } .gestes { display: none; } }
+@media (min-width: 1201px) { .offre { max-width: none; } }

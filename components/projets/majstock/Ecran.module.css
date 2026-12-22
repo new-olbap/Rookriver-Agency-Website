@@ -1,0 +1,23 @@
+/* couleurs et police de l'outil réel */
+.outil { container-type: inline-size; height: 100%; overflow: hidden auto; overscroll-behavior: auto; background: #fff; color: #111; color-scheme: light; font: 400 1rem/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --gris: #5f6673; --trait: rgb(0 0 0 / .13); --pale: rgb(0 0 0 / .035); --ok: #15803d; --amb: #a34a08; --dan: #c81f1f; }
+.dans { padding: 1.6rem 1.8rem 2rem; }
+.outil h4 { font-family: inherit; font-weight: 900; font-size: 1.85rem; line-height: 1.15; letter-spacing: 0; color: inherit; }
+.outil h5 { font-family: inherit; font-weight: 700; font-size: 1.2rem; line-height: 1.3; letter-spacing: 0; color: inherit; margin: 1.8rem 0 .7rem; }
+.gris { color: var(--gris); font-size: .9375rem; }
+.depots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.3rem; }
+.depots > div { display: grid; gap: .25rem; border: 1px dashed rgb(0 0 0 / .3); padding: 1rem 1.1rem; min-width: 0; }
+.ok { color: var(--ok); font-size: .9375rem; overflow-wrap: anywhere; }
+.compte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); margin: 1.3rem 0 0; }
+.compte div { background: #fff; padding: .8rem 1rem; display: flex; flex-direction: column; justify-content: space-between; } .compte dt { color: var(--gris); font-size: .9375rem; line-height: 1.3; } .compte dd { margin: 0; font-size: 1.9rem; font-weight: 900; line-height: 1.2; }
+.alerte { border: 1px solid var(--amb); color: var(--amb); padding: .7rem .9rem; font-size: .9375rem; }
+.filtre { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-size: .9375rem; margin-top: .4rem; cursor: pointer; }
+.outil input { width: 1.1rem; height: 1.1rem; accent-color: var(--ok); flex: none; }
+.table { overflow-x: auto; border: 1px solid var(--trait); }
+.table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9375rem; }
+.table th { background: var(--pale); color: var(--gris); font-weight: 500; padding: .5rem .75rem; } .table td { border-top: 1px solid var(--trait); padding: 0 .75rem; white-space: nowrap; } .table td:nth-child(3) { white-space: normal; min-width: 9rem; }
+.table tr[data-non] td:not(:first-child) { opacity: .45; }
+.coche { display: grid; place-items: center start; min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; }
+.table [data-type='rupture'] { color: var(--dan); } .table [data-type='retour'] { color: var(--ok); } .ambre { color: var(--amb); }
+.outil ul { display: grid; gap: .3rem; font-size: .9375rem; }
+.noir { min-height: 3rem; margin-top: 1.8rem; padding: .5rem 1.1rem; background: #111; color: #fff; font-weight: 600; } .noir:disabled { opacity: .4; }
+@container (max-width: 640px) { .dans { padding: 1.3rem 1rem 1.6rem; } .depots { grid-template-columns: 1fr; } .compte { grid-template-columns: 1fr 1fr; } .noir { width: 100%; } }

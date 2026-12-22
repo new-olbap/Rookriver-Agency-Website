@@ -1,0 +1,78 @@
+.descente { --large: clamp(2.6rem, 5.6vw, 6.5rem); --dalle: clamp(.7rem, 1.1vw, 1.25rem); position: relative; padding-top: clamp(5rem, 10vw, 10rem); }
+.creneaux { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(2.2rem, 6.2vw, 6rem); fill: var(--vert); }
+.tete { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-items: end; padding: 0 var(--marge) clamp(4rem, 8vw, 8rem); }
+.tete h2 { grid-column: 1 / 7; line-height: .92; }
+.tete p { grid-column: 7 / 9; }
+
+.tour { position: relative; border-top: var(--dalle) solid var(--encre); overflow: clip; }
+.source { position: absolute; left: 82%; top: 0; }
+.riviere { position: absolute; inset: 0; max-width: none; z-index: 1; pointer-events: none; fill: none; stroke: var(--ecume); stroke-width: var(--large); stroke-linecap: round; }
+.haut > :first-child { stroke-dasharray: 1; stroke-dashoffset: var(--p, 1); }
+.bas > :first-child { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1s var(--tour), opacity .1s .9s; }
+[data-ouverte] .bas > :first-child { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 2.8s var(--riviere); }
+/* filets : l'eau avance même quand on ne défile plus */
+.filets { stroke: #a9d0c1; stroke-width: calc(var(--large) * .05); stroke-dasharray: 90 160; animation: filer 2.3s linear infinite; opacity: 0; }
+.filets:nth-child(3) { stroke: #c4e0d5; stroke-width: calc(var(--large) * .12); stroke-dasharray: 210 290; animation-duration: 3.4s; translate: calc(var(--large) * -.27) 0; }
+.filets:nth-child(4) { stroke: #8fc3b1; stroke-dasharray: 40 460; animation-duration: 2.8s; translate: calc(var(--large) * .26) 0; }
+.haut .filets { opacity: calc((1 - var(--p, 1) - .97) * 34); }
+[data-ouverte] .bas .filets { opacity: 1; transition: opacity 1s 1.4s; }
+@keyframes filer { to { stroke-dashoffset: -500; } }
+:global([data-reduit]) .filets { animation: none; }
+:global([data-reduit]) .bas > * { transition: none !important; }
+
+.etage { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-content: space-between; row-gap: 3rem; min-height: max(44rem, 96svh); padding: clamp(2.5rem, 5vw, 5rem) var(--marge) clamp(4rem, 7vw, 7rem); }
+.nous, .vous { position: relative; z-index: 2; }
+.nous { grid-column: 1 / 6; }
+.nous h3 { font-size: clamp(3.4rem, 12.4vw, 15rem); line-height: .82; letter-spacing: -.055em; margin-left: -.04em; }
+.nous p { max-width: 27em; margin-top: 1.8rem; font-size: var(--t-chapo); line-height: 1.42; }
+.vous { grid-column: 5 / 9; grid-row: 2; }
+.vous > p { max-width: 26em; font-size: var(--t-4); line-height: 1.45; }
+.vous strong { display: block; font: 400 1.05em/1.3 var(--affiche); letter-spacing: -.015em; }
+.etage:nth-child(even) .nous { grid-column: 3 / 9; text-align: right; }
+.etage:nth-child(even) .nous p { margin-left: auto; }
+.etage:nth-child(even) .vous { grid-column: 1 / 5; }
+/* l'eau use le verbe à mesure qu'on descend */
+.etage:nth-child(2) h3 { font-variation-settings: 'EROS' 25; }
+.etage:nth-child(3) h3 { font-variation-settings: 'EROS' 50; }
+.etage:nth-child(4) h3 { font-variation-settings: 'EROS' 75; }
+.etage:nth-child(5) h3 { font-variation-settings: 'EROS' 100; }
+
+.dalle { position: absolute; inset: auto 0 0; height: var(--dalle); background: var(--encre); }
+.dalle i { position: absolute; left: 18%; top: 50%; width: calc(var(--large) * 1.5); height: var(--dalle); translate: -50% -50%; background: var(--vert); }
+.etage:nth-child(even) .dalle i { left: 82%; }
+.etage:last-child .dalle { background: none; }
+.dalle b { z-index: 2; position: absolute; left: 82%; top: 50%; width: calc(var(--large) * 1.9); height: calc(var(--dalle) * 2.1); translate: -50% -50%; background: var(--bronze); transition: translate .8s var(--tour); }
+[data-ouverte] .dalle b { translate: calc(-50% - var(--large) * 1.72) -50%; }
+
+.notes { width: fit-content; margin-bottom: 1.8rem; padding: 1.8rem 2.2rem 2rem; background: var(--ecume); color: var(--encre); rotate: -2.2deg; clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%); }
+.notes h4 { font-size: 1.05rem; line-height: 1.2; letter-spacing: -.015em; }
+.notes li { padding: .55rem 0 .35rem; font: italic 400 var(--t-4)/1.35 var(--texte); border-bottom: 1.5px solid rgb(8 23 20 / .22); }
+.plan, .chantier { width: min(100%, 38rem); height: auto; margin-bottom: 1.6rem; }
+.blocs path { fill: var(--oxyde); }
+.blocs path:nth-child(2) { fill: var(--cuivre); }
+.blocs path:nth-child(3) { fill: var(--nuit); }
+.commande { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.4rem; margin-top: 1.6rem; }
+
+@media (max-width: 860px) {
+  .descente { --large: 2.5rem; }
+  .tete { display: block; }
+  .tete h2 { font-size: 15.4vw; }
+  .tete p { margin-top: 1.4rem; }
+  .etage { display: block; min-height: 0; padding-block: 2.4rem 5.5rem; }
+  .nous h3 { font-size: min(16.5vw, 6rem); }
+  .nous p { margin-top: 1.1rem; padding-right: 3.4rem; }
+  .etage:nth-child(even) .nous p { padding: 0 0 0 3.4rem; }
+  .vous { margin-top: 2.6rem; }
+  .etage:nth-child(odd) .vous { padding-left: 3.4rem; }
+  .etage:nth-child(even) .vous { padding-right: 3.4rem; }
+  .notes { padding: 1.3rem 1.4rem 1.5rem; }
+  .notes li { font-size: 1.05rem; }
+  .source { left: 90%; }
+  .dalle i { left: 10%; }
+  .etage:nth-child(even) .dalle i, .dalle b { left: 90%; }
+  [data-ouverte] .dalle b { translate: calc(-50% - var(--large) * 1.8) -50%; }
+}
+/* « Ouvrir la vanne » est long : il prend toute la largeur */
+.etage:nth-child(4) .nous { grid-column: 1 / 9; }
+.etage:nth-child(4) h3 { font-size: clamp(3.1rem, 10.6vw, 13rem); }
+@media (max-width: 860px) { .etage:nth-child(4) h3 { font-size: 15vw; } }

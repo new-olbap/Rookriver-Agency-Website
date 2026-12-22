@@ -10,8 +10,10 @@ const css = (v: Record<string, string | number>) => v as CSSProperties
 export function Question({ lang }: { lang: Lang }) {
   return (
     <section data-theme="ambre-feu" className={`${s.section} ${s.question}`}>
+      <div className={s.lames} aria-hidden="true">
       <span className={`${s.lame} par`} style={css({ '--p': -.5, left: '52%', top: '-60%', width: '30%', height: '220%', clipPath: 'polygon(40% 0, 100% 0, 58% 100%, 0 100%)' })} />
       <span className={`${s.lame} par`} style={css({ '--p': .7, left: '66%', top: '-70%', width: '14%', height: '240%', clipPath: 'polygon(62% 0, 100% 0, 30% 100%, 0 100%)' })} />
+      </div>
       <Fendu>{q.titre[lang]}</Fendu>
       <div className={s.dit}><p>{q.a[lang]}</p><p>{q.b[lang]}</p><p>{q.c[lang]}</p></div>
     </section>
@@ -47,7 +49,7 @@ export function Raisons({ lang }: { lang: Lang }) {
       <div className={`${s.raison} ${s.couleur}`}>
         <div className={s.coin}>
           <div aria-hidden="true">{Array.from({ length: N }, (_, i) => <i key={i} className={s.ambre} style={css({ '--d': ep((i + .5) / N).toFixed(2) })} />)}</div>
-          <ul>{r.couleur.reperes.map(p => <li key={p.d} style={css({ '--x': (((p.d - .4) / (FIN - .4)) ** (1 / 1.5)).toFixed(3) })}>{p[lang]}<br />{p.d.toLocaleString(lang)} cm</li>)}</ul>
+          <ul>{r.couleur.reperes.map(p => <li key={p.d} style={css({ '--x': (((p.d - .4) / (FIN - .4)) ** (1 / 1.5)).toFixed(3) })}>{p[lang]} <br />{p.d.toLocaleString(lang)} cm</li>)}</ul>
         </div>
         <div><h3>{r.couleur.titre[lang]}</h3><p>{r.couleur.texte[lang]}</p></div>
       </div>

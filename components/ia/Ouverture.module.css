@@ -1,0 +1,79 @@
+.o { --horizon: 43%; position: relative; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-rows: auto auto 1fr; column-gap: clamp(2.5rem, 6vw, 8rem); min-height: max(100svh, 48rem); padding: clamp(5rem, 10.5vh, 8rem) var(--marge) 4.5rem; overflow: clip; isolation: isolate; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 55%) calc(var(--horizon) + 14%), var(--ciel-haut)); color: var(--ciel-lettres); }
+.monde { position: absolute; inset: 0; z-index: -1; }
+/* un voile de ciel derrière l'en-tête : il reste lisible devant le cuivre */
+.monde::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 9rem; background: linear-gradient(var(--ciel-haut) 30%, transparent); opacity: .86; pointer-events: none; }
+.eau { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; fill: none; stroke: var(--oxyde); stroke-width: 9; stroke-linecap: round; }
+:global([data-heure='nuit']) .eau, :global([data-heure='soir']) .eau { stroke: var(--vert); }
+.eau path { stroke-dasharray: 1 1.1; stroke-dashoffset: 1.05; }
+.eau path[data-la] { animation: couler 1.5s .45s var(--riviere) forwards; }
+@keyframes couler { to { stroke-dashoffset: 0; } }
+
+.gauche { grid-area: 1 / 1; }
+.h1 { font-size: clamp(3rem, min(5.9vw, 12.4vh), 8.2rem); line-height: .86; letter-spacing: -.05em; color: inherit; margin-left: -.05em; white-space: nowrap; }
+.h1 span { display: block; }
+.chapo { margin-top: 1.2rem; max-width: 33em; font-size: var(--t-4); line-height: 1.4; }
+.guichet { margin-top: 1.4rem; }
+.guichet label { font: 400 var(--t-4)/1.2 var(--affiche); letter-spacing: -.02em; }
+.champ { display: flex; margin-top: .7rem; background: var(--ecume); color: var(--encre); }
+.champ input { flex: 1; min-width: 0; min-height: 3.5rem; padding: 0 1.1rem; background: none; border: 0; font-size: 1.1rem; }
+.champ input::placeholder { color: #47605a; opacity: 1; }
+.champ input:focus-visible { outline-offset: -3px; outline-color: var(--oxyde); }
+.champ button { --bg: var(--oxyde); --fg: var(--ecume); align-self: stretch; min-height: 3.5rem; }
+.vide { margin-bottom: .5rem; font-weight: 600; }
+.pretes { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; margin-top: .6rem; }
+.pretes button { min-height: 2.75rem; text-align: left; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .32em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color .2s; }
+.pretes button:hover, .pretes button[aria-pressed='true'] { text-decoration-color: currentColor; }
+.pretes button[aria-pressed='true'] { font-weight: 650; text-decoration-thickness: 3px; }
+
+.reponse { grid-area: 2 / 1; margin-top: 1.2rem; min-height: 10rem; }
+.reponse > div { width: fit-content; max-width: 100%; }
+.dit { font: 400 var(--t-3)/1.12 var(--affiche); letter-spacing: -.03em; max-width: 19em; text-wrap: balance; }
+.reponse[data-attend] .dit { opacity: .75; font-variation-settings: 'EROS' 100; }
+.dit span[style] { animation: ecrire .01s calc(var(--i) * 32ms) both; }
+@keyframes ecrire { from { visibility: hidden; } }
+.source { margin-top: .8rem; }
+.note { margin-top: .9rem; max-width: 34em; }
+.reponse button { margin-top: 1rem; }
+
+/* la fiche sort du tiroir : ligne droite, arrêt net */
+.papier { grid-area: 1 / 2 / 4 / 3; align-self: end; justify-self: end; width: min(100%, 43rem); background: none; }
+.onglets { display: flex; align-items: flex-end; padding-inline: 1.2rem; gap: 2px; }
+.onglets button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 .7rem; background: var(--creux); font-size: var(--t-petit); clip-path: polygon(.5rem 0, calc(100% - .5rem) 0, 100% 100%, 0 100%); transition: min-height .3s var(--tour), background .2s; }
+.onglets button:hover { background: var(--ecume); }
+.onglets button[aria-pressed='true'] { min-height: 3.5rem; background: var(--fond); font-weight: 700; }
+.onglets button:focus-visible { outline-offset: -4px; }
+.feuille { padding: 1.5rem clamp(1.2rem, 2vw, 2rem) 1.6rem; min-height: 11.6rem; background: var(--fond); transition: clip-path .4s var(--tour), translate .4s var(--tour); animation: sortir .5s var(--tour) backwards; }
+@keyframes sortir { from { clip-path: inset(0 0 100%); translate: 0 -2rem; } }
+.feuille h2 { font-size: var(--t-4); letter-spacing: -.02em; margin-bottom: .7rem; }
+.feuille p { line-height: 1.62; }
+.papier[data-attend] .feuille { clip-path: inset(0 0 100%); translate: 0 -2rem; }
+.feuille mark { color: var(--fort); font-weight: 600; background: linear-gradient(#f0b189, #f0b189) 0 60% / 100% 88% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: surligner .8s .35s var(--riviere) both; }
+@keyframes surligner { from { background-size: 0 88%; } }
+.feuille { clip-path: inset(0); }
+.demo { padding: .8rem clamp(1.2rem, 2vw, 2rem) .9rem; background: var(--creux); font-size: var(--t-petit); line-height: 1.42; }
+:lang(en) .h1 { font-size: clamp(2.8rem, min(5vw, 12.4vh), 7.6rem); }
+
+@media (min-width: 861px) and (max-width: 1180px) { .o { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; } .onglets { padding-inline: 0; } .onglets button { padding: 0 .3rem; } }
+
+/* Mobile : le meuble reste en haut, visible, pendant que le guichet défile dessous */
+@media (max-width: 860px) {
+  .o { display: block; min-height: 0; padding: 0 var(--marge) 3rem; overflow: visible; background: var(--ciel-haut); }
+  .monde { position: sticky; top: 0; z-index: 3; height: 34svh; margin-inline: calc(var(--marge) * -1); --horizon: 56%; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), var(--ciel-haut)); box-shadow: 0 1px 0 var(--ligne); overflow: clip; }
+  .monde::before { height: 5rem; }
+  .gauche { padding-top: 1.5rem; }
+  .h1, :lang(en) .h1 { font-size: min(11.3vw, 6rem); } :lang(en) .h1 { font-size: min(10.3vw, 6rem); }
+  .chapo { font-size: 1.0625rem; margin-top: 1rem; }
+  .champ { flex-direction: column; } .champ button { min-height: 3rem; }
+  .pretes { display: block; margin-top: .8rem; }
+  .pretes li + li { border-top: 1px solid var(--ligne); }
+  .pretes button { width: 100%; min-height: 3rem; text-decoration: none; }
+  .pretes button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: .32em; }
+  .reponse { min-height: 9rem; margin-top: 1.6rem; padding-bottom: 3.2rem; scroll-margin-top: calc(34svh + 1rem); }
+  .dit { font-size: 1.5rem; }
+  .papier { width: auto; }
+  .onglets { padding: 0; gap: 1px; }
+  .onglets button { flex: 1 1 0; padding: 0 .1rem; font-size: .9375rem; letter-spacing: -.03em; clip-path: none; }
+  .eau { stroke-width: 6; }
+}
+@media (max-width: 860px) and (max-height: 520px) { .monde { position: relative; height: 80svh; } }
+:global([data-reduit]) .dit span, :global([data-reduit]) .feuille, :global([data-reduit]) .feuille mark, :global([data-reduit]) .eau path { animation-duration: .01ms !important; animation-delay: 0s !important; }

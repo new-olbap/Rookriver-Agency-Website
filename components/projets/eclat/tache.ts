@@ -28,14 +28,13 @@ export function peindre(px: Uint8ClampedArray, somme: Float32Array, W: number, H
     const X = R[2], Z = R[3]; if (Z > 26) continue
     const u = l[1] / (l[1] - y), X0 = l[0] + (x - l[0]) * u, Z0 = l[2] + (-a - l[2]) * u // là où il serait tombé sans verre : le bleu s'en écarte un peu plus que le rouge
     for (let j = 0; j < 3; j++) {
-      const s = 1 + (j - 1) * .014, z = Z0 + (Z - Z0) * s, e = k.f / (k.z - z), sx = k.w / 2 + k.cx + (X0 + (X - X0) * s) * e - .5, sy = k.h / 2 - k.cy + k.y * e - haut - .5
+      const s = 1 + (j - 1) * .009, z = Z0 + (Z - Z0) * s, e = k.f / (k.z - z), sx = k.w / 2 + k.cx + (X0 + (X - X0) * s) * e - .5, sy = k.h / 2 - k.cy + k.y * e - haut - .5
       const I = Math.floor(sx), J = Math.floor(sy); if (I < 0 || J < 0 || I >= W - 1 || J >= H - 1) continue
       const f = sx - I, g = sy - J, o = (J * W + I) * 3 + j, q = c * e * e * e * k.y / k.f // pixels par centimètre carré à cet endroit
       somme[o] += q * (1 - f) * (1 - g); somme[o + 3] += q * f * (1 - g); somme[o + W * 3] += q * (1 - f) * g; somme[o + W * 3 + 3] += q * f * g
     }
   }
-  const [x0, x1, z0, z1] = t.taille.cible, gain = 1.15 * (x1 - x0) * (z1 - z0) / n
-  for (let i = 0, o = 0, s = 0; i < W * H; i++) { const r = 1 - Math.exp(-somme[s++] * gain * teinte[0]), v = 1 - Math.exp(-somme[s++] * gain * teinte[1]), b = 1 - Math.exp(-somme[s++] * gain * teinte[2]), a = Math.max(r, v, b, 1e-3) * 255; px[o++] = 65025 * r / a; px[o++] = 65025 * v / a; px[o++] = 65025 * b / a; px[o++] = a }
+  const [x0, x1, z0, z1] = t.taille.cible, gain = 1.9 * (x1 - x0) * (z1 - z0) / n
+  const vu = (s: number, j: number) => { const e = somme[s] * gain; return 1 - Math.exp(-e * e / (e + .3) * teinte[j]) } // pied de courbe, comme sur une pellicule : les rayons isolés s'effacent
+  for (let i = 0, o = 0, s = 0; i < W * H; i++, s += 3) { const r = vu(s, 0), v = vu(s + 1, 1), b = vu(s + 2, 2), a = Math.max(r, v, b, 1e-3) * 255; px[o++] = 65025 * r / a; px[o++] = 65025 * v / a; px[o++] = 65025 * b / a; px[o++] = a }
 }
-
-

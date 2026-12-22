@@ -31,7 +31,7 @@ export function Tour({ etat, patine, ombres, tactile = true, salles = true, quan
   useEffect(() => () => { Object.values(mat).forEach(m => m.dispose()); pieces.forEach(p => { p.coque.dispose(); p.fer.dispose(); p.eau.dispose() }) }, [mat, pieces])
 
   useFrame((s, dt) => {
-    etat.u.uT.value = s.clock.elapsedTime
+    etat.u.uT.value = s.clock.elapsedTime; etat.u.uDebit.value = Math.sqrt(etat.vanne)
     patine.pas(dt)
     racine.current!.rotation.y = etat.tour
     let y = 0, max = 0

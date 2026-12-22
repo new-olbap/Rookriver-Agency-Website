@@ -1,4 +1,5 @@
 import type { L } from '@/lib/i18n'
+import type { Route } from './routes'
 
 /** Textes communs à toutes les pages. */
 export const ui = {
@@ -16,6 +17,8 @@ export const ui = {
   qualite: { fr: 'Qualité d’image', en: 'Image quality' },
   lumiere: { fr: 'Lumière', en: 'Light' },
   mouvement: { fr: 'Mouvement', en: 'Motion' },
+  marqueReel: { fr: 'Projet réel', en: 'Real project' },
+  marqueReelLong: { fr: 'Outil réel, conçu et terminé par le studio. Les noms, prix et références de la démonstration sont fictifs.', en: 'A real tool, designed and finished by the studio. Names, prices and references in the demonstration are fictional.' },
   marqueConcept: { fr: 'Concept studio', en: 'Studio concept' },
   marqueConceptLong: { fr: 'Projet fictif imaginé par le studio pour montrer ce que nous savons faire. Aucun client réel, aucun résultat inventé.', en: 'Fictional project created by the studio to show what we can do. No real client, no invented results.' },
   estimation: { fr: 'Estimation indicative, à confirmer par un devis.', en: 'Indicative estimate, to be confirmed by a quote.' },
@@ -41,6 +44,14 @@ export const optionsPrefs = {
     { v: 'reduit', l: { fr: 'Réduit', en: 'Reduced' } },
   ],
 } as const
+
+/** Le nom s'allonge à chaque page : « Rook & River & Vous ». Court, pour tenir à côté du menu. */
+export const suites: Partial<Record<Route, L>> = {
+  creations: { fr: 'Compagnie', en: 'Company' }, sites: { fr: 'Sites', en: 'Sites' }, ia: { fr: 'IA', en: 'AI' }, automatisations: { fr: 'Automates', en: 'Automation' },
+  particuliers: { fr: 'Vous', en: 'You' }, professionnels: { fr: 'Vos clients', en: 'Your clients' }, studio: { fr: 'Nous', en: 'Us' }, labo: { fr: 'Labo', en: 'Labs' }, tarifs: { fr: 'Tarifs', en: 'Prices' },
+  configurateur: { fr: 'Votre tour', en: 'Your tower' }, contact: { fr: 'Vous', en: 'You' }, faq: { fr: 'Questions', en: 'Questions' }, identite: { fr: 'Identité', en: 'Brand' }, coulisses: { fr: 'Coulisses', en: 'Backstage' },
+  mentions: { fr: 'La loi', en: 'The law' }, confidentialite: { fr: 'Vos données', en: 'Your data' },
+}
 
 /** Le menu suit la coupe de la tour, de la couronne jusqu'au lac. */
 export const etages = [

@@ -15,19 +15,22 @@ class Garde extends Component<{ children: ReactNode; echec: () => void }> {
 
 const DPR: Record<Palier, [number, number]> = { performance: [.6, 1], equilibre: [.85, 1.5], cinema: [1, 2] }
 
-/** Baisse la définition quand la machine peine ; si cela ne suffit pas, change de palier, puis renonce à la 3D. Inactif si le visiteur a choisi lui-même. */
+/** Baisse la définition quand la machine peine ; si cela ne suffit pas, change de palier, puis renonce à la 3D. Remonte quand tout va bien, deux fois plus patiemment après chaque baisse. Inactif si le visiteur a choisi lui-même. */
 function Gouverneur() {
-  const setDpr = useThree(t => t.setDpr), m = useRef({ somme: 0, n: 0, lent: 0, dpr: 0 })
+  const setDpr = useThree(t => t.setDpr), m = useRef({ somme: 0, n: -60, lent: 0, bien: 0, patience: 3, dpr: 0 })
   const { palier, qualite, regler } = usePrefs()
-  useEffect(() => { m.current = { somme: 0, n: 0, lent: 0, dpr: Math.min(devicePixelRatio, DPR[palier][1]) }; setDpr(m.current.dpr) }, [palier, setDpr])
+  // les soixante premières images servent à compiler : elles ne disent rien de la machine
+  useEffect(() => { m.current = { somme: 0, n: -60, lent: 0, bien: 0, patience: 3, dpr: Math.min(devicePixelRatio, DPR[palier][1]) }; setDpr(m.current.dpr) }, [palier, setDpr])
   useFrame((_, dt) => {
     if (qualite !== 'auto' || dt > .5) return
-    const k = m.current; k.somme += dt; k.n++
+    const k = m.current; if (++k.n <= 0) return
+    k.somme += dt
     if (k.n < 50) return
     const ips = k.n / k.somme; k.somme = k.n = 0
-    if (ips > 57 && k.dpr < Math.min(devicePixelRatio, DPR[palier][1]) && !k.lent) { k.dpr = Math.min(k.dpr + .15, DPR[palier][1]); setDpr(k.dpr) }
+    const max = Math.min(devicePixelRatio, DPR[palier][1]); k.bien = ips > 57 ? k.bien + 1 : 0
+    if (k.bien >= k.patience && k.dpr < max) { k.bien = 0; k.dpr = Math.min(k.dpr * 1.15, max); setDpr(k.dpr) }
     if (ips > 42) return
-    k.lent++
+    k.lent++; k.patience = Math.min(48, k.patience * 2)
     if (k.dpr > DPR[palier][0] + .05) { k.dpr = Math.max(DPR[palier][0], k.dpr * .82); setDpr(k.dpr) }
     else if (palier !== 'performance') regler({ palierAuto: palier === 'cinema' ? 'equilibre' : 'performance' })
     else if (ips < 14 && k.lent > 5) regler({ webgl: false })
@@ -72,7 +75,11 @@ export function Scene({ children, repli, etiquette, immediat, toujours, quandPre
       {repli && <div className={s.repli} data-cache={active && prete ? '' : undefined}>{repli}</div>}
       {active && (
         <Garde echec={() => setPrete(false)}>
-          <Canvas key={palier === 'performance' ? 'a' : 'b'} frameloop={!visible ? 'never' : reduit && !toujours ? 'demand' : 'always'} dpr={DPR[palier][1]} onCreated={e => { e.gl.toneMapping = NeutralToneMapping }}
+          <Canvas key={palier === 'performance' ? 'a' : 'b'} frameloop={!visible ? 'never' : reduit && !toujours ? 'demand' : 'always'} dpr={DPR[palier][1]} onCreated={({ gl }) => {
+              gl.toneMapping = NeutralToneMapping
+              // la carte graphique peut reprendre son contexte à tout moment : l'image de repli revient le temps qu'il faut
+              gl.domElement.addEventListener('webglcontextlost', () => setPrete(false)); gl.domElement.addEventListener('webglcontextrestored', () => setPrete(true))
+            }}
             gl={{ antialias: palier !== 'performance', alpha: true, powerPreference: 'high-performance', stencil: false, ...(typeof gl === 'object' ? gl : {}) }} {...p}>
             <Suspense fallback={null}>
               {children}

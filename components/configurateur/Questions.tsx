@@ -94,8 +94,8 @@ export function Budget({ lang, tour: { choix }, repondre, aller }: Props) {
   const b = choix.budget, d = chiffrer(choix), t = tenir(choix), verser = (e: number | null) => repondre(4, { budget: e && Math.min(1e6, e) })
   return (
     <div className={s.budget}>
-      <label className={s.somme}><span className="vh">{T.somme[lang]}</span>
-        <input inputMode="numeric" autoComplete="off" value={b ? new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-IE').format(b) : ''} placeholder="0" onChange={e => verser(+e.target.value.replace(/\D/g, '').slice(0, 7) || null)} style={{ '--n': Math.max(1, b ? new Intl.NumberFormat('fr-FR').format(b).length : 1) } as CSSProperties} /><span aria-hidden="true">€</span></label>
+      <label className={s.somme}><span className="vh">{T.somme[lang]}</span>{lang === 'en' && <span aria-hidden="true">€</span>}
+        <input inputMode="numeric" autoComplete="off" value={b ? new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-IE').format(b) : ''} placeholder="0" onChange={e => verser(+e.target.value.replace(/\D/g, '').slice(0, 7) || null)} style={{ '--n': Math.max(1, b ? new Intl.NumberFormat('fr-FR').format(b).length : 1) } as CSSProperties} />{lang === 'fr' && <span aria-hidden="true">€</span>}</label>
       <input type="range" className={s.vanne} aria-label={T.curseur[lang]} min={.5} max={8.9} step={.05} value={b ? hauteurPrix(b) : .5} aria-valuetext={b ? euros(b, lang) : euros(0, lang)} onChange={e => verser(prixHauteur(+e.target.value))} style={{ '--v': b ? (hauteurPrix(b) - .5) / 8.4 : 0 } as CSSProperties} />
       <div className={s.verdict} aria-live="polite">
         {!b ? <p>{T.budgetVide[lang]}</p> : !choix.projets.length ? <p>{T.sansProjet[lang]}</p>

@@ -36,7 +36,7 @@ type Uniformes = Record<string, IUniform>
 const SITE = /* glsl */`uniform float uSite; vec3 etendre(vec3 p){ return p + uSite * 90. * (step(vec3(55.98, 31.98, 1e4), p) - step(p, vec3(-21.98, -19.98, -8.39))); }\n`
 
 /** Pendant la visite, les passants s'écartent de notre chemin. */
-const ECART = /* glsl */`uniform float uBrume; float ecart(vec2 p){ vec2 d = p - cameraPosition.xy; return uBrume * (d.y < 0. ? -1. : 1.) * .75 * (1. - smoothstep(.9, 2.6, length(d))) * (1. - smoothstep(.5, 1.1, abs(d.y))); }`
+const ECART = /* glsl */`uniform float uBrume; float ecart(vec2 p){ vec2 d = p - cameraPosition.xy; return uBrume * (d.y < 0. ? -1. : 1.) * .75 * (1. - smoothstep(1.6, 4.2, length(d))) * (1. - smoothstep(1., 1.7, abs(d.y))); }`
 
 /** Plâtre : à plat comme du papier en mode trait, éclairé par le vrai soleil et la lumière cuite en mode matière. */
 function platre(U: Uniformes, lames: Plane[], defines: Record<string, string> = {}, carte?: Texture) {
@@ -220,7 +220,7 @@ function Maquette({ etat }: { etat: RefObject<Etat> }) {
   useFrame((f, brut) => {
     const e = etat.current, q = k.current, neuf = q.t < 0, dt = neuf || e.direct ? 9 : brut, port = f.size.width < f.size.height, T = e.direct ? 0 : f.clock.elapsedTime
     q.t = suivre(q.t, e.direct ? HALTES[etapeA(e.t)] : e.t, 9, dt)
-    const vue = vueA(port ? PORTRAIT : PAYSAGE, q.t); Object.assign(vue, (window as any).__vue); const et = etapeA(q.t)
+    const vue = vueA(port ? PORTRAIT : PAYSAGE, q.t); const et = etapeA(q.t)
     q.haut = suivre(q.haut, (et === 0 ? e.regle[0] : null) ?? vue.haut, 12, dt); q.lame = suivre(q.lame, (et === 1 ? e.regle[1] : null) ?? vue.lame, 12, dt); q.heure = suivre(q.heure, e.regle[2] ?? vue.heure, 7, dt)
     q.az = suivre(q.az, e.tour[0], 9, dt); q.el = suivre(q.el, e.tour[1], 9, dt)
 

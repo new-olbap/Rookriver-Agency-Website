@@ -5,8 +5,8 @@ import s from './Banc.module.css'
 export function Repli({ lang }: { lang: Lang }) {
   return ['nuit', 'jour'].map(h => (
     <picture key={h} data-h={h} className={s.repli}>
-      <source media="(max-width: 859px)" srcSet={`/img/projets/eclat/repli-${h}-${lang}-m.webp`} width={780} height={1300} />
-      <img src={`/img/projets/eclat/repli-${h}-${lang}.webp`} alt="" width={2000} height={1000} loading="lazy" decoding="async" />
+      <source media="(max-width: 859px)" srcSet={`/img/projets/eclat/repli-${h}-${lang}-m.webp`} width={780} height={1440} />
+      <img src={`/img/projets/eclat/repli-${h}-${lang}.webp`} alt="" width={2400} height={1000} loading="lazy" decoding="async" />
     </picture>
   ))
 }

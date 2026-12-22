@@ -43,7 +43,7 @@ export function Salle({ i, etat, eau }: { i: 0 | 1 | 2 | 3; etat: Etat; eau: Mes
       // rapports exacts : 24, 16 et 22 dents ; la phase met chaque dent en face d'un creux
       const a = (roue.current += dt * .55 * etat.vanne), f12 = Math.atan2(-.17, .47), f23 = Math.atan2(.364, .305), engrener = (a1: number, n1: number, f: number, n2: number) => { const p1 = n1 * (f - a1) / TAU; return f + Math.PI - TAU / n2 * (.5 - p1) }
       const b = engrener(a, 24, f12, 16), c = engrener(b, 16, f23, 22)
-      p.A_roue.rotation.z = a; p.A_pignon.rotation.z = b; p.A_couronne.rotation.z = c; p.A_renvoi.rotation.z = c; p.A_vanne.rotation.z = Math.sin(t * .4) * .8
+      p.A_roue.rotation.z = a; p.A_pignon.rotation.z = b; p.A_couronne.rotation.z = c; p.A_renvoi.rotation.z = c; p.A_vanne.rotation.z = etat.vanne * 4.2
       const m = godets.current!, H = .754, R = .165, L = 2 * H + TAU * R, d = new Object3D()
       for (let k = 0; k < 11; k++) {
         let q = ((k / 11 + a * 24 / 22 * .135 / L) % 1) * L, x = R, y = 0, r = 0

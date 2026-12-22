@@ -1,6 +1,7 @@
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
 import { police } from './polices'
+import { Recit } from './Recit'
 import { Systeme } from './Systeme'
 import s from './Etude.module.css'
 
@@ -15,6 +16,7 @@ export default function Etude({ lang }: { lang: Lang }) {
           <p>{ui.marqueConcept[lang]}, {fr ? 'plateforme d’analyse' : 'analytics platform'}</p>
         </header>
       </Systeme>
+      <Recit lang={lang} famille={police.style.fontFamily} />
     </div>
   )
 }

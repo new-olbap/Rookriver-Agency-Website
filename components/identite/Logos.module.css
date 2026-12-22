@@ -1,0 +1,25 @@
+.section { padding-block: 0; }
+.logos { --fort: var(--e); --fond: var(--f); --ligne: color-mix(in srgb, var(--e) 40%, transparent); padding: clamp(6rem, 11vw, 11rem) 0 clamp(8rem, 13vw, 13rem); background: var(--f); color: var(--e); transition: background .7s var(--riviere), color .3s; }
+.tete { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-items: end; padding-inline: var(--marge); }
+.tete h2 { grid-column: 1 / 6; line-height: .94; }
+.tete p { grid-column: 6 / 9; }
+.fonds { display: flex; margin: clamp(2.4rem, 5vw, 5rem) 0 0; padding: 0; border: 0; min-width: 0; }
+.fonds label { position: relative; flex: 1; height: 4.4rem; cursor: pointer; transition: height .5s var(--tour); box-shadow: inset 0 0 0 1px rgb(143 195 177 / .35); }
+.fonds input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.fonds label:has(:checked)::after { content: ''; position: absolute; left: 50%; bottom: -1px; width: 1.6rem; height: .9rem; translate: -50%; background: var(--e); clip-path: polygon(0 0, 28% 0, 28% 40%, 38% 40%, 38% 0, 62% 0, 62% 40%, 72% 40%, 72% 0, 100% 0, 100% 100%, 0 100%); }
+.fonds label:has(:focus-visible) { outline: 4px solid var(--e); outline-offset: 3px; z-index: 1; }
+.apercu { width: calc(100% - 2 * var(--marge)); height: auto; margin: clamp(3.5rem, 8vw, 9rem) var(--marge) clamp(2rem, 4vw, 4rem); }
+.conseil { padding-inline: var(--marge); font-size: var(--t-chapo); }
+.fichiers { margin: 1.6rem var(--marge) 0; border-top: 3px solid; }
+.fichiers a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; padding-block: .6rem; font: 400 var(--t-4)/1.2 var(--affiche); letter-spacing: -.015em; border-bottom: 1.5px solid var(--ligne); transition: padding-left .5s var(--tour); }
+.fichiers a:hover { padding-left: 1.4rem; }
+.fichiers [data-bon] a { font-size: var(--t-3); }
+.regles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 6vw, 7rem); padding: clamp(4rem, 7vw, 7rem) var(--marge) 0; margin-left: 25vw; }
+.suite { display: flex; align-items: center; justify-content: flex-end; gap: 2rem; padding: clamp(4rem, 7vw, 7rem) var(--marge) 0; }
+@media (max-width: 860px) {
+  .tete { display: block; }
+  .tete p { margin-top: 1.2rem; }
+  .regles { grid-template-columns: 1fr; margin-left: 0; gap: 1.2rem; }
+  .suite { display: block; }
+  .suite a { width: 100%; margin-top: 1rem; }
+}

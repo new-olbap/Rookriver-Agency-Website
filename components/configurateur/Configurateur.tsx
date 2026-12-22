@@ -37,10 +37,10 @@ export function Configurateur({ lang }: { lang: Lang }) {
   const racine = useRef<HTMLElement>(null), panneau = useRef<HTMLDivElement>(null)
   const [tour, setTour] = useState<Tour>(tourVide), [etape, setEtape] = useState(0), [recul, setRecul] = useState(false)
   const [note, setNote] = useState<{ texte: string; mienne?: Tour } | null>(null), [garde, setGarde] = useState(true)
-  const etapeRef = useRef(0)
+  const etapeRef = useRef(0), arrive = useRef(false), touchee = useRef(false)
 
   const garder = useCallback((t: Tour) => { try { localStorage.setItem(CLE, ecrire(t)); setGarde(true) } catch { setGarde(false) } }, [])
-  const changer = useCallback((f: (t: Tour) => Tour) => setTour(t => f(t)), [])
+  const changer = useCallback((f: (t: Tour) => Tour) => { touchee.current = true; setTour(f) }, [])
   const montrer = useCallback((i: number, focus = true) => {
     setRecul(i < etapeRef.current); etapeRef.current = i; setEtape(i); setTour(t => ({ ...t, atteint: Math.max(t.atteint, i) }))
     if (scrollY > 4) defilerVers(0, { immediat: true })
@@ -54,6 +54,8 @@ export function Configurateur({ lang }: { lang: Lang }) {
 
   // arrivée : un lien partagé, un concept du studio, ou la tour laissée la dernière fois
   useEffect(() => {
+    if (arrive.current) return
+    arrive.current = true
     let sauvee: Tour | null = null
     try { sauvee = relire(localStorage.getItem(CLE)) } catch { setGarde(false) }
     const u = new URLSearchParams(location.search), lien = depuisAdresse(location.search), slug = u.get('depuis') ?? '', concept = Object.hasOwn(departs, slug) ? departs[slug] : null
@@ -66,22 +68,19 @@ export function Configurateur({ lang }: { lang: Lang }) {
       t = mienne; if (!u.get('etape')) i = mienne.atteint === 6 || trou < 0 ? 6 : trou
       setNote({ texte: T.reprise[lang].replace('{reste}', T.reste[lang][reste]) })
     }
-    history.replaceState(null, '', `?etape=${etapes[i]}`)
+    // l'adresse d'un lien ou d'un concept est gardée : recharger la page rouvre la même tour
+    if (lien || concept) u.set('etape', etapes[i])
+    history.replaceState(null, '', '?' + (lien || concept ? u : `etape=${etapes[i]}`))
     setTour({ ...t, atteint: Math.max(t.atteint, i) }); etapeRef.current = i; setEtape(i)
+  }, [lang])
+  useEffect(() => {
     const retour = () => montrer(lireEtape())
     addEventListener('popstate', retour)
     return () => removeEventListener('popstate', retour)
-  }, [lang, montrer])
+  }, [montrer])
 
-  // sauvegarde automatique, dès la première vraie réponse
-  useEffect(() => { if (tour.fait.some(Boolean)) garder(tour) }, [tour, garder])
-
-  // le bouton « Estimer mon projet » de l'en-tête mène déjà ici : il ramène à la question en cours au lieu de ne rien faire
-  useEffect(() => {
-    const f = (e: MouseEvent) => { const a = (e.target as Element).closest?.('header a'); if (a?.getAttribute('href') === location.pathname && !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopPropagation(); defilerVers(0); panneau.current?.focus({ preventScroll: true }) } }
-    document.addEventListener('click', f, true)
-    return () => document.removeEventListener('click', f, true)
-  }, [])
+  // sauvegarde automatique, dès la première vraie réponse ; ouvrir un lien n'efface donc pas la tour déjà gardée
+  useEffect(() => { if (touchee.current && tour.fait.some(Boolean)) garder(tour) }, [tour, garder])
 
   const repondre = useCallback((i: number, p: Partial<Choix>, reportes: IdFonction[] = []) => changer(t => {
     const choix = { ...t.choix, ...p }, fait = t.fait.map((f, k) => k === i ? (i === 1 ? choix.projets.length > 0 : i === 4 ? !!choix.budget : true) : f)
@@ -93,6 +92,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
   const [bas, haut] = fin && choix.projets.length ? chiffrer(choix).cuivre : bornes(choix, fait)
   const quoi = T.inconnus[lang].filter((x, i) => x && !fait[i])
   const pourquoi = fin || !quoi.length ? T.ecartFin[lang] : !fait[1] ? T.ecartDepart[lang] : T.ecart[lang].replace('{quoi}', liste(quoi, lang))
+  const mentions = mention[lang] + (valide ? '' : ` ${provisoire[lang]}`), yb = hauteurPrix(choix.budget ?? 0)
   const repondu = etape === 3 || fait[etape]
   const suivant = () => { if (etape === 3) repondre(3, {}); aller(etape + 1) }
 
@@ -109,13 +109,13 @@ export function Configurateur({ lang }: { lang: Lang }) {
         <div className={s.reperes} aria-hidden="true">
           <p style={{ '--y': hauteurPrix(haut) } as CSSProperties}><small>{T.auPlus[lang]}</small><Glisse n={haut} lang={lang} /></p>
           <p style={{ '--y': hauteurPrix(bas) } as CSSProperties} className={s.bas}><small>{T.auMoins[lang]}</small><Glisse n={bas} lang={lang} /></p>
-          {choix.budget && etape > 3 && <p style={{ '--y': hauteurPrix(choix.budget) } as CSSProperties} className={s.votre}><small>{T.votreBudget[lang]}</small></p>}
+          {choix.budget && etape > 4 && (yb < hauteurPrix(bas) - 1.3 || yb > hauteurPrix(haut) + 1.3 || (yb > hauteurPrix(bas) && yb < hauteurPrix(haut) - .75)) && <p style={{ '--y': yb } as CSSProperties} className={s.votre}><small>{T.votreBudget[lang]}</small></p>}
         </div>
+        {!fin && <p className={`petit ${s.mention}`}>{mentions}</p>}
       </div>
 
       <div ref={panneau} className={s.panneau} tabIndex={-1} data-theme={fin ? 'chaux' : undefined} role="group" aria-labelledby="question">
         <p className="vh" aria-live="polite">{T.vocal[lang].replace('{f}', fourchette([bas, haut], lang))}</p>
-        <noscript><p className={s.note}>{T.noscript[lang]}</p></noscript>
         {note && <div className={s.note} role="status"><p>{note.texte}</p>
           {note.mienne ? <button onClick={() => { const m = note.mienne!; setTour(m); setNote(null); aller(m.atteint === 6 ? 6 : Math.max(0, m.fait.indexOf(false))) }}>{T.mienne[lang]}</button> : <button onClick={zero}>{T.zero[lang]}</button>}
           <button onClick={() => setNote(null)}>{T.garder[lang]}</button></div>}
@@ -125,7 +125,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
             <p className={s.aide}>{q.aide[lang]}</p>
             <Ecran {...{ lang, tour, repondre, aller }} />
             <div className={s.pied}>
-              <p className={`petit ${s.pourquoi}`}>{pourquoi} <span className={s.mention}>{mention[lang]}{!valide && ` ${provisoire[lang]}`}</span></p>
+              <p className={`petit ${s.pourquoi}`}>{pourquoi} <span className={s.mentionBas}>{mentions}</span></p>
               <div className={s.actions}>
                 <Bouton type="submit" grand genre={repondu ? 'plein' : 'ligne'}>{!repondu ? T.passer[lang] : etape === 5 ? T.voir[lang] : T.suivant[lang]}</Bouton>
                 {etape > 0 && <Bouton genre="nu" onClick={() => aller(etape - 1)}>{T.retour[lang]}</Bouton>}
@@ -133,6 +133,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
             </div>
           </form>
         )}
+        <noscript><style>{`.${s.pied},.${s.niveaux}{display:none!important}`}</style><p className={s.note}>{T.noscript[lang]}</p></noscript>
       </div>
     </section>
   )

@@ -1,0 +1,26 @@
+.monde { font-family: var(--commissioner), sans-serif; font-weight: 400; font-size: clamp(1.1rem, 1.2vw, 1.4rem); line-height: 1.5; font-feature-settings: 'lnum', 'pnum'; --graisse: 420; --graisse-nom: 430; }
+
+/* Deux tons par moment : la maison, et sa pièce d'à côté. Tout le reste s'en déduit. */
+:global(body):has(.monde) :global(:is([data-theme='maison'], [data-theme='maison-b'])) { --fort: var(--avant); --creux: color-mix(in srgb, var(--fond), var(--avant) 9%); --ligne: color-mix(in srgb, transparent, var(--avant) 32%); --flamme: #ffb45e; --fil: #560d26; --fil-clair: #3d0c1f; --vitre: #2b1238; transition: background-color 1.2s, color 1.2s; }
+:global(body):has(.monde) :global([data-theme='maison']) { --fond: #f8c1a8; --avant: #3d0c1f; --accent: #84143a; --sur-accent: #ffe3d0; color-scheme: light; }
+:global(body):has(.monde) :global([data-theme='maison-b']) { --fond: #b3c3e2; --avant: #231338; --accent: #7a1236; --sur-accent: #ffe3d0; color-scheme: light; }
+
+:global(body):has(.monde[data-moment='aube']) :global([data-theme='maison']) { --fond: #a7b9da; --avant: #221237; --accent: #6b1035; }
+:global(body):has(.monde[data-moment='aube']) :global([data-theme='maison-b']) { --fond: #f2b6a0; --avant: #3a0d24; --accent: #7a1236; }
+:global(body):has(.monde[data-moment='midi']) :global([data-theme='maison']) { --fond: #f8ae97; --avant: #390a1a; --accent: #7a1033; }
+:global(body):has(.monde[data-moment='midi']) :global([data-theme='maison-b']) { --fond: #701231; --avant: #ffd2b4; --accent: #ffb287; --sur-accent: #3d0c1f; color-scheme: dark; }
+:global(body):has(.monde[data-moment='soir']) :global([data-theme='maison']) { --fond: #691030; --avant: #ffd0b2; --accent: #ffb287; --sur-accent: #3d0c1f; color-scheme: dark; }
+:global(body):has(.monde[data-moment='soir']) :global([data-theme='maison-b']) { --fond: #f0a08c; --avant: #390a1a; --accent: #6e0f2c; }
+:global(body):has(.monde[data-moment='nuit']) :global([data-theme='maison']) { --fond: #1b1d45; --avant: #c9d2f3; --accent: #ffb287; --sur-accent: #2a0d26; color-scheme: dark; }
+:global(body):has(.monde[data-moment='nuit']) :global([data-theme='maison-b']) { --fond: #430b26; --avant: #f6c5ac; --accent: #ffb287; --sur-accent: #2a0d26; color-scheme: dark; }
+/* la voix : de la même police, on baisse ou on monte le ton */
+.monde[data-moment='aube'] { --graisse: 170; --graisse-nom: 220; }
+.monde[data-moment='midi'] { --graisse: 600; --graisse-nom: 560; }
+.monde[data-moment='soir'] { --graisse: 400; --graisse-nom: 430; }
+.monde[data-moment='nuit'] { --graisse: 230; --graisse-nom: 300; }
+/* de nuit, l'encre de la vitre et le fil de la nappe s'éclaircissent */
+:global(body):has(.monde[data-moment='nuit']) :global([data-theme='maison']) { --vitre: #e9d9f0; --fil: #e9b08f; --fil-clair: #f6c5ac; }
+
+.monde :is(h2, h3) { font-family: var(--kalnia), serif; font-weight: var(--graisse); letter-spacing: -.028em; word-spacing: -.08em; font-variation-settings: normal; transition: font-weight 1.6s var(--riviere); }
+.monde h2 { font-size: clamp(2.3rem, 5.3vw, 5.9rem); line-height: 1.02; }
+.monde h3 { font-size: clamp(1.6rem, 2.5vw, 2.7rem); line-height: 1.1; }

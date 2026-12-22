@@ -3,16 +3,17 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { borner, lisser, melanger, suivre } from '@/lib/mouvement'
+import { lisser, melanger, suivre } from '@/lib/mouvement'
 import { CIEL, ENV } from './glsl'
-import { ambiance, capAstre, piste, VMAX } from './monde'
+import { ambiance, capAstre, LONGUEUR, NEZ, piste } from './monde'
 import type { Config } from './options'
+import { usePrefs } from '@/lib/prefs'
 
 const MODELE = '/models/projets/velocity/voiture.glb'
 const coul = () => ({ value: new THREE.Color() }), nb = (value = 0) => ({ value })
 /** Uniformes communs à tous les matériaux : le ciel, l'astre, la vitesse. */
 const U = { uZen: coul(), uMi: coul(), uHor: coul(), uSel: coul(), uMont: coul(), uAstre: coul(), uDir: { value: new THREE.Vector3(0, .3, -1) }, uLum: nb(1), uNuit: nb(), uS: nb(), uV: nb(), uT: nb() }
-const P = { uA: coul(), uB: coul(), uFront: nb(), uFlou: nb(), uSigne: nb(), uFeu: nb() }
+const P = { uA: coul(), uB: coul(), uFront: nb(), uFeu: nb(), uFeuT: coul() }
 
 const BRUIT = /* glsl */`
 float hach(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -76,6 +77,9 @@ export function Voiture({ config }: { config: Config }) {
       feu_av: std({ color: '#000', emissive: '#fff6e6', emissiveIntensity: 3 }), feu_ar: std({ color: '#000', emissive: '#ff2408', emissiveIntensity: 2.6 }), ecran: std({ color: '#000', emissive: '#ffd9c9', emissiveIntensity: 1.2 }),
     }
   }, [])
+  useEffect(() => {
+    m.verre.color.set(config.verre.teinte); m.verre.opacity = config.verre.opacite; m.feu_av.emissive.set(config.feux.teinte); m.marque.color.set(config.laque.marque)
+  }, [m, config])
   const caisse = useMemo(() => Object.values(nodes).filter((n): n is THREE.Mesh => (n as THREE.Mesh).isMesh && !/^(jante|moyeu|gomme)/.test(n.name)), [nodes])
   // une jante : un secteur modélisé une fois, répété autour de chaque moyeu
   const jante = useMemo(() => {
@@ -122,7 +126,7 @@ void main() {
 }`
 
 const SOL = /* glsl */`
-varying vec3 vMonde; uniform sampler2D uTuile, uMiroir, uOmbre; uniform mat4 uProj, uOmbreM; uniform float uPhare;
+varying vec3 vMonde; uniform sampler2D uTuile, uMiroir, uOmbre; uniform mat4 uProj, uOmbreM; uniform float uPhare; uniform vec3 uPhareT;
 ${BRUIT}${CIEL}
 void main() {
   vec3 v = cameraPosition - vMonde; float dist = length(v); v /= dist; vec2 p = vMonde.xz, u = vec2(p.x + uS, p.y) / 11.;
@@ -134,14 +138,14 @@ void main() {
   float h = mix(T.b, .22 + raies * .30, file * .75), eau = smoothstep(.30, .62, mix(T.a, .5 + (raies - .5) * .7, file * .8)) * smoothstep(.55, .18, h);
   // lumière du sel
   float jour = max(dot(n, uDir), 0.) / max(uDir.y, .12); vec4 q = uOmbreM * vec4(vMonde, 1.); float o = 0.;
-  if (abs(q.x - .5) < .5 && abs(q.y - .5) < .5) { float ray = .004 + .012 * clamp(length(p - clamp(p, vec2(-3.5, -.9), vec2(3.2, .9))), 0., 1.5); for (int i = 0; i < 12; i++) { float a = float(i) * 2.4 + hach(gl_FragCoord.xy) * 6.28, r = sqrt((float(i) + .5) / 12.) * ray; o += texture2D(uOmbre, q.xy + vec2(cos(a), sin(a)) * r).a; } o /= 12.; }
+  if (abs(q.x - .5) < .5 && abs(q.y - .5) < .5) { float ray = .004 + .012 * clamp(length(p - clamp(p, vec2(-3.5, -.9), vec2(3.2, .9))), 0., 1.5); for (int i = 0; i < 12; i++) { float a = float(i) * 2.4 + hach(gl_FragCoord.xy) * 6.28, r = sqrt((float(i) + .5) / 12.) * ray; o += texture2D(uOmbre, q.xy + vec2(cos(a), sin(a)) * r).a; } o *= smoothstep(.5, .36, max(abs(q.x - .5), abs(q.y - .5))) / 12.; }
   vec2 b = max(abs(p - vec2(-.25, 0.)) - vec2(2.9, .62), 0.); float contact = exp(-length(b) * 3.4), roues = 0.;
   for (int i = 0; i < 4; i++) { vec2 c = p - vec2(i < 2 ? 1.62 : -1.62, i % 2 == 0 ? .79 : -.79); roues = max(roues, exp(-dot(c * vec2(5., 7.), c * vec2(5., 7.)))); }
   vec3 sel = uSel * (.80 + .22 * h) * mix(1., .62 + .40 * jour, .55 * (1. - uNuit * .6));
   sel *= mix(1., .62, o * clamp(uLum, 0., 1.)) * (1. - .72 * contact) * (1. - .6 * roues);
   // phares sur le sel
   vec2 w = p - vec2(2.8, 0.); float cone = smoothstep(.0, 1.2, w.x) * exp(-w.x * .085) * smoothstep(.62 + w.x * .22, .15 + w.x * .05, abs(abs(w.y) - .62 - w.x * .015));
-  sel += vec3(1., .93, .8) * uPhare * cone * (.25 + .9 * h) * .9;
+  sel += uPhareT * uPhare * cone * (.25 + .9 * h) * .5;
   // l'eau : plus le regard est rasant, plus elle devient miroir
   float f = pow(1. - v.y, 3.2); f = mix(f * mix(.25, 1., eau), f, loin); f = clamp(f + .05 * eau, 0., .97);
   vec4 m4 = uProj * vec4(vMonde, 1.); vec2 s = m4.xy / m4.w, ride = (n.xz * vec2(.010, .030) + (raies - .5) * vec2(.0, .02) * file) * min(1., 9. / dist);
@@ -161,7 +165,7 @@ export function Sol() {
     const cam = new THREE.PerspectiveCamera(), sun = new THREE.OrthographicCamera(-4.6, 4.6, 2.6, -2.6, 1, 40), plat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })
     const mat = new THREE.ShaderMaterial({
       vertexShader: 'varying vec3 vMonde; void main() { vec4 m = modelMatrix * vec4(position, 1.); vMonde = m.xyz; gl_Position = projectionMatrix * viewMatrix * m; }', fragmentShader: SOL, blending: THREE.NoBlending,
-      uniforms: { ...U, uTuile: nb(tuile.texture as never), uMiroir: nb(miroir.texture as never), uOmbre: nb(ombre.texture as never), uProj: { value: new THREE.Matrix4() }, uOmbreM: { value: new THREE.Matrix4() }, uPhare: P.uFeu },
+      uniforms: { ...U, uTuile: nb(tuile.texture as never), uMiroir: nb(miroir.texture as never), uOmbre: nb(ombre.texture as never), uProj: { value: new THREE.Matrix4() }, uOmbreM: { value: new THREE.Matrix4() }, uPhare: P.uFeu, uPhareT: P.uFeuT },
     })
     // tuile, une seule fois
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: TUILE, depthTest: false })); q.frustumCulled = false
@@ -182,7 +186,6 @@ export function Sol() {
     if (o.dir.distanceToSquared(U.uDir.value) > 1e-5) {
       o.dir.copy(U.uDir.value); const dir = o.dir.clone(); dir.y = Math.max(dir.y, .17); dir.normalize()
       o.sun.position.copy(dir).multiplyScalar(18); o.sun.up.set(0, 1, 0); o.sun.lookAt(0, 0, 0); o.sun.updateMatrixWorld()
-      const etire = 1 / Math.max(.35, dir.y); void etire
       o.mat.uniforms.uOmbreM.value.copy(biais).multiply(o.sun.projectionMatrix).multiply(o.sun.matrixWorldInverse)
       scene.overrideMaterial = o.plat; gl.setRenderTarget(o.ombre); gl.clear(); gl.render(scene, o.sun); scene.overrideMaterial = null
     }
@@ -191,37 +194,93 @@ export function Sol() {
   return <mesh ref={sol} material={o.mat} rotation-x={-Math.PI / 2} renderOrder={-1} frustumCulled={false}><planeGeometry args={[6000, 6000]} /></mesh>
 }
 
-type Vue = { pos: [number, number, number]; vise: [number, number, number]; fov: number }
-/** Caméras : à l'arrêt on est au ras du sel, lancée la voiture passe de profil. En portrait, la piste se dresse. */
-const VUES: Record<string, Vue> = {
-  repos: { pos: [6.2, .62, 15.2], vise: [.15, .62, 0], fov: 21 }, lance: { pos: [-.6, 1.05, 17], vise: [-.2, .72, 0], fov: 20 },
-  laque: { pos: [7.4, 1.5, 8.6], vise: [.5, .45, 0], fov: 26 }, jantes: { pos: [2.5, .46, 3.6], vise: [1.62, .36, .8], fov: 24 }, verriere: { pos: [-4.4, 2.3, 5.2], vise: [-.2, .72, 0], fov: 27 }, feux: { pos: [6.6, .75, 2.6], vise: [2.3, .38, .1], fov: 25 }, heure: { pos: [3.2, .5, 19], vise: [0, 1.1, 0], fov: 25 },
+
+/** Les bornes de la piste et le sel soulevé : tout ce qui défile entre l'œil et la voiture. */
+const PAS = 18, RANGS = [-9, -9, 6.2]
+export function Bord() {
+  const im = useRef<THREE.InstancedMesh>(null), sillage = useRef<THREE.Group>(null)
+  const o = useMemo(() => {
+    // une borne tournée d'une pièce : socle, fût, bague, tête arrondie
+    const profil = [[0, 0], [.115, 0], [.12, .012], [.12, .05], [.105, .066], [.05, .075], [.044, .09], [.040, .70], [.052, .706], [.052, .745], [.040, .751], [.038, .97], [.031, .99], [.014, 1.0], [0, 1.0]].map(([x, y]) => new THREE.Vector2(x, y))
+    const geo = new THREE.LatheGeometry(profil, 20), mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, uniforms: { ...U, uB: P.uB },
+      vertexShader: 'varying vec3 vN; varying float vY; void main() { vN = normalize(mat3(instanceMatrix) * normal); vY = position.y; gl_Position = projectionMatrix * viewMatrix * instanceMatrix * vec4(position, 1.); }',
+      fragmentShader: `varying vec3 vN; varying float vY; uniform vec3 uB; ${CIEL}
+        void main() { float bande = step(.70, vY) * step(vY, .751) + step(.80, vY) * step(vY, .93); vec3 c = mix(uSel * 1.02, uB, bande) * diffus(normalize(vN)) * mix(.62, 1.15, smoothstep(0., .3, vY));
+          c = mix(c, uAstre * 1.6, step(.97, vY) * uNuit); gl_FragColor = vec4(c, 1. / (1. + uV * uV * 26.));
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }` })
+    const plume = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...U },
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `varying vec2 vUv; ${BRUIT}${CIEL}
+        void main() { float x = 1. - vUv.x, y = vUv.y, haut = .10 + .80 * pow(x, .62) * smoothstep(.1, .9, uV);
+          float n = fil(vec2(x * 7. - uT * (3. + uV * 12.), y * 5. + x * 2.)) * .6 + fil(vec2(x * 21. - uT * (5. + uV * 20.), y * 13.)) * .4;
+          float a = smoothstep(haut, haut * .15, y + (n - .5) * .34) * smoothstep(0., .035, x) * pow(1. - x, 1.4) * smoothstep(.22, .85, uV) * (.35 + .65 * n);
+          gl_FragColor = vec4(mix(uSel, uHor, .55) * (.86 + .2 * n), a * .8);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }` })
+    return { geo, mat, plume, q: new THREE.Matrix4(), e: new THREE.Vector3(), r: new THREE.Quaternion(), p: new THREE.Vector3() }
+  }, [])
+  useEffect(() => () => { o.geo.dispose(); o.mat.dispose(); o.plume.dispose() }, [o])
+  useFrame(() => {
+    const long = 1 + piste.v * piste.v * 16                                     // la pose de l'appareil photo : la borne laisse une traînée
+    for (let i = 0; i < 24; i++) { const z = i < 14 ? RANGS[0] : RANGS[2], k = i < 14 ? i - 6 : i - 18; o.q.compose(o.p.set(k * PAS - piste.s % PAS, 0, z), o.r, o.e.set(long, 1, 1)); im.current!.setMatrixAt(i, o.q) }
+    im.current!.instanceMatrix.needsUpdate = true; sillage.current!.visible = piste.v > .2
+  })
+  return <>
+    <instancedMesh ref={im} args={[o.geo, o.mat, 24]} frustumCulled={false} renderOrder={2} />
+    <group ref={sillage}>{[-.79, .79].map(z => <mesh key={z} material={o.plume} position={[-8.4, .95, z]} renderOrder={2}><planeGeometry args={[13.6, 1.9]} /></mesh>)}</group>
+  </>
 }
 
-export function Regie({ config, vue }: { config: Config; vue: string }) {
-  const { camera, size } = useThree(), cam = camera as THREE.PerspectiveCamera
-  const e = useRef({ pos: new THREE.Vector3(6.2, .62, 15.2), vise: new THREE.Vector3(.15, .62, 0), fov: 21, a: new THREE.Color(config.laque.a), b: new THREE.Color(config.laque.b), h: -1 }), lum = useRef<THREE.DirectionalLight>(null)
+export type NomVue = 'piste' | 'laque' | 'jantes' | 'verre' | 'feux' | 'heure'
+type Vue = { pos: [number, number, number]; vise: [number, number, number]; fov: number }
+/** Caméras. À l'arrêt on est au ras du sel ; lancée, la voiture passe de profil. En portrait la piste se dresse : le nez est sous le pouce, la queue vers l'horizon. */
+const PAYSAGE: Record<string, Vue> = {
+  repos: { pos: [6.2, .62, 15.2], vise: [.15, .40, 0], fov: 21 }, lance: { pos: [-.6, 1.05, 17], vise: [-.35, .42, 0], fov: 20.5 },
+  laque: { pos: [7.4, 1.5, 8.6], vise: [.5, .15, 0], fov: 28 }, jantes: { pos: [2.6, .5, 4.4], vise: [1.5, .16, .8], fov: 25 }, verre: { pos: [-4.4, 2.3, 5.2], vise: [-.1, .02, 0], fov: 38 }, feux: { pos: [6.8, .8, 2.9], vise: [2.0, .12, .1], fov: 27 }, heure: { pos: [3.2, .5, 19], vise: [0, .9, 0], fov: 25 },
+}
+const PORTRAIT: Record<string, Vue> = {
+  repos: { pos: [11.5, 2.2, 5.4], vise: [.3, .30, 0], fov: 46 }, lance: { pos: [11.2, 2.6, 3.8], vise: [.2, .22, 0], fov: 46 },
+  laque: { pos: [8.2, 2.4, 5.2], vise: [1.1, -.1, 0], fov: 50 }, jantes: { pos: [3.4, .8, 4.6], vise: [1.55, -.05, .7], fov: 38 }, verre: { pos: [-4.4, 2.8, 5], vise: [-.1, .1, 0], fov: 52 }, feux: { pos: [7.4, 1.1, 2.6], vise: [2.1, -.1, .1], fov: 40 }, heure: { pos: [12, 1.4, 8], vise: [0, .9, 0], fov: 44 },
+}
+export const VUES = { PAYSAGE, PORTRAIT }
+
+const NOMS = ['nez', 'queue', 'front', 'pied'] as const
+export function Regie({ config, vue }: { config: Config; vue: NomVue }) {
+  const { camera, size } = useThree(), cam = camera as THREE.PerspectiveCamera, lum = useRef<THREE.DirectionalLight>(null)
+  const k = useRef({ pos: new THREE.Vector3(), vise: new THREE.Vector3(), fov: 0, a: new THREE.Color(), b: new THREE.Color(), feu: new THREE.Color(), h: -1, sens: 1, p: new THREE.Vector4() }).current
+  const t3 = useMemo(() => ({ pos: new THREE.Vector3(), vise: new THREE.Vector3(), c: new THREE.Color(), cible: new THREE.Vector3(), axe: new THREE.Vector3(0, 1, 0) }), [])
   useFrame((etat, dt) => {
-    const k = e.current, v = piste.v
-    U.uS.value = piste.s; U.uV.value = v; U.uT.value = etat.clock.elapsedTime
-    P.uFront.value = v * 1.0; k.a.lerp(new THREE.Color(config.laque.a), 1 - Math.exp(-5 * dt)); k.b.lerp(new THREE.Color(config.laque.b), 1 - Math.exp(-5 * dt)); P.uA.value.copy(k.a); P.uB.value.copy(k.b)
+    const v = piste.v, fige = usePrefs.getState().reduit, vite = (vitesse: number) => k.fov && !fige ? 1 - Math.exp(-vitesse * dt) : 1
+    U.uS.value = piste.s; U.uV.value = v; U.uT.value = fige ? 3 : etat.clock.elapsedTime; P.uFront.value = v
+    P.uA.value.copy(k.a.lerp(t3.c.set(config.laque.a), vite(5))); P.uB.value.copy(k.b.lerp(t3.c.set(config.laque.b), vite(5))); P.uFeuT.value.copy(k.feu.lerp(t3.c.set(config.feux.teinte), vite(5)))
     if (k.h !== piste.h) {
       k.h = piste.h; const a = ambiance(piste.h), c = capAstre(piste.h), haut = a.haut * Math.PI / 180
       U.uZen.value.set(a.zen); U.uMi.value.set(a.mi); U.uHor.value.set(a.hor); U.uSel.value.set(a.sel); U.uMont.value.set(a.mont); U.uAstre.value.set(a.astre); U.uLum.value = a.lum; U.uNuit.value = a.nuit
       U.uDir.value.set(Math.sin(c) * Math.cos(haut), Math.sin(haut), -Math.cos(c) * Math.cos(haut)); P.uFeu.value = .25 + a.nuit * 1.6
       lum.current!.position.copy(U.uDir.value).multiplyScalar(20); lum.current!.color.set(a.astre); lum.current!.intensity = a.lum * 1.3
     }
-    // cadrage
-    const portrait = lisser(1.25, .8, size.width / size.height), r = VUES.repos, l = VUES.lance, x = vue === 'piste' ? null : VUES[vue], t = lisser(.1, .9, v)
-    const pos = new THREE.Vector3(...(x?.pos ?? r.pos.map((n, i) => melanger(n, l.pos[i], t)) as [number, number, number])), vise = new THREE.Vector3(...(x?.vise ?? r.vise.map((n, i) => melanger(n, l.vise[i], t)) as [number, number, number])), fov = x?.fov ?? melanger(r.fov, l.fov, t)
-    void portrait
-    const q = suivre(0, 1, 3.2, dt); k.pos.lerp(pos, q); k.vise.lerp(vise, q); k.fov = melanger(k.fov, fov, q)
-    piste.az = suivre(piste.az, piste.azCible, 7, dt)
-    const s = Math.sin(piste.az), c = Math.cos(piste.az), tourne = (p: THREE.Vector3) => new THREE.Vector3(p.x * c + p.z * s, p.y, p.z * c - p.x * s)
-    cam.position.copy(tourne(k.pos)); const cible = tourne(k.vise); cam.fov = k.fov; cam.near = .3; cam.far = 4000; cam.lookAt(cible); cam.updateProjectionMatrix(); cam.updateMatrixWorld()
-    const dx = cible.x - cam.position.x, dy = cible.y - cam.position.y, dz = cible.z - cam.position.z, pente = Math.atan2(dy, Math.hypot(dx, dz)), foc = size.height / 2 / Math.tan(cam.fov * Math.PI / 360)
-    piste.focale = foc; piste.horizon = .5 + Math.tan(pente) * foc / size.height; piste.cap = Math.atan2(dx, -dz)
+    // cadrage : entre l'arrêt et la vitesse, ou serré sur la pièce choisie
+    const V = size.width / size.height < .9 ? PORTRAIT : PAYSAGE, x = V[vue], t = lisser(.02, .75, v), de = x ?? V.repos, a = x ?? V.lance
+    t3.pos.fromArray(de.pos).lerp(t3.cible.fromArray(a.pos), t); t3.vise.fromArray(de.vise).lerp(t3.cible.fromArray(a.vise), t)
+    const q = vite(3.2); k.pos.lerp(t3.pos, q); k.vise.lerp(t3.vise, q); k.fov = melanger(k.fov, melanger(de.fov, a.fov, t), q)
+    // écran large et bas : on recule pour garder toute la longueur
+    const large = V === PAYSAGE ? Math.max(1, 1.5 / (size.width / size.height)) : 1
+    piste.az = fige ? piste.azCible : suivre(piste.az, piste.azCible, 7, dt)
+    cam.position.copy(k.pos).applyAxisAngle(t3.axe, piste.az); const cible = t3.cible.copy(k.vise).applyAxisAngle(t3.axe, piste.az)
+    cam.fov = k.fov * large; cam.near = .3; cam.far = 4000; cam.lookAt(cible); cam.updateProjectionMatrix(); cam.updateMatrixWorld()
+    const dx = cible.x - cam.position.x, dy = cible.y - cam.position.y, dz = cible.z - cam.position.z, foc = size.height / 2 / Math.tan(cam.fov * Math.PI / 360)
+    piste.focale = foc; piste.horizon = .5 + dy / Math.hypot(dx, dz) * foc / size.height; piste.cap = Math.atan2(dx, -dz)
+    // où tombe la carrosserie à l'écran : la poignée et le geste s'y accrochent
+    k.sens = suivre(k.sens, cam.position.z >= 0 ? 1 : -1, 6, dt); const f = NEZ - v * LONGUEUR
+    NOMS.forEach((nom, i) => {
+      const p = k.p.set([NEZ, NEZ - LONGUEUR, f, f][i], i < 2 ? .36 : i < 3 ? .5 : .0, (i < 3 ? .86 : 1.5) * k.sens, 1).applyMatrix4(cam.matrixWorldInverse).applyMatrix4(cam.projectionMatrix), o = piste[nom]
+      o.x = (p.x / p.w * .5 + .5) * size.width; o.y = (.5 - p.y / p.w * .5) * size.height; if ('w' in o) o.w = p.w
+    })
   }, -2)
   return <directionalLight ref={lum} />
 }
-export { VMAX, borner }

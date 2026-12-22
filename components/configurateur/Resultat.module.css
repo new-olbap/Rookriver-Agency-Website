@@ -41,7 +41,7 @@
 .suite li { width: 64%; padding: .9rem 0 1rem 1.2rem; border-left: 3px solid var(--oxyde); border-bottom: 3px solid var(--oxyde); }
 .suite li:nth-child(2) { margin-left: 12%; } .suite li:nth-child(3) { margin-left: 24%; } .suite li:nth-child(4) { margin-left: 36%; border-bottom: 0; }
 .demande { display: grid; gap: 1.2rem; margin: 2rem calc(clamp(1.5rem, 4vw, 5rem) * -1) 0 calc(var(--marge) * -1); padding: clamp(2.6rem, 7svh, 5rem) clamp(1.5rem, 4vw, 5rem) clamp(3rem, 8svh, 6rem) var(--marge); justify-items: start; }
-.demande > div:focus { outline: none; }
+.demande > div:focus { outline: none; scroll-margin-top: 7rem; }
 .demande form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem var(--gouttiere); width: 100%; }
 .demande form label { display: block; margin-bottom: .35rem; }
 .demande small { font-size: 1em; opacity: .85; }
@@ -61,3 +61,4 @@
   .suite li { width: 82%; } .suite li:nth-child(2) { margin-left: 6%; } .suite li:nth-child(3) { margin-left: 12%; } .suite li:nth-child(4) { margin-left: 18%; }
   .demande { padding-bottom: 3rem; }
 }
+.envoi > a { padding-block: .6rem; }

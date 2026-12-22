@@ -44,7 +44,7 @@
 .agenda [aria-pressed='true'] { background: var(--oxyde) !important; color: #fff; }
 .agenda p { margin-top: 1rem; } .agenda p button { text-decoration: underline; text-underline-offset: .25em; margin-left: .6rem; }
 
-.application { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; } .application svg { width: 100%; background: repeating-linear-gradient(45deg, var(--creux) 0 2px, transparent 2px 9px); max-height: 25rem; } .application label { display: block; margin-bottom: .6rem; } .application p { margin-top: 1rem; max-width: 16em; } .application p strong { display: block; font-size: clamp(3rem, 6vw, 6rem); line-height: .95; letter-spacing: -.04em; color: var(--fort); }
+.application { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; } .application svg { width: auto; max-width: 100%; aspect-ratio: 1; justify-self: start; background: repeating-linear-gradient(45deg, var(--creux) 0 2px, transparent 2px 9px); max-height: 25rem; } .application label { display: block; margin-bottom: .6rem; } .application p { margin-top: 1rem; max-width: 16em; } .application p strong { display: block; font-size: clamp(3rem, 6vw, 6rem); line-height: .95; letter-spacing: -.04em; color: var(--fort); }
 
 .tableau { width: 100%; border-collapse: collapse; text-align: left; } .tableau tr { border-bottom: 1px solid var(--ligne); } .tableau thead button { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; text-align: left; } .tableau thead button:hover { text-decoration: underline; text-underline-offset: .25em; } .tableau tbody th { font-weight: 400; } .tableau tbody :is(th, td) { height: 3.1rem; padding-right: 1rem; } .tableau td:nth-child(2) { width: 46%; } .barre { display: inline-block; height: .9rem; margin-right: .6rem; border-radius: 0 4px 4px 0; background: var(--oxyde); vertical-align: -.05em; } .tableau tbody tr:hover { background: var(--creux); }
 
@@ -62,4 +62,5 @@
   .agenda > div button { padding: 0 .6rem; } .agenda > div button:hover:enabled { padding-left: .6rem; }
   .application, .maintenance { grid-template-columns: 1fr; gap: 1.2rem; } .application svg { max-height: 17rem; } .maintenance svg { height: 12rem; }
   .tour canvas { height: 21rem; } .refonte { height: 21rem; } .unique form { grid-template-columns: 1fr; gap: 4px; }
+  .neuf svg { width: 100%; height: 64%; } .neuf p { width: 88%; font-size: 1.7rem; bottom: 1.1rem; text-shadow: none; } .neuf b { top: 1rem; color: var(--encre); } .tour p { position: static; margin-top: .5rem; } .panier > p:last-child { padding-top: .8rem; }
 }

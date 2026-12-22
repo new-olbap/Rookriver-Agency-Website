@@ -1,0 +1,27 @@
+.ecran { display: grid; grid-template-rows: auto 1fr auto; min-height: clamp(26rem, 42vw, 38rem); background: #fbfaf6; color: var(--noyer); box-shadow: 0 2rem 3.6rem -1.6rem rgb(40 30 0 / .5); }
+.barre { display: flex; justify-content: space-between; padding: .9rem 1.4rem; font-weight: 700; border-bottom: 1px solid rgb(33 24 16 / .18); }
+.barre span { font-weight: 400; }
+.question { display: grid; align-content: center; gap: 1.6rem; width: min(100% - 2.6rem, 38rem); margin-inline: auto; padding-block: 2rem; }
+.saisie { font: 600 clamp(1.5rem, 2.7vw, 2.6rem)/1.15 var(--penelope-titre); padding: 1.2rem 1.4rem 2.6rem; border: 1.5px solid var(--noyer); }
+.reponse p:first-child { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.4; font-weight: 550; }
+.reponse p + p { margin-top: .5rem; }
+.choix { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.2rem 1.4rem; border-top: 1px solid rgb(33 24 16 / .18); }
+.choix button { min-height: 2.75rem; padding: .4rem .9rem; font-size: 1rem; border: 1.5px dashed var(--noyer); }
+.choix [aria-pressed='true'] { background: var(--noyer); color: #fbfaf6; border-style: solid; }
+
+.unefois { background: var(--gaude); color: var(--noyer); padding: clamp(1.4rem, 2.6vw, 2.4rem); display: grid; gap: 1rem; align-content: start; font-variant-numeric: tabular-nums; }
+.unefois dl { display: grid; gap: .4rem; }
+.unefois dl div { display: flex; justify-content: space-between; gap: 1.4rem; }
+.unefois dd { font-weight: 700; white-space: nowrap; }
+.unefois button, .tri button { min-height: 3.4rem; padding: .7rem 1.4rem; background: var(--garance); color: #fff; font-weight: 700; font-size: 1.15rem; transition: background .25s; }
+.unefois button:hover, .tri button:hover { background: var(--noyer); }
+.unefois button[data-mort] { background: none; color: var(--noyer); box-shadow: inset 0 0 0 1.5px var(--noyer); text-decoration: line-through; }
+.unefois h4 { font: 600 1.4rem/1.1 var(--penelope-titre); letter-spacing: 0; color: inherit; margin-top: .6rem; }
+.unefois ol { display: grid; gap: .35rem; font-size: 1rem; line-height: 1.35; min-height: 4.2rem; align-content: start; }
+.unefois li { white-space: pre-wrap; }
+
+.tri { display: grid; gap: 1rem; align-content: start; }
+.tri li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.4rem; padding: .6rem 1rem .6rem 1.5rem; background: #fbfaf6; color: var(--noyer); line-height: 1.25; border-bottom: 1px solid rgb(33 24 16 / .18); }
+.tri li::before { content: ''; position: absolute; inset: 0 auto 0 0; width: .5rem; background: repeating-linear-gradient(160deg, var(--c) 0 5px, color-mix(in srgb, var(--c) 62%, #000) 5px 6.5px); }
+.tri b { font-weight: 700; text-align: right; }
+@media (max-width: 860px) { .ecran { min-height: 30rem; } .tri li:has(b) { flex-direction: column-reverse; align-items: flex-start; gap: .2rem; } .tri b { text-align: left; } }

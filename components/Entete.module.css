@@ -4,8 +4,14 @@
 .entete > *, .entete::before { transition: translate .45s var(--tour), background .35s; }
 .entete[data-cache] > *, .entete[data-cache]::before { translate: 0 -7rem; }
 .entete > * { pointer-events: auto; }
+/* sans JavaScript, rien ne dit la couleur du dessous : le bandeau reste plein */
+:global(html:not(.js)) .entete::before { translate: 0; }
 .marque { display: flex; align-items: center; gap: .7rem; font-size: 1.55rem; min-height: 2.75rem; }
 .marque svg { height: 2.15rem; }
+.marque { position: relative; }
+/* le nom s'allonge d'une ligne : les deux « & » sont à l'aplomb l'un de l'autre */
+.suite { position: absolute; left: calc(100% - 4.02em * var(--k)); top: calc(50% + .78em * var(--k)); --k: 1.62; font: 400 .62em/1 var(--affiche); letter-spacing: -.03em; white-space: nowrap; animation: suite 1.1s .25s var(--riviere) both; }
+@keyframes suite { from { clip-path: inset(-10% 100% -20% 0); font-variation-settings: 'EROS' 100; } to { clip-path: inset(-10% -2% -20% 0); font-variation-settings: 'EROS' 0; } }
 .liens { display: flex; white-space: nowrap; gap: 1.9rem; margin-inline: auto; font-size: 1.02rem; }
 .liens [aria-current] { font-weight: 650; }
 .actions { display: flex; align-items: center; gap: .35rem; margin-left: auto; }

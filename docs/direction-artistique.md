@@ -38,7 +38,7 @@ Deux directions sur six, écrites séparément, avaient trouvé « château d'ea
 | B, C | En cuivre, ce qui se paie une fois. En eau, ce qui revient chaque mois | tarifs, configurateur, accueil |
 | B | Indispensable, utile, plus tard | configurateur |
 | C | « Vous portez l'eau au seau. Ouvrons la vanne. » | automatisations |
-| C | Sept projets que personne ne nous a commandés, la huitième place est libre | créations |
+| C | Deux outils réels, sept mondes inventés, la dixième place est libre | créations |
 | C | Deux repères, haut et bas, qui se rapprochent à chaque réponse | configurateur |
 | D | Entrer par le problème, à la première personne, avant les métiers | accueil |
 | D | Le retard d'un élément vient de sa distance au doigt | mouvement |

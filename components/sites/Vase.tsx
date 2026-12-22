@@ -35,10 +35,11 @@ export function Vase({ lang }: { lang: Lang }) {
     const h = page.current!.offsetHeight, monte = h - k.h
     if (k.h && Math.abs(monte) > .5) o.toucher(monte > 0 ? .06 : .5, borner(monte * .16, -5, 5), .16)
     k.h = h
+    if (k.l > k.max - 1) piece.current!.style.setProperty('--h0', `${h}px`)
     if (reduit()) return
     o.pas()
     let d = 'M0 60'
-    for (let i = 0; i < o.n; i++) { const x = i / (o.n - 1); d += `L${(x * 100).toFixed(2)} ${(40 - o.h[i] * 1.6 - Math.sin(x * 7 + t * 1.3) * 2.6 - Math.sin(x * 15 - t * 1.7) * 1.3).toFixed(2)}` }
+    for (let i = 0; i < o.n; i++) { const x = i / (o.n - 1); d += `L${(x * 100).toFixed(2)} ${(40 - Math.tanh(o.h[i] / 16) * 15 - Math.sin(x * 7 + t * 1.3) * 2.6 - Math.sin(x * 15 - t * 1.7) * 1.3).toFixed(2)}` }
     bord.current!.setAttribute('d', d + 'L100 60Z')
   })
 
@@ -84,7 +85,7 @@ export function Vase({ lang }: { lang: Lang }) {
 }
 
 const Pain = () => (
-  <svg className={s.pain} viewBox="0 0 320 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <svg className={s.pain} viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 0H320V200H0Z" fill="#dd8f67" /><path d="M0 138H320V200H0Z" fill="#7c3c20" /><path d="M210 0H320V138H236Z" fill="#f4c9a6" opacity=".55" />
     <path d="M46 156C40 92 92 58 160 58C230 58 282 94 274 156C272 170 50 170 46 156Z" fill="#f0c08a" /><path d="M46 156C40 92 92 58 160 58C120 74 96 112 104 167C76 166 48 164 46 156Z" fill="#b8693c" />
     <path d="M118 72C134 88 138 112 130 134M158 62C176 82 182 110 174 138M200 66C216 84 224 110 216 136" fill="none" stroke="#7c3c20" strokeWidth="7" strokeLinecap="square" /><path d="M126 74C142 90 146 112 138 132M166 63C184 84 190 110 182 136M208 69C224 88 231 110 224 134" fill="none" stroke="#f9e6cd" strokeWidth="4" />

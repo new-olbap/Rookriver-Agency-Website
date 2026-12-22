@@ -1,0 +1,63 @@
+.nuit { --soir: 1; --aube: 0; --u: 1vw; --sol: 15svh; height: 520svh; background: var(--nuit); }
+.colle { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: clip; isolation: isolate; }
+.ciel { position: absolute; inset: 0; opacity: var(--soir); background: linear-gradient(transparent 26%, color-mix(in srgb, var(--ciel-horizon) 78%, transparent)); }
+.aube { opacity: var(--aube); background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) 84%); }
+.horloge { position: absolute; top: 8.5svh; right: var(--marge); font: 400 min(15.5vw, 32svh)/.9 var(--affiche); letter-spacing: -.055em; opacity: calc((1 - var(--soir)) * (1 - var(--aube))); color: color-mix(in srgb, var(--vert) 36%, transparent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.loin { position: absolute; left: 0; bottom: var(--sol); width: 260vw; height: 36svh; }
+.loin svg { width: 100%; height: 100%; max-width: none; fill: #12332d; opacity: .8; }
+.rue { position: absolute; inset: 0 auto 0 0; display: flex; align-items: flex-end; width: max-content; padding-bottom: var(--sol); will-change: transform; }
+.debut { width: 96vw; padding-left: var(--marge); align-self: center; padding-bottom: 6svh; }
+.debut h2 { font-size: clamp(2.6rem, min(6.1vw, 12svh), 7.6rem); line-height: .92; letter-spacing: -.045em; max-width: 13em; }
+.debut h2 span { display: block; } .debut h2 span + span { margin-top: .22em; }
+.debut .chapo, .debut :global(.chapo) { margin-top: 1.8rem; }
+.maisons { display: flex; align-items: flex-end; }
+.maison { position: relative; width: 45vw; display: grid; justify-items: start; }
+/* les couleurs des façades viennent de la nuit : la lampe est la seule chose chaude */
+.facade { position: relative; width: calc(min(21vw, 42svh)); margin-left: 3vw; }
+.facade svg { width: 100%; height: auto; overflow: visible; }
+.mur { fill: #1d4a41; } .maison:nth-child(even) .mur { fill: #2a5d52; } .maison:nth-child(3) .mur { fill: #7c3c20; }
+.fenetre { fill: #0b2320; }
+.allumee { fill: #0b2320; transition: fill .15s; }
+.maison[data-la] .allumee { fill: #ffbe86; }
+.facade p { position: absolute; inset: auto auto .7rem 100%; margin-left: 1rem; font: 400 var(--t-4)/1.05 var(--affiche); letter-spacing: -.02em; color: var(--ecume); width: max-content; max-width: 12vw; }
+/* le message sort de la fenêtre et s'éloigne sur une courbe ; il rentre si l'on revient en arrière */
+.message { position: relative; z-index: 2; width: min(31vw, 33rem); margin: 0 0 -3.4svh calc(3vw + min(9vw, 18svh)); padding: 1.2rem 1.5rem 1.3rem; background: var(--chaux); color: #1b3029; transition: clip-path .9s var(--riviere), translate .9s var(--riviere), rotate .9s var(--riviere); }
+:global(.js) .nuit:not([data-plat]) .maison:not([data-la]) .message { clip-path: inset(92% 70% 0 20%); translate: -3rem 5rem; rotate: -4deg; visibility: hidden; transition: clip-path .45s var(--riviere), translate .45s var(--riviere), rotate .45s, visibility 0s .4s; }
+.message time { font-weight: 700; color: var(--oxyde); }
+.dit { margin: .35rem 0 .7rem; font: 400 var(--t-3)/1.08 var(--affiche); letter-spacing: -.03em; color: var(--encre); }
+.fait { line-height: 1.45; }
+.matin { align-self: flex-end; width: min(62vw, 62rem); margin: 0 14vw 4svh 6vw; padding: clamp(1.8rem, 3.4vw, 3.6rem); }
+.matin h3 { font-size: var(--t-1); line-height: .9; letter-spacing: -.045em; } .matin h3 span { display: block; }
+.matin :global(.chapo) { margin-top: 1.4rem; max-width: 30em; }
+.exemple { margin-top: 1rem; font-size: var(--t-petit); }
+.riviere { position: absolute; inset: calc(100% - var(--sol)) 0 0; background: #0f3630; --fond: #0f3630; }
+.riviere svg { height: 3rem; bottom: calc(100% - 1.4rem); }
+/* le garde-corps du quai, tout près : il file plus vite que la rue */
+.quai { position: absolute; bottom: 0; left: 0; width: 900vw; height: 11svh; background: linear-gradient(#061512, #061512) 0 0 / 100% .45rem no-repeat, repeating-linear-gradient(90deg, #061512 0 .7rem, transparent .7rem 17vw); will-change: transform; }
+
+@media (max-width: 860px) {
+  .nuit { --sol: calc(9svh + 5rem); height: 620svh; }
+  .horloge { top: 10svh; right: auto; left: var(--marge); font-size: 19.4vw; } :lang(en) .horloge { font-size: 17vw; }
+  .debut { width: 100vw; padding: 12svh var(--marge) 0; } .debut h2 { font-size: min(10.6vw, 7svh); }
+  .maison { width: 100vw; justify-items: center; }
+  .facade { width: min(44vw, 24svh); margin-left: -34vw; } .facade p { max-width: 34vw; }
+  .message { width: calc(100vw - 2 * var(--marge)); margin: 0 0 -1.6svh; padding: 1rem 1.1rem 1.1rem; }
+  .dit { font-size: 1.55rem; }
+  .matin { width: calc(100vw - 2 * var(--marge)); margin: 0 var(--marge) 3svh; } .matin h3 { font-size: 3rem; }
+  .loin { width: 700vw; height: 26svh; }
+  .quai { width: 1400vw; height: calc(6svh + 4.6rem); background-size: 100% .45rem, auto; background-image: linear-gradient(#061512, #061512), repeating-linear-gradient(90deg, #061512 0 .6rem, transparent .6rem 46vw); }
+}
+/* mouvement réduit ou sans JavaScript : la nuit se lit de haut en bas */
+.nuit[data-plat] { height: auto; }
+.nuit[data-plat] .colle { position: relative; height: auto; overflow: clip; padding-block: var(--respiration); }
+.nuit[data-plat] :is(.horloge, .loin, .quai, .riviere, .ciel) { display: none; }
+.nuit[data-plat] .rue { position: relative; display: block; width: auto; padding: 0; }
+.nuit[data-plat] .debut { width: auto; }
+.nuit[data-plat] .maisons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem 2rem; padding: 3rem var(--marge); align-items: end; }
+.nuit[data-plat] .maison { width: auto; justify-items: start; } .nuit[data-plat] .message { width: 100%; margin: 0 0 -1rem; } .nuit[data-plat] .facade { width: 9rem; margin-left: 1.5rem; } .nuit[data-plat] .facade p { max-width: 9rem; }
+.nuit[data-plat] .allumee { fill: #ffbe86; }
+.nuit[data-plat] .matin { width: auto; margin: 0 var(--marge); }
+@media (scripting: none) {
+  .nuit { height: auto; } .colle { position: relative; height: auto; padding-block: var(--respiration); } .horloge, .loin, .quai, .riviere, .ciel { display: none; }
+  .rue { position: relative; display: block; width: auto; } .debut, .maison, .message, .matin { width: auto; } .maisons { display: grid; gap: 3rem; padding: 3rem var(--marge); } .message { margin: 0; } .facade { display: none; }
+}

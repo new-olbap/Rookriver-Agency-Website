@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, type PointerEvent } from 'react'
 import { borner, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
-import { axes, blanc, justifier, largeur, mesurer, oublier, rogner } from './accordeon'
+import { axes, blanc, justifier, largeur, mesurer, oublier, rogner } from './largeurs'
 import s from './Accordeon.module.css'
 
 const NOM = [...'INDIVIDUAL'], COUPES = [0, 2, 6, 10], MAJ = .675 // hauteur des capitales, en em
@@ -31,7 +31,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
         e.vu[i] = f; el.style.fontVariationSettings = axes(u); el.style.marginLeft = (k ? jeu > 1 ? jeu : 0 : -g) + 'px'
         el.style.setProperty('--g', g.toFixed(1) + 'px')
         // le mot du dessous prend la largeur de sa colonne
-        el.style.setProperty('--m', (100 * borner((largeur(e.T[i], u) + (i === 9 ? fin : 0)) * e.F * .94 / (mots[i].length * .53 * (e.debout ? 16 : 19)), .5, 1.15)).toFixed(0))
+        el.style.setProperty('--m', (100 * borner((largeur(e.T[i], u) + (i === 9 ? fin : 0)) * e.F * .94 / (mots[i].length * .53 * (e.debout ? 16 : borner(innerWidth * .0132, 16, 19))), .64, 1.15)).toFixed(0))
       })
     })
   }, [mots])
@@ -39,6 +39,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
   useEffect(() => {
     const b = boite.current!, e = m.current
     const tailler = () => {
+      if (!b.isConnected) return
       const W = b.clientWidth, H = b.clientHeight, debout = W / H < 1.15, mot = parseFloat(getComputedStyle(b).getPropertyValue('--mot')) * 16
       const T = mesurer(NOM, b); (debout ? COUPES : [0, 10]).forEach(c => { if (c < 10) T[c] = rogner(T[c], NOM[c]); if (c && c < 10) T[c - 1] = rogner(T[c - 1], NOM[c - 1], true) })
       Object.assign(e, { W, debout, F: debout ? Math.min((H / 3 - mot) / MAJ, W / 1.1) : Math.min((H - mot) / MAJ, W / 1.15), T, vu: [] })
@@ -53,10 +54,10 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
   }, [dessiner, fixe, actif])
 
   useImage(boite, (_, dt) => {
-    const e = m.current; if (!e.F) return
+    const e = m.current; if (!e.F || !boite.current) return
     e.t += dt
     // la largeur a de l'élan : le point tire la ligne, dépasse un peu, revient
-    const part = pli ? borner(-boite.current!.getBoundingClientRect().top / (innerHeight * .75)) : 0
+    const part = pli ? borner(-boite.current.getBoundingClientRect().top / (innerHeight * .75)) : 0
     const but = e.tire || 1 - part * .7
     e.v += (but - e.l) * (e.tire ? 260 : 90) * dt; e.v *= Math.exp(-(e.tire ? 26 : 11) * dt); e.l += e.v * dt
     // lecture automatique : chaque lettre s'ouvre à son tour, au rythme de la phrase
@@ -86,7 +87,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       {[0, 1, 2].map(r => (
         <span key={r} className={s.r}>
           {NOM.slice(COUPES[r], COUPES[r + 1]).map((c, k) => <span key={k} className={s.l} data-mot={mots[COUPES[r] + k]}>{c}</span>)}
-          {r === 2 && <i className={s.point} data-point="" data-curseur={geste} onPointerDown={tirer} />}
+          {r === 2 && <b className={s.point} data-point="" data-curseur={geste} onPointerDown={tirer} />}
         </span>
       ))}
     </div>

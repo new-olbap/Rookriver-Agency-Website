@@ -64,6 +64,8 @@ export const exemple = {
 
 /** Points de départ depuis la page Créations : ?depuis=<slug>. */
 export const departs: Record<string, Pick<Choix, 'projets' | 'pages' | 'direction' | 'fonctions'>> = {
+  majstock: { projets: ['automatisation'], pages: 1, direction: 'minimaliste', fonctions: [] },
+  penelope: { projets: ['assistant', 'automatisation'], pages: 1, direction: 'minimaliste', fonctions: [] },
   eclat: { projets: ['boutique', 'identite'], pages: 5, direction: 'luxe', fonctions: ['paiement', 'troisd'] },
   orbit: { projets: ['application'], pages: 3, direction: 'futuriste', fonctions: ['tableau', 'comptes'] },
   'maison-aube': { projets: ['site'], pages: 5, direction: 'editorial', fonctions: ['reservation', 'cms'] },
@@ -92,7 +94,7 @@ export const T = {
   // reprise
   reprise: { fr: 'Votre tour vous attendait. {reste}', en: 'Your tower was waiting for you. {reste}' },
   reste: { fr: ['Elle est terminée.', 'Il reste une question.', 'Il reste deux questions.', 'Il reste trois questions.', 'Il reste quatre questions.', 'Il reste cinq questions.', 'Il reste six questions.'], en: ['It is finished.', 'One question left.', 'Two questions left.', 'Three questions left.', 'Four questions left.', 'Five questions left.', 'Six questions left.'] },
-  duProjet: { fr: 'Vous partez de {nom}, un concept du studio. Le projet, le style et les fonctions sont déjà remplis. Changez ce que vous voulez.', en: 'You are starting from {nom}, a studio concept. Project, style and features are already filled in. Change anything you like.' },
+  duProjet: { fr: 'Vous partez de {nom}. Le projet, le style et les fonctions sont déjà remplis. Changez ce que vous voulez.', en: 'You are starting from {nom}. Project, style and features are already filled in. Change anything you like.' },
   duLien: { fr: 'Ces réponses viennent du lien que vous avez ouvert. Changez ce que vous voulez.', en: 'These answers come from the link you opened. Change anything you like.' },
   zero: { fr: 'Repartir de zéro', en: 'Start from scratch' }, mienne: { fr: 'Retrouver la mienne', en: 'Go back to mine' }, garder: { fr: 'D’accord', en: 'Fine' },
   // pages

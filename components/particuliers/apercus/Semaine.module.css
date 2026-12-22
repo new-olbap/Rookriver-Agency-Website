@@ -1,0 +1,19 @@
+.cadre { --fond: #1f6355; --encre: #f4f8f6; --vif: #dd8f67; --sur-vif: #1a0903; --erreur: #ffd0b5; display: grid; grid-template-rows: auto auto auto 1fr; gap: 1.4rem; align-content: start; }
+.vrac { position: relative; min-height: 11rem; } .vrac h3 { font-size: 1.5rem; margin-bottom: .8rem; }
+.vrac > ul { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+.cadre [data-tache] { position: relative; display: grid; grid-template-columns: 1fr auto; padding: .6rem 0 0 .75rem; hyphens: auto; background: #f6f1e4; color: #0b2320; line-height: 1.2; font-size: 1rem; box-shadow: .15rem .35rem .6rem -.1rem rgb(3 25 20 / .5); overflow-wrap: break-word; z-index: 1; transition: rotate .5s var(--tour); }
+.vrac [data-tache] { rotate: var(--a); max-width: 15rem; }
+.cadre [data-tache]:nth-child(3n) { background: #f1c9ac; } .cadre [data-tache]:nth-child(3n + 2) { background: #cfe5db; }
+.cadre [data-tache] > span { grid-column: 1 / -1; padding-right: .5rem; }
+.cadre em { grid-row: 2; align-self: center; font-style: normal; color: #3f544d; } .cadre [data-tache] button { grid-area: 2 / 2; min-width: 2.75rem; min-height: 2.75rem; font-size: 1.4rem; line-height: 1; align-self: center; }
+.cadre [data-tache] button:focus-visible { outline-color: #0b2320; outline-offset: -4px; }
+[data-range] .vrac { min-height: 4.6rem; } [data-range] .jours { min-height: 19.9rem; }
+.jours { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: 13.5rem; border-top: 2px solid var(--encre); }
+.jours > li { padding: .7rem .45rem .6rem; border-left: 1px solid #f4f8f644; } .jours > li:first-child { padding-left: 0; border: 0; } .jours h4 { font-size: clamp(1rem, 1.9cqw, 1.3rem); margin-bottom: .6rem; } .jours ul { display: grid; gap: .5rem; } .jours p { opacity: .85; }
+.pied { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; } .pied .cta { flex: none; } .pied p { flex: 1 1 16rem; min-height: 3em; display: grid; align-items: center; }
+.ajout { align-self: end; display: grid; grid-template-columns: minmax(0, 2fr) minmax(6rem, .8fr) minmax(7rem, 1fr) auto; align-items: end; gap: .3rem .8rem; } .ajout > p { grid-column: 1 / -1; min-height: 1.5em; }
+@media (max-width: 860px) {
+  .jours, [data-range] .jours { grid-template-columns: 1fr; min-height: 0; } .jours > li, .jours > li:first-child { display: grid; grid-template-columns: 6.2rem 1fr; padding: .6rem 0; border: 0; border-bottom: 1px solid #f4f8f644; min-height: 3.4rem; align-items: start; } .jours h4 { margin: .4rem 0 0; } .jours p { margin-top: .3rem; }
+  .ajout { grid-template-columns: 1fr 1fr; } .ajout > :first-child { grid-column: 1 / -1; } .ajout button { grid-column: 1 / -1; }
+  .pied { order: -1; } .pied p { min-height: 4.6em; }
+}

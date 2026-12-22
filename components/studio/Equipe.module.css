@@ -1,0 +1,12 @@
+.tete { padding: 0 var(--marge) 4rem; }
+.facade { display: flex; align-items: flex-end; gap: calc(var(--gouttiere) * 1.6) clamp(2rem, 5vw, 6rem); flex-wrap: wrap; padding-inline: var(--marge); }
+.facade li { flex: 1 1 16rem; max-width: 27rem; }
+.facade li:nth-child(3n + 2) { margin-bottom: clamp(0rem, 7vw, 7rem); }
+/* une meurtrière : haute, étroite, linteau droit ; elle s'use quand on s'approche */
+.fenetre { position: relative; overflow: clip; display: grid; place-items: center; aspect-ratio: 3 / 4.4; margin-bottom: 1.4rem; background: var(--nuit); color: var(--vert); clip-path: polygon(16% 0, 84% 0, 100% 11%, 100% 100%, 0 100%, 0 11%); }
+.fenetre img { object-fit: cover; }
+.fenetre span { font: 400 clamp(9rem, 19vw, 20rem)/1 var(--affiche); translate: 0 6%; transition: font-variation-settings 1.2s var(--riviere); }
+.facade li:hover .fenetre span { font-variation-settings: 'EROS' 100; }
+.facade h3 { font-size: var(--t-3); line-height: 1.05; }
+.role { margin: .3rem 0 .7rem; font-weight: 600; }
+@media (max-width: 860px) { .fenetre { aspect-ratio: 1; } .facade li { flex-basis: 100%; } .facade li:nth-child(even) { margin-left: 18vw; } .facade li:nth-child(3n + 2) { margin-bottom: 0; } }

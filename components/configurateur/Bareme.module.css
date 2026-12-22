@@ -15,3 +15,4 @@
   .b thead { display: none; } .b tr { display: grid; border-top: 1px solid var(--ligne); padding-block: 1rem; } .b :is(th, td) { border: 0; padding: .1rem 0; width: auto !important; }
   .b td::before { content: attr(data-l) ' '; color: var(--avant); } .b td:empty { display: none; }
 }
+.fin > a[href*="contact"] { padding-block: .6rem; }

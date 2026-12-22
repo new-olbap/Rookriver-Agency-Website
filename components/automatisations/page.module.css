@@ -1,0 +1,23 @@
+.canal { padding-top: clamp(4rem, 8vw, 8rem); padding-bottom: clamp(5rem, 10vw, 11rem); }
+.tete { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.6rem var(--gouttiere); align-items: end; padding-inline: var(--marge); margin-bottom: clamp(1.6rem, 3vw, 3rem); }
+.tete h2 { grid-column: 1 / -1; font-size: clamp(2.5rem, 6.6vw, 8rem); }
+.tete p { grid-column: 7 / -1; font-size: var(--t-4); line-height: 1.45; }
+.prix { display: none; }
+.teteCalcul { padding-inline: var(--marge); }
+.teteCalcul p { margin-top: 1.8rem; max-width: 24em; }
+.souvent { padding-block: clamp(5rem, 9vw, 9rem) 0; }
+.teteSouvent { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.8rem var(--gouttiere); padding-inline: var(--marge); margin-bottom: 3rem; }
+.teteSouvent h2 { grid-column: 1 / 7; }
+.teteSouvent p { grid-column: 5 / 9; }
+.outil { padding: clamp(3rem, 7vw, 7rem) var(--marge); background: #14493e; color: var(--ecume); font-size: var(--t-3); line-height: 1.34; }
+.outil p { max-width: 30em; margin-left: auto; }
+.garder { padding-bottom: 0; }
+.teteGarder { padding-inline: var(--marge); display: flex; flex-direction: column; align-items: flex-end; }
+.teteGarder p { margin-top: 1.4rem; max-width: 26em; }
+.methode { overflow-x: clip; padding-top: clamp(5rem, 9vw, 9rem); }
+@media (max-width: 860px) {
+  .prix { display: block; margin: 0 var(--marge) 3rem; padding: 1rem 1.2rem; background: var(--nuit); color: #d9e8e1; font-size: var(--t-petit); }
+  .tete { display: block; } .tete p { margin-top: 1.2rem; }
+  .teteSouvent { display: block; } .teteSouvent p { margin-top: 1.2rem; }
+  .teteGarder { align-items: flex-start; }
+}

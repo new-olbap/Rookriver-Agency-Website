@@ -1,0 +1,7 @@
+.liste { display: none; padding: 5rem var(--marge); }
+@media (scripting: none) { .liste { display: block; } }
+.liste article + article { margin-top: 4rem; padding-top: 2rem; border-top: 3px solid var(--fort); }
+.liste h3 { margin: 1.4rem 0 .4rem; font-size: 1.3rem; }
+.liste li { padding-left: 1.1rem; text-indent: -1.1rem; }
+.liste li::before { content: ''; display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem; background: var(--accent); }
+.liste a { text-decoration: underline; }

@@ -1,0 +1,23 @@
+.quai { --n: 8; --duree: 30s; position: absolute; inset: 0; isolation: isolate; overflow: clip; font-size: var(--u, 12rem); pointer-events: none; }
+.monde { position: absolute; left: var(--ox, 50%); top: var(--oy, 70%); width: 0; height: 0; }
+.monde > :is(img, span) { position: absolute; }
+/* de x = -9.4 à x = 7.4 le long du tapis, y = -.35, z = .42 : mêmes nombres que iso.ts */
+.carton { left: 0; top: 0; width: 0; height: 0; animation: roule var(--duree) linear infinite; animation-delay: calc(var(--k) / var(--n) * var(--duree) * -1); }
+@keyframes roule { from { transform: translate(-8.713em, 1.283em); } to { transform: translate(7.073em, -1.414em); } }
+.carton > .saut { position: absolute; transition: translate .35s var(--riviere); pointer-events: auto; }
+.saut > img { pointer-events: auto; }
+.carton > .saut:active { translate: 0 -.12em; }
+@media (hover: hover) { .carton > .saut:hover { translate: 0 -.12em; } }
+/* le tampon tombe quand le carton est sous la poutre (x = -1, soit 47 % du trajet) */
+.carton [data-encre] { animation: tampon var(--duree) linear infinite; animation-delay: calc(var(--k) / var(--n) * var(--duree) * -1); }
+@keyframes tampon { 0%, 47.4% { opacity: 0; scale: 1.7; animation-timing-function: cubic-bezier(.5, 0, 1, .4); } 48% { opacity: 1; scale: .94; } 48.5%, 100% { opacity: 1; scale: 1; } }
+.ecran { width: 4em; padding-top: .62em; font: 900 .14em/1.1 var(--pochoir); text-align: center; text-transform: uppercase; color: #d7efe0; }
+.quai:is([data-arret], [data-loin]) * { animation-play-state: paused; }
+
+:global([data-reduit]) .carton, :global([data-reduit]) .carton [data-encre] { animation: none; }
+:global([data-reduit]) .carton { transform: translate(calc(-8.713em + 15.786em * var(--x)), calc(1.283em - 2.697em * var(--x))); }
+:global([data-reduit]) .carton:nth-of-type(-n+4) [data-encre] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .carton, .carton [data-encre] { animation: none !important; }
+  .carton { transform: translate(calc(-8.713em + 15.786em * var(--x)), calc(1.283em - 2.697em * var(--x))); }
+}

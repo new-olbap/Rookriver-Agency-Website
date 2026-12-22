@@ -1,7 +1,8 @@
 'use client'
-import { ui } from '@/content/interface'
-import { projets } from '@/content/projets'
+import type { CSSProperties } from 'react'
+import { marqueLongue, projets } from '@/content/projets'
 import type { Lang } from '@/lib/i18n'
+import { nommer } from '@/lib/navigation'
 import { Bouton } from '../Bouton'
 import { Section } from '../Eau'
 import { Lien } from '../Lien'
@@ -16,8 +17,8 @@ export function Suite({ lang, slug }: { lang: Lang; slug: string }) {
       <div className={`grille ${s.pour}`}>
         <div className={s.texte}>
           <Titre taille={2}>{fr ? 'Et si c’était le vôtre ?' : 'What if it were yours?'}</Titre>
-          <p className="chapo">{ui.marqueConceptLong[lang]}</p>
-          <p>{fr ? 'Pour un projet de cette famille, nous mobiliserions : ' : 'For a project in this family, we would bring together: '}{p.services.map(x => x[lang].toLowerCase()).join(', ')}.</p>
+          <p className="chapo">{marqueLongue(p)[lang]}</p>
+          <p>{fr ? 'Pour un projet de cette famille, nous mobiliserions : ' : 'For a project in this family, we would bring together: '}{p.services.map(x => x[lang].replace(/^\p{Lu}(?=\p{Ll})/u, c => c.toLowerCase())).join(', ')}.</p>
         </div>
         <div className={s.actions}>
           <Bouton vers="configurateur" suite={`?depuis=${slug}`} grand>{fr ? 'Estimer un projet comme celui-ci' : 'Estimate a project like this one'}</Bouton>
@@ -25,9 +26,9 @@ export function Suite({ lang, slug }: { lang: Lang; slug: string }) {
         </div>
       </div>
     </Section>
-    <Lien vers="creations" slug={n.slug} passage="projet" trait="nu" className={s.suivant} style={{ background: n.fond, color: n.texte }} data-curseur={fr ? 'Entrer' : 'Enter'}>
+    <Lien vers="creations" slug={n.slug} passage="projet" trait="nu" className={s.suivant} style={{ background: n.fond, color: n.texte }} data-curseur={fr ? 'Entrer' : 'Enter'} onClick={e => nommer(e.currentTarget.querySelector('[data-nom]')!)}>
       <span className={s.mention}>{fr ? 'Projet suivant' : 'Next project'}</span>
-      <span className={s.nom} style={{ viewTransitionName: 'projet' }}>{n.nom}</span>
+      <span className={s.nom} data-nom style={{ '--n': n.nom.length } as CSSProperties}>{n.nom}</span>
       <span className="chapo">{n.resume[lang]}</span>
     </Lien>
   </>

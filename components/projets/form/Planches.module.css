@@ -1,0 +1,73 @@
+.question h2, .gradins h2, .sol h2, .poche h2, .dessous h2 { font: 400 clamp(2.7rem, 6.4vw, 7.4rem)/1 var(--plaster); letter-spacing: 0; color: inherit; text-wrap: balance; }
+.chapo { font-size: clamp(1.2rem, 1.75vw, 1.9rem); line-height: 1.32; }
+
+/* la question : une planche presque vide, le texte calé sur la trame du plan */
+.question { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem) var(--gouttiere); padding: clamp(6rem, 13vw, 13rem) var(--marge) clamp(5rem, 9vw, 9rem); }
+.question h2 { grid-column: 1 / -1; font-size: clamp(3.4rem, 11.4vw, 14rem); line-height: .98; }
+.question .chapo { grid-column: 3 / 7; font-size: clamp(1.35rem, 2.3vw, 2.5rem); line-height: 1.22; }
+.question .pari { grid-column: 5 / 8; font-size: 1.125rem; line-height: 1.5; }
+
+/* cinq gradins : la page descend comme le bâtiment */
+.gradins { position: relative; }
+.gradins ol { overflow: clip; border-bottom: 5rem solid var(--bleu); }
+.gradins li { --x: calc(5% + var(--i) * 12%); display: flex; align-items: flex-end; gap: clamp(1.5rem, 4vw, 4rem); min-height: 19rem; padding: 3rem var(--marge) 1.6rem calc(var(--x) + 1.6rem); background: linear-gradient(90deg, var(--bleu) var(--x), transparent 0); }
+.gradins li > :first-child { flex: 0 1 27rem; }
+.gradins h3 { font: 600 clamp(1.35rem, 1.9vw, 2rem)/1.12 var(--jost); letter-spacing: 0; margin-bottom: .5rem; }
+.gradins p { font-size: 1.0625rem; line-height: 1.45; }
+.gradins h2 { position: absolute; line-height: 1; z-index: 1; left: var(--marge); bottom: 4.4rem; width: 48vw; color: #fff; font-size: clamp(2.6rem, 5.6vw, 6.6rem); }
+.dessin { flex: none; width: 12rem; }
+.dessin svg { width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--encre); stroke-width: 1.4; }
+.dessin text { font: 500 17px var(--jost); fill: var(--encre); stroke: none; }
+.dessin .plein { fill: var(--bleu); stroke: none; }
+.dessin .fil { stroke-width: 3; }
+.lettre { display: block; font: 400 8.6rem/.74 var(--plaster); margin-bottom: -.06em; }
+
+/* l'index */
+.sol { padding-top: clamp(6rem, 11vw, 12rem); }
+.entete { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 7vw, 8rem); align-items: end; padding: 0 var(--marge) clamp(2rem, 4vw, 4rem); }
+.entete p + p { margin-top: .8rem; font-weight: 600; }
+
+/* le téléphone, devant une coupe transversale plus grande que l'écran */
+.poche { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 7vw, 8rem); align-items: center; padding: clamp(6rem, 11vw, 12rem) max(var(--marge), 9vw) clamp(6rem, 11vw, 12rem) var(--marge); overflow: clip; }
+.poche > :nth-child(2) { order: 2; z-index: 1; }
+.fond { position: absolute; right: -14vw; bottom: -62vw; width: 118vw; max-width: none; height: auto; opacity: .13; filter: grayscale(1); }
+.texte { position: relative; max-width: 42rem; }
+.texte .chapo { margin: 1.6rem 0 2rem; }
+.texte li { padding: .9rem 0; border-top: 1px solid var(--encre); font-size: 1.0625rem; line-height: 1.42; max-width: 34rem; }
+
+/* sous le sol : la coupe se pose sur la section, le terrain devient la page */
+.dessous { --w: max(150vw, 60rem); position: relative; overflow: clip; background: linear-gradient(var(--papier) calc(var(--w) * .1825), var(--bleu) 0) !important; color: #fff; }
+.dessous > img { width: var(--w); max-width: none; height: auto; margin-left: calc(var(--w) * -.156); margin-top: calc(var(--w) * -.02); }
+.terre { position: relative; margin-top: calc(var(--w) * -.135); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) var(--gouttiere); padding: 0 var(--marge) clamp(6rem, 10vw, 11rem); }
+.terre h2 { grid-column: 1 / 6; }
+.terre > .chapo { grid-column: 1 / 5; }
+.terre dl { grid-column: 5 / 9; grid-row: 2 / 4; align-content: start; display: grid; gap: 1.5rem; }
+.terre dl > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-top: .9rem; border-top: 1px solid #fff; }
+.terre dt { font-weight: 650; font-size: 1.125rem; }
+.terre dd { margin: 0; line-height: 1.42; }
+.pesee { grid-column: 1 / 5; grid-row: 3; }
+.pesee p { margin-top: 1rem; font-size: 1rem; line-height: 1.4; max-width: 34rem; }
+.pesee table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1.0625rem; }
+.pesee th { text-align: left; font-weight: 450; } .pesee td, .pesee thead th + th { text-align: right; }
+.pesee thead th, .pesee tfoot * { font-weight: 650; }
+.pesee :is(th, td) { padding: .5rem 0; border-bottom: 1px solid rgb(255 255 255 / .55); }
+.pesee tfoot :is(th, td) { border: 0; }
+.gestes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; }
+.gestes :is(a, button) { min-height: 3.6rem; padding: 1rem 1.5rem; display: grid; place-items: center; font: 600 1.125rem/1.1 var(--jost); color: var(--bleu); background: #fff; border: 2px solid #fff; clip-path: inset(0); transition: background .3s var(--tour), color .3s var(--tour); }
+.gestes a { background: transparent; color: #fff; }
+.gestes button:hover { background: var(--encre); color: #fff; }
+.gestes a:hover { background: #fff; color: var(--bleu); }
+.dessous :focus-visible { outline-color: #fff; }
+
+@media (max-width: 860px) {
+  .question { display: block; } .question h2 { margin-bottom: 2rem; line-height: 1.04; } .question .pari { margin: 1.6rem 0 0 18%; }
+  .gradins h2 { position: static; width: auto; color: inherit; padding: 0 var(--marge) 1rem; }
+  .gradins li { --x: calc(3% + var(--i) * 6%); flex-direction: column; align-items: flex-start; gap: 1.2rem; min-height: 0; padding: 2rem var(--marge) 1.4rem calc(var(--x) + 1rem); }
+  .gradins li > :first-child { flex: none; } .dessin { order: -1; } .lettre { font-size: 6rem; }
+  .entete { grid-template-columns: 1fr; }
+  .poche { display: flex; flex-direction: column; align-items: stretch; padding-inline: var(--marge); } .poche > :nth-child(2) { align-self: center; }
+  .dessous > img { margin-left: calc(var(--w) * -.29); }
+  .terre { display: block; } .terre > * + * { margin-top: 2.4rem; }
+  .terre dl > div { grid-template-columns: 1fr; gap: .2rem; }
+}
+@media (min-width: 861px) and (max-width: 1100px) { .gradins li { gap: 1.2rem; } .dessin { width: 9.5rem; } .lettre { font-size: 6.6rem; } .dessin text { font-size: 20px; } }

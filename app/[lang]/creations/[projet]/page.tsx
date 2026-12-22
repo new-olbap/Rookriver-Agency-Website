@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { ui } from '@/content/interface'
-import { projets } from '@/content/projets'
+import { marque, marqueLongue, projets } from '@/content/projets'
 import { href } from '@/content/routes'
 import { langues, type Lang } from '@/lib/i18n'
 import { jsonLd, meta, SITE } from '@/lib/seo'
@@ -15,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/creations/
   const { lang, projet } = await params
   const p = trouver(projet)
   if (!p) return {}
-  return meta(lang as Lang, 'creations', { fr: `${p.nom}, ${p.genre.fr}, concept studio`, en: `${p.nom}, ${p.genre.en}, studio concept` }, p.resume, { slug: p.slug, image: `/img/projets/${p.slug}/partage.jpg` })
+  return meta(lang as Lang, 'creations', { fr: `${p.nom}, ${p.genre.fr}, ${marque(p).fr.toLowerCase()}`, en: `${p.nom}, ${p.genre.en}, ${marque(p).en.toLowerCase()}` }, p.resume, { slug: p.slug, image: `/img/projets/${p.slug}/partage.jpg` })
 }
 
 export default async function PageProjet({ params }: PageProps<'/[lang]/creations/[projet]'>) {
@@ -25,8 +24,8 @@ export default async function PageProjet({ params }: PageProps<'/[lang]/creation
   const Etude = etudes[p.slug]
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-      '@type': 'CreativeWork', name: p.nom, headline: `${p.nom}, ${p.genre[lang]}`, description: `${p.resume[lang]} ${ui.marqueConceptLong[lang]}`, inLanguage: lang,
-      url: SITE + href(lang, 'creations', p.slug), creator: { '@id': `${SITE}/#studio` }, genre: ui.marqueConcept[lang],
+      '@type': 'CreativeWork', name: p.nom, headline: `${p.nom}, ${p.genre[lang]}`, description: `${p.resume[lang]} ${marqueLongue(p)[lang]}`, inLanguage: lang,
+      url: SITE + href(lang, 'creations', p.slug), creator: { '@id': `${SITE}/#studio` }, genre: marque(p)[lang],
     })} />
     <Etude lang={lang} />
     <Suite lang={lang} slug={p.slug} />

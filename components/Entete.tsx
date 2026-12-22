@@ -1,7 +1,7 @@
 'use client'
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
-import { etages, ui } from '@/content/interface'
+import { etages, suites, ui } from '@/content/interface'
 import { nomsRoutes, type Route } from '@/content/routes'
 import { useIci } from '@/lib/contexte'
 import { animer, suivre } from '@/lib/mouvement'
@@ -54,10 +54,13 @@ export function Entete() {
     let avant = scrollY
     const maj = () => {
       const S = document.querySelectorAll<HTMLElement>('main [data-theme], footer[data-theme]')
-      let t = 'nuit'
-      for (const el of S) { const r = el.getBoundingClientRect(); if (r.top <= 44 && r.bottom > 44) t = el.dataset.theme! }
+      let sous: HTMLElement | undefined
+      for (const el of S) { const r = el.getBoundingClientRect(); if (r.top <= 44 && r.bottom > 44) sous = el }
       const b = barre.current; if (!b) return
+      const t = sous?.dataset.theme ?? 'nuit', fond = sous ? getComputedStyle(sous).backgroundColor : ''
       if (b.dataset.theme !== t) b.dataset.theme = t
+      // un projet a ses propres couleurs : le bandeau prend celle de la section, si elle est pleine
+      b.style.setProperty('--fond', fond.startsWith('rgb(') ? fond : '')
       // on descend : l'en-tête s'efface ; on remonte : il revient, sur un fond plein
       const sy = scrollY; if (Math.abs(sy - avant) > 6) { b.toggleAttribute('data-cache', sy > avant && sy > 160 && !b.contains(document.activeElement)); avant = sy }
       b.toggleAttribute('data-pose', sy > 60)
@@ -70,8 +73,9 @@ export function Entete() {
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setCmd(c => !c) } }
-    addEventListener('keydown', k)
-    return () => removeEventListener('keydown', k)
+    const c = () => setCmd(true) // la page 404 ouvre aussi la recherche
+    addEventListener('keydown', k); addEventListener('rr-chercher', c)
+    return () => { removeEventListener('keydown', k); removeEventListener('rr-chercher', c) }
   }, [])
 
   // la surface d'eau du menu : elle monte à l'ouverture puis suit l'élément survolé ou ciblé au clavier
@@ -119,7 +123,7 @@ export function Entete() {
   return (
     <>
       <header ref={barre} className={s.entete} data-theme="nuit">
-        <Lien vers="accueil" trait="nu" className={s.marque} aria-label={lang === 'fr' ? 'Rook & River, accueil' : 'Rook & River, home'}><Monogramme /><Nom /></Lien>
+        <Lien vers="accueil" trait="nu" className={s.marque} aria-label={lang === 'fr' ? 'Rook & River, accueil' : 'Rook & River, home'}><Monogramme /><Nom />{suites[route!] && <span key={route} className={s.suite} aria-hidden="true">&amp; {suites[route!]![lang]}</span>}</Lien>
         <nav className={s.liens} aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
           {(['creations', 'sites', 'tarifs', 'studio'] as const).map(r => <Lien key={r} vers={r} trait="nav" aria-current={route === r ? 'page' : undefined}>{nomsRoutes[r][lang]}</Lien>)}
         </nav>
@@ -127,7 +131,7 @@ export function Entete() {
           <button className={s.rond} onClick={() => regler({ son: !son })} aria-pressed={son} aria-label={son ? ui.sonOff[lang] : ui.sonOn[lang]}><Icone nom={son ? 'son' : 'muet'} /></button>
           {route ? <Lien vers={route} slug={slug} langue={autre} className={s.rond} trait="nu" lang={autre} aria-label={ui.autreLangue[lang]}>{autre === 'en' ? 'EN' : 'FR'}</Lien>
             : <Lien vers="accueil" langue={autre} className={s.rond} trait="nu" lang={autre}>{autre.toUpperCase()}</Lien>}
-          <span className={s.cta}><Bouton vers="configurateur">{ui.estimer[lang]}</Bouton></span>
+          {route !== 'configurateur' && route !== 'contact' && <span className={s.cta}><Bouton vers="configurateur">{ui.estimer[lang]}</Bouton></span>}
           <button className={s.menu} onClick={() => setOuvert(true)} aria-haspopup="dialog" aria-expanded={ouvert}><span>{ui.menu[lang]}</span><Icone nom="menu" /></button>
         </div>
       </header>

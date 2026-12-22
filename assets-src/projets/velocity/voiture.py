@@ -351,9 +351,9 @@ for axe, sy in COTES:
     for v in range(10, 500, 10):
         x = KMH(v); gros = v % 100 == 0; moyen = v % 50 == 0; h, l = (.075, .0050) if gros else (.045, .0034) if moyen else (.024, .0026)
         if x > 2.95 or x < -3.62: continue
-        roue = abs(x - AV) < .40                                                              # au droit de la roue avant, la graduation passe au-dessus de l'aile
-        V = [repere(x + sx * l, d, sy) for d in (np.linspace(h, 0, 6) if roue else np.linspace(0, -h, 6)) for sx in (-1, 1)]; decalque(V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(5)])
-        if gros: decalque(*texte(str(v), .092, lambda a_, b_: repere(x - sy * a_, b_ + (.095 if roue else -.155), sy)))
+        roue = abs(x - AV) < .40                                                              # au droit de la roue avant, la graduation monte sur la crête de l'aile : le flanc est ouvert jusqu'à .185 m au-dessus de l'épaule
+        V = [repere(x + sx * l, d, sy) for d in (np.linspace(.185 + h, .185, 6) if roue else np.linspace(0, -h, 6)) for sx in (-1, 1)]; decalque(V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(5)])
+        if gros: decalque(*texte(str(v), .092, lambda a_, b_: repere(x - sy * a_, b_ + (.285 if roue else -.155), sy)))
     # nom sur la dérive, à plat
     V, F = texte('VELOCITY', .098, lambda a_, b_: (-3.24 - sy * a_, 0, .665 + b_), 1); ep = np.interp(V[:, 2], [.66, .76], [.0235, .021]); V[:, 1] = sy * (.0265 + 0 * ep); marques.faces(V, F, (0, sy, 0.))
 marques.objet('marques', 'marque')

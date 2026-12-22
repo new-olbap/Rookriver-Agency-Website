@@ -2,7 +2,7 @@
 .phrase { grid-column: 1 / -1; font: 400 clamp(1.5rem, 3.1vw, 3.3rem)/1.28 var(--affiche); letter-spacing: -.03em; color: var(--fort); text-wrap: balance; }
 .phrase input, .phrase select { font: inherit; letter-spacing: inherit; color: var(--bronze); background: none; border: 0; border-bottom: .07em solid var(--cuivre); border-radius: 0; padding: 0; line-height: 1.15; max-width: 100%; }
 .phrase input { width: calc(var(--l) * .68em); field-sizing: content; min-width: 4em; }
-.phrase input::placeholder { color: var(--bronze); opacity: .62; }
+.phrase input::placeholder { color: var(--bronze); opacity: .85; }
 .phrase select { appearance: none; field-sizing: content; cursor: pointer; padding-right: .9em; background: linear-gradient(45deg, transparent 50%, var(--cuivre) 0) calc(100% - .28em) 60% / .28em .28em no-repeat, linear-gradient(-45deg, transparent 50%, var(--cuivre) 0) 100% 60% / .28em .28em no-repeat; }
 .phrase option { font: 400 1rem var(--texte); color: var(--encre); background: #fff; }
 .phrase input:focus-visible, .phrase select:focus-visible { outline-offset: 2px; }
@@ -40,7 +40,8 @@
 
 .reglages { grid-column: 1 / -1; margin-top: 1.6rem; border-top: 1px solid var(--ligne); }
 .reglages summary { display: none; }
-.reglages > div { display: grid; grid-template-columns: auto minmax(12rem, 1fr) auto auto; gap: 1.2rem clamp(1.4rem, 2.6vw, 3rem); align-items: end; padding-top: 1.1rem; }
+.reglages > div { display: grid; grid-template-columns: 25.5rem minmax(12rem, 1fr) auto auto; gap: 1.2rem clamp(1.4rem, 2.6vw, 3rem); align-items: end; padding-top: 1.1rem; }
+.couleurs { min-width: max-content; }
 .couleurs label { width: 2.4rem; justify-content: center; }
 .couleurs label > span:not(:global(.vh)) { width: 1.75rem; height: 1.75rem; transition: scale .3s var(--tour); }
 .couleurs [data-origine] { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
@@ -83,7 +84,7 @@
   .reglages > div { grid-template-columns: 1fr; padding-top: .4rem; }
   .couleurs > div { justify-content: space-between; } .couleurs .libre { margin: .4rem 0 0; width: 100%; justify-content: start; }
   .espace input { max-width: none; }
-  .couleurs label { width: 2.75rem; }
+  .couleurs { min-width: 0; } .couleurs label { width: 2.75rem; }
   .comparer { order: 3; align-self: stretch; }
   .fin { order: 5; flex-direction: column; align-items: stretch; gap: 1.3rem; }
 }

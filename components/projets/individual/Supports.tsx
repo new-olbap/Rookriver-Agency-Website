@@ -13,9 +13,10 @@ function Feuille() {
   const { lang, ouverts, vue } = use(Lou), t = textes[lang].supports
   const page = useRef<HTMLDivElement>(null), p = useRef<HTMLParagraphElement>(null), encre = useRef<SVGGElement>(null)
   const ajuster = useCallback(() => {
-    const e = p.current!, H = e.parentElement!.clientHeight, ech = page.current!.getBoundingClientRect().width / page.current!.offsetWidth
+    if (!p.current) return
+    const e = p.current, H = e.parentElement!.clientHeight, ech = page.current!.getBoundingClientRect().width / page.current!.offsetWidth
     let a = 14, b = 120
-    for (let i = 0; i < 11; i++) { const m = (a + b) / 2; e.style.fontSize = m + 'px'; if (e.offsetHeight > H || e.scrollWidth > e.clientWidth) b = m; else a = m }
+    for (let i = 0; i < 11; i++) { const m = (a + b) / 2; e.style.fontSize = m + 'px'; if (e.offsetHeight > H || e.scrollWidth > e.clientWidth + m) b = m; else a = m }
     e.style.fontSize = Math.floor(a) + 'px'
     const recruteur = vue === 'recruteur'
     page.current!.toggleAttribute('data-recruteur', recruteur)
@@ -66,7 +67,7 @@ function Oreille({ source }: { source: RefObject<HTMLElement | null> }) {
   // relevé une fois la phrase posée : l'état des boutons vient de la page, pas d'une copie
   useEffect(() => { const id = setTimeout(() => setSons(annoncer(source.current!.querySelector('p[data-phrase]')!, t.roles)), 60); return () => clearTimeout(id) }, [ouverts, lang, source, t])
   useEffect(() => () => window.speechSynthesis?.cancel(), [])
-  useImage(bande, () => { const b = bande.current!; if (!main.current && !parle) b.scrollLeft = progression(b) * innerWidth * 1.6 }, !fixe)
+  useImage(bande, () => { const b = bande.current; if (b && !main.current && !parle) b.scrollLeft = progression(b) * innerWidth * 1.6 }, !fixe)
 
   const ecouter = () => {
     const S = window.speechSynthesis

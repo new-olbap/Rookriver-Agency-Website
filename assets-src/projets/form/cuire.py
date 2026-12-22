@@ -65,8 +65,9 @@ elif quoi == 'nettoyer':
     monde(0); S.cycles.samples = 1; S.render.engine = 'CYCLES'; S.cycles.samples, S.cycles.use_denoising = 1, True; S.cycles.denoising_input_passes = 'RGB'; S.view_settings.view_transform = 'Raw'; S.render.image_settings.color_mode = 'RGB'
     bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object; bpy.ops.object.camera_add(location=(0, 0, 1)); S.camera = bpy.context.object; S.camera.data.type = 'ORTHO'; S.camera.data.ortho_scale = 1
     for n, k in CARTES.items():
-        a = np.zeros((k, k, 4), np.float32); l = lisse(np.load(f(f'lampes_{n}.npy')), 2); a[..., 0], a[..., 1], a[..., 3] = np.sqrt(lisse(np.load(f(f'ciel_{n}.npy')), 3 if n == 'corps' else 1)), np.sqrt(np.kron(l, np.ones((k // len(l),) * 2))), 1
-        if n == 'corps': j = lisse(np.load(f('jour_corps.npy')), 2); a[..., 2] = np.sqrt(np.clip(np.kron(j, np.ones((2, 2))), 0, 1))
+        # dehors, le toit ne reçoit que du bruit de lampe : on ne garde les lampes que là où le jour entre
+        a = np.zeros((k, k, 4), np.float32); l = lisse(np.load(f(f'lampes_{n}.npy')), 2 if n == 'corps' else 4); l = l if n == 'corps' else np.maximum(l - .04, 0); a[..., 0], a[..., 1], a[..., 3] = np.sqrt(lisse(np.load(f(f'ciel_{n}.npy')), 3 if n == 'corps' else 1)), np.sqrt(np.kron(l, np.ones((k // len(l),) * 2))), 1
+        if n == 'corps': j = lisse(np.load(f('jour_corps.npy')), 2); j = np.kron(j, np.ones((2, 2))); a[..., 2] = np.sqrt(np.clip(j, 0, 1)); a[..., 1] *= np.clip(j / .05 - .3, 0, 1)
         im = bpy.data.images.new(n + '_x', k, k, float_buffer=True); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_set(a.ravel()); im.update()
         m = bpy.data.materials.new('e'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; t = N.new('ShaderNodeTexImage'); t.image, t.interpolation = im, 'Closest'; e = N.new('ShaderNodeEmission'); L.new(t.outputs[0], e.inputs[0]); L.new(e.outputs[0], N['Material Output'].inputs[0]); p.data.materials.clear(); p.data.materials.append(m)
         S.render.resolution_x = S.render.resolution_y = k; S.render.filepath = f(f'lumiere_{n}.png'); bpy.ops.render.render(write_still=True); q = Image.open(S.render.filepath).convert('RGB'); print(n, q.size, 'max', q.getextrema(), round(time.time() - t0, 1), 's', flush=True)

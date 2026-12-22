@@ -7,6 +7,7 @@ import { borner, lisser, melanger, pointeur, progression, suivre, useImage } fro
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { annee, centres, IDS, lien, mesurer, MOIS, SEUIL, type Id } from './calcul'
+import { Enseigne } from './Enseigne'
 import { ANNEAUX, GOUTTES, mercure, perles, type Mercure } from './liquide'
 import { JEU, placer, type Boite, type Place } from './placer'
 import { constat, court, csv, ecart, fiches, lecture, majuscule, nombre, nomsMois, question } from './textes'
@@ -34,7 +35,7 @@ type Geo = { W: number; H: number; etroit: boolean; zone: Rect; bande: Rect; cx:
 type Corps = { a: number; ro: number; va: number; vro: number; r: number; rouge: number; lx: number; ly: number; o: number; x: number; y: number }
 
 /** « a-t-il » ne se coupe pas en fin de ligne */
-const insecable = (t: string) => t.split(/(\S+-\S+)/).map((m, i) => i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{m}</span> : m)
+export const insecable = (t: string) => t.split(/(\S+-\S+)/).map((m, i) => i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{m}</span> : m)
 
 /** Forme effilée qui suit une suite de points : large à la goutte, nulle au bout. */
 function effiler(P: [number, number][], e: number) {
@@ -52,7 +53,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   const { reduit, palier, webgl, pret } = usePrefs(), fr = lang === 'fr', uid = useId()
   const [vivant, setVivant] = useState(false)
   const [G, setG] = useState<Geo | null>(null)
-  const [sujet, setSujet] = useState<Id>('ventes'), [mois, setMois] = useState(2)
+  const [sujet, setSujet] = useState<Id>('ventes'), [mois, setMois] = useState(mini ? 5 : 2)
   const [choisi, setChoisi] = useState<Id | null>(null), [vise, setVise] = useState<Id | null>(null)
   const [tableau, setTableau] = useState(false), [lit, setLit] = useState(false), [vu, setVu] = useState<number | null>(null)
 
@@ -61,7 +62,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   const liens = useMemo(() => parId(id => Array.from({ length: 52 }, (_, i) => id === sujet ? 1 : Math.abs(lien(sujet, id, i)))), [sujet])
 
   const sim = useRef({
-    p: 0, arrivee: 0, sens: 1, sem: centres[2], tire: null as number | null, veille: 0, temps: 0, mort: 0, etait: false,
+    p: 0, arrivee: 0, sens: 1, sem: centres[mini ? 5 : 2], tire: null as number | null, veille: 0, temps: 0, mort: 0, etait: false,
     prise: null as null | { id: Id; x: number; y: number; dx: number; dy: number; loin: boolean },
     doigt: { x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0 }, puces: null as Record<Id, { x: number; y: number }> | null,
     corps: null as Record<Id, Corps> | null, g: new Float32Array(GOUTTES * 4), fx: null as Mercure | null,
@@ -72,10 +73,10 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   useEffect(() => {
     const boiteDe = (el: HTMLElement): Rect => { const S = scene.current!.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.x - S.x, y: r.y - S.y, l: r.width, h: r.height } }
     const mesure = () => {
-      if (!scene.current) return
+      if (!scene.current?.clientWidth) return
       const W = scene.current.clientWidth, H = scene.current.clientHeight, etroit = W < 900, z = boiteDe(zone.current!)
       const Rs = etroit ? borner(z.h * .18, 70, 80) : borner(z.h * .165, 88, 116), cx = z.x + z.l / 2, cy = etroit ? z.y + z.h - Rs - 4 : z.y + z.h / 2
-      setG({ W, H, etroit, zone: z, bande: boiteDe(bande.current!), cx, cy, Rs, R0: Rs + (etroit ? 22 : 40), R1: etroit ? cy - z.y - 24 : Math.min(z.l / 2 - 40, z.h / 2 - 18), e: etroit ? .62 : 1, largeurs: parId(id => (boutons.current[id]!.lastElementChild as HTMLElement).offsetWidth) })
+      setG({ W, H, etroit, zone: z, bande: boiteDe(bande.current!), cx, cy, Rs, R0: Rs + (etroit ? 22 : 40), R1: Math.max(Rs + 90, etroit ? cy - z.y - 24 : Math.min(z.l / 2 - 40, z.h / 2 - 18)), e: etroit ? .62 : 1, largeurs: parId(id => (boutons.current[id]!.lastElementChild as HTMLElement).offsetWidth) })
     }
     const ro = new ResizeObserver(mesure); for (const el of [scene, zone, bande]) ro.observe(el.current!)
     document.fonts.ready.then(mesure)
@@ -104,8 +105,8 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   }
   // ---- la surface de mercure
   useEffect(() => {
-    if (!pret || !webgl || palier === 'performance') return
-    const m = mercure(toile.current!, mini ? null : IDS.slice(1).map(id => annee(id).map(v => court(id, v, lang))), famille)
+    if (mini || !pret || !webgl || palier === 'performance') return
+    const m = mercure(toile.current!, IDS.slice(1).map(id => annee(id).map(v => court(id, v, lang))), famille)
     sim.current.fx = m; sim.current.veille = 0; setVivant(!!m)
     return () => { m?.detruire(); sim.current.fx = null; setVivant(false) }
   }, [pret, webgl, palier, mini, lang, famille])
@@ -124,7 +125,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
     const but = mini ? 1 : borner(progression(racine.current!, 'collant') / .72), direct = mini || reduit
     S.p = direct ? +(but > .5) : Math.abs(S.p - but) < .0004 ? but : suivre(S.p, but, 10, dt)
     S.arrivee = Math.min(1, S.arrivee + dt / 2.2)
-    const p = direct ? S.p : Math.max(S.p, .62 * (1 - S.arrivee) ** 3)
+    const p = direct || !S.fx ? S.p : Math.max(S.p, .62 * (1 - S.arrivee) ** 3)
     const hier = S.sem
     if (lit) { S.sem = Math.min(51, S.sem + dt * 2.6); if (S.sem === 51) setLit(false); if (moisDe(S.sem) !== mois) setMois(moisDe(S.sem)) }
     else { const c = S.tire ?? centres[mois]; S.sem = direct && S.tire === null ? c : Math.abs(S.sem - c) < .002 ? c : suivre(S.sem, c, S.tire === null ? 6 : 14, dt); if (S.sem !== c) S.veille = 0 }
@@ -135,7 +136,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
     // du premier écran à l'outil : la caméra se redresse, le point d'interrogation se rompt en perles, les perles prennent leur orbite
     const { W, H, cx, cy, etroit } = G, hq = etroit ? Math.min(H - 410, W * .95) : Math.min(H * .66, W * .44)
     const vue = lisser(0, .55, p), fil = 1 - lisser(.05, .34, p), e = lisser(.27, .92, p), outil = lisser(.88, 1, p)
-    const sx = melanger(W * (etroit ? .55 : .7), cx, vue), sy = melanger(etroit ? (H + 220 + hq * .81) / 2 : H * .765, cy, vue)
+    const sx = melanger(W * (etroit ? .55 : .78), cx, vue), sy = melanger(etroit ? (H + 220 + hq * .81) / 2 : H * .765, cy, vue)
     const neuf = !S.corps, C = S.corps ??= parId((_, i) => ({ a: i * UNMOIS, ro: 0, va: 0, vro: 0, r: 0, rouge: 0, lx: 0, ly: 0, o: 0, x: 0, y: 0 }))
     let j = 0, vite = 0
     for (const id of IDS) {
@@ -151,7 +152,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
       const v = neuf || reduit ? 1e3 : 7
       c.r = suivre(c.r, but.r, v, dt); c.rouge = suivre(c.rouge, +centre, v * .8, dt); const k = Math.sign(but.cote), dessus = Math.abs(but.cote) > 1, l = G.largeurs[id]
       c.lx = suivre(c.lx, dessus ? -l / 2 : k > 0 ? c.r + JEU : -c.r - JEU - l, v * 1.6, dt); c.ly = suivre(c.ly, dessus ? -k * (c.r + 3 + hauteur(etroit, id === sujet ? 1 : M.find(x => x.id === id)!.r) / 2) : 0, v * 1.6, dt)
-       c.o = suivre(c.o, but.muet && choisi !== id ? 0 : 1, v, dt)
+      c.o = suivre(c.o, (but.muet && choisi !== id) || vise === id ? 0 : 1, v, dt)
       vite = Math.max(vite, Math.abs(c.va) * c.ro, Math.abs(c.vro), Math.abs(c.r - but.r) * 9, Math.abs(c.rouge - +centre) * 200)
       let a = c.a, ro = c.ro, r = c.r
       if (centre) r = melanger(hq * .094, r, lisser(.1, .6, p))
@@ -175,7 +176,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
     S.g.set([xs, B.y + B.h * (.88 - .76 * entre(COURBES[sujet], S.sem)), (etroit ? 9 : 11) * outil, 0], 12 * 4)
     fenetre.current?.setAttribute('transform', `translate(${(xs - B.x).toFixed(1)} 0)`)
     const css = scene.current!.style
-    css.setProperty('--p', S.p.toFixed(4)); css.setProperty('--outil', outil.toFixed(3)); css.setProperty('--sx', `${sx.toFixed(1)}px`); css.setProperty('--sy', `${sy.toFixed(1)}px`)
+    css.setProperty('--p', S.p.toFixed(4)); css.setProperty('--outil', outil.toFixed(3)); css.setProperty('--hq', `${hq.toFixed(1)}px`); css.setProperty('--sx', `${sx.toFixed(1)}px`); css.setProperty('--sy', `${sy.toFixed(1)}px`)
     scene.current!.toggleAttribute('data-ouvert', outil > .5)
 
     if (!S.fx) return
@@ -184,7 +185,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
     const ux = borner((x - d.x) * 1.4, -g, g), uy = borner((y - d.y) * 1.4, -g, g); d.x = x; d.y = y
     for (let n = 0; n < 2; n++) { const h = dt / 2; d.vx += ((ux - d.dx) * 190 - d.vx * 9) * h; d.dx += d.vx * h; d.vy += ((uy - d.dy) * 190 - d.vy * 9) * h; d.dy += d.vy * h }
     S.fx.dessiner({
-      temps: S.temps, encre: mini ? 0 : 1 - lisser(.5, .82, p), g: S.g, soleil: [sx, sy, S.g[IDS.indexOf(sujet) * 4 + 2], 0], pousse: [x, y, d.dx, d.dy], fil: [sx, sy, hq, fil],
+      temps: S.temps, encre: 1 - lisser(.5, .82, p), g: S.g, soleil: [sx, sy, S.g[IDS.indexOf(sujet) * 4 + 2], 0], pousse: [x, y, d.dx, d.dy], fil: [sx, sy, hq, fil],
       plan: [sx, sy, (1.22 - pointeur.ny * .05) * (1 - vue), (-.13 + pointeur.nx * .05) * (1 - vue)], ann: [hq * .39, lisser(.42, .8, p), 2 + 15 * lisser(.1, 1, S.arrivee), 0],
       ph: Array.from({ length: ANNEAUX }, (_, k) => k * .37 + S.temps * .012 * (1 - k * .055) + p * (.5 + k * .05)),
     }, Math.min(devicePixelRatio, palier === 'cinema' ? 2 : 1.5))
@@ -224,7 +225,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   const montrer = () => { if (!mini && S.p < .95) defilerVers(racine.current!, { immediat: true, decalage: racine.current!.offsetHeight - innerHeight }) }
   useEffect(() => { // « Douze mois, douze réponses » renvoie ici
     if (mini) return
-    const f = (e: Event) => { setSujet('ventes'); setChoisi(null); setTableau(false); setMois((e as CustomEvent<number>).detail) }
+    const f = (e: Event) => { setSujet('ventes'); setChoisi(null); setTableau(false); setMois((e as CustomEvent<number>).detail); defilerVers(racine.current!, { decalage: racine.current!.offsetHeight - innerHeight }); scene.current!.querySelector('input')!.focus({ preventScroll: true }) }
     addEventListener('orbit:mois', f); return () => removeEventListener('orbit:mois', f)
   }, [mini])
 
@@ -239,16 +240,18 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
     <section ref={racine} id={mini ? undefined : 'outil'} className={`${s.racine} ${mini ? s.mini : ''}`} data-theme="chaux" aria-label={mini ? (fr ? 'ORBIT sur téléphone' : 'ORBIT on a phone') : 'ORBIT'}>
       <div ref={scene} className={s.scene} data-vivant={vivant || undefined} data-repli={(pret && !vivant) || undefined} data-tableau={tableau || undefined} onPointerMove={() => { S.veille = 0 }}>
         {children}
+        {!mini && <div className={s.enseigne}><Enseigne lang={lang} actif={pret && !vivant} /></div>}
         <svg className={s.traits} aria-hidden="true">
           {G && B && <>
-            <g className={s.echelle}>
+            <clipPath id={`${uid}c`}><rect width={G.W} height={G.zone.y + G.zone.h} /></clipPath>
+            <g className={s.echelle} clipPath={G.etroit ? `url(#${uid}c)` : undefined}>
               <circle cx={G.cx} cy={G.cy} r={G.R1} /><circle className={s.seuil} cx={G.cx} cy={G.cy} r={rho(SEUIL)} />
               {textes!.map(([t, r], i) => <g key={i}>
                 <path id={`${uid}${i}`} d={G.etroit ? `M${polaire(G.cx, G.cy, r + 5, Math.PI * 1.1)}A${r + 5} ${r + 5} 0 0 1 ${polaire(G.cx, G.cy, r + 5, Math.PI * 1.9)}` : `M${polaire(G.cx, G.cy, r + 16, Math.PI * .9)}A${r + 16} ${r + 16} 0 0 0 ${polaire(G.cx, G.cy, r + 16, Math.PI * .1)}`} />
                 <text><textPath href={`#${uid}${i}`} startOffset="50%">{t}</textPath></text>
               </g>)}
             </g>
-            {actif.id !== sujet && <circle className={s.orbite} cx={G.cx} cy={G.cy} r={rho(Math.abs(actif.r))} />}
+            {actif.id !== sujet && <circle className={s.orbite} clipPath={G.etroit ? `url(#${uid}c)` : undefined} cx={G.cx} cy={G.cy} r={rho(Math.abs(actif.r))} />}
             {IDS.map(id => <path key={id} ref={el => { traces.current[id] = el }} className={s.trainee} data-actif={id === actif.id || undefined} />)}
             <g className={s.temps} transform={`translate(${B.x} ${B.y})`}>
               {MOIS.map(([debut], m) => <path key={m} className={s.graduation} d={`M${(debut / 52 * B.l).toFixed(1)} 0V${B.h}`} />)}
@@ -263,16 +266,16 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
         <div className={s.outil} onFocus={montrer}>
           <div className={s.texte}>
             <h2 className={s.consigne}>{fr ? 'Tirez un chiffre au centre' : 'Pull a number to the centre'}</h2>
-            <p className={s.legende}>{fr ? 'Plus une goutte est proche, plus elle explique. ' : 'The closer a drop, the more it explains. '}{G?.etroit ? (fr ? 'Au-delà du pointillé, c’est peut-être le hasard.' : 'Beyond the dashes, it may be chance.') : fr ? 'Plus elle est grosse, plus elle a bougé.' : 'The bigger it is, the more it moved.'}</p>
+            <p className={s.legende}>{fr ? 'Plus une goutte est proche, plus elle explique. ' : 'The closer a drop, the more it explains. '}{G?.etroit ? (fr ? 'Au‑delà du pointillé, c’est peut-être le hasard.' : 'Beyond the dashes, it may be chance.') : fr ? 'Plus elle est grosse, plus elle a bougé.' : 'The bigger it is, the more it moved.'}</p>
             <div className={s.lecture} aria-live="polite">
               <p className={s.sujet}><span className="vh">{titre} </span>{constat(le, lang)}</p>
               <p className={s.reponse}>{phrase}</p>
-              <p className={s.r}>{fr ? 'Corrélation' : 'Correlation'} <b>{nombre(actif.r, lang, 2)}</b></p>
+              <p className={s.r}>{fr ? 'Corrélation' : 'Correlation'} <b>{nombre(actif.r, lang, 2)}</b>. {fr ? 'Elle montre où regarder, elle ne prouve rien.' : 'It shows where to look; it proves nothing.'}</p>
             </div>
             <div className={s.actions}>
               <button className={s.plein} onClick={() => centrer(actif.id)}>{fr ? 'En faire la question' : 'Make it the question'}</button>
-              <button className={s.nu} onClick={() => setTableau(!tableau)} aria-pressed={tableau}>{tableau ? (fr ? 'Voir en orbite' : 'See the orbits') : (fr ? 'Voir en tableau' : 'See as a table')}</button>
-              {sujet !== 'ventes' && <button className={s.nu} onClick={() => centrer('ventes')}>{fr ? 'Revenir aux ventes' : 'Back to sales'}</button>}
+              <button className={s.nu} onClick={() => setTableau(!tableau)}>{G?.etroit && sujet !== 'ventes' ? (tableau ? (fr ? 'Orbites' : 'Orbits') : (fr ? 'Tableau' : 'Table')) : tableau ? (fr ? 'Voir en orbite' : 'See the orbits') : (fr ? 'Voir en tableau' : 'See as a table')}</button>
+              {sujet !== 'ventes' && <button className={s.nu} onClick={() => centrer('ventes')} aria-label={fr ? 'Revenir aux ventes' : 'Back to sales'}>{G?.etroit ? fiches.ventes.nom[lang] : fr ? 'Revenir aux ventes' : 'Back to sales'}</button>}
             </div>
           </div>
 
@@ -295,13 +298,13 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
           <div className={s.pied}>
             <p className={s.cle}><i data-de="sujet" />{nomDe(sujet)}<i />{nomDe(actif.id)}</p>
             {!reduit && <button className={s.nu} onClick={jouerLAnnee}><svg viewBox="0 0 12 12" width="13" height="13" fill="currentColor" aria-hidden="true"><path d={lit ? 'M1 0h3.500v12H1zM7.500 0H11v12H7.500z' : 'M1 0l11 6-11 6z'} /></svg>{lit ? 'Pause' : fr ? 'Lire l’année' : 'Play the year'}</button>}
-            <p className={s.exemple}>{fr ? 'Données d’exemple, boutique fictive. Une corrélation montre où regarder, elle ne prouve rien.' : 'Sample data from a made-up shop. A correlation shows where to look; it proves nothing.'}</p>
+            <p className={s.exemple}>{fr ? 'Données d’exemple, boutique fictive. Chaque courbe va de son plus bas à son plus haut de l’année.' : 'Sample data from a made-up shop. Each line runs from its lowest to its highest of the year.'}</p>
             <div ref={bande} className={s.bande}>
               <input type="range" min={0} max={11} value={mois} aria-label={fr ? 'Mois' : 'Month'} aria-valuetext={`${nomsMois[lang][mois]}. ${titre}`}
                 onChange={e => { if (S.tire === null) { setLit(false); setMois(+e.target.value) } }} onPointerDown={glisser} onPointerMove={glisser} onPointerUp={finir} onPointerCancel={finir} onPointerLeave={() => setVu(null)} />
               {vu !== null && <p className={s.bulle} data-bord={vu > 40 || undefined} style={{ left: `${(vu + .5) / .52}%` }}>{fr ? 'Semaine du ' : 'Week of '}{lundi(vu, lang)}<br /><b>{court(sujet, annee(sujet)[vu], lang)}</b> {fiches[sujet].nom[lang].toLowerCase()}<br /><b>{court(actif.id, annee(actif.id)[vu], lang)}</b> {fiches[actif.id].nom[lang].toLowerCase()}</p>}
             </div>
-            <ol className={s.mois} aria-hidden="true">{MOIS.map(([debut, n], m) => <li key={m} data-ici={m === mois || undefined} style={{ gridColumn: `span ${n}` }}><span>{nomsMois[lang][m]}</span></li>)}</ol>
+            <ol className={s.mois} aria-hidden="true">{MOIS.map(([debut, n], m) => <li key={m} data-ici={m === mois || undefined} style={{ gridColumn: `span ${n}` }}><span data-court={new Date(2025, m).toLocaleDateString(lang, { month: 'short' })}>{nomsMois[lang][m]}</span></li>)}</ol>
           </div>
         </div>
 

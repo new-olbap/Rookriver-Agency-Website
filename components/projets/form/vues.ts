@@ -39,16 +39,16 @@ export const HALTES = [0, 235, 425, 640]
 export const etapeA = (t: number) => t < 125 ? 0 : t < 335 ? 1 : t < 480 ? 2 : 3
 
 /** la promenade est la même pour tous ; seule l'ouverture change avec le format */
-const visite = (f: number): [number, Partial<Vue>][] => [
-  [545, { ...oeil(-7.2, 7.4, 1.7, -97, 2, f - 6), site: 1, brume: 1, expo: 1.15 }],
-  [568, { ...oeil(.6, 5.7, 1.66, -93, 3, f - 2), expo: 1.3 }],
-  [598, { ...oeil(6.2, 5, OEIL, -92, 9, f), expo: 1.4 }],
-  [625, oeil(9.6, 7.35, marche(1) + OEIL, -94, 7, f)],
-  [655, oeil(17.4, 7.3, marche(3) + OEIL, -100, 4, f)],
-  [685, oeil(25.4, 7.4, marche(5) + OEIL, -104, 2, f)],
-  [708, { ...oeil(30.4, 4.6, marche(6) + OEIL, -93, 0, f), expo: 1.3 }],
-  [728, oeil(32.5, 3.7, marche(6) + OEIL, -90, 0, f)],
-  [778, { ...oeil(32.9, 3.9, marche(6) + OEIL, 91, -7, f + 2), expo: 1.5 }],
+const visite = (f: number, plonge = 0): [number, Partial<Vue>][] => [
+  [545, { ...oeil(-7.2, 7.4, 1.7, -97, 2 + plonge, f - 6), site: 1, brume: 1, expo: 1.15 }],
+  [568, { ...oeil(.6, 5.7, 1.66, -93, 3 + plonge, f - 2), expo: 1.3 }],
+  [598, { ...oeil(6.2, 5, OEIL, -92, 9 + plonge, f), expo: 1.4 }],
+  [625, oeil(9.6, 7.35, marche(1) + OEIL, -94, 7 + plonge, f)],
+  [655, oeil(17.4, 7.3, marche(3) + OEIL, -100, 4 + plonge, f)],
+  [685, oeil(25.4, 7.4, marche(5) + OEIL, -104, 2 + plonge, f)],
+  [708, { ...oeil(30.4, 4.6, marche(6) + OEIL, -93, 0 + plonge, f), expo: 1.3 }],
+  [728, oeil(32.5, 3.7, marche(6) + OEIL, -90, 0 + plonge, f)],
+  [778, { ...oeil(32.9, 3.9, marche(6) + OEIL, 91, -7 + plonge, f + 2), expo: 1.5 }],
   [DUREE, {}],
 ]
 
@@ -75,11 +75,11 @@ export const PORTRAIT = enchainer(
   [150, { x: 28, y: 7, z: -4, az: 82, el: 16, l: 21, h: 36, haut: 8, lame: 42 }],
   [190, { x: 30.6, z: -5.2, az: 90, el: 0, l: 17.4, h: 32, lame: 30.6 }],
   [270, { x: 21.2, lame: 21.2, fov: 34, platre: .55 }],
-  [335, { x: 16, y: 3, z: -2, az: 70, el: 28, l: 36, h: 58, fov: 24, haut: 30, lame: 44, platre: .9, site: .35, trait: .6, lettres: 1.9, heure: 9.5 }],
-  [390, { x: 15, y: 2, az: 58, el: 37, l: 46, h: 70, fov: 20, platre: 1, site: 0, trait: .45, heure: 11 }],
+  [335, { x: 16, y: 3, z: -22, az: 70, el: 28, l: 34, h: 58, fov: 24, haut: 30, lame: 44, platre: .9, site: .35, trait: .6, lettres: 1.9, heure: 9.5 }],
+  [390, { x: 13, y: 5, z: -26, az: 58, el: 37, l: 42, h: 66, fov: 20, platre: 1, site: 0, trait: .45, heure: 11 }],
   [460, { az: 42, el: 32, heure: 14.6 }],
   [505, { x: 3, y: 5, z: .8, az: -58, el: 17, l: .01, h: 15, fov: 44, trait: .5, site: .5 }],
-  ...visite(74),
+  ...visite(74, 9), // le texte occupe le bas : on regarde un peu plus vers le sol
 )
 
 /** Interpolation cubique monotone : vitesse continue d'une clé à l'autre, sans jamais dépasser une valeur. */

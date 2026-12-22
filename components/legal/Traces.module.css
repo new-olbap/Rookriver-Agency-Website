@@ -1,0 +1,47 @@
+.plage { position: relative; min-height: 100svh; display: grid; align-content: start; padding-top: clamp(7.5rem, 17vh, 11rem) !important; background: #ded9c8 !important; overflow: clip; }
+.sable { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plage > :not(canvas) { position: relative; pointer-events: none; }
+.titre { grid-column: 1 / -1; font-size: var(--t-1); }
+.texte { grid-column: 1 / 5; margin-top: 1.4rem; }
+.geste { position: absolute !important; right: var(--marge); bottom: 1.6rem; font-style: italic; }
+@media (max-width: 860px), (hover: none) { .geste { display: none; } }
+
+.partie, .paires, .note, .date { margin-inline: var(--marge); }
+.partie h2 { margin-bottom: 1rem; font-size: var(--t-2); }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gouttiere); margin: 2.6rem 0 1.2rem; padding: 0; list-style: none; align-items: start; }
+.notes li { padding: 1.4rem 1.5rem 1.6rem; border-top: 3px solid var(--ligne); transition: border-color .4s, background .4s; }
+.notes li[data-pleine] { border-color: var(--oxyde); background: rgb(255 255 255 / .42); }
+.notes h3 { font: 400 var(--t-3)/1.15 var(--affiche); letter-spacing: -.02em; margin-bottom: .6rem; }
+.etat { margin-top: 1rem; font-style: italic; color: var(--accent); }
+.notes summary { min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.notes pre { max-height: 14rem; overflow: auto; margin: 0; font: 400 .8125rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.registre { width: 100%; margin-top: 2rem; border-collapse: collapse; }
+.registre :is(th, td) { padding: 1.2rem var(--gouttiere) 1.2rem 0; border-top: 1px solid var(--ligne); text-align: left; vertical-align: top; }
+.registre thead td { border: 0; }
+.registre thead th { border: 0; padding-bottom: .5rem; font: italic 400 var(--t-petit)/1.3 var(--texte); }
+.registre tbody th { width: 21%; font: 400 var(--t-4)/1.2 var(--affiche); letter-spacing: -.02em; }
+.registre tbody tr:last-child > * { border-bottom: 1px solid var(--ligne); }
+.registre td span { display: none; }
+
+.paires { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.6rem, 5vw, 5rem) calc(var(--gouttiere) * 3); margin-top: clamp(4rem, 9vw, 8rem); }
+.paires h2 { margin-bottom: .7rem; font-size: var(--t-3); }
+.paires p { max-width: 34em; }
+.paires p > a { text-decoration: underline; text-underline-offset: .25em; }
+.paires p + p { margin-top: .9em; }
+.gestes { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin-top: 1.6rem; }
+.partie .notes { margin-inline: 0; }
+.note { margin-top: clamp(3rem, 6vw, 5rem); padding-left: 1.2rem; border-left: 3px solid var(--bronze); color: var(--bronze); font-style: italic; max-width: 38em; }
+.date { margin-top: 1.4rem; font-size: var(--t-petit); }
+
+@media (max-width: 860px) {
+  .titre { font-size: clamp(2.3rem, 10.6vw, 4rem); }
+  .texte { grid-column: 1 / -1; }
+  .notes, .paires { grid-template-columns: 1fr; }
+  .registre :is(thead) { position: absolute; clip-path: inset(50%); }
+  .registre :is(tr, th, td), .registre tbody th { display: block; width: auto; }
+  .registre tbody tr { border-top: 1px solid var(--ligne); padding: 1.4rem 0; }
+  .registre tbody :is(th, td), .registre tbody tr:last-child > * { border: 0; padding: 0; }
+  .registre tbody td { margin-top: .9rem; }
+  .registre td span { display: block; font: italic 400 var(--t-petit)/1.3 var(--texte); }
+}

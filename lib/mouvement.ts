@@ -14,7 +14,7 @@ const ecoute = new Set<Pas>()
 let id = 0, avant = 0
 function boucle(t: number) {
   const dt = Math.min(.05, (t - avant) / 1000); avant = t
-  ecoute.forEach(f => f(t / 1000, dt))
+  ecoute.forEach(f => { try { f(t / 1000, dt) } catch (e) { ecoute.delete(f); reportError(e) } }) // une scène en panne ne fige pas les autres
   id = ecoute.size ? requestAnimationFrame(boucle) : 0
 }
 export function animer(f: Pas) {
@@ -31,7 +31,7 @@ export function useImage(ref: RefObject<Element | null>, f: Pas, actif = true) {
     if (!actif || !ref.current) return
     let stop: (() => void) | null = null
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !stop) stop = animer((t, dt) => derniere.current(t, dt))
+      if (e.isIntersecting && !stop) stop = animer((t, dt) => { if (ref.current) derniere.current(t, dt) })
       else if (!e.isIntersecting && stop) { stop(); stop = null }
     }, { rootMargin: '10%' })
     io.observe(ref.current)

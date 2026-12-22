@@ -62,14 +62,14 @@ export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour:
   if (visuel(choix)) { const t = `${P.metal[lang]}${lang === 'fr' ? '\u00a0' : ''}: ${metaux[choix.direction].nom[lang]}`; ecrire(p1, t, L - M - 14, H - M - 62, 9.5, B, gris, true) }
 
   // en face de chaque étage, sa ligne du devis
-  const X = 306, XF = 482, XM = L - M - 12, petit = Math.min(10.5, Math.max(6.6, h * S * .5)), rang = (y: number, l: typeof services[number], depuis: number) => {
+  const X = 306, XF = 482, XM = L - M - 12, petit = Math.min(10.5, Math.max(6.6, h * S * .5)), rang = (y: number, l: typeof services[number], depuis: number, place = h * S) => {
     trait(p1, depuis, y, X - 6, y, .35, gris, [2, 2])
-    const nl = h * S < 26 ? [l.nom[lang]] : couper(l.nom[lang], G, petit, 94); nl.forEach((t, i) => ecrire(p1, t, X, y - petit * .32 + (nl.length > 1 ? petit * .55 : 0) - i * petit * 1.1, tenir(t, G, petit, 94), G))
+    const nl = place < 26 ? [l.nom[lang]] : couper(l.nom[lang], G, petit, 94); nl.forEach((t, i) => ecrire(p1, t, X, y - petit * .32 + (nl.length > 1 ? petit * .55 : 0) - i * petit * 1.1, tenir(t, G, petit, 94), G))
     const c = l.compris ? R.compris[lang] : l.cuivre[1] ? fourchette(l.cuivre, lang) : '', e = l.eau[1] ? fourchette(l.eau, lang) : '', y0 = y - petit * .3
     if (c) ecrire(p1, c, XF, y0, tenir(c, B, petit * .9, 78), B, cuivre, true); if (e) ecrire(p1, e, XM, y0, tenir(e, B, petit * .9, 66), B, eau, true)
   }
   services.forEach((l, i) => rang(sol + (2.2 + (i + .5) * h) * S, l, cx + 1.5 * S + 3))
-  const heb = d.lignes.find(l => l.id === 'hebergement'); if (heb) rang(sol + 1 * S, heb, cx + 2.1 * S)
+  const heb = d.lignes.find(l => l.id === 'hebergement'); if (heb) rang(sol + 1 * S, heb, cx + 2.1 * S, 40)
   const yt = Math.min(sommets + 4, sol + (2.2 + n * h) * S + 16); ecrire(p1, R.colFois[lang], XF, yt, 8.5, B, gris, true); ecrire(p1, R.colMois[lang], XM, yt, 8.5, B, gris, true); trait(p1, X, yt - 5, XM, yt - 5, .5)
   // total, sous la ligne d'eau
   trait(p1, X, sol - 4, XM, sol - 4, 1.4)

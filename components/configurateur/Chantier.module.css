@@ -11,11 +11,10 @@
 .monte { transform: translateY(calc((var(--g) - 9) * 1px)); }
 .piece { transform: translateY(calc(var(--d) * -1px)); }
 .coupe { transform: translateY(calc(var(--front) * -1px)); }
-.fusion { fill: #ffb45e; opacity: var(--chaud); transform: translateY(calc(var(--front) * -1px)); }
 .svg path { stroke: #10211d; stroke-width: .022; stroke-linejoin: round; fill: none; }
-.svg .gauche { fill: color-mix(in oklab, color-mix(in oklab, var(--nu), white 14%), var(--vertdegris) calc(var(--vert) * 70%)); }
-.svg .centre { fill: color-mix(in oklab, color-mix(in oklab, var(--nu), var(--brun) 26%), var(--vertdegris) calc(var(--vert) * 62%)); }
-.svg .droite { fill: color-mix(in oklab, color-mix(in oklab, var(--nu), var(--brun) 68%), var(--vertdegris) calc(var(--vert) * 40%)); }
+.svg .gauche { fill: color-mix(in oklab, color-mix(in oklab, var(--nu), white 14%), var(--vertdegris) calc(var(--patine) * 70%)); }
+.svg .centre { fill: color-mix(in oklab, color-mix(in oklab, var(--nu), var(--brun) 26%), var(--vertdegris) calc(var(--patine) * 62%)); }
+.svg .droite { fill: color-mix(in oklab, color-mix(in oklab, var(--nu), var(--brun) 68%), var(--vertdegris) calc(var(--patine) * 40%)); }
 .svg .trait { stroke-width: .04; }
 .svg .fin { stroke-width: .016; }
 .svg .rivets { stroke-width: .05; stroke-dasharray: .001 .15; stroke-linecap: round; opacity: .55; }
@@ -25,6 +24,8 @@
 .svg .toile ~ .fin { stroke: #ffcf9a; stroke-width: .03; }
 .svg .riviere { fill: #3f9683; stroke: #d9f0e6; stroke-width: .03; }
 .svg .objet { fill: #eef4f0; }
+.fusion { opacity: var(--chaud); }
+.svg .fusion path { fill: #ffab4f; stroke: #ffe0a8; }
 .lac { transform: translateY(calc(var(--niveau) * -1px)); }
 .svg .plan path { fill: none; stroke: var(--ciel-lettres); stroke-width: .018; opacity: .42; }
 .svg .lac rect { fill: color-mix(in oklab, var(--ciel-horizon), var(--eau-fond) 34%); opacity: .86; }

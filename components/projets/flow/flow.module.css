@@ -9,3 +9,11 @@
 /* sous terre : mêmes rôles, valeurs inversées */
 .flow[data-theme='nuit'] { --fond: #10264a; --avant: #eaf6fa; --fort: #fbfefe; --accent: #ff8f73; --ligne: rgb(234 246 250 / .3); --creux: #0b1b37; }
 .flow[data-theme='nuit'] ::selection, .flow[data-theme] ::selection { background: var(--minium); color: var(--papier); }
+.flow.bassin { position: relative; --fond: #83c1d8; }
+.flow.blanc { --fond: #fbfefe; }
+/* minium assombri : le texte blanc y reste lisible */
+.flow.rouge { --fond: #bd3110; --ligne: rgb(251 254 254 / .5); }
+.surface { position: absolute; z-index: 1; left: -37.5%; bottom: calc(100% - 2px); width: 150%; max-width: none; height: 3.4rem; animation: houle 7s linear infinite; pointer-events: none; }
+@keyframes houle { to { transform: translateX(25%); } }
+.bassin { overflow-x: clip; }
+:global([data-reduit]) .surface { animation: none; }

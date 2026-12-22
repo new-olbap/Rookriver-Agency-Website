@@ -1,0 +1,28 @@
+.carte { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 6rem); padding: clamp(6rem, 12vw, 12rem) var(--marge); overflow: clip; align-items: start; }
+.tete { position: sticky; top: 7rem; display: grid; gap: clamp(2rem, 4vw, 4rem); z-index: 2; }
+.services { display: grid; justify-items: start; }
+.services button { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1.5rem; width: 100%; min-height: 3.6rem; padding: .8rem 0; border-top: 1.5px solid var(--ligne); text-align: left; transition: padding .6s var(--riviere); }
+.services button:last-child { border-bottom: 1.5px solid var(--ligne); }
+.services b { font: 300 clamp(1.3rem, 1.8vw, 2rem)/1.1 var(--kalnia); transition: font-weight .8s var(--riviere); }
+.services button[aria-pressed='true'] { padding-left: 1.6rem; background: linear-gradient(var(--accent), var(--accent)) 0 50% / .7rem 1.1rem no-repeat; }
+.services button[aria-pressed='true'] b { font-weight: 620; }
+.services button:hover b { font-weight: 520; }
+/* la carte est posée sur la nappe : l'ombre de la fenêtre passe dessus et tourne avec l'heure */
+.papier { position: relative; padding: clamp(2.2rem, 5vw, 5.5rem) clamp(1.4rem, 4vw, 4.5rem); background: color-mix(in srgb, var(--fond), #fff 26%); color: var(--avant); rotate: -1.1deg; box-shadow: 0 1.6rem 3.5rem -1.4rem rgb(30 5 20 / .5), 0 2px 3px rgb(30 5 20 / .2); overflow: clip; transition: background-color 1.2s; }
+:global(body):has([data-moment='midi']) .papier { background: #ffd9bf; color: #3d0c1f; --ligne: rgb(61 12 31 / .3); --accent: #7a1033; }
+:global(body):has([data-moment='nuit']) .papier { background: #5a1634; }
+.ombre { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .2; overflow: clip; }
+.ombre i { position: absolute; inset: -60%; background: repeating-linear-gradient(90deg, #4a2050 0 3.2rem, transparent 4.4rem 21rem, #4a2050 22.2rem), repeating-linear-gradient(0deg, #4a2050 0 2.6rem, transparent 3.8rem 27rem, #4a2050 28.2rem); rotate: calc((var(--h) - 13) * 9deg); translate: calc((var(--h) - 13) * 3%) 0; transition: rotate 1.8s var(--riviere), translate 1.8s var(--riviere); }
+.menu { position: relative; animation: servir .9s both; }
+@keyframes servir { from { opacity: 0; } }
+.mot { font: var(--graisse) clamp(1.25rem, 1.7vw, 1.9rem)/1.25 var(--kalnia); max-width: 20em; margin-bottom: clamp(1.8rem, 3.5vw, 3.5rem); }
+.menu li { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-items: baseline; padding: clamp(.9rem, 1.4vw, 1.5rem) 0; border-top: 1.5px solid var(--ligne); }
+.menu h3 { color: inherit; font-size: clamp(1.55rem, 3.1vw, 3.3rem); }
+.menu li p { grid-row: 2; }
+.menu li span { font-size: 1.25em; font-weight: 500; font-feature-settings: 'tnum', 'lnum'; }
+.exemple { margin-top: 1.6rem; font-size: 1rem; }
+@media (max-width: 860px) {
+  .carte { grid-template-columns: minmax(0, 1fr); padding-block: 5rem; }
+  .tete { position: static; }
+  .papier { margin-inline: calc(var(--marge) * -.35); rotate: none; }
+}

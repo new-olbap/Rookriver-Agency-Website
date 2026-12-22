@@ -25,7 +25,7 @@ test('la lettre ne contient que ce qui est répondu', () => {
   assert.equal(phrases(v({ reponse: 'telephone', telephone: '06 11' }), 'en').find(p => p.champ === 'reponse')!.mot, 'by phone, on 06 11')
   assert.equal(prenom('  Camille Martin '), 'Camille')
 })
-test('le résumé joint porte la mention d’estimation', () => assert.match(resumer({ ...choixVide, projets: ['site'] }, 'fr'), /Total, une fois : de [^]*Estimation indicative/))
+test('le résumé joint porte la mention d’estimation', () => assert.match(resumer({ ...choixVide, projets: ['site'] }, 'fr'), /Total, une fois\u00a0: de [^]*Estimation indicative/))
 test('quatre fichiers ou un .exe sont refusés', () => {
   const f = (name: string, size = 10) => ({ name, size })
   assert.ok(fichiersBons([f('a.PDF')])); assert.ok(!fichiersBons([f('a.exe')])); assert.ok(!fichiersBons([1, 2, 3, 4].map(i => f(i + '.pdf')))); assert.ok(!fichiersBons([f('a.pdf', 5e6)]))

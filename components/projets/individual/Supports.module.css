@@ -8,11 +8,11 @@
 .etroit { display: none; }
 
 /* L'échelle d'écran de la feuille : la mise en page, elle, est toujours celle de 210 × 297 mm. */
-.a4place { --e: .6; grid-column: 6 / 10; grid-row: 1; margin-top: 7rem; z-index: 1; }
+.a4place { --e: .6; grid-column: 5 / 9; grid-row: 1; margin-top: 7rem; z-index: 1; }
 .papier { width: calc(210mm * var(--e)); height: calc(297mm * var(--e)); background: #fffefa; box-shadow: 0 0 0 1px var(--ligne), 0 2.5rem 4rem -2.5rem rgb(29 26 58 / .4); }
 .a4 { position: relative; width: 210mm; height: 297mm; padding: 17mm 17mm 0 38mm; scale: var(--e); transform-origin: 0 0; color: var(--encre); font-family: var(--police-individual), Arial, sans-serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .corps { position: relative; height: 256mm; }
-.corps > p { font-weight: 420; line-height: 1.42; text-wrap: wrap; }
+.corps > p { font-size: 52px; font-weight: 420; line-height: 1.42; text-wrap: wrap; }
 .corps b { font-weight: 680; color: var(--bleu); }
 .corps [data-lien] { box-decoration-break: clone; }
 .corps mark { background: none; color: inherit; }
@@ -21,12 +21,13 @@
 .corps path { fill: none; stroke: var(--bleu); stroke-width: 1.4; }
 .corps path[data-gras] { stroke-width: 2.6; }
 .corps text { fill: var(--bleu); font-size: 15px; font-weight: 640; }
-.pointA4 { display: inline-block; width: .6em; height: .6em; margin-left: .12em; border-radius: 50%; background: var(--point); }
+.pointA4 { display: inline-block; width: .6em; height: .6em; margin: 0 -.72em 0 .12em; border-radius: 50%; background: var(--point); }
 .pied { position: absolute; left: 38mm; right: 17mm; bottom: 9mm; font-size: 12px; line-height: 1.4; }
 
 .telplace { grid-column: 9 / -1; grid-row: 1; justify-self: end; width: 414px; min-height: 800px; z-index: 2; }
 .tel { padding: 12px; border: 2px solid var(--bleu); border-radius: 46px; background: var(--papier); box-shadow: 0 3rem 5rem -2.5rem rgb(29 26 58 / .45); }
 .ecran { height: 772px; padding: 2.6rem 18px 0; border-radius: 32px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--papier); }
+.ecran, .ecran > div, .ecran > div > div { display: grid; grid-template: 1fr auto / minmax(0, 1fr); }
 .passer { position: absolute; z-index: 3; top: 1.5rem; left: 1.5rem; padding: .7rem 1rem; background: var(--encre); color: var(--papier); }
 .passer:not(:focus) { clip-path: inset(50%); }
 
@@ -44,6 +45,11 @@
 .oreille :focus-visible { outline: 3px solid var(--papier); outline-offset: -3px; }
 
 @media (max-width: 1280px) { .a4place { --e: .5; } }
+@media (min-width: 1000px) and (max-width: 1139px) {
+  .dire { grid-column: 1 / 7; }
+  .telplace { grid-column: 7 / -1; }
+  .a4place { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: 4rem; --e: .9; }
+}
 @media (max-width: 999px) {
   .dire { grid-column: 1 / -1; }
   .large { display: none; } .etroit { display: block; }

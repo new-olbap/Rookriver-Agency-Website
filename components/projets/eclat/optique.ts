@@ -16,6 +16,6 @@ export const versEcran = (k: Cadre, x: number, y: number, z: number) => { const 
 export const versMonde = (k: Cadre, px: number, py: number, z: number) => { const e = (k.z - z) / k.f; return [(px - k.w / 2 - k.cx) * e, k.y + (k.h / 2 - k.cy - py) * e] }
 
 /** Place des flacons détourés (photos.mjs) autour du pied du flacon, en fraction de la focale. */
-export const DETOURES: Record<string, { x: number; y: number; l: number; h: number }> = {
-  'nuit-0': { x: -.06762, y: -.3056, l: .13537, h: .33878 }, 'nuit-1': { x: -.06218, y: -.30662, l: .12585, h: .33027 }, 'nuit-2': { x: -.06558, y: -.3039, l: .12789, h: .32653 }, 'jour-0': { x: -.06762, y: -.3056, l: .13537, h: .33878 },
+export const DETOURES: Record<string, { x: number; y: number; l: number; width: number; height: number }> = {
+  'nuit-0': { x: -.06762, y: -.3056, l: .13537, width: 398, height: 953 }, 'nuit-1': { x: -.06218, y: -.30662, l: .12551, width: 369, height: 968 }, 'nuit-2': { x: -.06456, y: -.3039, l: .12687, width: 373, height: 960 }, 'jour-0': { x: -.06762, y: -.3056, l: .13537, width: 398, height: 953 },
 }

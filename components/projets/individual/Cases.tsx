@@ -23,7 +23,7 @@ export function Cases({ lang }: { lang: Lang }) {
   const fixe = usePrefs(x => x.reduit)
 
   const poser = (x: number) => {
-    const g = geo.current; if (!g) return
+    const g = geo.current; if (!g || !scene.current) return
     p.current = x
     g.vols.forEach(({ el, dx, dy, k, bille }, i) => {
       // un mot gagne d'abord sa ligne, puis avance dedans ; le point, lui, tombe et roule
@@ -36,12 +36,15 @@ export function Cases({ lang }: { lang: Lang }) {
     })
     g.reste.forEach(e => { e.style.opacity = (1 - lisser(.16, .3, x)).toFixed(2) })
     g.mots.forEach((e, i) => { e.style.opacity = lisser(0, .06, x - .6 - i / g.mots.length * .2).toFixed(2) })
-    scene.current!.dataset.temps = x < .2 ? '0' : x < .84 ? '1' : '2'
+    scene.current.dataset.temps = x < .2 ? '0' : x < .84 ? '1' : '2'
   }
 
   useEffect(() => {
     const S = scene.current!
+    if (fixe) { geo.current = null; S.querySelectorAll<HTMLElement>('[style]').forEach(e => e.removeAttribute('style')); return } // tout se lit de haut en bas
+    let fini = false
     const mesurer = () => {
+      if (fini || !S.isConnected) return
       const o = S.getBoundingClientRect(), $ = <T extends Element>(q: string) => [...S.querySelectorAll<T & HTMLElement>(q)]
       const L = [...S.querySelectorAll('line')], cases = $('dl > div').map(e => e.getBoundingClientRect()), arrivee = $('[data-vers]'), P = $('p').find(e => e.contains(arrivee[0]))!
       arrivee.forEach(e => { e.style.transform = '' })
@@ -54,11 +57,11 @@ export function Cases({ lang }: { lang: Lang }) {
         traits: grille.slice(0, 7).map((a, i) => { const v = V[i], y = v.top + v.height / 2 + fs * .47; return [a, [v.left, y, v.right, y]].map(l => l.map((n, k) => n - (k % 2 ? o.top : o.left))) as [Trait, Trait] }),
         vols: arrivee.map((el, i) => { const d = S.querySelector(`[data-de="${el.getAttribute('data-vers')}"]`)!.getBoundingClientRect(), v = V[i]; return { el, dx: d.left - v.left, dy: d.top - v.top, k: d.width / v.width, bille: i === V.length - 1 } }),
       }
-      poser(fixe ? 1 : p.current)
+      poser(p.current)
     }
     const ro = new ResizeObserver(mesurer); ro.observe(S)
     document.fonts.ready.then(mesurer)
-    return () => ro.disconnect()
+    return () => { fini = true; ro.disconnect() }
   }, [fixe, lang])
   useProgression(hote, x => { if (!fixe) poser(borner(x * 1.06)) }, 'collant')
 

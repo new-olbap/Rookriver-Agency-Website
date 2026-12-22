@@ -36,23 +36,23 @@ export function Vitrine({ mot, note = 0, jour, mur, actif, echelle = 1, marge = 
   const boite = useRef<HTMLDivElement>(null), objets = useRef<HTMLDivElement>(null), titre = useRef<HTMLParagraphElement>(null), toile = useRef<HTMLCanvasElement>(null), ombre = useRef<SVGPolygonElement>(null), photo = useRef<HTMLImageElement>(null), lampe = useRef<HTMLDivElement>(null)
   const reduit = usePrefs(p => p.reduit), [taille, setTaille] = useState({ w: 0, h: 0 })
   const m = useRef({ x: 0, y: 0, bx: 0, by: 0, main: false, t: 0, lentille: null as Lentille | null, k: null as Cadre | null, sol: 0, W: 0, H: 0, sale: true, img: null as ImageData | null, somme: new Float32Array(0) })
-  const source = notes[note].taille.source, etroit = taille.w > 0 && taille.w < taille.h
+  const d = DETOURES[(jour ? 'jour-' : 'nuit-') + note], source = notes[note].taille.source, etroit = taille.w > 0 && taille.w < taille.h
 
   useEffect(() => { const r = new ResizeObserver(([e]) => setTaille({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) })); r.observe(boite.current!); return () => r.disconnect() }, [])
 
   // place tout avec la chambre photographique de la scène 3D
   useEffect(() => {
     const { w, h } = taille, e = m.current; if (!w || !h) return
-    const f = Math.min(1.5 * h, 2.3 * w), bas = marge * h, k: Cadre = { w, h, f, cx: 0, cy: bas - h / 2 + f * .6415, y: 17, z: 40 }, sol = versEcran(k, 0, 0, Z_MUR)[1]
+    const f = Math.min(1.6 * h, 2.6 * w), bas = marge * h, k: Cadre = { w, h, f, cx: 0, cy: bas - h / 2 + f * .6415, y: 17, z: 40 }, sol = versEcran(k, 0, 0, Z_MUR)[1]
     const p = titre.current!, L = [...p.children] as HTMLElement[]
     p.style.fontSize = '100px'; const corps = Math.min(w * .9 / p.offsetWidth * 100, sol * .98); p.style.fontSize = corps + 'px'; p.style.top = sol - corps * .765 + 'px'
-    const v = mur.indexOf(' '), c = L[v < 0 ? 2 : v]; k.cx = c.offsetLeft + c.offsetWidth * (v < 0 ? .3 : .5) - p.offsetWidth / 2 // devant le montant du L, ou dans l'espace entre deux mots
-    const [px, py] = versEcran(k, 0, 0, 0), d = DETOURES[(jour ? 'jour-' : 'nuit-') + note], st = photo.current!.style
-    st.left = px + d.x * f + 'px'; st.top = py + d.y * f + 'px'; st.width = d.l * f + 'px'; st.height = d.h * f + 'px'
+    const u = mur.indexOf(' '), appui = L[u < 0 ? 2 : u]; k.cx = appui.offsetLeft + appui.offsetWidth * (u < 0 ? .3 : .5) - p.offsetWidth / 2 // devant le montant du L, ou dans l'espace entre deux mots
+    const [px, py] = versEcran(k, 0, 0, 0), st = photo.current!.style
+    st.left = px + d.x * f + 'px'; st.top = py + d.y * f + 'px'; st.width = d.l * f + 'px'
     objets.current!.style.transformOrigin = `${px}px ${py}px`; boite.current!.style.setProperty('--sol', sol + 'px')
     const q = Math.min(1, 400 / w); e.W = Math.round(w * q); e.H = Math.round((h - sol) * q); e.k = k; e.sol = sol; e.sale = true
     const t = toile.current!; t.width = e.W; t.height = e.H; e.img = new ImageData(e.W, e.H); e.somme = new Float32Array(e.W * e.H * 3)
-  }, [taille, marge, mur, jour, note])
+  }, [taille, marge, mur, d])
 
   useEffect(() => {
     if (!taille.w) return
@@ -81,7 +81,7 @@ export function Vitrine({ mot, note = 0, jour, mur, actif, echelle = 1, marge = 
     boite.current!.style.setProperty('--lx', px + (lx - px) * echelle + 'px'); boite.current!.style.setProperty('--ly', py + (ly - py) * echelle + 'px')
     // l'ombre : du pied du flacon jusqu'au bord de la table, entre les deux arêtes que la lampe voit le plus écartées
     const A = COINS.map(([cx, cz]) => ({ cx, cz, a: Math.atan2(cx - x, cz - Z_LAMPE) })).sort((a, b) => a.a - b.a), g = A[0], r = A[5], loin = ({ cx, a }: typeof g, z: number) => versEcran(k, cx + Math.tan(a) * (z - 0), 0, z)
-    ombre.current!.setAttribute('points', [versEcran(k, g.cx, 0, g.cz), loin(g, 24), loin(r, 24), versEcran(k, r.cx, 0, r.cz)].map(p => p.map(v => v.toFixed(1)).join()).join(' '))
+    ombre.current!.setAttribute('points', [versEcran(k, g.cx, 0, g.cz), loin(g, 32), loin(r, 32), versEcran(k, r.cx, 0, r.cz)].map(p => p.map(v => v.toFixed(1)).join()).join(' '))
     const i = titre.current!.children, h = titre.current!.offsetLeft - titre.current!.offsetWidth / 2
     for (const c of [...i] as HTMLElement[]) c.style.setProperty('--a', Math.atan2(e.sol * .55 - ly, h + c.offsetLeft + c.offsetWidth / 2 - lx).toFixed(3) + 'rad')
   })
@@ -103,7 +103,7 @@ export function Vitrine({ mot, note = 0, jour, mur, actif, echelle = 1, marge = 
       <div ref={objets} className={s.objets} style={{ scale: echelle }}>
         <svg aria-hidden="true" className={s.ombre}><polygon ref={ombre} /></svg>
         <canvas ref={toile} aria-hidden="true" />
-        <Image ref={photo} src={`/img/projets/eclat/flacon-${jour ? 'jour' : 'nuit'}-${note}.webp`} alt="" width={398} height={996} unoptimized className={s.flacon} draggable={false} />
+        <Image ref={photo} src={`/img/projets/eclat/flacon-${jour ? 'jour' : 'nuit'}-${note}.webp`} alt="" width={d.width} height={d.height} unoptimized className={s.flacon} draggable={false} />
         <div ref={lampe} className={s.lampe}>{etiquette && <input type="range" min={-9} max={9} step={.1} defaultValue={source[0]} aria-label={etiquette} onKeyDown={auClavier} onChange={ev => viser(+ev.target.value, m.current.by)} />}</div>
       </div>
     </div>

@@ -7,15 +7,15 @@ export const textes = {
   fr: {
     ouverture: {
       nom: 'INDIVIDUAL',
-      // un mot par lettre : l'initiale de chacun reforme INDIVIDUAL
+      // un mot par lettre : l'initiale de chacun reforme INDIVIDUAL
       mots: ['Idées', 'nouées,', 'dépliées :', 'ici,', 'vous', 'irez', 'd’', 'une', 'à', 'l’autre.'],
       fictif: 'Personnage fictif',
       accroche: 'Le portfolio d’une étudiante, au budget d’une étudiante.',
-      appoint: 'Aucune image, aucune 3D : une page, une phrase, une police et un point.',
+      appoint: 'Aucune image, aucune 3D : une page, une phrase, une police et un point.',
     },
     phrase: {
       titre: 'Lou, en une seule phrase',
-      point: 'Longueur de la phrase', tirer: 'Tirer', vues: 'Combien de temps avez-vous ?',
+      point: 'Longueur de la phrase', tirer: 'Tirer', vues: 'Combien de temps avez-vous ?',
       recruteur: ['Recruteur', ', 30 secondes'], temps: ['J’ai le temps', ''], libre: ['Au plus court', ''],
       duree: (s: number, court = false) => (s < 60 ? `${s} ${court ? 's' : s > 1 ? 'secondes' : 'seconde'}` : `${Math.floor(s / 60)} min${s % 60 ? ' ' + deux(s % 60) : ''}`),
       valeur: (n: number, d: string) => `1 phrase, ${n} mots, ${d}`,
@@ -55,6 +55,20 @@ export const textes = {
       bande: 'La phrase telle qu’un lecteur d’écran l’annonce', telephone: 'Aperçu de la version téléphone', passer: 'Passer l’aperçu du téléphone',
       roles: { ferme: 'bouton réduit', ouvert: 'bouton développé', lien: 'lien', curseur: 'potentiomètre' },
       pied: 'Lou est un personnage fictif. INDIVIDUAL est un projet concept de l’agence Rook & River ; cette adresse électronique est un exemple.',
+    },
+    poids: {
+      titre: (k: string) => `Tout le projet pèse ${k}. Le voici, dessiné à l’échelle.`,
+      mots: { police: 'POLICE', js: 'JS', html: 'HTML', css: 'CSS' },
+      pese: 'Chaque mot a la largeur de ses octets : la police, le mouvement, les phrases, la mise en page. Pesé après compression, hors site de l’agence (menu, pied de page, React). Zéro image, zéro vidéo, zéro 3D, une seule police à télécharger.',
+      direct: 'Et la page entière, site de l’agence compris, relevée à l’instant dans votre navigateur :',
+      mesure: (n: number, o: string) => `${n} requêtes, ${o}.`,
+      capot: 'Sous le capot',
+      faits: [
+        ['Le texte reste du texte', 'Pour faire couler la phrase, le navigateur donne la place de chaque mot avant et après. Un calque transparent joue le trajet, puis disparaît. Dessous, la phrase est intacte : on la sélectionne, on la copie, on la traduit.'],
+        ['Fermé, mais trouvable', 'Cherchez « Braga » dans la page (Ctrl+F) : là où le navigateur le permet, la parenthèse qui contient le mot s’ouvre toute seule.'],
+        ['Tout au clavier', 'Les parenthèses sont des boutons, les idées liées sont des liens, le point final est un curseur : les flèches allongent la phrase d’une parenthèse, Fin l’ouvre en entier.'],
+        ['Rien n’est obligatoire', 'Sans JavaScript, la phrase arrive tout ouverte. Avec les animations réduites, chaque état s’affiche directement.'],
+      ],
     },
   },
   en: {
@@ -107,6 +121,20 @@ export const textes = {
       bande: 'The sentence as a screen reader announces it', telephone: 'Preview of the phone version', passer: 'Skip the phone preview',
       roles: { ferme: 'button collapsed', ouvert: 'button expanded', lien: 'link', curseur: 'slider' },
       pied: 'Lou is a fictional character. INDIVIDUAL is a concept project by Rook & River; this email address is an example.',
+    },
+    poids: {
+      titre: (k: string) => `The whole project weighs ${k}. Here it is, drawn to scale.`,
+      mots: { police: 'FONT', js: 'JS', html: 'HTML', css: 'CSS' },
+      pese: 'Each word is as wide as its bytes: the typeface, the movement, the sentences, the layout. Weighed after compression, without the agency site around it (menu, footer, React). No images, no video, no 3D, one font to download.',
+      direct: 'And the full page, agency site included, measured in your browser just now:',
+      mesure: (n: number, o: string) => `${n} requests, ${o}.`,
+      capot: 'Under the bonnet',
+      faits: [
+        ['The text is still text', 'To make the sentence flow, the browser reports where each word sits before and after. A see-through layer plays the journey, then goes away. Underneath, the sentence is untouched: select it, copy it, translate it.'],
+        ['Closed, yet findable', 'Search the page for “Braga” (Ctrl+F): where the browser allows it, the parenthesis holding that word opens by itself.'],
+        ['All from the keyboard', 'Parentheses are buttons, linked ideas are links, the full stop is a slider: arrow keys add one parenthesis at a time, End opens them all.'],
+        ['Nothing is compulsory', 'Without JavaScript, the sentence arrives fully open. With reduced motion, each state simply appears.'],
+      ],
     },
   },
 } satisfies Record<Lang, object>

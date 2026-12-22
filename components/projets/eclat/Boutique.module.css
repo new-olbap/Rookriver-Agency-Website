@@ -30,12 +30,12 @@
 
 .panier { position: fixed; inset: 0 0 0 auto; width: min(100%, 32rem); height: 100dvh; max-height: none; max-width: none; margin: 0; padding: 0; border: 0; background: var(--fond); color: var(--avant); font: 430 1.2rem/1.45 var(--ysabeau); clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%); transition: translate .5s cubic-bezier(.2, .9, .2, 1), display .5s allow-discrete, overlay .5s allow-discrete; translate: 100%; }
 .panier[open] { translate: 0; } @starting-style { .panier[open] { translate: 100%; } }
-.panier::backdrop { background: color(srgb-linear .125 .0048 0 / .6); }
+.panier::backdrop { background: #3a0b00b8; }
 .tiroir { min-height: 100%; padding: 1.8rem 2rem 2rem 3.8rem; display: flex; flex-direction: column; gap: 1.4rem; }
 .tiroir header { display: flex; justify-content: space-between; align-items: center; } .tiroir h2 { font: 900 3.2rem/1 var(--ysabeau); letter-spacing: -.02em; }
-.tiroir ul { list-style: none; margin: 0; padding: 0; } .tiroir li { display: grid; grid-template-columns: 3.4rem 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid var(--ligne); }
-.vignette { height: 6.4rem; display: grid; place-items: end center; } .vignette i { aspect-ratio: 398 / 996; background: url('/img/projets/eclat/flacon-jour-0.webp') center / contain no-repeat; }
-.ligne { line-height: 1.3; font-size: 1.0625rem; } .ligne b { display: block; font-size: 1.7rem; font-weight: 900; line-height: 1.1; }
+.tiroir ul { list-style: none; margin: 0; padding: 0; } .tiroir li { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 0; border-top: 1px solid var(--ligne); }
+.vignette { height: 8rem; display: grid; place-items: end center; } .vignette i { aspect-ratio: 398 / 996; background: url('/img/projets/eclat/flacon-jour-0.webp') center / contain no-repeat; }
+.ligne { line-height: 1.3; font-size: 1.125rem; } .ligne b { display: block; font-size: 1.7rem; font-weight: 900; line-height: 1.1; }
 .compte { display: flex; align-items: center; } .compte button { width: 2.75rem; height: 2.75rem; font-size: 1.5rem; font-weight: 800; } .compte button:hover { background: var(--avant); color: var(--fond); } .compte output { min-width: 1.4rem; text-align: center; font-weight: 900; }
 .total { margin-top: auto; padding-top: 1rem; border-top: 2px solid; display: flex; justify-content: space-between; align-items: baseline; } .total b { font-size: 2.2rem; font-weight: 900; line-height: 1; }
 .vide { font-size: 1.5rem; line-height: 1.3; font-weight: 700; } .vide + .demo { margin-top: auto; }

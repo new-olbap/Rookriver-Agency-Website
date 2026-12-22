@@ -1,4 +1,4 @@
-.poche { --m: 12.4px; position: relative; display: grid; grid-template-rows: 1fr auto; width: min(24.4rem, 100%); height: 48rem; border: 9px solid var(--encre); border-radius: 2.6rem; overflow: clip; background: var(--papier); color: var(--encre); font: 450 1rem/1.3 var(--jost); }
+.poche { --m: .72rem; position: relative; display: grid; grid-template-rows: 1fr auto; width: 24.4rem; max-width: 100%; height: 48rem; border: 9px solid var(--encre); border-radius: 2.6rem; overflow: clip; background: var(--papier); color: var(--encre); font: 450 1rem/1.3 var(--jost); }
 /* le même plan que sur ordinateur, tourné d'un quart de tour : --m est la taille d'un mètre */
 .plan { --ox: 9.6rem; --oy: 2.6rem; position: relative; overflow: clip; }
 .plan img { position: absolute; left: 0; top: 0; width: calc(120 * var(--m)); height: calc(90 * var(--m)); max-width: none; transform-origin: 0 0; transform: translate(calc(var(--ox) + 45 * var(--m)), calc(var(--oy) - 40 * var(--m))) rotate(90deg); }

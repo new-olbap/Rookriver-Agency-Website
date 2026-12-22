@@ -1,0 +1,15 @@
+/* la couronne dépasse de la bande : elle est posée dessus, pas rangée dedans */
+.temoin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 0 4vw; align-items: center; padding-inline: var(--marge); background: linear-gradient(var(--fond-p) 0 0) center / 100% calc(100% - 9vw) no-repeat; color: var(--texte-p); }
+.couronne { --p: -.12; position: relative; display: block; aspect-ratio: 1; margin: -1vw 0 -1vw -3vw; filter: drop-shadow(1.2rem 1.6rem 1.8rem rgb(8 23 20 / .38)); }
+.couronne img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.couronne > span { position: absolute; inset: 17.8%; overflow: hidden; background: var(--fond-p); clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%); }
+.couronne > span > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.texte { display: grid; gap: 1.4rem; justify-items: start; padding-block: calc(4.5vw + 2.5rem); }
+.texte h2 { color: var(--texte-p); }
+.marque { padding: .42rem .62rem; font: 400 .8rem/1 var(--affiche); background: var(--texte-p); color: var(--fond-p); }
+.entrer { min-height: 2.75rem; display: inline-flex; align-items: center; font: 400 var(--t-4)/1.2 var(--affiche); color: var(--texte-p); }
+@media (max-width: 760px) {
+  .temoin { grid-template-columns: minmax(0, 1fr); background-size: 100% calc(100% - 38vw); background-position: bottom; }
+  .couronne { margin: 0 -4vw; }
+  .texte { padding-block: 1.6rem 3.4rem; gap: 1.1rem; }
+}

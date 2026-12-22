@@ -1,0 +1,45 @@
+.section { overflow: clip; padding-bottom: clamp(7rem, 12vw, 12rem); }
+.elevation { position: relative; padding-inline: var(--marge); }
+.tour { --p: -.16; position: absolute; right: 4vw; top: 0; width: 34vw; height: auto; max-width: none; fill: var(--encre); }
+.trait { fill: none; stroke: var(--encre); stroke-width: .5; stroke-dasharray: 1.6 1.1; opacity: .75; }
+.tete { position: relative; max-width: 58vw; }
+.tete h2 { line-height: .96; }
+.tete p { max-width: 27em; margin-top: 2rem; }
+.souhaits { position: relative; display: grid; gap: clamp(3rem, 7vw, 7rem); margin-top: clamp(4rem, 9vw, 9rem); }
+/* chaque souhait est relié par un trait à la hauteur de tour qu'il attend */
+.souhaits li { display: grid; grid-template-columns: minmax(0, 21em) 1fr; align-items: center; gap: 1.4rem; font: 400 var(--t-3)/1.14 var(--affiche); letter-spacing: -.025em; color: var(--fort); }
+.souhaits li::after { content: ''; height: 0; margin-right: 27vw; border-top: 3px dashed var(--encre); opacity: .75; }
+.souhaits li:nth-child(2) { margin-left: 9vw; }
+.aujourdhui { position: relative; max-width: 24em; margin-top: clamp(4rem, 9vw, 9rem); padding-top: 1rem; border-top: 6px solid var(--encre); font-size: var(--t-chapo); line-height: 1.4; }
+
+.choix { position: relative; margin: clamp(6rem, 11vw, 12rem) var(--marge) 0; }
+.choix h3 { font-size: clamp(2.6rem, 6.3vw, 7rem); line-height: .96; max-width: 11em; }
+.choix > p { margin-top: 1rem; font-size: var(--t-chapo); }
+.jauge { position: relative; height: clamp(8rem, 13vw, 13rem); margin: 2.4rem calc(var(--marge) * -1) 0; overflow: clip; }
+.jauge span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 var(--marge) .1em; font: 400 clamp(2.4rem, 6.3vw, 7.4rem)/1 var(--affiche); letter-spacing: -.045em; white-space: nowrap; pointer-events: none; }
+.jauge span:first-child { background: var(--chaux); color: var(--encre); clip-path: inset(0 calc(100% - var(--v) * 100%) 0 0); }
+.jauge span:nth-child(2) { justify-content: flex-end; background: var(--oxyde); color: var(--ecume); clip-path: inset(0 0 0 calc(var(--v) * 100%)); font-variation-settings: 'EROS' 100; }
+.jauge input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
+.jauge input::-webkit-slider-thumb { appearance: none; width: 3rem; height: clamp(8rem, 13vw, 13rem); background: linear-gradient(90deg, transparent calc(50% - 4px), var(--encre) 0 calc(50% + 4px), transparent 0); }
+.jauge input::-moz-range-thumb { width: 3rem; height: 100%; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent calc(50% - 4px), var(--encre) 0 calc(50% + 4px), transparent 0); }
+.jauge input:focus-visible { outline: 4px solid var(--encre); outline-offset: -4px; }
+.reponse { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 1.6rem clamp(1.4rem, 3vw, 3rem); min-height: 11rem; margin-top: 2rem; }
+.reponse .cout { margin: .7rem 0 .4rem; }
+.reponse > div { max-width: 40em; }
+
+@media (max-width: 860px) {
+  .tour { height: auto; width: 58vw; right: -44vw; top: 74vw; }
+  .tete { max-width: none; }
+  .tete h2 { font-size: 13.6vw; }
+  .tete p { max-width: calc(100% - 3rem); }
+  .souhaits { gap: 2.6rem; }
+  .souhaits li, .souhaits li:nth-child(2) { grid-template-columns: minmax(0, 14.5em) 1fr; margin-left: 0; gap: .8rem; font-size: 1.32rem; }
+  .souhaits li::after { display: none; }
+  .aujourdhui { max-width: 74%; }
+  .jauge { height: 7.5rem; }
+  .jauge span { font-size: 12vw; }
+  .jauge input::-webkit-slider-thumb { height: 7.5rem; }
+  .jauge span:first-child { align-items: flex-start; padding-top: .5rem; }
+  .reponse { grid-template-columns: 1fr; }
+  .reponse svg { display: none; }
+}

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang } from '@/lib/i18n'
 import { borner } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
-import { axes, blanc, justifier, largeur, mesurer, oublier, rogner } from './accordeon'
+import { axes, blanc, justifier, largeur, mesurer, oublier, rogner } from './largeurs'
 import { textes } from './textes'
 import s from './Prenom.module.css'
 
@@ -20,7 +20,7 @@ export function Prenom({ lang }: { lang: Lang }) {
   const L = lettres.slice(0, visibles)
 
   useEffect(() => {
-    const e = scene.current!, mesure = () => { oublier(); setDim(d => ({ W: e.clientWidth, F: Math.min(e.clientHeight / .82, e.clientWidth / 1.9), v: (d?.v ?? 0) + 1 })) }
+    const e = scene.current!, mesure = () => { if (!e.isConnected) return; oublier(); setDim(d => ({ W: e.clientWidth, F: Math.min(e.clientHeight / .82, e.clientWidth / 1.9), v: (d?.v ?? 0) + 1 })) }
     const ro = new ResizeObserver(mesure); ro.observe(e); document.fonts.ready.then(mesure)
     return () => { ro.disconnect(); minuteurs.current.forEach(clearTimeout) }
   }, [])
@@ -55,7 +55,7 @@ export function Prenom({ lang }: { lang: Lang }) {
       <p ref={scene} className={s.scene} aria-hidden="true" onClick={() => champ.current!.focus()}>
         {L.map((l, i) => (
           <span key={l.id} className={s.lettre} style={us[i] ? { fontVariationSettings: axes(us[i].u), fontSize: dim!.F, marginLeft: i ? 0 : -blanc(premiere, us[i].u) + 'em' } : undefined}>
-            {l.c.toLocaleUpperCase(lang)}{us[i] && us[i].l * dim!.F > 52 && <small>{l.t.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s</small>}
+            {l.c.toLocaleUpperCase(lang)}{us[i] && us[i].l * dim!.F > 52 && <small style={{ left: blanc(l.c.toLocaleUpperCase(lang).normalize('NFD')[0], us[i].u) * dim!.F }}>{l.t.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s</small>}
           </span>
         ))}
         <i data-point="" className={s.point} style={{ fontSize: dim?.F }} />

@@ -26,7 +26,7 @@
 .calque { position: absolute; inset: 0; pointer-events: none; clip-path: inset(-100vh -.12em); font-weight: 420; }
 .calque span { position: absolute; white-space: pre; will-change: transform; transform-origin: 0 50%; }
 
-.point { position: relative; display: inline-block; width: .64em; height: .64em; margin-left: .14em; cursor: grab; touch-action: none; border-radius: 50%; }
+.point { position: relative; display: inline-block; width: .64em; height: .64em; margin: 0 -.78em 0 .14em; /* sans largeur : jamais seul à la ligne */ cursor: grab; touch-action: none; border-radius: 50%; }
 .point::after { content: ''; position: absolute; inset: calc(50% - 1.5rem); }
 .point i { position: absolute; inset: 0; border-radius: 50%; background: var(--point); }
 .point[data-tire] { cursor: grabbing; z-index: 3; }

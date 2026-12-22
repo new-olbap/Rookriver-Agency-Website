@@ -1,0 +1,26 @@
+.tete { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.6rem var(--gouttiere); align-items: end; padding-inline: var(--marge); }
+.tete p { max-width: 27em; }
+/* deux conduites de trois compteurs, d'un bord à l'autre de l'écran : l'image se raccorde à gauche et à droite */
+.rang { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(2.5rem, 5vw, 6rem); overflow: hidden; }
+.compteur { position: relative; aspect-ratio: 4.4 / 4.05; background: url('/img/accueil/compteur.webp') center top / 100% auto no-repeat; container-type: inline-size; }
+.compteur dt { position: absolute; inset: auto 0 2.4cqw; text-align: center; font-size: max(.9375rem, 3.6cqw); line-height: 1.2; }
+.compteur dd { position: absolute; left: 50%; top: 45.7%; translate: -50% -50%; width: 45.6cqw; aspect-ratio: 1; }
+.cadran { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; color: #14231f; }
+.cadran::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(60% 34% at 38% 16%, rgb(255 255 255 / .75), transparent 70%), linear-gradient(118deg, transparent 44%, rgb(255 255 255 / .22) 45% 56%, transparent 57%); box-shadow: inset 0 1.4cqw 2.4cqw rgb(6 20 17 / .5), inset 0 -.4cqw 1cqw rgb(255 255 255 / .35); }
+.cadran em { width: 7em; text-align: center; font: 400 4.4cqw/1.15 var(--texte); }
+.fenetre { display: flex; padding: .1em .16em; margin-top: -8cqw; background: #0d1a17; color: #f1f4ea; font: 400 9.6cqw/1.25 var(--affiche); box-shadow: 0 0 0 .5cqw #b9bdb0, inset 0 .1em .18em #000; }
+.fenetre i { font-style: normal; padding-inline: .02em; }
+.roue { display: block; width: .76em; height: 1.25em; overflow: hidden; text-align: center; background: linear-gradient(rgb(0 0 0 / .5), rgb(255 255 255 / .13) 45% 60%, rgb(0 0 0 / .5)); }
+.roue b { display: block; font-weight: 400; word-break: break-all; transition: translate .7s var(--remous); }
+.cadran small { position: absolute; top: 58%; font: 400 4.4cqw/1 var(--texte); }
+.etoile { position: absolute; bottom: 13%; width: 6.4cqw; fill: #c4452a; animation: tourne 1.5s linear infinite; }
+@keyframes tourne { to { rotate: 1turn; } }
+.suite { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem 2.6rem; margin-top: clamp(2.5rem, 5vw, 5rem); padding-inline: var(--marge); }
+
+@media (max-width: 899px) {
+  .tete { grid-template-columns: 1fr; }
+  .rang { grid-template-columns: 1fr 1fr; row-gap: 1.2rem; }
+  .compteur dt { position: static; padding: 80cqw .4rem 0; font-size: .9375rem; }
+  .compteur { aspect-ratio: auto; background-position: center top; }
+  .compteur dd { top: 42cqw; }
+}

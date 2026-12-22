@@ -1,0 +1,6 @@
+.apercu { position: relative; width: 100%; height: 100%; overflow: clip; container-type: size; }
+.cadre { position: absolute; inset: 0; --u: max(15cqw, 27cqh); --ox: 40%; --oy: 82%; }
+.nom { position: absolute; inset: 5cqh 0 auto; text-align: center; white-space: nowrap; font: 900 min(22.6cqw, 74cqh)/.8 var(--pochoir); letter-spacing: -.012em; color: var(--encre); -webkit-mask: url(/img/projets/majstock/encre.webp) 0 0 / 420px; mask: url(/img/projets/majstock/encre.webp) 0 0 / 420px; }
+.nom b { font-weight: inherit; }
+.quai { --duree: 24s; }
+@container (max-aspect-ratio: 1) { .cadre { --u: 25cqw; --ox: 60%; --oy: 87%; } .nom { font-size: min(38.5cqw, 36cqh); line-height: .77; } .nom b { display: block; } }

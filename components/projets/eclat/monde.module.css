@@ -1,5 +1,5 @@
 /* Une seule matière, plus ou moins épaisse : chaque couleur de la page est la loi de Beer-Lambert appliquée à une épaisseur d'ambre (--d pour le fond, --e pour l'encre). */
-.monde { font-family: var(--ysabeau), Georgia, sans-serif; font-weight: 430; font-size: clamp(1.18rem, 1.25vw, 1.4rem); line-height: 1.5; font-feature-settings: 'lnum', 'pnum'; }
+.monde { font-family: var(--ysabeau), Georgia, sans-serif; font-weight: 430; font-size: clamp(1.22rem, 1.36vw, 1.6rem); line-height: 1.5; font-feature-settings: 'lnum', 'pnum'; }
 :global(body):has(.monde) :global([data-theme^='ambre']) {
   --fond: color(srgb-linear calc(exp(-.08 * var(--d))) calc(exp(-.205 * var(--d))) calc(exp(-.58 * var(--d))));
   --avant: color(srgb-linear calc(exp(-.08 * var(--e))) calc(exp(-.205 * var(--e))) calc(exp(-.58 * var(--e))));
@@ -26,14 +26,17 @@
 @keyframes lampe { from { --lum: .7rad; } to { --lum: -.7rad; } }
 :global(html[data-reduit]) .fendu { animation: none; }
 
-/* question */
+/* question : elle remonte pendant que l'appareil s'enfonce encore dans le verre */
 .question { padding: clamp(5rem, 7vw, 8rem) var(--marge) clamp(9rem, 17vw, 17rem); }
+.question { margin-top: -42svh; background: linear-gradient(transparent, var(--fond) 40svh); }
+:global(html[data-reduit]) .question { margin-top: 0; background: var(--fond); }
 .question h2 { max-width: 9.4em; font-size: clamp(3.3rem, 11.4vw, 13rem); line-height: .86; }
 .question .dit { position: relative; margin: clamp(3rem, 7vw, 7rem) 0 0 auto; width: min(100%, 72rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem clamp(1.6rem, 4vw, 4rem); padding-right: clamp(0rem, 8vw, 10rem); }
 .question .dit { font-size: clamp(1.25rem, 1.55vw, 1.8rem); line-height: 1.4; }
 .question .dit p:first-child { grid-column: 1 / -1; font-size: clamp(1.7rem, 3vw, 3.4rem); line-height: 1.2; font-weight: 700; }
 
-.lame { position: absolute; background: #fff; mix-blend-mode: soft-light; opacity: .3; pointer-events: none; }
+.lames { position: absolute; inset: 0; pointer-events: none; mask: linear-gradient(transparent, #000 70%, #000c); }
+.lame { position: absolute; background: #e5c274; opacity: .2; }
 
 /* trois plaques */
 .temps { padding: clamp(8rem, 15vw, 15rem) var(--marge) clamp(9rem, 16vw, 16rem); }
@@ -43,9 +46,9 @@
 .plaque:nth-child(1) { grid-column: 1 / 11; margin-bottom: 9rem; clip-path: polygon(0 0, 88% 0, 100% 9%, 100% 100%, 7% 100%, 0 94%); }
 .plaque:nth-child(-n+2) { padding-right: clamp(5rem, 9.4vw, 11rem); }
 .plaque:nth-child(2) { grid-column: 9 / 19; margin: 4.5rem 0; padding-left: clamp(5rem, 9.4vw, 11rem); clip-path: polygon(6% 0, 100% 0, 100% 92%, 90% 100%, 0 100%, 0 5%); }
-.plaque:nth-child(3) { color: #fff; grid-column: 16 / 25; margin-top: 9rem; padding-left: clamp(5rem, 9.4vw, 11rem); clip-path: polygon(0 0, 91% 0, 100% 7%, 100% 100%, 9% 100%, 0 93%); }
+.plaque:nth-child(3) { color: #fff; grid-column: 17 / 25; margin-top: 9rem; padding-left: clamp(5rem, 9.4vw, 11rem); clip-path: polygon(0 0, 91% 0, 100% 7%, 100% 100%, 9% 100%, 0 93%); }
 /* multiply : là où deux plaques se croisent les épaisseurs s'additionnent, et un texte blanc devient un trou par où passe la page */
-.plaque h3 { font: 900 clamp(2.8rem, 5.4vw, 6rem)/.9 var(--ysabeau); letter-spacing: -.02em; }
+.plaque h3 { color: inherit; font: 900 clamp(2.8rem, 5.4vw, 6rem)/.9 var(--ysabeau); letter-spacing: -.02em; }
 .plaque .quand { font-weight: 700; margin-top: .6rem; }
 .plaque .matieres { margin-top: auto; padding-top: 3rem; font-weight: 800; font-size: clamp(1.5rem, 1.9vw, 2.1rem); line-height: 1.12; text-wrap: balance; }
 .plaque .phrase { margin-top: 1rem; }
@@ -62,7 +65,7 @@
 .coin > div { display: flex; height: clamp(9rem, 19vw, 20rem); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
 .coin > div > i { flex: 1; margin-right: -1px; }
 .coin ul { list-style: none; padding: 0; margin: 0; color: #550700; }
-.coin li { position: absolute; bottom: .9rem; left: calc(var(--x) * 100%); translate: -100%; padding-right: .7rem; border-right: 2px solid; font-weight: 700; line-height: 1.15; text-align: right; }
+.coin li { position: absolute; bottom: .9rem; left: calc(var(--x) * 100%); translate: -100%; padding-right: .7rem; border-right: 2px solid; font-weight: 700; line-height: 1.15; text-align: right; white-space: nowrap; }
 .geste { display: grid; grid-template-columns: 26rem 1fr; gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
 .allures { display: grid; gap: 1.4rem; list-style: none; padding: 0; margin: 0; }
 .allures li { position: relative; height: clamp(4.4rem, 7vw, 7.4rem); display: flex; align-items: center; padding-left: 1.4rem; color: #fff3d9; font-weight: 800; font-size: 1.3rem; overflow: hidden; background: #550700; clip-path: polygon(0 0, 97% 0, 100% 24%, 100% 100%, 1.5% 100%, 0 82%); }
@@ -93,8 +96,8 @@
   .lettre .demo { font-size: 38vw; }
   .couleur > div:last-child { grid-column: 1 / -1; }
   .coin > div { height: 11rem; }
-  .coin { padding-bottom: 5.4rem; }
-  .coin li:nth-child(1) { translate: 0; border: 0; border-left: 2px solid; padding: 0 0 0 .5rem; text-align: left; }
+  .coin { padding-bottom: 6.6rem; }
+  .coin li:nth-child(1) { translate: 0; bottom: 4.3rem; border: 0; border-left: 2px solid; padding: 0 0 0 .5rem; text-align: left; } .coin li:nth-child(1) br { display: none; }
   .coupe { width: 190%; max-width: none; margin-left: -48%; }
   .faits dt, .faits dd { grid-column: 1 / -1; }
   .faits dd { margin-top: .3rem; }

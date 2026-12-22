@@ -1,0 +1,38 @@
+/* L'écluse. --o : ouverture des portes, de 0 à 1, posée par Portes.tsx. Sans script ou sans mouvement, elles sont ouvertes. */
+.portes { position: relative; z-index: 3; background: var(--fond); --o: 1; --fin: 100deg; }
+.ecluse { position: relative; min-height: 100svh; overflow: hidden; background: radial-gradient(90% 70% at 50% 22%, #f6faf6, var(--fond) 70%); }
+.quais { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 7vw, 8rem); min-height: 100svh; padding: clamp(6rem, 15svh, 10rem) clamp(1.15rem, 9vw, 11rem) 22svh; align-content: start; }
+.quai h3 { font-size: clamp(1.5rem, min(3.1vw, 5.4svh), 3.6rem); }
+.quai > p { max-width: 24em; margin-top: 1.7rem; min-height: 3em; }
+.quai ul { margin-top: clamp(1rem, 3svh, 2.4rem); }
+.quai li { font: 400 clamp(1.02rem, min(1.55vw, 2.9svh), 1.7rem)/1.15 var(--affiche); border-top: 1px solid var(--ligne); }
+.quai li a { display: flex; align-items: center; min-height: max(2.75rem, 5.6svh); }
+.quai ul[data-n='12'] { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1rem, 2.4vw, 3rem); }
+.vantaux { display: none; }
+.toile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+:global(html.js:not([data-reduit])) .portes { height: 270svh; --o: 0; }
+:global(html.js:not([data-reduit])) .ecluse { position: sticky; top: 0; height: 100svh; }
+:global(html.js:not([data-reduit])) .vantaux { position: absolute; inset: 0; display: block; perspective: 150vw; perspective-origin: 50% 46%; pointer-events: none; }
+.quais { opacity: calc(.15 + var(--o) * 1.6); translate: 0 calc((1 - var(--o)) * 7svh); }
+
+.gauche, .droite { position: absolute; top: 0; height: 100%; width: 50.1%; display: grid; place-items: center; }
+.gauche { left: 0; transform-origin: 0 50%; transform: rotateY(calc(var(--o) * var(--fin))); }
+.droite { right: 0; transform-origin: 100% 50%; transform: rotateY(calc(var(--o) * -1 * var(--fin))); }
+.vantaux i { position: absolute; inset: -9.5% 0 0; background: url('/img/accueil/vantail.webp') right bottom / cover; }
+.droite i { scale: -1 1; }
+.vantaux > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(4 14 12 / .1), rgb(4 14 12 / .92)); opacity: var(--o); } /* la porte qui tourne passe dans l'ombre */
+.droite::after { scale: -1 1; }
+.vantaux b { position: relative; font: 400 min(6.4vw, 14svh)/1 var(--affiche); font-variation-settings: 'EROS' 22; letter-spacing: -.02em; white-space: pre; color: #f6eedc; mix-blend-mode: hard-light; opacity: .93; }
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .portes { --fin: 104deg; }
+  .quais { column-gap: 5vw; padding: 11svh var(--marge) 22svh; }
+  .quai h3 { min-height: 2.1em; font-size: clamp(1.3rem, 6vw, 2.4rem); }
+  .quai > p { display: none; }
+  .quai ul[data-n='12'] { display: block; }
+  .quai li { font-size: clamp(.98rem, 4vw, 1.4rem); }
+  .quai li a { min-height: 2.75rem; }
+  .vantaux b { writing-mode: vertical-rl; rotate: 180deg; font-size: min(17vw, 9.4svh); line-height: .95; white-space: nowrap; }
+  .droite b { rotate: none; }
+}

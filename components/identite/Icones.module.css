@@ -1,0 +1,24 @@
+.icones { display: grid; grid-template-columns: minmax(0, 46vw) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 6rem); padding-right: var(--marge); }
+/* la grande icône touche le bord gauche et reste en vue */
+.grand { position: sticky; top: 9svh; align-self: start; padding-left: var(--marge); }
+.grand svg:first-child { width: min(100%, 78svh); height: auto; aspect-ratio: 1; margin-left: calc(var(--marge) * -.6); overflow: visible; fill: none; stroke: var(--ecume); stroke-width: 1.7; stroke-linejoin: bevel; stroke-linecap: square; }
+.grand .grille { stroke: var(--vert); stroke-width: .035; opacity: .6; }
+.grand .courbe { stroke: var(--cuivre); stroke-dasharray: 1; animation: couler 1.5s var(--riviere) both; }
+@keyframes couler { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.grand p { min-height: 3em; margin: 1.2rem 0 .8rem; }
+.choix > p { margin: 1.6rem 0 2.6rem; }
+.choix ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); border: solid var(--ligne); border-width: 1.5px 0 0 1.5px; }
+.choix li { border: solid var(--ligne); border-width: 0 1.5px 1.5px 0; }
+.choix button { display: grid; place-items: center; width: 100%; aspect-ratio: 1; }
+.choix button:hover { background: rgb(143 195 177 / .14); }
+.choix button[aria-pressed='true'] { background: var(--vert); color: var(--encre); }
+.choix button:focus-visible { outline-offset: -5px; }
+@media (max-width: 860px) {
+  .icones { display: flex; flex-direction: column-reverse; padding-right: 0; gap: 2rem; }
+  .choix { padding-inline: var(--marge); }
+  /* l'icône choisie s'affiche sous la grille, à portée d'œil du pouce */
+  .choix ul { grid-template-columns: repeat(7, 1fr); }
+  .choix button :global(svg) { width: 1.5rem; }
+  .grand { position: static; align-self: stretch; padding-right: var(--marge); }
+  .grand svg:first-child { width: 78vw; margin: 0 auto; }
+}

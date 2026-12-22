@@ -1,4 +1,5 @@
 import type { L } from '@/lib/i18n'
+import type { Choix } from '@/lib/prix'
 import type { TypeProjet } from './tarifs'
 import type { Route } from './routes'
 
@@ -37,3 +38,66 @@ export const besoin = {
       vers: { route: 'configurateur', nom: { fr: 'Commencer par la première', en: 'Start with the first one' } } },
   ] satisfies Phrase[] as Phrase[],
 }
+
+/** La flotte : les projets amarrés au bord du canal. */
+export const flotte = {
+  titre: { fr: 'Montez\nà bord.', en: 'Come\naboard.' },
+  texte: { fr: 'Deux outils réels, terminés. Puis sept concepts que personne ne nous a commandés, pour montrer jusqu’où on peut aller.', en: 'Two real tools, finished. Then seven concepts nobody asked us for, to show how far we can go.' },
+  toutes: { fr: 'Voir toutes les créations', en: 'See all our work' },
+  monter: { fr: 'Monter', en: 'Board' },
+  libre: { fr: 'Ce quai\nest libre.', en: 'This berth\nis free.' },
+  libreTexte: { fr: 'Il attend votre projet. Six questions suffisent pour savoir ce qu’il coûterait.', en: 'It is waiting for your project. Six questions are enough to know what it would cost.' },
+  amarrer: { fr: 'Amarrer mon projet', en: 'Moor my project' },
+} satisfies Record<string, L>
+
+/** Les deux portes : les réponses mènent droit au bon endroit des pages Particuliers et Professionnels. */
+export const portes = {
+  titre: { fr: ['Deux\nportes,', 'la même\neau.'], en: ['Two\ngates,', 'one\nriver.'] },
+  cotes: [
+    { route: 'particuliers', cle: 'projet', titre: { fr: 'Pour moi', en: 'For myself' }, texte: { fr: 'Un petit projet se traite comme un grand. Il est seulement plus court.', en: 'A small project gets the same care as a big one. It is just shorter.' }, liste: [
+      ['travail', { fr: 'Présenter mon travail', en: 'Show my work' }], ['emploi', { fr: 'Chercher un emploi', en: 'Look for a job' }], ['evenement', { fr: 'Préparer un événement', en: 'Plan an event' }], ['activite', { fr: 'Lancer mon activité', en: 'Start my business' }], ['vendre', { fr: 'Vendre en ligne', en: 'Sell online' }], ['temps', { fr: 'Gagner du temps', en: 'Save time' }], ['idee', { fr: 'Une idée différente', en: 'Something else entirely' }],
+    ] },
+    { route: 'professionnels', cle: 'metier', titre: { fr: 'Pour mon activité', en: 'For my business' }, texte: { fr: 'Choisissez votre métier : on vous montre une journée où l’eau coule toute seule.', en: 'Pick your trade: we show you a day when the water runs by itself.' }, liste: [
+      ['restaurant', { fr: 'Restaurant', en: 'Restaurant' }], ['immobilier', { fr: 'Agence immobilière', en: 'Estate agency' }], ['hotel', { fr: 'Hôtel', en: 'Hotel' }], ['commerce', { fr: 'Commerce', en: 'Shop' }], ['artisan', { fr: 'Artisan', en: 'Tradesperson' }], ['consultant', { fr: 'Consultant', en: 'Consultant' }], ['coach', { fr: 'Coach', en: 'Coach' }], ['medical', { fr: 'Cabinet médical', en: 'Medical practice' }], ['agence', { fr: 'Agence créative', en: 'Creative agency' }], ['ecommerce', { fr: 'E-commerce', en: 'Online retail' }], ['startup', { fr: 'Startup', en: 'Startup' }], ['independant', { fr: 'Indépendant', en: 'Freelancer' }],
+    ] },
+  ],
+} satisfies { titre: Record<'fr' | 'en', [string, string]>; cotes: { route: Route; cle: string; titre: L; texte: L; liste: [string, L][] }[] }
+
+/** Les prix : trois exemples calculés par lib/prix.ts, jamais écrits à la main. */
+export const prix = {
+  cuivre: { fr: 'En cuivre, ce qui se paie une fois.', en: 'In copper, what you pay once.' },
+  eau: { fr: 'En eau, ce qui revient chaque mois.', en: 'In water, what comes back every month.' },
+  colonnes: { quoi: { fr: 'Par exemple', en: 'For example' }, cuivre: { fr: 'Une fois', en: 'Once' }, eau: { fr: 'Chaque mois', en: 'Every month' }, temps: { fr: 'Durée', en: 'Time' } },
+  rien: { fr: 'rien', en: 'nothing' },
+  partir: { fr: 'Partir de là', en: 'Start from here' },
+  tout: { fr: 'Voir tous les prix', en: 'See all prices' },
+  exemples: [
+    { nom: { fr: 'Le portfolio d’une étudiante', en: 'A student’s portfolio' }, detail: { fr: 'Quatre pages, ses travaux, un moyen de la joindre.', en: 'Four pages, her work, a way to reach her.' }, choix: { profil: 'particulier', projets: ['portfolio'], pages: 4 } },
+    { nom: { fr: 'Le site d’un restaurant', en: 'A restaurant’s website' }, detail: { fr: 'Cinq pages, la réservation, et un bon référencement.', en: 'Five pages, online booking, and solid SEO.' }, choix: { profil: 'entreprise', projets: ['site'], pages: 5, fonctions: ['reservation', 'seo'] } },
+    { nom: { fr: 'L’assistant d’un artisan', en: 'A tradesperson’s assistant' }, detail: { fr: 'Il répond aux clients, puis range la demande dans le bon tableau.', en: 'It answers customers, then files the request in the right sheet.' }, choix: { profil: 'independant', projets: ['assistant', 'automatisation'] } },
+  ],
+} satisfies Record<string, unknown> & { exemples: { nom: L; detail: L; choix: Partial<Choix> }[] }
+
+/** Le déroulement : quatre écluses. À chacune, ce que vous faites et ce que nous faisons. */
+export const ecluses = {
+  titre: { fr: 'Quatre écluses,\net vous y êtes.', en: 'Four locks,\nand you’re there.' },
+  vous: { fr: 'Vous', en: 'You' }, nous: { fr: 'Nous', en: 'Us' },
+  etapes: [
+    { nom: { fr: 'Raconter', en: 'Tell' }, vous: { fr: 'Vous racontez, avec vos mots. Aucun dossier à préparer.', en: 'You tell us, in your own words. No brief to prepare.' }, nous: { fr: 'On pose des questions, puis on écrit un devis ligne par ligne.', en: 'We ask questions, then write a quote line by line.' } },
+    { nom: { fr: 'Dessiner', en: 'Draw' }, vous: { fr: 'Vous choisissez une direction, et vous la discutez.', en: 'You choose a direction, and argue with it.' }, nous: { fr: 'On dessine, on montre tôt, on jette ce qui ne va pas.', en: 'We draw, show early, and throw away what doesn’t work.' } },
+    { nom: { fr: 'Bâtir', en: 'Build' }, vous: { fr: 'Vous suivez le chantier sur une adresse privée, depuis votre téléphone.', en: 'You follow the work at a private address, from your phone.' }, nous: { fr: 'On code, on relie, on essaie sur de vrais appareils.', en: 'We code, connect, and test on real devices.' } },
+    { nom: { fr: 'Ouvrir la vanne', en: 'Open the valve' }, vous: { fr: 'Vous vérifiez, puis vous dites oui. Rien ne sort sans vous.', en: 'You check, then you say yes. Nothing goes out without you.' }, nous: { fr: 'On met en ligne, et on vous apprend à vous en servir.', en: 'We put it online, and teach you how to use it.' } },
+  ],
+} satisfies Record<string, unknown>
+
+/** La preuve : mesurée par le navigateur du visiteur, jamais écrite à la main. */
+export const preuve = {
+  titre: { fr: 'Vous êtes en train\nde l’essayer.', en: 'You are testing it\nright now.' },
+  texte: { fr: 'Notre meilleure démonstration, c’est cette page. Voici ce que votre navigateur vient de mesurer, sur votre appareil, à l’instant.', en: 'This page is our best demonstration. Here is what your browser has just measured, on your device, this very second.' },
+  attente: { fr: 'pas de mesure', en: 'no reading' },
+  mesures: {
+    affichage: { fr: 'Premier affichage', en: 'First paint' }, poids: { fr: 'Reçu depuis l’arrivée', en: 'Received so far' }, images: { fr: 'Images par seconde', en: 'Frames per second' },
+    sauts: { fr: 'Sauts de mise en page', en: 'Layout shift' }, tiers: { fr: 'Appels à d’autres sites', en: 'Calls to other sites' }, cookies: { fr: 'Cookies posés', en: 'Cookies set' },
+  },
+  demonter: { fr: 'Démonter cette page', en: 'Take this page apart' }, coulisses: { fr: 'Comment c’est fait', en: 'How it is made' }, labo: { fr: 'Entrer au labo', en: 'Enter the lab' },
+} satisfies Record<string, unknown>

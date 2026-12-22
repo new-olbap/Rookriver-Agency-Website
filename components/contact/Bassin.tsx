@@ -34,7 +34,7 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
       const d = document.createElement('canvas'); d.width = 128; d.height = 256
       const x = d.getContext('2d')!; x.scale(128 / 50, 256 / 82); x.translate(-6, -9); x.fill(new Path2D(TOUR)); silhouette = m.texture(d)
     }
-    etat.current = { m, ctx, image: null, eau: new Onde2D(4, 4), hauteurs: m && m.gl.createTexture(), silhouette, pas: 5, w: 0, h: 0, assises: new Float32Array(32), zones: new Float32Array(8), x: 0, y: 0, R: 0, octo: 0, leve: 0, chute: null, coups: [], acc: 0, battement: 0, livre: 0, mx: 0, my: 0, px: 0, py: 0 }
+    etat.current = { m, ctx, image: null, eau: new Onde2D(4, 4), hauteurs: m && m.gl.createTexture(), silhouette, pas: 5, w: 0, h: 0, assises: new Float32Array(32), zones: new Float32Array(8), x: 0, y: 0, R: 0, octo: 0, leve: 0, chute: null, coups: [], acc: 0, battement: .5, livre: 0, mx: 0, my: 0, px: 0, py: 0 }
     sale.current = true
     return () => { m?.detruire(); c.remove(); toile.current = null; etat.current = null }
   }, [pret, webgl])
@@ -54,7 +54,7 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
     // où se tient la tour : autour de la lettre sur grand écran, sous le pouce au téléphone, au large une fois la lettre partie
     const livre = phase === 'livre', ancre = racine.querySelector(`[data-ancre=${etroit ? 'etroit' : 'large'}]`)?.getBoundingClientRect()
     let bx = e.x, by = e.y, bR = e.R || 1
-    if (livre) { bx = w * (etroit ? .36 : .62); by = h * (etroit ? .27 : .38); bR = etroit ? w * .155 : Math.min(w * .092, h * .15) }
+    if (livre) { bx = w * (etroit ? .36 : .67); by = h * (etroit ? .27 : .38); bR = etroit ? w * .155 : Math.min(w * .092, h * .15) }
     else if (ancre) { bx = ancre.left + ancre.width / 2 - b.left; by = ancre.top + ancre.height / 2 - b.top; bR = etroit ? w * .37 : ancre.width / 2 / MARGE_LETTRE }
     if (reduit || !e.R || (!livre && !e.livre)) { e.x = bx; e.y = by; e.R = bR }
     else { e.x = suivre(e.x, bx, 2.6, dt); e.y = suivre(e.y, by, 2.6, dt); e.R = Math.exp(suivre(Math.log(e.R), Math.log(bR), 2.6, dt)) }
@@ -64,10 +64,12 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
     const part = borner(faits / Math.max(1, total)), rmin = etroit && !livre ? .34 : INTERIEUR
     e.octo = reduit ? +(phase !== 'trouble' && part > .5) : suivre(e.octo, phase === 'trouble' ? 0 : borner((part - .45) / .5), 1.4, dt)
     for (let i = 0; i < 8; i++) {
-      const oui = +(i < Math.round(part * Math.min(8, total))), k = i * 4, but = melanger(rmin, 1, i / Math.max(1, Math.min(8, total) - 1))
+      const oui = +(i < Math.round(part * Math.min(8, total)) && total > 0), k = i * 4, but = melanger(rmin, 1, i / Math.max(1, Math.min(8, total) - 1))
       if (!oui && e.assises[k + 1] < .02) e.assises[k] = 0
       e.assises[k] = reduit ? but : suivre(e.assises[k], but, 1.7, dt)
-      e.assises[k + 1] = reduit ? oui : suivre(e.assises[k + 1], oui, oui ? 2.2 : 5, dt); e.assises[k + 2] = e.octo
+      // ce qui reste à bâtir se devine : un tracé pâle, comme au sol d'un chantier
+      const vise = oui || (faits < total && i < total ? .24 : 0)
+      e.assises[k + 1] = reduit ? vise : suivre(e.assises[k + 1], vise, oui ? 2.2 : 3, dt); e.assises[k + 2] = e.octo
     }
 
     // l'envoi : l'eau bat comme un cœur ; la réussite : on prend de la hauteur, une dernière goutte tombe, la tour se dresse
@@ -76,6 +78,8 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
       if (demandes.length) e.chute = { ...demandes.at(-1)!, t: 0, grande: false }
       if (phase === 'envoi' && (e.battement -= dt) < 0) { e.battement = .95; tomber(cx, cy, .55) }
       if (phase === 'trouble' && (e.battement -= dt) < 0) { e.battement = 2.6 + Math.random() * 2; tomber(cx + (Math.random() - .5) * R * 1.6, cy + (Math.random() - .5) * R * 1.6, .3) }
+      // tant que personne n'a répondu, une goutte tombe de temps en temps : c'est là que ça se passe
+      if (phase === 'ecrit' && !faits && total && (e.battement -= dt) < 0) { e.battement = 5.5; tomber(cx, cy, 1.1) }
       const av = e.livre; e.livre = livre ? e.livre + dt : 0
       if (av < 1.05 && e.livre >= 1.05) e.chute = { x: b.left + cx, y: b.top + cy, t: 0, grande: true }
     } else e.livre = +livre

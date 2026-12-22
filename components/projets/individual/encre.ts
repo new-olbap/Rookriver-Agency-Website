@@ -23,8 +23,8 @@ export function tracer(p: HTMLElement, svg: SVGGElement, o: { recruteur: boolean
     }
   } else {
     const paires = [...p.querySelectorAll<HTMLElement>('[data-lien$=".a"]')].flatMap(a => {
-      const id = a.dataset.lien!.slice(0, -2), b = p.querySelector<HTMLElement>(`[data-lien="${id}.b"]`)!
-      if (!voir(a) || !voir(b)) return []
+      const id = a.dataset.lien!.slice(0, -2), b = p.querySelector<HTMLElement>(`[data-lien="${id}.b"]`)
+      if (!b || !voir(a) || !voir(b)) return [] // sur la feuille A4, une parenthèse fermée n'existe pas
       const [h, k] = [relever(a), relever(b)].sort((u, v) => u.l - v.l); return [{ id, h, k }]
     }).sort((u, v) => (u.k.l - u.h.l) - (v.k.l - v.h.l)) // les liens courts restent près du texte, les longs prennent le large
     const voies: [number, number][][] = [], larg = Math.min(16, o.marge / 7)

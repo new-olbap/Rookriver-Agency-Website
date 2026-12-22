@@ -1,0 +1,6 @@
+.apercu { --encre: #10264a; --papier: #fbfefe; --minium: #e2411c; position: relative; width: 100%; height: 100%; overflow: hidden; background: #cfe9f1; container-type: size; touch-action: pan-y; }
+.apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 24% 100%; }
+.apercu img + img { clip-path: inset(50% 0 0); }
+.eau { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--papier); stroke-width: 5; overflow: visible; }
+.volant { position: absolute; left: 64%; top: 60%; width: 40cqmin; aspect-ratio: 1; translate: -50% -50%; transform: rotate(var(--a, 310deg)); }
+.volant svg { display: block; width: 100%; overflow: visible; }

@@ -1,0 +1,24 @@
+.tete { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); row-gap: 1.6rem; padding: 0 var(--marge) clamp(3rem, 6vw, 6rem); }
+.tete h2 { grid-column: 2 / 9; text-align: right; line-height: .9; }
+.tete p { grid-column: 5 / 9; text-align: right; }
+.phrases li { border-top: 3px solid var(--fort); }
+.phrases li:last-child { border-bottom: 3px solid var(--fort); }
+.phrases button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; width: 100%; padding: clamp(1.2rem, 2.2vw, 2.2rem) var(--marge); text-align: left; }
+.phrases s { width: fit-content; font: 400 clamp(1.4rem, 2.7vw, 3.1rem)/1.18 var(--texte); text-decoration: none; background: linear-gradient(var(--fort), var(--fort)) 0 56% / 0 .09em no-repeat; -webkit-box-decoration-break: slice; box-decoration-break: slice; display: inline; transition: background-size .55s var(--tour); }
+.phrases [data-vu] s { background-size: 100% .09em; }
+.phrases em { display: inline-flex; align-items: center; min-height: 2.75rem; font: 400 1.02rem/1.1 var(--affiche); border-bottom: 3px solid currentColor; }
+.phrases button:focus-visible { outline-offset: -8px; }
+.oui { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .9s var(--riviere), visibility .9s; }
+.phrases [data-vu] .oui { grid-template-rows: 1fr; visibility: visible; }
+.oui p { overflow: hidden; padding-inline: var(--marge); font: 400 clamp(1.9rem, 4.6vw, 5.4rem)/1 var(--affiche); letter-spacing: -.04em; color: var(--fort); text-wrap: balance; }
+.oui p::after { content: ''; display: block; height: clamp(1.6rem, 3vw, 3rem); }
+:global(html:not(.js)) .oui { grid-template-rows: 1fr; visibility: visible; }
+.fini { min-height: 3.2em; padding: 2rem var(--marge) 0; font-size: var(--t-chapo); }
+@media (max-width: 860px) {
+  .tete { display: block; }
+  .tete h2 { font-size: 16vw; text-align: left; }
+  .tete p { text-align: left; margin-top: 1.2rem; }
+  .phrases button { grid-template-columns: 1fr; gap: .6rem; }
+  .phrases em { justify-self: start; }
+  .oui p { font-size: 8.6vw; }
+}

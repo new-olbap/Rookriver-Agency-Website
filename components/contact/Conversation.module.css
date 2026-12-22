@@ -57,7 +57,7 @@
 .puits { grid-area: 1 / 5 / 4 / 9; place-self: start center; position: sticky; top: calc(51svh - var(--colonne) / 2); margin-top: calc(51svh - var(--colonne) / 2 - clamp(5.8rem, 12svh, 8rem)); display: flex; flex-direction: column; justify-content: center; width: var(--colonne); min-height: var(--colonne); padding: 0 1rem; }
 .enseigne { font-size: clamp(1.4rem, 2.05vw, 2.5rem); line-height: 1.05; color: var(--fort); }
 .enseigne, .enseigne > span { overflow-wrap: anywhere; }
-.avec { display: inline-block; margin-left: .24em; max-width: 100%; font-family: var(--affiche); letter-spacing: -.035em; font-variation-settings: 'EROS' 50; animation: couler .9s var(--riviere) both; }
+.avec { display: inline-block; max-width: 100%; font-family: var(--affiche); letter-spacing: -.035em; font-variation-settings: 'EROS' 50; animation: couler .9s var(--riviere) both; }
 @keyframes couler { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20%); } }
 .corps { margin-top: 1.2rem; font-size: clamp(1.1rem, 1.42vw, 1.55rem); line-height: 1.5; }
 .corps p + p { margin-top: .7em; }
@@ -82,12 +82,13 @@
 .secoursActions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .3rem; }
 
 /* tout d'un coup */
-.formulaire { grid-area: 1 / 5 / 4 / 9; }
+.formulaire { grid-area: 1 / 5 / 4 / 9; padding-left: 2.5rem; }
+.scene[data-tout] .titre { position: sticky; top: 6.5rem; align-self: start; }
 .scene[data-tout] .plan { grid-template-rows: auto; padding-bottom: 5rem; }
 .entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; margin-bottom: 1.4rem; scroll-margin-top: 6rem; }
 .entete h2 { font-size: var(--t-3); }
 .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gouttiere); }
-.champs > div { display: flex; flex-direction: column; justify-content: flex-end; }
+.champs > div { display: flex; flex-direction: column; }
 .champs > .large { grid-column: 1 / -1; }
 .champs label { color: var(--fort); font-weight: 600; }
 .champs textarea { resize: vertical; min-height: 9rem; }
@@ -102,7 +103,7 @@
 
 /* sans JavaScript */
 :global(html:not(.js)) :is(.question, .puits, .autres, .eau) { display: none; }
-.sans { grid-area: 1 / 5 / 4 / 9; }
+.sans { grid-area: 1 / 5 / 4 / 9; padding-left: 2.5rem; }
 .secours { display: grid; gap: 1.4rem; }
 .envoi { justify-self: start; min-height: 3.5rem; padding: .8rem 1.8rem; background: var(--ecume); color: var(--encre); font: 400 1.15rem/1 var(--affiche); }
 .piege { position: absolute; left: -200vw; width: 1px; height: 1px; opacity: 0; }
@@ -112,7 +113,9 @@
 /* au téléphone : la question en haut, la lettre au milieu, la goutte sous le pouce */
 @media (max-width: 860px) {
   .plan { display: flex; flex-direction: column; min-height: 100svh; padding: 5rem var(--marge) calc(5.6rem + env(safe-area-inset-bottom)); }
-  .h1 { font-size: min(13.5vw, 6rem); }
+  .scene[data-tout] .titre { position: static; }
+  .sans { padding-left: 0; }
+  .h1 { font-size: min(12.8vw, 6rem); }
   .intro { margin-top: .9rem; }
   .question { display: contents; }
   .poste { margin-top: 1.7rem; }
@@ -129,7 +132,7 @@
   .compte { grid-area: 1 / 3; justify-self: end; text-align: right; font-size: var(--t-petit); max-width: 6em; }
   .gestes .trait { grid-area: 1 / 1; justify-self: start; max-width: 6em; font-size: var(--t-petit); }
   .autres { order: 3; margin-top: auto; padding-top: 1.5rem; justify-content: space-between; gap: 0 1rem; }
-  .formulaire { margin-top: 1.8rem; }
+  .formulaire { margin-top: 1.8rem; padding-left: 0; }
   .champs { grid-template-columns: 1fr; }
   .arrivee { margin-top: auto; padding-top: 44svh; padding-bottom: 1rem; }
   .arrivee h2 { font-size: min(13.5vw, 6rem); }

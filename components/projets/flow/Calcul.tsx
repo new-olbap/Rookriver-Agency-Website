@@ -2,7 +2,7 @@
 import { useRef, type CSSProperties } from 'react'
 import type { Lang } from '@/lib/i18n'
 import { jouer } from '@/lib/son'
-import { avantApres, bornes, duree, useCalcul, type Cle } from './calcul'
+import { avantApres, bornes, duree, useCalcul, type Cle } from './compte'
 import s from './compteur.module.css'
 
 const T = {
@@ -36,7 +36,7 @@ export default function Calcul({ lang }: { lang: Lang }) {
     <div ref={racine} className={s.compteur}>
       <div className={s.cadran}>
         <svg viewBox="-300 -300 600 600" aria-hidden="true" fill="none" stroke="var(--papier)">
-          <path d="M-420 0H420" stroke="var(--papier)" strokeWidth={70} /><path d="M-420 0H420" stroke="var(--encre)" strokeWidth={60} /><path d="M-420 0H420" stroke="var(--eau-5)" strokeWidth={52} /><path d="M-420-8H420" stroke="var(--eau-3)" strokeWidth={5} strokeDasharray="60 110" className={s.filet} />
+          <path d="M-420 0H316Q340 0 340 24V2400" stroke="var(--papier)" strokeWidth={62} /><path d="M-420 0H316Q340 0 340 24V2400" stroke="var(--encre)" strokeWidth={52} /><path d="M-420 0H316Q340 0 340 24V2400" stroke="var(--eau-5)" strokeWidth={44} /><path d="M-420-6H316Q334-6 334 24V2400" stroke="var(--eau-3)" strokeWidth={5} strokeDasharray="60 110" className={s.filet} />
           <path d="M-312-62h34v124h-34zM278-62h34v124h-34z" fill="var(--papier)" stroke="var(--encre)" strokeWidth={6} />
           <circle r={284} fill="var(--eau-5)" stroke="var(--papier)" strokeWidth={6} /><circle r={250} fill="var(--papier)" stroke="var(--encre)" strokeWidth={8} />
           {Array.from({ length: 60 }, (_, i) => <path key={i} transform={`rotate(${i * 6})`} d={`M0-238V${i % 5 ? -228 : -216}`} stroke="var(--encre)" strokeWidth={i % 5 ? 2 : 5} />)}

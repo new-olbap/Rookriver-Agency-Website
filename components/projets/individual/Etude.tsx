@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
@@ -9,6 +9,7 @@ import { usePrefs } from '@/lib/prefs'
 import { Lou, ORDRE, type Etat, type Vue } from './lou'
 import { Phrase } from './Phrase'
 import { anybody } from './police'
+import { Poids } from './Poids'
 import { Prenom } from './Prenom'
 import { Supports } from './Supports'
 import { textes } from './textes'
@@ -33,6 +34,7 @@ export default function Etude({ lang }: { lang: Lang }) {
     }
     pas()
   }, [fixe])
+  useEffect(() => () => clearTimeout(suite.current), [])
   const etat = useMemo(() => ({ lang, ouverts, vue, changer, inscrire }), [lang, ouverts, vue, changer, inscrire])
 
   return (
@@ -65,6 +67,7 @@ export default function Etude({ lang }: { lang: Lang }) {
 
         <Prenom lang={lang} />
         <Supports source={coeur} />
+        <Poids lang={lang} />
       </Lou>
     </div>
   )

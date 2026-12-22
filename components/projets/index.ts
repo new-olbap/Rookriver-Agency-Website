@@ -7,6 +7,8 @@ type Apercu = ComponentType<{ lang: Lang; actif: boolean }>
 
 /** Chaque projet est un monde à part, chargé seulement quand on y entre. */
 export const etudes: Record<string, Etude> = {
+  majstock: dynamic(() => import('./majstock/Etude')),
+  penelope: dynamic(() => import('./penelope/Etude')),
   eclat: dynamic(() => import('./eclat/Etude')),
   orbit: dynamic(() => import('./orbit/Etude')),
   'maison-aube': dynamic(() => import('./maison-aube/Etude')),
@@ -16,6 +18,8 @@ export const etudes: Record<string, Etude> = {
   individual: dynamic(() => import('./individual/Etude')),
 }
 export const apercus: Record<string, Apercu> = {
+  majstock: dynamic(() => import('./majstock/Apercu')),
+  penelope: dynamic(() => import('./penelope/Apercu')),
   eclat: dynamic(() => import('./eclat/Apercu')),
   orbit: dynamic(() => import('./orbit/Apercu')),
   'maison-aube': dynamic(() => import('./maison-aube/Apercu')),

@@ -1,0 +1,25 @@
+.cadre { --fond: #8fc3b1; --encre: #0b2320; --vif: #0b2320; --clair: #dcebe3; display: grid; grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.5fr); gap: clamp(1.5rem, 4cqw, 4rem); align-items: center; }
+.reglages { display: grid; gap: 1.1rem; }
+.dit { min-height: 3em; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.feuille { perspective: 1600px; perspective-origin: 50% 40%; width: min(100%, 33rem); justify-self: center; filter: drop-shadow(1rem 1.6rem 1.4rem rgb(6 40 32 / .38)); color: #0b2320; font-size: 1rem; line-height: 1.38; }
+.volet { padding: 1.7rem 2rem; background: linear-gradient(#fff, #f6f3ea); min-height: 11.5rem; }
+.volet h3 { font-size: clamp(1.7rem, 4.4cqw, 2.8rem); line-height: .98; overflow-wrap: anywhere; } .volet h4 { font-size: 1.15rem; margin-bottom: .5rem; }
+.metier { font: 400 1.1rem/1.2 var(--affiche); color: #1f6355; margin-block: .35rem 1rem; overflow-wrap: anywhere; }
+/* chaque volet pivote sur le pli du précédent */
+.pli { transform-origin: 50% 0; transform: rotateX(-178deg); transform-style: preserve-3d; backface-visibility: hidden; transition: transform .7s var(--tour), margin .7s var(--tour), visibility 0s .7s; visibility: hidden; margin-bottom: -26rem; }
+.pli .pli { margin-bottom: 0; transition-delay: 0s; }
+[data-ouvert] .pli { transform: rotateX(0); margin-bottom: 0; visibility: visible; transition: transform .7s var(--tour), margin .7s var(--tour), visibility 0s; } [data-ouvert] .pli .pli { transition-delay: .28s; }
+.pli > .volet { background: linear-gradient(#e4e0d4, #fbf9f3 1.4rem 80%, #efebe0); min-height: 0; }
+.pli .pli > .volet { background: linear-gradient(#dedacd, #fff 1.4rem); }
+.volet ol { display: grid; gap: .55rem; } .volet li { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding-left: .8rem; border-left: 3px solid transparent; } .volet li span { grid-column: 1 / -1; }
+.volet li[data-vif] { border-color: #dd8f67; background: linear-gradient(90deg, #f7dcc9, transparent 80%); }
+.exemple { margin-top: .8rem; color: #4a5f58; }
+@container (max-width: 640px) { .feuille { font-size: 1rem; } .volet { padding: 1.3rem 1.2rem; } }
+@media (max-width: 860px) { .cadre { grid-template-columns: 1fr; align-content: start; } .pli { margin-bottom: -28rem; } }
+@media print {
+  /* « Imprimer ce CV » n'imprime que la feuille ; un Ctrl+P ordinaire garde toute la page */
+  :global(html[data-imprime-cv]) :global(body) *:not(:has(.feuille)):not(.feuille):not(.feuille *) { display: none !important; }
+  :global(html[data-imprime-cv]) *:has(.feuille) { display: block !important; padding: 0 !important; margin: 0 !important; background: none !important; min-height: 0 !important; container-type: normal !important; animation: none !important; overflow: visible !important; }
+  :global(html[data-imprime-cv]) .feuille { width: 100%; filter: none; } :global(html[data-imprime-cv]) .feuille * { transform: none !important; margin-bottom: 0 !important; visibility: visible !important; } :global(html[data-imprime-cv]) .volet { background: none !important; padding: 8mm 4mm; min-height: 0; } :global(html[data-imprime-cv]) .exemple { display: none; }
+}

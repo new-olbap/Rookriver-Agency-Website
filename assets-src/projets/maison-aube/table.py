@@ -11,7 +11,7 @@ from mathutils import Matrix, Vector, noise
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 TRAVAIL = os.environ.get('TRAVAIL', '/tmp/rook-river/aube')
-POLICE = os.environ.get('POLICE', '/tmp/rook-river/polices/ysabeau-640.ttf')
+POLICE = os.environ.get('POLICE', '/tmp/rook-river/polices/kalnia-560.ttf')
 TAU = math.tau
 CENTRE, RAYON = Vector((0, .08, 0)), .255          # pied de la bougie, rayon du cadran brodé
 
@@ -132,7 +132,7 @@ class M:
 def broderie(px=4096, L=1.6):
     """cadran brodé : chiffres et graduations, dessinés à plat. Repère : carré de côté L centré sur la bougie."""
     from PIL import Image, ImageDraw, ImageFont
-    im = Image.new('L', (px, px), 0); d = ImageDraw.Draw(im); k = px / L; f = ImageFont.truetype(POLICE, int(.047 * k))
+    im = Image.new('L', (px, px), 0); d = ImageDraw.Draw(im); k = px / L; f = ImageFont.truetype(POLICE, int(.043 * k))
     for q in range(96):
         t = q / 4; a = (t - 13) * TAU / 24; s, c = -math.sin(a), -math.cos(a); h = q % 4 == 0
         r0, r1 = RAYON + .008, RAYON + (.027 if h else .017); e = max(2, int((.0030 if h else .0015) * k))
@@ -399,15 +399,15 @@ def fenetre(R):
         d = b - a; L = d.length; k = .0006 * (q % 2)      # faces jamais confondues dans les angles
         M4 = Matrix.Translation(a) @ Matrix.Rotation(math.atan2(d.y, d.x), 4, 'Z'); n = max(1, round(L / .62))
         for i in range(n + 1):
-            x = L * i / n; g = .019 if i in (0, n) else .0085
-            boite(bm, x - g, x + g, -.022, .022, -.02, 1.75, M4); boite(bm, x - g * .55, x + g * .55, -.036, .036, -.02, 1.75, M4)
-        for z in (.02, .56, 1.10, 1.72): g = .024 if z in (.02, 1.72) else .0085; boite(bm, 0, L, -.022, .022, z - g, z + g, M4); boite(bm, 0, L, -.036, .036, z - g * .55, z + g * .55, M4)
+            x = L * i / n; g = .019 if i in (0, n) else .007
+            boite(bm, x - g, x + g, -.022, .022, -.02, 2.35, M4); boite(bm, x - g * .55, x + g * .55, -.036, .036, -.02, 2.35, M4)
+        for z in (.02, .56, 1.90, 2.32): g = .024 if z in (.02, 2.32) else .007; boite(bm, 0, L, -.022, .022, z - g, z + g, M4); boite(bm, 0, L, -.036, .036, z - g * .55, z + g * .55, M4)
         boite(bm, -.06, L + .06, -.16 - k, .05, -.045 - k, -.018 - k, M4); boite(bm, -.02, L + .02, -.05 - k, .05, -.78, -.045, M4)
-        v = [vm.verts.new(M4 @ Vector(p)) for p in ((0, .004, 0), (L, .004, 0), (L, .004, 1.75), (0, .004, 1.75))]; vm.faces.new(v)
+        v = [vm.verts.new(M4 @ Vector(p)) for p in ((0, .004, 0), (L, .004, 0), (L, .004, 2.35), (0, .004, 2.35))]; vm.faces.new(v)
     o = objet('fenetre', bm, R['boiserie'], False); modif(o, 'BEVEL', width=.0035, segments=2, limit_method='ANGLE'); figer(o)
     v = objet('vitres', vm, R['vitre'], False); v.visible_shadow = False; v.visible_diffuse = False; v.visible_transmission = False
     bm = bmesh.new(); boite(bm, -3, 3, -3.3, 1.05, -.80, -.78); objet('parquet', bm, R['parquet'], False)
-    bm = bmesh.new(); boite(bm, -3, 3, -3.4, -3.3, -.8, 1.8); boite(bm, -3, 3, -3.4, 1.05, 1.76, 1.8); objet('murs', bm, R['platre'], False)
+    bm = bmesh.new(); boite(bm, -3, 3, -3.4, -3.3, -.8, 2.4); boite(bm, -3, 3, -3.4, 1.05, 2.36, 2.4); objet('murs', bm, R['platre'], False)
 
 # ------------------------------------------------------------------ tissus simulés
 def simuler(o, nom, n):
@@ -442,6 +442,7 @@ def nappe(R, appuis):
     for x, y, r in appuis: d = np.hypot(co[:, 0] - x, co[:, 1] - y) / r; calme *= 1 - np.clip(1.35 - d * .62, 0, 1) ** 1.5
     d = np.abs(np.hypot(co[:, 0] - CENTRE.x, co[:, 1] - CENTRE.y) - RAYON - .03) / .09; calme *= 1 - .55 * np.exp(-d * d)      # le cadran reste lisible
     d = np.hypot(np.maximum(0, np.abs(co[:, 0]) - .62), co[:, 1] + .39) / .11; calme *= 1 - .5 * np.exp(-d * d)               # la bande du nom aussi
+    calme *= 1 - .6 * np.clip((-.60 - co[:, 1]) / .05, 0, 1)                                                                     # et le bord où se posent les commandes sur téléphone
     z = np.minimum(z * 1.35, .020) * calme
     for axe, pos in ((0, -.52), (0, .0), (0, .52), (1, -.27), (1, .27)): d = (co[:, axe] - pos) / .0045; z += (.0021 if pos else -.0019) * np.exp(-d * d) * (.35 + .65 * calme)
     co[:, 2] = z - .0006
@@ -467,7 +468,9 @@ def serviette(R, x, y, z, a, collision):
     c.point_cache.frame_end = 45; simuler(o, 'serviette', 45); bpy.data.objects.remove(sol)
     for c in collision: c.modifiers.clear()
     # quatre épaisseurs : on empile la même forme avec de petits décalages, bord cousu
-    base = [v.co.copy() for v in o.data.vertices]; bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap')
+    P = np.array([v.co for v in o.data.vertices]).reshape(ny + 1, nx + 1, 3)      # l'amidon : on lisse les micro-plis que la chute a froissés aux deux bouts
+    for _ in range(26): Q = np.pad(P, ((1, 1), (1, 1), (0, 0)), 'edge'); P[1:-1, 1:-1] = ((Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:]) / 4)[1:-1, 1:-1]; P[[0, -1]] = P[[1, -2]] + (P[[1, -2]] - P[[2, -3]]) * .9; P[:, [0, -1]] = P[:, [1, -2]] + (P[:, [1, -2]] - P[:, [2, -3]]) * .9
+    base = [Vector(p) for p in P.reshape(-1, 3)]; bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap')
     for k in range(4):
         V = [bm.verts.new((p.x * (1 - .012 * k) + .0008 * math.sin(k * 5), p.y * (1 - .008 * k) + .0010 * math.cos(k * 3), p.z + .0021 * k + .0005 * noise.noise(Vector((p.x * 40, p.y * 40, k * 3.1))))) for p in base]
         for f in o.data.polygons:
@@ -495,9 +498,9 @@ def lumieres():
     return C
 
 CADRES = {  # position, point visé, focale (capteur 36 mm sur le grand côté), rapport largeur / hauteur
-    'large': ((0, -1.75, 1.15), (0, .15, .055), 42.7, 1.6),
+    'large': ((0, -1.72, 1.12), (0, .15, .135), 40, 1.6),
     'pain': ((.20, -.30, .40), (.05, .38, .035), 58, 1.25), 'branche': ((-.35, -.55, .42), (-.58, .32, .24), 50, 1.), 'couvert': ((-.28, -.62, .40), (-.45, -.09, .01), 62, 1.25), 'tranche': ((.46, -.55, .36), (.54, -.09, .02), 74, 1.25), 'citron': ((-.02, -.25, .30), (-.13, .24, .02), 80, 1.25),
-    'haut': ((0, -1.62, 1.62), (0, .02, .02), 47, .6),
+    'haut': ((0, -1.75, 1.55), (0, .05, .10), 42, .6),
 }
 def camera(cadre):
     p, v, f, r = CADRES[cadre]; s = bpy.context.scene; c = bpy.data.objects.get('camera') or bpy.data.objects.new('camera', bpy.data.cameras.new('camera'))
@@ -561,7 +564,9 @@ def couches(cadre):
     print([o.name for o in rl.outputs]); t = time.time(); bpy.ops.render.render(); print('couches', round(time.time() - t, 1), 's', sorted(x for x in os.listdir(TRAVAIL) if x.startswith(cadre + '_')), flush=True)
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; t0 = time.time(); os.makedirs(TRAVAIL, exist_ok=True)
+  t0 = time.time()
+  os.makedirs(TRAVAIL, exist_ok=True)
+  for a in [x.split() for x in ' '.join(sys.argv[1:]).split(' + ')]:      # plusieurs ordres en un seul lancement, séparés par « + »
     if a[0] == 'construire': construire()
     else:
         bpy.ops.wm.open_mainfile(filepath=os.path.join(TRAVAIL, 'table.blend')); s = None

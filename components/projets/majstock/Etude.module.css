@@ -1,0 +1,101 @@
+.monde { --encre: #1a120a; --blanc: #fbfaf7; --vert: #0b6b34; --rouge: #b3261e; --kraft: #c89a63; --texte: var(--lisible), 'Trebuchet MS', sans-serif; --affiche: var(--epaules), Impact, sans-serif; --accent: var(--vert); font-family: var(--texte); font-feature-settings: normal; }
+.monde section { position: relative; isolation: isolate; --avant: var(--encre); --fort: var(--encre); --accent: var(--vert); --ligne: rgb(26 18 10 / .3); overflow: clip; }
+.monde :is(h2, h3) { font-family: var(--epaules); font-weight: 900; line-height: .92; letter-spacing: 0; text-transform: uppercase; font-variation-settings: normal; hyphens: manual; }
+.monde h2 { font-size: clamp(2.6rem, 5.6vw, 6.4rem); }
+.monde h3 { font-size: clamp(1.9rem, 2.8vw, 3rem); }
+.kraft { --fond: var(--kraft); background: var(--kraft) url(/img/projets/majstock/kraft.webp) 0 0 / 640px; }
+.monde .blanc { --fond: var(--blanc); }
+.monde .vert { --fond: var(--vert); --avant: #e9f6ee; --fort: #fff; --accent: #fff; }
+.monde .noir { --fond: #17110b; --avant: #efe6d9; --fort: #fff; --accent: var(--kraft); }
+.tranche { position: absolute; z-index: 7; top: -1px; left: 0; width: 100%; height: 18px; background: #a97a45; stroke: #6d4823; fill: none; }
+
+.entree { height: 100svh; min-height: 38rem; --u: min(13vw, 21svh); --ox: 37%; --oy: 77%; }
+.nom.nom { position: absolute; z-index: 0; inset: clamp(4.6rem, 10svh, 7rem) 0 auto; margin: 0; text-align: center; white-space: nowrap; font: 900 min(22.6vw, 62svh)/.8 var(--pochoir); letter-spacing: -.012em; color: var(--encre); -webkit-mask: url(/img/projets/majstock/encre.webp) 0 0 / 520px; mask: url(/img/projets/majstock/encre.webp) 0 0 / 520px; }
+.quaiEntree { z-index: 1; }
+.bordereau { position: absolute; z-index: 2; right: var(--marge); bottom: clamp(1.4rem, 4svh, 3rem); width: min(26rem, 32vw); background: var(--blanc); color: var(--encre); padding: .9rem 1.2rem 1rem; box-shadow: 0 .5rem 1.4rem rgb(60 32 5 / .35); font-size: 1.125rem; line-height: 1.35; }
+.bordereau svg { height: 2.4rem; margin-top: .8rem; }
+.reel { font: 900 1.9rem/1 var(--pochoir); text-transform: uppercase; color: var(--vert); padding-bottom: .5rem; margin-bottom: .7rem; border-bottom: .35rem solid var(--encre); }
+
+.duo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem clamp(2rem, 6vw, 7rem); align-items: end; padding: clamp(6rem, 11vw, 11rem) var(--marge) clamp(2.5rem, 5vw, 5rem); }
+.colonne { display: grid; gap: 1.1rem; max-width: 34em; }
+
+.arrivage { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; padding: 0 var(--marge) clamp(6rem, 11vw, 11rem); }
+.classeur { min-width: 0; }
+.onglets { display: flex; gap: .3rem; }
+.onglets button { min-height: 2.75rem; padding: 0 1.4rem; background: #e6dfd1; font-weight: 650; }
+.onglets [aria-pressed='true'] { background: var(--encre); color: var(--blanc); }
+.classeur table { width: 100%; border-collapse: collapse; border: 2px solid var(--encre); font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.3; white-space: pre; }
+.classeur :is(td, th) { border: 1px solid rgb(26 18 10 / .22); padding: .62rem .9rem; text-align: left; font-weight: 400; }
+.classeur th { font-weight: 750; background: #efe9dd; }
+.classeur td:first-child { width: 3rem; text-align: center; background: #efe9dd; color: #6b5c49; padding-inline: .3rem; }
+.classeur tr[data-note] td:last-child { font-weight: 700; position: relative; }
+.classeur tr[data-note] td:not(:first-child) { background: #fff3cf; }
+.perdu { color: #6b5c49; } .perdu td { height: 2.9rem; }
+.cel { display: flex; justify-content: space-between; gap: 1.2rem; }
+.note { font-weight: 500; white-space: normal; text-align: right; }
+.classeur figcaption { margin-top: .9rem; font-size: 1rem; max-width: 42em; }
+.lire label { display: block; font-size: var(--t-chapo); line-height: 1.25; font-weight: 650; max-width: 16em; }
+.lire input { width: 100%; margin-top: 1.1rem; padding: .1em .15em; border: 0; border-bottom: .45rem solid var(--encre); border-radius: 0; background: none; font: 900 clamp(3rem, 6.4vw, 6.6rem)/1.05 var(--epaules); }
+.lire p { margin-top: 1rem; font-weight: 700; font-size: var(--t-4); min-height: 2.8em; line-height: 1.35; color: var(--rouge); } .lire p[data-bon='true'] { color: var(--vert); }
+.lire ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lire li button { min-height: 2.75rem; padding: 0 1rem; background: var(--encre); color: var(--blanc); font-weight: 650; }
+
+.absents { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 2rem 4vw; padding: clamp(6rem, 10vw, 10rem) var(--marge); }
+.dire { position: relative; z-index: 1; display: grid; gap: 1.4rem; } .dire p { max-width: 32em; }
+.rayon { position: relative; --r: clamp(6.4rem, 15.5vw, 17rem); font-size: var(--r); height: 3.15em; }
+.origineRayon { position: absolute; left: .75em; bottom: .3em; width: 0; height: 0; }
+.pose { position: absolute; left: 0; top: 0; }
+.zero { --p: -.22; position: absolute; right: .5em; top: -.03em; font: 900 4.1em/.8 var(--pochoir); color: rgb(0 0 0 / .22); }
+
+.ecrans { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: clamp(1.5rem, 3vw, 3.5rem); align-items: end; padding: 0 var(--marge) clamp(6rem, 11vw, 11rem); }
+.bureau { height: 48rem; border: 2px solid var(--encre); box-shadow: 1rem 1rem 0 var(--kraft); }
+.mobile { height: 44rem; width: 100%; border: .7rem solid var(--encre); border-radius: 2.6rem; overflow: hidden; }
+
+.choix { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 6rem) var(--gouttiere); padding: clamp(6rem, 11vw, 11rem) var(--marge); align-items: start; }
+.choix h2 { grid-column: 1 / 8; font-size: clamp(3rem, 9vw, 10.5rem); }
+.idee { grid-column: 8 / 13; font-size: var(--t-chapo); line-height: 1.4; align-self: end; }
+.choix figcaption { max-width: 30em; margin-top: 1.1rem; }
+.lettres { grid-column: 1 / 7; } .pochoirs { grid-column: 7 / 13; } .encres { grid-column: 1 / 8; } .gestes { grid-column: 8 / 13; }
+.lettres > span { display: block; font: 700 clamp(4.5rem, 11.2vw, 13rem)/1.05 var(--lisible); letter-spacing: -.045em; white-space: nowrap; } .lettres i { font-style: normal; font-weight: 250; }
+.pochoirs > span { display: block; font: 900 clamp(5rem, 16.5vw, 19rem)/.72 var(--pochoir); -webkit-mask: url(/img/projets/majstock/encre.webp) 0 0 / 380px; mask: url(/img/projets/majstock/encre.webp) 0 0 / 380px; }
+.encres > span { display: grid; grid-template-columns: 5fr 3fr 2fr .35fr; height: clamp(9rem, 21vw, 23rem); }
+.encres i:nth-child(1) { background: #a8773e; } .encres i:nth-child(2) { background: var(--encre); } .encres i:nth-child(3) { background: var(--vert); } .encres i:nth-child(4) { background: var(--rouge); }
+.gestes > span { display: block; position: relative; height: clamp(12rem, 21vw, 23rem); overflow: hidden; }
+.petit { --u: clamp(5rem, 8.4vw, 9rem); --ox: 52%; --oy: 78%; }
+
+.noir h2 { padding: clamp(6rem, 11vw, 11rem) var(--marge) clamp(2rem, 4vw, 4rem); }
+.capot { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 8rem); padding: 0 var(--marge) clamp(6rem, 11vw, 11rem); }
+.capot h3 { color: var(--kraft); }
+.capot li { padding: 1.05rem 0; border-top: 2px solid rgb(239 230 217 / .25); max-width: 40em; } .capot ul { margin-top: 1.2rem; }
+
+.depart { padding: clamp(6rem, 11vw, 11rem) var(--marge) 2rem; }
+.depart h2 { font-size: clamp(3rem, 9vw, 10.5rem); position: relative; z-index: 1; }
+.depart h2 + p { max-width: 19em; font-size: var(--t-chapo); line-height: 1.4; margin-top: 1.4rem; }
+.ouvert { --o: clamp(12rem, 23vw, 26rem); position: relative; font-size: var(--o); height: 2.75em; margin-top: -.85em; }
+.origineOuvert { position: absolute; left: 52%; bottom: .36em; width: 0; height: 0; }
+.fente { position: absolute; left: -1em; top: -4em; width: 4em; height: 3.46em; overflow: hidden; }
+.feuille { position: absolute; left: 1.02em; top: 2.2em; transform-origin: 0 0; display: block; }
+.feuille > span { display: block; width: 1.12em; min-height: 1.5em; padding: .06em .07em; background: var(--blanc); box-shadow: 0 0 .05em rgb(60 32 5 / .5); will-change: translate; }
+.feuille b { display: block; font: 900 .082em/1 var(--pochoir); padding-bottom: .4em; border-bottom: .16em solid; }
+.feuille table { width: 100%; border-collapse: collapse; font-size: .052em; line-height: 1.35; margin-top: .6em; text-align: left; } .feuille td { white-space: nowrap; } .feuille :is(td, th) { padding: .16em 0; border-bottom: 1px solid rgb(26 18 10 / .25); } .feuille :is(td, th):not(:first-child) { text-align: right; } .feuille td { font-weight: 650; } .feuille em { font-size: .055em; }
+.emporter { position: absolute; left: 1.5em; top: -4.6em; transform-origin: 0 0; padding: .28em .6em .32em; font: 900 .125em/1.1 var(--epaules); text-transform: uppercase; background: var(--vert); color: #fff; white-space: nowrap; min-height: 2.75rem; }
+.emporter:hover { background: #084f27; } .emporter:disabled { background: #6f665b; }
+.mention { font-size: 1rem; padding-block: 1rem 1.5rem; }
+
+@media (max-width: 1180px) { .arrivage { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) {
+  .ecrans { grid-template-columns: minmax(0, 1fr); justify-items: center; } .bureau { width: 100%; } .mobile { width: min(390px, 100%); }
+}
+@media (max-width: 860px) {
+  .entree { --u: 7.1rem; --ox: 60%; --oy: 63%; min-height: 40rem; }
+  .nom.nom { font-size: min(38.5vw, 30svh); line-height: .77; top: 4.9rem; } .nom span { display: block; }
+  .bordereau { left: var(--marge); right: var(--marge); bottom: 6rem; width: auto; } .bordereau svg { display: none; }
+  .duo, .arrivage, .absents, .capot { grid-template-columns: minmax(0, 1fr); }
+  .classeur table { white-space: normal; } .classeur :is(td, th) { padding: .5rem .5rem; } .classeur td:first-child { width: 2rem; } .classeur td:nth-child(2) { white-space: pre; } .classeur tr:not(.perdu) > :nth-child(3) { display: none; }
+  .cel { display: block; } .note { display: block; text-align: left; }
+  .rayon { font-size: min(26vw, 9rem); height: 3.3em; } .origineRayon { left: .55em; }
+  .bureau { display: none; } .mobile { height: 42rem; }
+  .choix > * { grid-column: 1 / -1; } .choix { row-gap: 3.2rem; }
+  .ouvert { --o: min(44vw, 15rem); height: 3.2em; margin-top: -.1em; } .origineOuvert { left: .62em; } .feuille table { font-size: .064em; }
+  .emporter { left: .9em; top: -3.7em; font-size: .15em; }
+}

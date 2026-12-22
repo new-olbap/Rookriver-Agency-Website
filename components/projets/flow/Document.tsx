@@ -16,9 +16,9 @@ export const exemple: Record<Lang, Fiche> = {
   fr: { nom: 'Camille Roussel', velo: 'Vélo de ville bleu', souci: 'roue', jour: 'ce soir' },
   en: { nom: 'Camille Roussel', velo: 'Blue city bike', souci: 'roue', jour: 'tonight' },
 }
-const mots = {
-  fr: { nom: 'Nom', velo: 'Vélo', souci: 'Problème', jour: 'Pour', travail: 'À faire', prix: 'Prix', piece: 'Pièce', dest: 'Pour le vélo de', message: 'Message', paye: 'Payé', tel: 'Appeler' },
-  en: { nom: 'Name', velo: 'Bike', souci: 'Problem', jour: 'For', travail: 'To do', prix: 'Price', piece: 'Part', dest: 'For the bike of', message: 'Message', paye: 'Paid', tel: 'Call' },
+export const mots = {
+  fr: { nom: 'Nom', velo: 'Vélo', souci: 'Problème', jour: 'Pour', travail: 'À faire', prix: 'Prix', piece: 'Pièce', dest: 'Pour', message: 'Message', paye: 'Payé', tel: 'Appeler' },
+  en: { nom: 'Name', velo: 'Bike', souci: 'Problem', jour: 'For', travail: 'To do', prix: 'Price', piece: 'Part', dest: 'For', message: 'Message', paye: 'Paid', tel: 'Call' },
 }
 export const prix = (n: number, lang: Lang) => lang === 'fr' ? `${n} €` : `€${n}`
 
@@ -28,7 +28,7 @@ export function lignes(o: Objet, f: Fiche, lang: Lang): [string, string][] {
   switch (o) {
     case 'demande': return [[m.nom, nom], [m.velo, f.velo], [m.souci, q.nom[lang]], [m.jour, f.jour || '…']]
     case 'devis': return [[m.nom, nom], [m.travail, q.travail[lang]], [m.prix, prix(q.prix, lang)]]
-    case 'commande': return [[m.piece, q.piece[lang]], [m.dest, nom]]
+    case 'commande': return [[m.piece, q.piece[lang]], [m.dest, f.velo.trim() ? `${nom}, ${f.velo.trim().replace(/^\p{Lu}(?=\p{Ll})/u, x => x.toLowerCase())}` : nom]]
     case 'rappel': return [[m.message, lang === 'fr' ? `Bonjour ${prenom}, votre vélo est prêt. Vous pouvez passer ${f.jour || '…'}.` : `Hello ${prenom}, your bike is ready. You can pick it up ${f.jour || '…'}.`]]
     case 'facture': return [[m.nom, nom], [m.travail, q.travail[lang]], [m.paye, prix(q.prix, lang)]]
   }

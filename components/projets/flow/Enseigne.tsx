@@ -5,7 +5,7 @@ import type { Lang } from '@/lib/i18n'
 import { borner, lisser, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { jouer } from '@/lib/son'
-import { c } from './dessin'
+import { Volant } from './volant'
 import s from './enseigne.module.css'
 
 const T = {
@@ -51,22 +51,6 @@ function Mot({ mobile = false }: { mobile?: boolean }) {
       <Lettre d={W} nom="W" clip={`niveau-${k}`} x={mobile ? -866 : 0} y={dy} />
       {/* corps de vanne, derrière le volant */}
       <g transform={mobile ? 'translate(-770 620)' : undefined} strokeWidth={6}><path d="M905 262h160v94h-160z" fill="var(--papier)" /><path d="M897 244h22v130h-22zM1051 244h22v130h-22z" fill="var(--papier)" /><path d="M892 256h-6M892 362h-6M1084 256h-6M1084 362h-6" strokeWidth={12} strokeLinecap="round" /></g>
-    </svg>
-  )
-}
-
-/** Volant de vanne, au minium. Le mot gravé tourne avec lui. */
-function Volant({ grave }: { grave: string }) {
-  const M = 'var(--minium)', rayons = Array.from({ length: 5 }, (_, i) => `rotate(${i * 72})`)
-  return (
-    <svg viewBox="-250 -250 500 500" aria-hidden="true" fill="none" stroke="var(--encre)">
-      {rayons.map(t => <path key={t} transform={t} d="M0-30C-34-90 34-130 0-196" strokeWidth={50} />)}
-      <circle r={202} strokeWidth={76} /><circle r={202} stroke={M} strokeWidth={56} />
-      {rayons.map(t => <path key={t} transform={t} d="M0-30C-34-90 34-130 0-184" stroke={M} strokeWidth={32} />)}
-      <circle r={222} stroke="#f7694a" strokeWidth={7} /><circle r={181} stroke="#b22f10" strokeWidth={8} />
-      <circle r={56} fill={M} strokeWidth={10} /><path d="M-15-26H15L30 0L15 26H-15L-30 0Z" fill="var(--papier)" strokeWidth={7} /><path d={c(0, 0, 9)} strokeWidth={5} />
-      <path id="flow-grave" d="M-190 0A190 190 0 0 1 190 0" stroke="none" /><text className={s.grave} fill="var(--papier)" stroke="none"><textPath href="#flow-grave" startOffset="50%" textAnchor="middle">{grave}</textPath></text>
-      <path d="M116-167A203 203 0 0 1 184-84M193-114L185-80L157-100" stroke="var(--papier)" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

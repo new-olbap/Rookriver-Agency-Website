@@ -34,7 +34,7 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
     const autre = lang === 'fr' ? 'en' : 'fr'
     return [
       ...(Object.keys(nomsRoutes) as Route[]).map(r => ({ nom: t(nomsRoutes[r]), mots: alias[r] ?? '', icone: 'droite' as const, faire: () => aller(href(lang, r)) })),
-      ...projets.map(p => ({ nom: `${p.nom}, ${t(p.genre)}`, mots: 'projet concept project', icone: 'image' as const, faire: () => aller(href(lang, 'creations', p.slug), 'projet') })),
+      ...projets.map(p => ({ nom: `${p.nom}, ${t(p.genre)}`, mots: `projet project ${p.reel ? 'reel real' : 'concept'}`, icone: 'image' as const, faire: () => aller(href(lang, 'creations', p.slug), 'projet') })),
       { nom: t(ui.autreLangue), mots: 'langue language english francais', icone: 'message', faire: () => aller(href(autre, route ?? 'accueil', slug)) },
       { nom: lang === 'fr' ? 'Son : activer ou couper' : 'Sound: on or off', mots: 'musique audio muet mute', icone: 'son', faire: () => regler({ son: !usePrefs.getState().son }) },
       ...optionsPrefs.heure.map(o => ({ nom: `${t(ui.lumiere)} : ${t(o.l)}`, mots: 'heure theme sombre clair dark light', icone: (o.v === 'nuit' ? 'nuit' : 'jour') as NomIcone, faire: () => regler({ heure: o.v }) })),

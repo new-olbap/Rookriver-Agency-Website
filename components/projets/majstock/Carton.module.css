@@ -1,0 +1,23 @@
+.piece { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
+.peint { position: absolute; line-height: 0; transform-origin: 0 0; white-space: nowrap; }
+.peint > span { display: block; }
+.barres { width: 100%; fill: var(--encre); shape-rendering: crispEdges; }
+
+.face { position: absolute; left: 0; width: .96em; transform-origin: 0 0; display: block; line-height: 1; }
+.etiquette { position: absolute; left: .07em; right: .07em; bottom: .07em; height: var(--e); padding: .025em .04em .03em; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; column-gap: .04em; background: var(--blanc); box-shadow: 0 .008em .016em rgb(40 20 0 / .45); color: var(--encre); }
+.etiquette::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(90 60 20 / .1), transparent 30% 80%, rgb(90 60 20 / .12)); }
+.ref { grid-column: 1 / -1; font: 750 .086em/1.2 var(--lisible); letter-spacing: -.02em; white-space: nowrap; }
+.qte { align-self: end; font: 900 .23em/.82 var(--pochoir); letter-spacing: -.01em; }
+.qte { grid-area: 2 / 2; }
+.qte[data-long] { grid-column: 1 / -1; align-self: center; font: 750 .102em/1.1 var(--lisible); white-space: nowrap; }
+.qte[data-long] + .barres { display: none; }
+.face[data-bas] .tampon { font-size: .8em; top: .02em; }
+.etiquette .barres { grid-area: 2 / 1; align-self: stretch; height: auto; margin-top: .02em; }
+
+.tampon { position: absolute; right: .015em; top: .03em; z-index: 1; padding: .025em .055em .03em; border: .02em solid; rotate: -7deg; color: var(--encre); background: rgb(251 250 247 / .93); text-align: center; white-space: nowrap; -webkit-mask: url(/img/projets/majstock/encre.webp) 20% 60% / 1.5em; mask: url(/img/projets/majstock/encre.webp) 20% 60% / 1.5em; }
+.tampon b { display: flex; align-items: center; justify-content: center; gap: .16em; font: 850 .2em/.95 var(--pochoir); text-transform: uppercase; }
+.tampon small { display: block; font: 750 .088em/1.1 var(--lisible); }
+.tampon[data-encre='vert'] { color: var(--vert); }
+.tampon[data-encre='rouge'] { color: var(--rouge); }
+.tampon:not([data-encre='vert']) b { font-size: .135em; padding-block: .1em; }
+.fleche { width: .62em; fill: currentColor; }

@@ -1,0 +1,7 @@
+.cadre { position: absolute; inset: 0; overflow: hidden; background: var(--fond); user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.cadre canvas { display: block; width: 100%; height: 100%; }
+/* le doigt travaille au milieu ; les bords laissent défiler la page */
+.main { position: absolute; inset: 0 1.5rem; touch-action: none; }
+.repli { position: absolute; inset: 0; margin: 0; background: var(--fond) url('/img/labo/patine/repli.webp') 40% 0 / cover; }
+.repli p { position: absolute; left: var(--marge); top: 7rem; max-width: 22em; padding: .9rem 1.2rem; background: var(--fond); color: var(--fort); }
+@media (max-width: 860px) { .repli p { top: auto; bottom: 1.5rem; right: var(--marge); } }

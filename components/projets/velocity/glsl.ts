@@ -35,6 +35,8 @@ vec3 ciel(vec3 p, vec3 d, float r) {
 }
 vec3 diffus(vec3 n) {
   vec3 haut = mix(uHor, uZen, .35 + .25 * n.y), c = mix(uSel * .74, haut, lis(-.9, .8, n.y));
+  // la nuit, ce sont les rampes au-dessus de la piste qui éclairent la tôle
+  c += vec3(1., .88, .74) * uNuit * (.46 + .34 * n.y);
   return c + uAstre * uLum * .10 * max(dot(n, uDir) + .45, 0.);
 }`
 

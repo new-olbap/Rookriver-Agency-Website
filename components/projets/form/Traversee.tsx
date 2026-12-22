@@ -28,6 +28,7 @@ const metres = (v: number, lang: Lang) => { const t = `${v < -.004 ? '−' : v >
 function lire(e: number, v: number, port: boolean, lang: Lang) {
   if (e === 2) { const h = Math.floor(v), m = String(Math.round((v - h) * 60)).padStart(2, '0'); return lang === 'fr' ? `${h}\u00a0h\u00a0${m}` : `${h}:${m}` }
   if (e < 3) return metres(v, lang)
+  if (v < 545) return metres(0, lang) // encore en l'air, au-dessus de la rue
   const w = vueA(port ? PORTRAIT : PAYSAGE, v)
   return metres(-.75 * Math.round(borner((1.64 - w.z - Math.sin(w.el * Math.PI / 180) * .5) / .75, 0, 6)), lang)
 }

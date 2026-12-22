@@ -1,0 +1,33 @@
+/* L'escalier d'écluses. --duree : nombre d'étapes à défiler, donné par Ecluses.tsx. */
+.ecluses { position: relative; background: linear-gradient(#e2eae6, #eef4f0 40%, #dce7e2); padding-top: var(--respiration); }
+.scene { position: relative; }
+.toile { display: block; width: 100%; height: min(62svh, 48vw); }
+.textes { position: relative; padding: 0 var(--marge) var(--respiration); }
+.textes ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.4rem var(--gouttiere); margin-top: 2.5rem; counter-reset: e; }
+.textes li { counter-increment: e; }
+.textes h3 { font: 400 var(--t-2)/1 var(--affiche); letter-spacing: -.035em; color: var(--fort); }
+.textes h3::before { content: counter(e) ' '; color: var(--bronze); }
+.titre { width: max-content; max-width: calc(100vw - 2 * var(--marge)); }
+.textes dl { display: grid; gap: 1.1rem; margin-top: 1.5rem; }
+.textes dt { font: 400 var(--t-4)/1.3 var(--affiche); color: var(--oxyde); }
+.textes dl > div:last-child dt { color: var(--bronze); }
+.textes dd { font-size: var(--t-chapo); line-height: 1.36; max-width: 21em; text-wrap: pretty; }
+
+:global(html.js:not([data-reduit])) .ecluses { padding: 0; height: calc((var(--duree) * .66 + 1) * 100svh); }
+:global(html.js:not([data-reduit])) .scene { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+:global(html.js:not([data-reduit])) .toile { position: absolute; inset: 0; height: 100%; }
+:global(html.js:not([data-reduit])) .textes { position: absolute; inset: clamp(6rem, 15svh, 10rem) auto auto 0; width: min(46vw, 48rem); display: grid; padding-bottom: 0; }
+:global(html.js:not([data-reduit])) .textes ol { display: grid; grid-template-columns: 1fr; margin: 0; }
+:global(html.js:not([data-reduit])) .textes > *, :global(html.js:not([data-reduit])) .textes li { grid-area: 1 / 1; }
+:global(html.js:not([data-reduit])) .textes :is(li, .titre) { visibility: hidden; opacity: 0; translate: 0 2.4rem; transition: opacity .3s, translate .5s var(--tour), visibility 0s .5s; }
+:global(html.js:not([data-reduit])) .textes :is(li, .titre)[data-la] { visibility: visible; opacity: 1; translate: none; transition: opacity .5s .16s, translate .8s .12s var(--riviere), visibility 0s; }
+:global(html.js:not([data-reduit])) .textes h3 { font-variation-settings: 'EROS' 100; transition: font-variation-settings .9s .2s; }
+:global(html.js:not([data-reduit])) .textes li[data-la] h3 { font-variation-settings: 'EROS' 0; }
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  :global(html.js:not([data-reduit])) .toile { height: 56svh; }
+  :global(html.js:not([data-reduit])) .textes { inset: 57svh 0 auto; width: auto; }
+  .textes h3 { font-size: clamp(1.9rem, 9vw, 3.4rem); }
+  .textes dl { margin-top: .8rem; gap: .7rem; }
+  .textes dd { font-size: 1.02rem; line-height: 1.36; }
+}

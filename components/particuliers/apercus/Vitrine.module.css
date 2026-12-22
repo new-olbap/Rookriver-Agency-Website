@@ -1,0 +1,16 @@
+.cadre { --fond: #d8c7a6; --encre: #1d1a12; --vif: #1f6355; --clair: #f5eddb; display: grid; grid-template-columns: minmax(0, 1fr) 15.5rem; grid-template-rows: auto 1fr; gap: 1.6rem clamp(1.2rem, 3cqw, 2.6rem); background: linear-gradient(#d8c7a6 calc(100% - 3.4rem), #b39f7b 0); padding-bottom: 3.4rem; }
+.cadre[data-couleur='nuit'] { --vif: #0b2320; } .cadre[data-couleur='bronze'] { --vif: #7c3c20; }
+.reglages { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; max-width: 38rem; }
+.facade { align-self: end; background: var(--vif); padding: 0 clamp(.8rem, 2cqw, 1.5rem) 0; transition: background .5s; box-shadow: 1rem 0 2rem -1rem rgb(40 30 10 / .5); }
+.enseigne { padding: 1.1rem .4rem .9rem; font: 400 min(calc(var(--large, 60cqw) / var(--n) / .88), 5.4rem)/1 var(--affiche); letter-spacing: -.04em; text-align: center; color: #fbe8cf; white-space: nowrap; overflow: hidden; }
+/* l'auvent : des bandes droites, et leur ombre sur la vitre */
+.store { position: relative; z-index: 1; height: 3.6rem; margin-inline: -1.4rem; background: repeating-linear-gradient(90deg, #f6ecd9 0 2.4rem, #dd8f67 2.4rem 4.8rem); clip-path: polygon(1.4rem 0, calc(100% - 1.4rem) 0, 100% 100%, 0 100%); }
+.vitre { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.2rem 2rem; padding: 1.7rem clamp(1rem, 2.4cqw, 2rem) 1.6rem; background: linear-gradient(#0002, transparent 1.6rem), linear-gradient(115deg, #f8f3e6 0 38%, #fffdf6 38% 46%, #f8f3e6 46%); }
+.vitre h3 { font-size: clamp(1.4rem, 3.3cqw, 2.5rem); line-height: 1; }
+.vitre ul { grid-column: 1; align-self: end; } .vitre li { padding-block: .45rem; border-top: 1px solid #1d1a1233; }
+.vitre form { grid-area: 1 / 2 / 3 / 3; display: grid; gap: .8rem; align-content: start; justify-items: start; } .vitre form label { width: 100%; } .vitre textarea { resize: none; } .vitre form > p { min-height: 1.5em; }
+.telephone { align-self: end; min-height: 22rem; padding: 2.2rem .9rem 1.4rem; background: #17231f; color: #e8efeb; border: .5rem solid #050d0b; border-bottom-width: .5rem; box-shadow: 1rem 1.4rem 2rem -.6rem rgb(40 30 10 / .55); display: grid; align-content: start; gap: 1rem; font-size: 1rem; }
+.attente { color: #b5c6be; } .avis { display: grid; gap: .5rem; padding: 1rem; background: #f4f8f6; color: #0b2320; animation: tombe .45s var(--tour) both; overflow-wrap: anywhere; } .avis span { color: #4a5f58; } .avis q { quotes: none; } .avis button { min-height: 2.75rem; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
+@keyframes tombe { from { translate: 0 -5rem; opacity: 0; } to { translate: 0; } }
+@container (max-width: 700px) { .vitre { grid-template-columns: 1fr; } .vitre form { grid-area: auto; } }
+@media (max-width: 860px) { .enseigne { --large: 82cqw; } .cadre { grid-template-columns: 1fr; grid-template-rows: none; } .telephone { min-height: 15rem; width: min(100%, 17rem); justify-self: center; } .store { margin-inline: -.6rem; } }

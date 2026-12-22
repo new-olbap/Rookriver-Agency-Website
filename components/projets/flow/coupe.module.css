@@ -61,6 +61,7 @@
 .tube { position: relative; }
 .tube input { --t: 38px; appearance: none; display: block; width: 100%; height: 48px; margin: 0; background: none; cursor: grab; }
 .tube input:active { cursor: grabbing; }
+.tube input:focus-visible { outline: 0; } .tube input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--papier); outline-offset: 5px; } .tube input:focus-visible::-moz-range-thumb { outline: 3px solid var(--papier); outline-offset: 5px; }
 .tube input::-webkit-slider-runnable-track { height: 18px; border: 2.5px solid var(--papier); background: linear-gradient(var(--eau-5), var(--eau-5)) 0 / calc(19px + var(--v, 0) * (100% - 38px)) 100% no-repeat; }
 .tube input::-moz-range-track { height: 13px; border: 2.5px solid var(--papier); background: linear-gradient(var(--eau-5), var(--eau-5)) 0 / calc(19px + var(--v, 0) * (100% - 38px)) 100% no-repeat; }
 .tube input::-webkit-slider-thumb { appearance: none; width: 38px; height: 38px; margin-top: -12.5px; border: 5px solid var(--minium); border-radius: 50%; background: radial-gradient(circle, var(--minium) 5px, transparent 5.5px), linear-gradient(var(--minium), var(--minium)) center / 5px 100% no-repeat, linear-gradient(var(--minium), var(--minium)) center / 100% 5px no-repeat, var(--encre); box-shadow: 0 0 0 3px var(--encre); transform: rotate(calc(var(--v, 0) * 1440deg)); }
@@ -76,7 +77,7 @@
 @media (max-width: 1100px) {
   .camera { height: 100%; }
   .terre { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: .5rem; }
-  .temps { grid-column: 1 / -1; grid-row: 1; }
+  .temps { grid-column: 1 / -1; grid-row: 1; } .tube { padding-bottom: 1.4rem; }
   .cadran { grid-column: 3; }
   .scene { grid-template-rows: minmax(0, 1fr) auto auto; }
   .objets { position: relative; z-index: 2; inset: auto; width: auto; padding: .3rem var(--marge) 0; background: var(--encre); }
@@ -94,7 +95,7 @@
   .heure { min-width: 0; margin-right: .5em; }
   .levier { grid-template-columns: auto 4.4rem auto; padding: 0; font-size: 1.25rem; gap: .35rem; } .levier svg { width: 4.4rem; } .levier span { padding-bottom: .2rem; }
   .cadran { grid-column: 2; } .cadran span:first-child { font-size: 1rem; } .exemple { display: none; } .rouleau { font-size: 1.7rem; }
-  .graduations b:nth-child(even) { display: none; } .tube { padding-bottom: 1.4rem; }
+  .graduations b:nth-child(even) { display: none; }
   .etiquette svg { width: 30px; height: 34px; }
   .scene > section { bottom: 5.4rem; left: var(--marge); width: auto; }
 }

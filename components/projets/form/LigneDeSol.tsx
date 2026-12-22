@@ -46,7 +46,7 @@ const MIN = 60, MAX = 500, versN = (v: number) => MAX * (MIN / MAX) ** v, versV 
 /** L'index des projets : des façades posées sur la même ligne de sol, à une échelle qu'on règle. */
 export function LigneDeSol({ lang }: { lang: Lang }) {
   const bande = useRef<HTMLDivElement>(null), curseur = useRef<HTMLInputElement>(null), sortie = useRef<HTMLOutputElement>(null)
-  const e = useRef({ k: 0, but: PX / 260, vers: -1, x: 0, prise: false }), [choisi, choisir] = useState(-1)
+  const e = useRef({ k: 0, but: PX / 150, vers: -1, x: 0, prise: false }), [choisi, choisir] = useState(-1)
   const fixe = usePrefs(p => p.reduit)
   const place = (i: number) => bande.current!.querySelectorAll<HTMLElement>('[data-bat]')[i]
 
@@ -76,10 +76,10 @@ export function LigneDeSol({ lang }: { lang: Lang }) {
     <div className={s.boite}>
       <div className={s.reglage}>
         <label htmlFor="form-echelle">{P.sol.echelle[lang]}</label>
-        <output ref={sortie} htmlFor="form-echelle">1:260</output>
-        <input ref={curseur} id="form-echelle" type="range" min={0} max={1} step={.01} defaultValue={versV(260)} onChange={x => { e.current.vers = -1; e.current.but = PX / versN(+x.target.value); choisir(-1) }} />
+        <output ref={sortie} htmlFor="form-echelle">1:150</output>
+        <input ref={curseur} id="form-echelle" type="range" min={0} max={1} step={.01} defaultValue={versV(150)} onChange={x => { e.current.vers = -1; e.current.but = PX / versN(+x.target.value); choisir(-1) }} />
       </div>
-      <div ref={bande} className={s.bande} tabIndex={0} role="group" aria-label={P.sol.ligne[lang]} data-curseur={P.sol.glisser[lang]} style={{ '--k': PX / 260 } as CSSProperties}
+      <div ref={bande} className={s.bande} tabIndex={0} role="group" aria-label={P.sol.ligne[lang]} data-curseur={P.sol.glisser[lang]} style={{ '--k': PX / 150 } as CSSProperties}
         onPointerDown={v => { if (v.pointerType === 'mouse') { e.current.prise = true; e.current.x = v.clientX; e.current.vers = -1 } }} onPointerMove={glisse} onPointerUp={() => { e.current.prise = false }} onPointerLeave={() => { e.current.prise = false }} onWheel={() => { e.current.vers = -1 }} onTouchStart={() => { e.current.vers = -1 }}>
         <ul>
           {BATIMENTS.map((b, i) => (

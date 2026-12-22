@@ -1,0 +1,52 @@
+/* La flotte. --eau : hauteur de la surface, en centièmes d'écran ; Flotte.tsx lit le même nombre. */
+.flotte { position: relative; z-index: 3; margin-top: -100svh; background: var(--fond); }
+.scene { position: relative; height: 100svh; overflow: hidden; --t: 1svh; --eau: 80; }
+.toile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.devant { z-index: 2; }
+.piste, .notes { display: flex; width: max-content; padding-inline: var(--marge); }
+.piste { position: absolute; z-index: 1; inset: 0 auto 0 0; width: 100%; overflow: auto hidden; scroll-snap-type: x proximity; scrollbar-width: none; }
+.piste::-webkit-scrollbar { display: none; }
+.notes { position: absolute; z-index: 3; left: 0; top: calc((var(--eau) + 7.4) * 1svh); pointer-events: none; color: var(--avant); }
+
+.quai { flex: none; width: 88vw; padding-top: 17svh; }
+.quai p { max-width: 24em; margin-top: 1.2rem; }
+.barge { flex: none; position: relative; width: calc(var(--l) * var(--t)); margin-right: clamp(2.5rem, 9svh, 7rem); scroll-snap-align: center; transform-origin: 50% calc(var(--eau) * 1svh); will-change: transform; }
+.bord { position: absolute; inset: auto 0 calc((100 - 3.2 - var(--eau)) * 1svh); display: block; }
+.cargaison { display: block; position: relative; margin: 0 calc(15.5 * var(--t)) 0 calc(5.5 * var(--t)); height: calc(var(--h) * var(--t)); overflow: hidden; background: var(--f); color: var(--e); outline: calc(.55 * var(--t)) solid #0b1f1b; box-shadow: 0 0 0 calc(.7 * var(--t)) rgb(207 230 220 / .28); }
+.cargaison > * { width: 100%; height: 100%; }
+
+/* la coque : deux bouts dessinés (Coque.tsx), un milieu aux mêmes bandes, nom au pinceau */
+.coque { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; height: calc(12 * var(--t)); padding: 0 calc(5.6 * var(--t)) calc(3 * var(--t)) calc(8.6 * var(--t)); color: #fdf6ea; }
+.coque::before { content: ''; position: absolute; inset: 0 calc(18.9 * var(--t)) 0 calc(15.9 * var(--t)); background: linear-gradient(rgb(255 255 255 / .5) 0 calc(.17 * var(--t)), transparent 0 calc(1.49 * var(--t)), rgb(0 0 0 / .34) 0 calc(1.75 * var(--t)), transparent 0), linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .44)), var(--c); }
+.proue, .poupe { position: absolute; bottom: 0; overflow: visible; }
+.proue { left: 0; width: calc(16 * var(--t)); }
+.poupe { right: 0; width: calc(19 * var(--t)); }
+.coque strong { position: relative; font: 400 min(calc(5.3 * var(--t)), calc((var(--l) - 32) * var(--t) / var(--n))) / 1 var(--affiche); font-variation-settings: 'EROS' 18; letter-spacing: -.01em; padding-top: calc(1.9 * var(--t)); text-shadow: 0 .04em 0 rgb(0 0 0 / .25); }
+.port { position: relative; flex: none; margin-top: calc(1.9 * var(--t)); font-size: max(.9375rem, 1.75svh); line-height: 1.2; }
+.port[data-reel] { padding: .34em .7em .4em; background: linear-gradient(100deg, #b96a45, #f0b690 38%, #cf8259 60%, #a85b37); color: #1a0903; font-weight: 600; clip-path: polygon(.35em 0, calc(100% - .35em) 0, 100% .35em, 100% calc(100% - .35em), calc(100% - .35em) 100%, .35em 100%, 0 calc(100% - .35em), 0 .35em); }
+.bord:focus-visible { outline: 3px solid var(--fort); outline-offset: 6px; }
+
+.note { flex: none; width: calc(var(--l) * var(--t)); margin-right: clamp(2.5rem, 9svh, 7rem); padding: 0 calc(16 * var(--t)) 0 calc(5.6 * var(--t)); font-size: var(--t-corps); line-height: 1.45; }
+.note { text-wrap: balance; }
+.libre { flex: none; width: 74vw; padding-top: 24svh; }
+.libre > * + * { margin-top: 1.3rem; }
+.libre p { max-width: 22em; font-size: var(--t-chapo); line-height: 1.4; }
+
+.flotte[data-colle] .scene { position: sticky; top: 0; }
+.flotte[data-colle] .piste { width: max-content; overflow: visible; will-change: transform; }
+.flotte[data-colle] .quai { width: 56vw; }
+.flotte[data-colle] .libre { width: 60vw; }
+:global(html:not(.js)) .notes { display: none; }
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .scene { --eau: 71; }
+  .barge, .note { width: 84vw; margin-right: 7vw; }
+  .cargaison { height: min(calc(var(--h) * 1svh), 47svh); margin-inline: 4vw 3vw; }
+  .coque { --t: .92svh; padding-inline: calc(8 * var(--t)) calc(4 * var(--t)); }
+  .poupe { clip-path: inset(52% 0 0); } /* pas de timonerie : la cargaison prend toute la largeur */
+  .coque strong { font-size: min(calc(4.7 * var(--t)), calc(56vw / var(--n))); }
+  .port { position: absolute; right: 3vw; bottom: calc(100% + .8svh); margin: 0; padding: .3em .7em .38em; background: #0b1f1b; }
+  .note { font-size: 1rem; line-height: 1.35; padding-inline: 4vw 3vw; }
+  .quai { width: 86vw; padding-top: 14svh; }
+  .libre { width: 84vw; padding-top: 16svh; }
+}

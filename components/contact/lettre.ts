@@ -52,18 +52,21 @@ export function phrases(v: Valeurs, lang: Lang): Phrase[] {
     p('entreprise', fr ? 'Je travaille pour ' : 'I work for ', v.entreprise.trim()),
     p('sujet', avant, mot),
     p('description', '', v.description.trim(), ''),
-    p('budget', fr ? 'Côté budget : ' : 'As for budget: ', v.budget.trim()),
+    p('budget', fr ? 'Côté budget : ' : 'As for budget: ', v.budget.trim()),
     p('date', fr ? 'J’aimerais que ce soit prêt pour le ' : 'I would like it ready by ', v.date && jour(v.date, lang)),
     p('reponse', fr ? 'Répondez-moi ' : 'Please reply ', !r ? '' : r === 'telephone' ? `${fr ? 'par téléphone' : 'by phone'}${tel && (fr ? `, au ${tel}` : `, on ${tel}`)}` : reponses[r as 'visio'][lang].replace(/^./, c => c.toLowerCase())),
-    p('courriel', fr ? 'Mon adresse : ' : 'My address: ', v.courriel.trim()),
+    p('courriel', fr ? 'Mon adresse : ' : 'My address: ', v.courriel.trim()),
   ]
 }
 export const texteLettre = (v: Valeurs, lang: Lang, joint = '') => [phrases(v, lang).filter(p => p.mot).map(p => p.avant + p.mot + p.apres).join('\n'), joint].filter(Boolean).join('\n\n')
 
+/** Deux-points : précédé d'une espace insécable en français, collé en anglais. */
+export const deux = (lang: Lang) => lang === 'fr' ? '\u00a0: ' : ': '
+
 /** Le résumé du configurateur, en texte, tel qu'il part avec la lettre. */
 export function resumer(c: Choix, lang: Lang): string {
   const d = chiffrer(c), fr = lang === 'fr'
-  const l = d.lignes.map(x => `${x.nom[lang]} : ${x.compris ? (fr ? 'compris' : 'included') : [x.cuivre[1] && fourchette(x.cuivre, lang), x.eau[1] && `${fourchette(x.eau, lang)} ${fr ? 'par mois' : 'a month'}`].filter(Boolean).join(' + ')}`)
-  return [...l, `${fr ? 'Total, une fois' : 'Total, once'} : ${fourchette(d.cuivre, lang)}`, d.eau[1] ? `${fr ? 'Puis chaque mois' : 'Then each month'} : ${fourchette(d.eau, lang)}` : '', `${fr ? 'Durée' : 'Duration'} : ${duree(d.semaines, lang)}`, mention[lang]].filter(Boolean).join('\n')
+  const l = d.lignes.map(x => `${x.nom[lang]}${deux(lang)}${x.compris ? (fr ? 'compris' : 'included') : [x.cuivre[1] && fourchette(x.cuivre, lang), x.eau[1] && `${fourchette(x.eau, lang)} ${fr ? 'par mois' : 'a month'}`].filter(Boolean).join(' + ')}`)
+  return [...l, `${fr ? 'Total, une fois' : 'Total, once'}${deux(lang)}${fourchette(d.cuivre, lang)}`, d.eau[1] ? `${fr ? 'Puis chaque mois' : 'Then each month'}${deux(lang)}${fourchette(d.eau, lang)}` : '', `${fr ? 'Durée' : 'Duration'}${deux(lang)}${duree(d.semaines, lang)}`, mention[lang]].filter(Boolean).join('\n')
 }
 export const nomChamp = (c: keyof typeof noms, lang: Lang) => noms[c][lang]

@@ -1,0 +1,96 @@
+import type { L } from '@/lib/i18n'
+import { studio } from './studio.ts'
+
+/** Pages légales. Les informations de l'entreprise viennent de content/studio.ts : un champ vide s'affiche « reste à graver ». */
+const l = studio.legal
+export const miseAJour = '2026-12-22'
+
+/** `selon` : ce champ n'existe pas pour toutes les formes d'entreprise. */
+type Champ = { nom: L; valeur: string; selon?: true; lien?: 'mailto:' | 'tel:' }
+export const editeur: Champ[] = [
+  { nom: { fr: 'Nom commercial', en: 'Trading name' }, valeur: studio.nom },
+  { nom: { fr: 'Raison sociale', en: 'Registered name' }, valeur: l.raisonSociale },
+  { nom: { fr: 'Forme juridique', en: 'Legal form' }, valeur: l.formeJuridique },
+  { nom: { fr: 'Capital social', en: 'Share capital' }, valeur: l.capital, selon: true },
+  { nom: { fr: 'Adresse du siège', en: 'Registered office' }, valeur: l.adresse },
+  { nom: { fr: 'SIRET', en: 'SIRET number' }, valeur: l.siret },
+  { nom: { fr: 'Immatriculation (RCS ou RNE)', en: 'Company register (RCS or RNE)' }, valeur: l.rcs, selon: true },
+  { nom: { fr: 'TVA intracommunautaire', en: 'VAT number' }, valeur: l.tva, selon: true },
+  { nom: { fr: 'Direction de la publication', en: 'Publication director' }, valeur: l.directeurPublication },
+  { nom: { fr: 'E-mail', en: 'Email' }, valeur: studio.courriel, lien: 'mailto:' },
+  { nom: { fr: 'Téléphone', en: 'Phone' }, valeur: studio.telephone, lien: 'tel:' },
+]
+export const hebergeur: Champ[] = [
+  { nom: { fr: 'Nom', en: 'Name' }, valeur: l.hebergeurNom },
+  { nom: { fr: 'Adresse', en: 'Address' }, valeur: l.hebergeurAdresse },
+  { nom: { fr: 'Téléphone', en: 'Phone' }, valeur: l.hebergeurTelephone, lien: 'tel:' },
+]
+export const mediation: Champ[] = [{ nom: { fr: 'Médiateur de la consommation', en: 'Consumer mediator' }, valeur: l.mediateur }]
+/** Ce qui empêche encore de publier le site. */
+export const manques = [...editeur, ...hebergeur, ...mediation].filter(c => !c.valeur && !c.selon)
+
+export const mentions = {
+  titre: { fr: 'Gravé dans\nla pierre.', en: 'Set in\nstone.' } satisfies L,
+  texte: { fr: 'Qui édite ce site, qui l’héberge, et ce que valent les prix qu’on y lit.', en: 'Who publishes this site, who hosts it, and what the prices on it are worth.' } satisfies L,
+  description: { fr: 'Mentions légales de Rook & River : éditeur, hébergeur, médiation, propriété des contenus et crédits.', en: 'Legal notice for Rook & River: publisher, host, mediation, ownership of content and credits.' } satisfies L,
+  vide: { fr: 'Reste à graver', en: 'Still to be carved' } satisfies L,
+  selon: { fr: 'Reste à graver, si votre statut le prévoit', en: 'Still to be carved, if your legal form has one' } satisfies L,
+  chantier: { fr: 'Ce site n’est pas prêt à être publié : il manque {n} informations sur cette page.', en: 'This site is not ready to go public: {n} pieces of information are missing from this page.' } satisfies L,
+  editeur: { fr: 'L’éditeur', en: 'The publisher' } satisfies L,
+  hebergeur: { fr: 'L’hébergeur', en: 'The host' } satisfies L,
+  blocs: [
+    { id: 'mediation', nom: { fr: 'En cas de désaccord', en: 'If we disagree' }, p: [
+      { fr: 'Dites-le-nous d’abord : la plupart des problèmes se règlent en un message.', en: 'Tell us first: most problems are settled in one message.' },
+      { fr: 'Si vous êtes un particulier et que notre réponse ne suffit pas, vous pouvez saisir gratuitement un médiateur de la consommation (articles L611-1 et suivants du Code de la consommation).', en: 'If you are a consumer and our answer is not enough, you can refer the matter to a consumer mediator free of charge (articles L611-1 onwards of the French Consumer Code).' }] },
+    { id: 'prix', nom: { fr: 'Les prix', en: 'The prices' }, p: [
+      { fr: 'Les montants affichés sur ce site, y compris ceux du configurateur, sont des estimations. Ils ne sont pas une offre. Seul un devis signé fixe le prix, le délai et le contenu.', en: 'The amounts shown on this site, including those from the configurator, are estimates. They are not an offer. Only a signed quote sets the price, the schedule and the content.' },
+      { fr: 'Aucun paiement n’est encaissé depuis ce site sans un lien envoyé par le studio.', en: 'No payment is taken on this site without a link sent by the studio.' }] },
+    { id: 'contenus', nom: { fr: 'Ce qui est à qui', en: 'What belongs to whom' }, p: [
+      { fr: 'Les textes, les images, les modèles 3D, les sons et le code de ce site ont été faits pour Rook & River. Pour en reprendre un morceau, demandez-nous : on dit souvent oui.', en: 'The words, images, 3D models, sounds and code of this site were made for Rook & River. To reuse a piece of it, ask us: we often say yes.' },
+      { fr: 'Les projets marqués « Concept studio » sont inventés. Les marques, les personnes et les chiffres qu’on y voit n’existent pas. Les projets marqués « Projet réel » existent, et leurs données de démonstration sont fictives.', en: 'Projects marked “Studio concept” are made up. The brands, people and figures in them do not exist. Projects marked “Real project” do exist, and their demo data is fictitious.' }] },
+    { id: 'credits', nom: { fr: 'Merci à', en: 'Thanks to' }, p: [
+      { fr: 'Nos titres sont composés en Berge, une police que nous avons tirée de Sporting Grotesque, de Lucas Le Bihan (Velvetyne). Son esperluette vient d’Anybody, d’Etcetera Type Co. Les textes sont en Literata, de TypeTogether. Toutes sont sous licence libre SIL Open Font License 1.1.', en: 'Our headings are set in Berge, a typeface we derived from Sporting Grotesque by Lucas Le Bihan (Velvetyne). Its ampersand comes from Anybody by Etcetera Type Co. The text is set in Literata by TypeTogether. All are under the free SIL Open Font License 1.1.' },
+      { fr: 'La tour, les couronnes et les scènes ont été modélisées ici, dans Blender. Les sons sont calculés par votre navigateur. Aucune photo de banque d’images.', en: 'The tower, the crowns and the scenes were modelled here, in Blender. The sounds are computed by your browser. No stock photography.' }] },
+    { id: 'acces', nom: { fr: 'Un obstacle ?', en: 'Something in the way?' }, p: [
+      { fr: 'Ce site se parcourt au clavier, sans animation et sans 3D si vous le préférez. Si quelque chose vous arrête quand même, écrivez-nous : nous le corrigerons et nous vous enverrons l’information autrement.', en: 'You can browse this site with a keyboard, without motion and without 3D if you prefer. If something still stops you, write to us: we will fix it and send you the information another way.' }] },
+  ],
+}
+
+export type Traitement = { id: string; nom: L; donnees: L; base: L; duree: L }
+export const confidentialite = {
+  titre: { fr: 'Ici, vos traces\ns’effacent.', en: 'Here, your tracks\nwash away.' } satisfies L,
+  texte: { fr: 'Pas de cookie, pas de publicité, pas de mesure d’audience. Tant que vous n’envoyez rien, nous ne savons pas que vous êtes venu.', en: 'No cookies, no ads, no audience tracking. Until you send something, we do not know you came.' } satisfies L,
+  geste: { fr: 'Marchez sur la plage. La rivière fait le reste.', en: 'Walk on the beach. The river does the rest.' } satisfies L,
+  description: { fr: 'Ce que Rook & River fait de vos données : ce que vous nous envoyez, ce qui reste sur votre appareil, combien de temps, et vos droits.', en: 'What Rook & River does with your data: what you send us, what stays on your device, for how long, and your rights.' } satisfies L,
+  appareil: {
+    nom: { fr: 'Sur votre appareil, en ce moment', en: 'On your device, right now' },
+    texte: { fr: 'Le site garde trois petites notes dans votre navigateur, pour vous éviter de tout recommencer. Elles ne nous sont jamais envoyées. Voici ce qu’elles contiennent à cet instant.', en: 'The site keeps three small notes in your browser, so you never have to start over. They are never sent to us. Here is what they hold at this moment.' },
+    notes: [
+      { cle: 'rr-prefs', nom: { fr: 'Vos réglages', en: 'Your settings' }, quoi: { fr: 'Qualité d’image, lumière, mouvement, son, et le nombre de vos visites, pour raccourcir l’ouverture quand vous revenez.', en: 'Picture quality, light, motion, sound, and how many times you came, to shorten the opening when you return.' } },
+      { cle: 'rr-tour', nom: { fr: 'Votre estimation', en: 'Your estimate' }, quoi: { fr: 'Vos réponses au configurateur, pour les reprendre plus tard.', en: 'Your answers in the configurator, so you can pick up later.' } },
+      { cle: 'rr-contact', nom: { fr: 'Votre brouillon', en: 'Your draft' }, quoi: { fr: 'Le message que vous n’avez pas encore envoyé, sans les pièces jointes. Il disparaît une fois le message parti.', en: 'The message you have not sent yet, without attachments. It disappears once the message is gone.' } },
+    ],
+    rien: { fr: 'Rien pour le moment', en: 'Nothing for now' }, garde: { fr: 'Présente, {n} octets', en: 'Present, {n} bytes' }, voir: { fr: 'Lire la note', en: 'Read the note' },
+  },
+  envoi: { fr: 'Quand vous nous écrivez', en: 'When you write to us' } satisfies L,
+  entetes: { donnees: { fr: 'Ce que nous recevons', en: 'What we receive' }, base: { fr: 'De quel droit', en: 'On what grounds' }, duree: { fr: 'Combien de temps', en: 'For how long' } } satisfies Record<string, L>,
+  traitements: [
+    { id: 'devis', nom: { fr: 'Vous demandez un devis', en: 'You ask for a quote' }, donnees: { fr: 'Votre nom, votre e-mail et votre message. Le reste est facultatif : entreprise, téléphone, budget, date, fichiers, estimation.', en: 'Your name, your email and your message. The rest is optional: company, phone, budget, date, files, estimate.' }, base: { fr: 'Vous nous demandez de préparer un contrat (article 6.1.b du RGPD).', en: 'You are asking us to prepare a contract (article 6.1.b of the GDPR).' }, duree: { fr: 'Trois ans après notre dernier échange. Si nous travaillons ensemble, le devis et les factures sont gardés dix ans, comme la loi le demande.', en: 'Three years after our last exchange. If we work together, the quote and invoices are kept for ten years, as French law requires.' } },
+    { id: 'question', nom: { fr: 'Vous posez une question', en: 'You ask a question' }, donnees: { fr: 'Votre nom, votre e-mail et votre question.', en: 'Your name, your email and your question.' }, base: { fr: 'Notre intérêt légitime : vous répondre (article 6.1.f du RGPD).', en: 'Our legitimate interest: answering you (article 6.1.f of the GDPR).' }, duree: { fr: 'Un an après notre réponse.', en: 'One year after our reply.' } },
+    { id: 'abus', nom: { fr: 'Le formulaire se protège', en: 'The form protects itself' }, donnees: { fr: 'Votre adresse IP, pour refuser les envois en rafale.', en: 'Your IP address, to refuse bursts of messages.' }, base: { fr: 'Notre intérêt légitime : écarter les robots (article 6.1.f du RGPD).', en: 'Our legitimate interest: keeping bots out (article 6.1.f of the GDPR).' }, duree: { fr: 'Dix minutes, dans la mémoire vive du serveur. Elle n’est écrite nulle part.', en: 'Ten minutes, in the server’s working memory. It is never written down.' } },
+  ] satisfies Traitement[] as Traitement[],
+  recoit: { fr: 'Qui le reçoit', en: 'Who receives it' } satisfies L,
+  recoitTexte: { fr: 'Le studio, et les services qui transportent le message : {liste}. Nous ne vendons et ne prêtons vos données à personne.', en: 'The studio, and the services that carry the message: {liste}. We do not sell or lend your data to anyone.' } satisfies L,
+  recoitPersonne: { fr: 'Pour l’instant, personne : aucun service d’envoi n’est branché, et le formulaire vous le dit au lieu de faire semblant.', en: 'For now, nobody: no delivery service is connected, and the form tells you so instead of pretending.' } satisfies L,
+  ia: { fr: 'L’assistant de démonstration', en: 'The demo assistant' } satisfies L,
+  iaActif: { fr: 'Ce que vous écrivez à l’assistant est transmis à Anthropic, aux États-Unis, qui calcule la réponse selon ses propres conditions. Nous n’en gardons rien. N’y mettez pas d’information personnelle.', en: 'What you write to the assistant is sent to Anthropic, in the United States, which computes the answer under its own terms. We keep none of it. Please do not enter personal information.' } satisfies L,
+  iaInactif: { fr: 'Aujourd’hui, il répond avec des scénarios écrits d’avance, dans votre navigateur. Rien de ce que vous lui écrivez ne part.', en: 'Today it answers with scenarios written in advance, inside your browser. Nothing you write to it leaves.' } satisfies L,
+  hebergement: { fr: 'L’hébergeur', en: 'The host' } satisfies L,
+  hebergementTexte: { fr: 'Comme tout serveur, celui qui livre ces pages note les connexions (adresse IP, heure, page) pour rester en sécurité. Son nom est dans les mentions légales.', en: 'Like any server, the one delivering these pages logs connections (IP address, time, page) to stay secure. Its name is in the legal notice.' } satisfies L,
+  droits: { fr: 'Vos droits', en: 'Your rights' } satisfies L,
+  droitsTexte: { fr: 'Vous pouvez demander à voir vos données, à les corriger, à les effacer, à en limiter l’usage, à les récupérer, ou vous opposer à leur traitement. Écrivez-nous : nous répondons en un mois au plus. Aucune décision n’est prise automatiquement à votre sujet.', en: 'You can ask to see your data, correct it, erase it, limit its use, take it with you, or object to its processing. Write to us: we answer within one month at most. No decision about you is ever automatic.' } satisfies L,
+  cnil: { fr: 'Pas satisfait de notre réponse ? Vous pouvez saisir la CNIL.', en: 'Not happy with our answer? You can turn to the CNIL, the French data protection authority.' } satisfies L,
+  ecrire: { fr: 'Demander mes données', en: 'Ask for my data' } satisfies L,
+  relire: { fr: 'Les durées et les destinataires décrits ici sont des propositions tant que l’entreprise n’est pas identifiée. À faire relire avant la mise en ligne.', en: 'The durations and recipients described here are proposals until the company is identified. To be reviewed before going live.' } satisfies L,
+  jour: { fr: 'Mis à jour le', en: 'Updated on' } satisfies L,
+}

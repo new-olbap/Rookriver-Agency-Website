@@ -1,0 +1,12 @@
+.volant { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+.volant > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rayons { overflow: visible; rotate: calc(var(--v, 0) * 450deg); }
+.cercle { border-radius: 50%; background: conic-gradient(from -50deg, #fbd9c3, #dd8f67 9%, #8a4526 24%, #5d2b16 36%, #a85a35 48%, #e9a27d 58%, #7c3c20 72%, #c97a52 86%, #fbd9c3); mask: radial-gradient(closest-side, transparent 80%, #000 81% 99%, transparent); }
+.cercle::after { content: ''; position: absolute; inset: 6.5%; border-radius: 50%; border: 2px solid rgb(255 233 214 / .5); border-color: rgb(255 233 214 / .55) transparent transparent rgb(255 233 214 / .3); }
+.rayon { fill: #b8663f; stroke: #4c2110; stroke-width: 1.2; }
+.fil { fill: none; stroke: #f6c4a6; stroke-width: 1.8; opacity: .7; }
+.ombre { fill: #081714; opacity: .28; }
+.cran { stroke: #4c2110; stroke-width: 1.6; opacity: .6; }
+.repere { fill: #f4f8f6; stroke: #4c2110; stroke-width: 1; }
+.moyeu { fill: #8a4526; stroke: #4c2110; stroke-width: 1.5; }
+.ecrou { fill: #eeb08d; stroke: #4c2110; stroke-width: 1.2; }

@@ -1,0 +1,11 @@
+.apercu { --x: .56; position: relative; width: 100%; height: 100%; overflow: clip; container-type: size; background: #e9e7e1; touch-action: pan-y; }
+.apercu div { position: absolute; inset: 0; }
+.apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.haut { display: none; }
+.trait { clip-path: inset(0 calc(100% - var(--x) * 100%) 0 0); }
+/* l'ombre penche un peu quand la lame bouge : les deux feuilles ne sont pas à la même hauteur */
+.platre { translate: calc((var(--x) - .5) * -1%) 0; }
+.lame { position: absolute; inset: 0 auto 0 calc(var(--x) * 100%); width: 3px; margin-left: -1.5px; background: #1c2bdc; }
+.lame::before, .lame::after { content: ''; position: absolute; left: -9px; width: 21px; height: 14px; background: inherit; }
+.lame::before { top: 0; } .lame::after { bottom: 0; }
+@container (max-aspect-ratio: 1.05) { .large { display: none; } .haut { display: block; } }

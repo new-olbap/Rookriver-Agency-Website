@@ -1,0 +1,17 @@
+.capot { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 1.4rem var(--gouttiere); padding: clamp(6rem, 11vw, 11rem) var(--marge); }
+.capot h2, .capot > :global(.chapo) { grid-column: 1 / -1; max-width: 34em; }
+.capot > :global(.chapo) { margin-bottom: 2rem; }
+.somme { position: relative; aspect-ratio: 1.6; background: #000; isolation: isolate; overflow: clip; }
+.somme img { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: plus-lighter; transition: opacity .8s; }
+.sources { display: grid; gap: 1.4rem; }
+.sources button { position: relative; background: #000; overflow: clip; min-height: 5rem; }
+.sources img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+.sources span { position: absolute; left: 0; bottom: 0; padding: .3rem .8rem .35rem; background: var(--fond); color: var(--avant); font-weight: 520; }
+.sources button[aria-pressed='false'] img { opacity: .16; } .sources button[aria-pressed='false'] span { text-decoration: line-through; }
+.faits { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 7rem); margin-top: clamp(2.5rem, 5vw, 5rem); }
+.faits div { border-top: 1.5px solid var(--ligne); padding: 1.2rem 0 1.8rem; }
+.faits dt { font: 480 1.35rem/1.25 var(--kalnia); margin-bottom: .4rem; } .faits dd { margin: 0; max-width: 34em; }
+@media (max-width: 860px) {
+  .capot { grid-template-columns: minmax(0, 1fr); padding-block: 5rem; }
+  .somme { margin-inline: calc(var(--marge) * -1); } .sources { grid-template-columns: 1fr 1fr; gap: .6rem; } .faits { grid-template-columns: 1fr; }
+}

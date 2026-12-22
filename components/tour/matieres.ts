@@ -74,9 +74,9 @@ export function courant(e: Etat) {
   const m = new MeshStandardMaterial({ color: '#2c7a69', metalness: 0, roughness: .07, transparent: true, side: DoubleSide, envMapIntensity: 1.7, depthWrite: false })
   m.defines = { USE_UV: '' }
   return greffer(m, e, 'rr-courant', {
-    tete: BRUIT + 'float gE;\n',
+    tete: BRUIT + 'float gE;uniform float uDebit;\n',
     map: /* glsl */ `
-vec2 f=vUv;float v=f.y*1.5-uT*1.25;float b=abs(f.x*2.-1.);
+vec2 f=vUv;float v=f.y*1.5-uT*1.25;float b=abs(f.x*2.-1.)/max(uDebit,.001);
 float a1=vn(vec3(f.x*5.,v*1.6,uT*.3)),a2=vn(vec3(f.x*13.+a1*2.,v*3.4+uT*-.5,3.));
 gE=smoothstep(.50,.92,a2*.66+a1*.30+b*b*.34);
 diffuseColor.rgb=mix(vec3(.040,.215,.180),vec3(.22,.50,.43),a1*.6+b*.25);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.95,.91),gE*.85);

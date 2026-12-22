@@ -1,0 +1,12 @@
+/* Champs et boutons partagés par les sept aperçus. Chaque aperçu fixe --fond, --encre et --vif. */
+.cadre { container-type: inline-size; position: relative; background: var(--fond); color: var(--encre); min-height: clamp(34rem, 46vw, 46rem); padding: clamp(1.4rem, 2.6vw, 3rem) var(--marge) clamp(1.4rem, 2.6vw, 3rem) clamp(1.2rem, 2.6vw, 3rem); --fort: var(--encre); --avant: var(--encre); overflow: hidden; }
+.champ { display: grid; gap: .35rem; font-size: 1rem; }
+.champ input, .champ select, .champ textarea { width: 100%; min-height: 2.9rem; padding: .5rem .75rem; background: var(--clair, #fff); color: var(--encre-champ, #081714); border: 0; border-bottom: 2px solid var(--vif); border-radius: 0; font-size: 1.0625rem; }
+.champ ::placeholder { color: #56665f; opacity: 1; }
+.champ [aria-invalid='true'] { border-bottom-color: #c23c1a; box-shadow: inset 0 -2px #c23c1a; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .5rem 1.15rem .6rem; background: var(--vif); color: var(--sur-vif, #fff); font: 400 1.02rem/1.1 var(--affiche); letter-spacing: -.01em; cursor: pointer; transition: translate .15s var(--tour), opacity .2s; }
+.bouton:active { translate: 0 3px; } .bouton:disabled { opacity: .4; cursor: not-allowed; }
+.creux { background: none; color: var(--encre); box-shadow: inset 0 0 0 2px currentColor; }
+.erreur { font-size: 1rem; font-weight: 600; color: var(--erreur, #9c2f12); }
+.cadre :focus-visible { outline-color: var(--encre); }
+@media (max-width: 860px) { .cadre { padding-inline: var(--marge); min-height: 34rem; } }

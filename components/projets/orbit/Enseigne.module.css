@@ -1,0 +1,8 @@
+.enseigne { position: absolute; width: 0; height: 0; pointer-events: none; }
+.sol { position: absolute; left: calc(var(--hq) * -1.9); top: calc(var(--hq) * -.75); width: calc(var(--hq) * 3.8); height: calc(var(--hq) * 1.9); perspective: calc(var(--hq) * 2.5); perspective-origin: 50% 39.5%; -webkit-mask: linear-gradient(transparent 14%, #000 62%); mask: linear-gradient(transparent 14%, #000 62%); }
+.plan { position: absolute; left: 50%; top: 39.5%; transform-style: preserve-3d; transform: rotateX(calc(70deg - var(--y, 0) * 5deg)) rotateZ(calc(-7deg + var(--x, 0) * 5deg)); }
+/* chaque anneau est le précédent, agrandi d'un neuvième */
+.plan svg { --w: calc(var(--hq) * .96 * pow(1.118, var(--k))); position: absolute; width: var(--w); height: var(--w); left: calc(var(--w) / -2); top: calc(var(--w) / -2); max-width: none; will-change: transform; overflow: visible; }
+.plan text { font: 500 3.9px/1 var(--orbit); font-stretch: 112%; fill: #15171c; }
+.enseigne i { position: absolute; width: calc(var(--hq) * .188); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 36% 24%, #ff7a52 0, #ff4b1f 34%, #ef4219 82%, #d43610 100%); box-shadow: 0 calc(var(--hq) * .03) calc(var(--hq) * .05) calc(var(--hq) * -.015) #15171c73; }
+.enseigne img { position: absolute; left: calc(var(--hq) * -.4); top: calc(var(--hq) * -1); width: calc(var(--hq) * .8); height: auto; max-width: none; transform-origin: 50% 114%; transform: translate(calc(var(--x, 0) * 1.5%), calc(var(--y, 0) * -.6%)) rotate(calc(var(--x, 0) * 3deg)); }

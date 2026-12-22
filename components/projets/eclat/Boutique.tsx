@@ -75,7 +75,7 @@ function Panier({ lang }: { lang: Lang }) {
           <ul>
             {panier.map((a, i) => (
               <li key={a.taille + a.mot}>
-                <span className={s.vignette}><i style={{ height: `${[62, 78, 100][formats.findIndex(f => f.ml === a.taille)]}%` }} /></span>
+                <span className={s.vignette}><i style={{ height: `${[76, 87, 100][formats.findIndex(f => f.ml === a.taille)]}%` }} /></span>
                 <span className={s.ligne}><b>{a.mot}</b>{t.nom[lang]}, {a.taille} ml<br />{prix(cout(a.taille), lang)}</span>
                 <span className={s.compte}><button type="button" aria-label={`${t.moins[lang]} : ${a.mot}`} onClick={() => changer(i, -1)}>−</button><output>{a.n}</output><button type="button" aria-label={`${t.plus[lang]} : ${a.mot}`} onClick={() => changer(i, 1)}>+</button></span>
               </li>

@@ -1,0 +1,31 @@
+.trait { position: relative; min-height: max(100svh, 40rem); overflow: clip; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(6rem, 15svh, 9rem) var(--marge) 3.2svh; }
+/* le logo dépasse l'écran : on entre dedans */
+.dessin { position: absolute; left: calc(49vw - 26.4svh); top: 50%; height: 118%; width: auto; max-width: none; translate: 0 -50%; overflow: visible; }
+.regle { fill: none; stroke: var(--vert); stroke-width: .14; opacity: .5; }
+.regle circle { stroke: var(--cuivre); }
+.tour { fill: var(--cuivre); }
+.riviere { fill: var(--vert); }
+.axe { fill: none; stroke: var(--ecume); stroke-width: .5; }
+.aretes { stroke: var(--cuivre); stroke-width: 1; stroke-linecap: square; }
+.points { fill: var(--ecume); }
+.goutte { fill: none; stroke: var(--ecume); stroke-width: .5; }
+.texte { position: relative; width: min(41.5vw, 62rem); }
+.texte h1 { font-size: min(5.1vw, 10svh); line-height: .98; letter-spacing: -.045em; }
+.texte p { max-width: 24em; margin-top: 1.6rem; }
+.reglage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem 1.6rem; width: min(38vw, 34rem); }
+.reglage p { grid-column: 1; font-size: var(--t-petit); line-height: 1.3; }
+.reglage button { grid-column: 2; grid-row: 1 / 3; }
+
+/* réglette commune à la page : une droite, un curseur taillé */
+.reglage input, .reglette { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(currentColor, currentColor) 0 50% / 100% 3px no-repeat; color: var(--fort); cursor: ew-resize; touch-action: pan-y; }
+.reglage input::-webkit-slider-thumb, .reglette::-webkit-slider-thumb { appearance: none; width: 1.7rem; height: 2.4rem; background: var(--fort); clip-path: polygon(0 0, 28% 0, 28% 20%, 38% 20%, 38% 0, 62% 0, 62% 20%, 72% 20%, 72% 0, 100% 0, 100% 100%, 0 100%); }
+.reglage input::-moz-range-thumb, .reglette::-moz-range-thumb { width: 1.7rem; height: 2.4rem; border: 0; border-radius: 0; background: var(--fort); clip-path: polygon(0 0, 28% 0, 28% 20%, 38% 20%, 38% 0, 62% 0, 62% 20%, 72% 20%, 72% 0, 100% 0, 100% 100%, 0 100%); }
+
+@media (max-aspect-ratio: 1/1) {
+  .trait { padding: calc(4.2rem + 36.5svh) var(--marge) calc(5.6rem + env(safe-area-inset-bottom)); gap: 1rem; }
+  .dessin { top: 1.4rem; left: 50%; translate: -50% 0; height: 44svh; }
+  .texte { width: auto; }
+  .texte h1 { font-size: min(8.8vw, 5svh); line-height: 1; }
+  .texte p { margin-top: .8rem; font-size: 1.05rem; line-height: 1.4; }
+  .reglage { width: auto; }
+}

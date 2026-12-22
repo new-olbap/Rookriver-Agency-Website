@@ -1,6 +1,97 @@
 'use client'
+import { useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react'
+import { pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { usePrefs, type Palier } from '@/lib/prefs'
 import type { PropsExperience } from '../types'
+import { creer, type Geste, type Moteur, type Outil } from './moteur'
+import s from './Scene.module.css'
 
-export default function Scene({ lang }: PropsExperience) {
-  return <p>{lang === 'fr' ? 'Expérience en construction.' : 'Experiment under construction.'}</p>
+/** côté long de la simulation, pas d'années par image, définition au plus */
+const PALIERS: Record<Palier, [number, number, number]> = { performance: [512, 20, 1], equilibre: [768, 32, 1.5], cinema: [1024, 40, 2] }
+
+/** ce que l'image montre, pour qui ne la voit pas */
+const decrire = (ans: number, en: boolean) => en
+  ? `Hammered copper sheet aged ${ans} years: ${ans < 1 ? 'bare pink metal reflecting a large window' : ans < 9 ? 'reddened metal, browning in the hollows' : ans < 25 ? 'brown metal, first green streaks where the water runs' : ans < 50 ? 'green spreading everywhere, a tower and a river showing through as brown metal' : 'thick green crust, with a tower and a river showing through'}. Below, the wall takes the stains.`
+  : `Plaque de cuivre martelée âgée de ${ans} ans : ${ans < 1 ? 'métal rose et nu où se reflète une grande fenêtre' : ans < 9 ? 'métal rougi, qui brunit dans les creux' : ans < 25 ? 'métal brun, premières coulées vertes là où l’eau passe' : ans < 50 ? 'le vert gagne partout, une tour et une rivière y restent dessinées en brun' : 'épaisse croûte verte, où se lisent une tour et une rivière'}. Dessous, le mur garde les coulures.`
+
+export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
+  const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null), gestes = useRef<Geste[]>([])
+  const reduit = useReduit(), palier = usePrefs(p => p.palier), [version, setVersion] = useState(0), [sans, setSans] = useState(false)
+  const v = { annees: Number(valeurs.annees), pluie: Number(valeurs.pluie), sel: Number(valeurs.sel) }, outil = String(valeurs.geste) as Outil
+  // ce que la boucle lit sans relancer React
+  const m = useRef({ v, avant: 0, retaille: true, facteur: 1, lent: 0, depuis: 0, appui: false, dernier: null as number[] | null, auto: [] as number[][], tel: null as number[] | null })
+  useEffect(() => { m.current.v = v; moteur.current?.regler(v); if (reduit) fixe() }, [v.annees, v.pluie, v.sel]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** mouvement réduit : tout le calcul d'un coup, puis une seule image */
+  const fixe = () => { const x = moteur.current; if (!x) return; x.tailler(Math.min(devicePixelRatio, PALIERS[palier][2])); x.finir(); x.dessiner() }
+
+  useEffect(() => {
+    const c = toile.current, d = cadre.current; if (!c || !d) return
+    const css = getComputedStyle(d).getPropertyValue('--fond').trim(), n = parseInt(/^#[0-9a-f]{6}$/i.test(css) ? css.slice(1) : 'dd8f67', 16)
+    // la tôle s'arrête là où commence le titre de l'atelier (ou là où il finit, sur téléphone)
+    const telephone = innerWidth <= 860, h1 = d.closest('section')?.querySelector('h1')?.getBoundingClientRect(), boite = d.getBoundingClientRect()
+    const titre = !h1?.height ? (telephone ? 70 : d.clientHeight * .2) : telephone ? h1.bottom - boite.top + 18 : boite.bottom - h1.top + 24
+    const x = creer(c, { cote: PALIERS[palier][0], parImage: PALIERS[palier][1], telephone, titre, gestes: gestes.current, fond: [n >> 16, n >> 8 & 255, n & 255].map(k => (k / 255) ** 2.2) })
+    if (!x) { setSans(true); return }
+    moteur.current = x; Object.assign(m.current, { retaille: true, facteur: 1, lent: 0, avant: 0 }); x.regler(m.current.v)
+    if (reduit) { x.lum[0] = -.35; x.lum[1] = .3; fixe() }
+    // le cadre change de forme : la tôle est recoupée, puis rejoue ses années et vos gestes
+    const ro = new ResizeObserver(() => { if (Math.abs(d.clientWidth / Math.max(1, d.clientHeight) / x.ratio - 1) > .03) setVersion(k => k + 1); else if (reduit) fixe(); else m.current.retaille = true })
+    ro.observe(d)
+    const perdu = (e: Event) => e.preventDefault(), rendu = () => setVersion(k => k + 1)
+    const pencher = (e: DeviceOrientationEvent) => { if (e.gamma !== null && e.beta !== null) m.current.tel = [Math.max(-1, Math.min(1, e.gamma / 28)), Math.max(-1, Math.min(1, (45 - e.beta) / 28))] }
+    c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu); addEventListener('deviceorientation', pencher)
+    return () => { ro.disconnect(); c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); removeEventListener('deviceorientation', pencher); moteur.current = null; x.detruire() }
+  }, [palier, version, reduit]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useImage(cadre, t => {
+    const x = moteur.current, e = m.current; if (!x) return
+    const dt = Math.min(.25, e.avant ? t - e.avant : .016); e.avant = t
+    // plus de 24 ms par image pendant deux secondes : on baisse la définition, jamais sous 70 %
+    e.lent = dt > .024 ? e.lent + dt : 0
+    if (e.lent > 2 && e.facteur > .7) { e.facteur = Math.max(.7, e.facteur * .85); e.lent = 0; e.retaille = true }
+    if (e.retaille) { x.tailler(Math.min(devicePixelRatio, PALIERS[palier][2]) * e.facteur); e.retaille = false }
+    const r = cadre.current!.getBoundingClientRect(), [px, py] = e.tel ?? (pointeur.actif ? [(pointeur.x - r.left) / r.width * 2 - 1, 1 - (pointeur.y - r.top) / r.height * 2].map(k => Math.max(-1.2, Math.min(1.2, k))) : [-.45 + .12 * Math.sin(t * .3), .5])
+    x.lum[0] = suivre(x.lum[0], px * .62, 2.4, dt); x.lum[1] = suivre(x.lum[1], py * .4 + .12, 2.4, dt)
+    x.vue[0] = suivre(x.vue[0], px * .035, 2, dt); x.vue[1] = suivre(x.vue[1], py * .03, 2, dt)
+    for (let i = 0; i < Math.ceil(dt * 60) && e.auto.length; i++) x.prolonger(e.auto.shift()!)
+    x.tourner(dt); x.dessiner()
+  }, actif && !reduit && !sans)
+
+  const viser = (e: { clientX: number; clientY: number }) => { const r = cadre.current!.getBoundingClientRect(); return moteur.current!.viser(e.clientX - r.left, e.clientY - r.top) }
+  const poser = (e: PointerEvent) => {
+    if (!moteur.current || e.button) return
+    e.currentTarget.setPointerCapture(e.pointerId); m.current.appui = true; m.current.auto = []
+    const p = viser(e); moteur.current.commencer(outil, p); moteur.current.prolonger([p[0] + .013, p[1]])
+  }
+  const bouger = (e: PointerEvent) => {
+    const x = moteur.current; if (!x) return
+    const p = viser(e), d = m.current.dernier
+    if (m.current.appui) (e.nativeEvent.getCoalescedEvents?.() ?? [e]).forEach(k => x.prolonger(viser(k)))
+    else if (!reduit && e.pointerType === 'mouse' && outil === 'mouiller' && d && !m.current.auto.length) { const l = Math.hypot(p[0] - d[0], p[1] - d[1]); if (l < .02) return; if (l < .4) x.effleurer(d, p) }
+    m.current.dernier = p
+  }
+  const lever = () => { if (m.current.appui && reduit) fixe(); m.current.appui = false }
+
+  useImperativeHandle(ref, () => ({
+    image: async () => moteur.current?.image() ?? null,
+    action: cle => {
+      const x = moteur.current; if (!x) return
+      if (cle === 'neuf') { x.neuve(); if (reduit) fixe() }
+      if (cle === 'passer') {
+        // le même geste sans la main : une longue vague en travers de la plaque, jamais deux fois la même
+        const y = .3 - Math.random() * .45, a = .05 + Math.random() * .09, f = Math.random() * 6, large = Math.min(.62, .42 * x.ratio)
+        const pts = Array.from({ length: 64 }, (_, i) => { const t = i / 63 * 2 - 1; return [t * large, y + a * Math.sin(t * 3.4 + f)] })
+        x.commencer(outil, pts[0]); if (reduit) { pts.forEach(p => x.prolonger(p)); fixe() } else m.current.auto = pts
+      }
+    },
+  }), [outil, reduit]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (sans) return <div className={s.repli} role="img" aria-label={decrire(12, lang === 'en')}><p>{lang === 'en' ? 'This experiment needs your graphics card. Here is the sheet as it looks after twelve years.' : 'Cette expérience a besoin de la carte graphique. Voici la plaque telle qu’elle est après douze ans.'}</p></div>
+  return (
+    <div ref={cadre} className={s.cadre} onPointerDown={poser} onPointerMove={bouger} onPointerUp={lever} onPointerCancel={lever} onPointerLeave={() => { m.current.dernier = null }}>
+      <canvas ref={toile} role="img" aria-label={decrire(v.annees, lang === 'en')} />
+      <div className={s.main} aria-hidden="true" />
+    </div>
+  )
 }

@@ -3,7 +3,7 @@
 .lit path, .eau path { vector-effect: non-scaling-stroke; }
 .eau { stroke: var(--oxyde); stroke-width: 58; clip-path: inset(0 -3rem calc(100% - var(--fil) * 100%) -3rem); }
 .eau path + path { stroke: color-mix(in srgb, var(--vert) 62%, var(--oxyde)); stroke-width: 2; stroke-dasharray: 210 60 90 140; stroke-linecap: round; animation: coule linear infinite; }
-.eau path:nth-child(odd) { stroke-dasharray: 120 190 40 150; }
+.eau path + path:nth-child(odd) { stroke-dasharray: 120 190 40 150; }
 @keyframes coule { to { stroke-dashoffset: -500; } }
 .rives { position: sticky; z-index: 2; top: 0; display: flex; justify-content: space-between; font: 400 clamp(3rem, 8.4vw, 9.5rem)/.8 var(--affiche); letter-spacing: -.05em; color: var(--fort); pointer-events: none; }
 .rives b { font-weight: 400; width: calc(50% - var(--lit) / 2 - 3rem); padding: 5.6rem 0 1.2rem; background: linear-gradient(var(--fond) 88%, transparent); } .rives b + b { text-align: right; }

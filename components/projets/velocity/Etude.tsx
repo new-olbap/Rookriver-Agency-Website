@@ -1,24 +1,33 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { Scene } from '@/components/scene/Scene'
 import { useImage } from '@/lib/mouvement'
-import * as THREE from 'three'
-import { Regie, Sol, Voiture } from './Voiture'
-import { ambiance, piste } from './monde'
-import { laques } from './options'
+import { usePrefs } from '@/lib/prefs'
+import { avancer, piste } from './monde'
+import { depart, type Config } from './options'
+import { Piste } from './Piste'
+import { anybody } from './police'
+import { Bord, Capot, Fiche, Poche } from './Produit'
+import { Nuit, Raisons } from './Raisons'
+import s from './velocity.module.css'
 
+/** Une vitesse, une heure, et toute la page en découle. */
 export default function Etude({ lang }: { lang: Lang }) {
-  const ref = useRef<HTMLDivElement>(null), [vue, setVue] = useState('piste'), [jantes, setJantes] = useState<'lune' | 'turbine' | 'bras'>('turbine')
-  useEffect(() => { Object.assign(window, { piste, setVue, setJantes }) }, [])
+  const ref = useRef<HTMLDivElement>(null), dernier = useRef(-1), [config, setConfig] = useState<Config>(depart), fige = usePrefs(p => p.reduit)
   useImage(ref, (_, dt) => {
-    piste.v += (piste.cible - piste.v) * Math.min(1, dt * 3); piste.s += piste.v * 60 * dt
-    const a = ambiance(piste.h), el = ref.current!, h = (piste.horizon * 100).toFixed(2)
-    el.style.background = `linear-gradient(${a.zen}, ${a.mi} ${+h * .6}%, ${a.hor} ${h}%, ${a.hor} ${h}%, ${a.mi} ${+h * 1.4}%, ${a.zen} ${+h * 2}%)`
+    avancer(dt, fige)
+    ref.current!.style.setProperty('--s', (piste.s % 1e5).toFixed(2))
+    if (Math.abs(piste.v - dernier.current) > .0004) { dernier.current = piste.v; ref.current!.style.setProperty('--v', piste.v.toFixed(4)) }
   })
-  return <section data-theme="chaux" style={{ height: '200vh' }} lang={lang}><div ref={ref} style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'clip' }}>
-    <Scene immediat gl={{ toneMapping: THREE.NeutralToneMapping }} camera={{ position: [6, .6, 15], fov: 21 }}>
-      <Regie config={{ laque: laques[0], jantes }} vue={vue} /><Sol /><Voiture config={{ laque: laques[0], jantes }} />
-    </Scene>
-  </div></section>
+  return (
+    <div ref={ref} className={`${s.velocity} ${anybody.variable}`} style={{ '--a': config.laque.a, '--b': config.laque.b, '--sur': config.laque.sur, '--marque': config.laque.marque } as CSSProperties}>
+      <Piste lang={lang} config={config} choisir={c => setConfig(k => ({ ...k, ...c }))} />
+      <Raisons lang={lang} />
+      <Nuit lang={lang} />
+      <Bord lang={lang} />
+      <Fiche lang={lang} config={config} />
+      <Poche lang={lang} config={config} />
+      <Capot lang={lang} />
+    </div>
+  )
 }

@@ -1,0 +1,59 @@
+.offres { --fosse: clamp(30rem, 57vw, 66rem); position: relative; overflow: clip; padding: clamp(5rem, 9vw, 9rem) 0 var(--respiration); background: linear-gradient(var(--nuit), #071a17); }
+.haut { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-items: end; padding-inline: var(--marge); }
+.haut > :first-child { grid-column: 1 / 6; }
+.haut > p { grid-column: 6 / -1; }
+.coupe { position: relative; margin-top: clamp(5rem, 9vw, 9rem); --pas: 25vw; }
+/* une seule nappe relie les quatre bassins, comme un bief au-dessus des écluses */
+.surface { --fond: #8fc3b1; position: absolute; z-index: 0; inset: 0 0 auto; height: 2.2rem; background: var(--fond); }
+.bassins { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); height: calc(var(--fosse) * 1.16 + 2.2rem); }
+.puits { position: relative; display: block; text-align: left; height: calc(var(--fosse) * var(--h) + 2.2rem); padding-top: 2.2rem; color: var(--ecume); }
+.nom { position: absolute; z-index: 2; bottom: calc(100% + 3rem); left: var(--marge); font: 400 clamp(1.2rem, 2.5vw, 3rem)/1 var(--affiche); letter-spacing: -.035em; opacity: .82; transition: opacity .3s; font-variation-settings: 'EROS' 100; transition: font-variation-settings .6s var(--riviere), opacity .3s; }
+.puits[aria-pressed='true'] .nom, .puits:hover .nom { opacity: 1; font-variation-settings: 'EROS' 0; }
+.eau { position: absolute; inset: 2.1rem 0 0; overflow: hidden; background: linear-gradient(#8fc3b1, #5f9d8a 5rem, #2c6b5c 60%, #1d5346); background-size: 100% var(--fosse); border-inline: 3px solid #071a17; transition: filter .5s; filter: saturate(.72) brightness(.72); }
+.puits[aria-pressed='true'] .eau { filter: none; }
+@media (hover: hover) { .puits:hover .eau { filter: none; } }
+.puits[data-sans] .eau { mask: linear-gradient(#000 40%, transparent); border-bottom: 0; }
+/* sédiment : la hauteur entre le bas et le haut de la fourchette */
+.eau i { position: absolute; inset: auto 0 0; height: calc(var(--fosse) * (var(--h) - var(--b))); background: repeating-linear-gradient(-52deg, rgb(221 143 103 / .5) 0 1.5px, transparent 1.5px 13px), linear-gradient(rgb(221 143 103 / .05), rgb(221 143 103 / .4)); border-top: 1.5px solid rgb(246 195 164 / .8); }
+.puits:not([data-sans])::after { content: ''; position: absolute; inset: 100% 0 auto; height: 10px; background: linear-gradient(#f2bc9d, #b0653f 60%, #5c2a14); }
+.fond { position: absolute; z-index: 2; right: 1.1rem; bottom: 1rem; font: 400 clamp(1.05rem, 1.9vw, 2.2rem)/1 var(--affiche); letter-spacing: -.03em; text-shadow: 0 1px 6px rgb(7 26 23 / .8); }
+.puits[data-sans] .fond { left: 1.4rem; right: 1.2rem; bottom: 12%; font: italic 400 var(--t-chapo)/1.3 var(--texte); letter-spacing: 0; }
+.puits:focus-visible { outline-offset: -6px; z-index: 3; }
+.plomb { position: absolute; z-index: 2; top: -1.1rem; left: 0; width: 25%; height: calc(var(--fosse) * var(--prof) + 3.3rem); pointer-events: none; transform: translateX(calc(var(--n) * 100%)); transition: transform .7s var(--tour), height .9s .25s var(--tour); }
+.plomb::before { content: ''; position: absolute; left: 34%; top: 0; bottom: 2.6rem; width: 2px; background: #ffdcc4; }
+.plomb::after { content: ''; position: absolute; left: calc(34% - 2.2rem); top: -.35rem; width: 4.4rem; height: .8rem; background: linear-gradient(#f2bc9d, #8b4526); clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+.plomb i { position: absolute; left: calc(34% - .68rem); bottom: 0; width: 1.5rem; height: 2.7rem; background: linear-gradient(90deg, #7c3c20, #f7cbae 38%, #dd8f67 60%, #6b2f1a); clip-path: polygon(28% 0, 72% 0, 100% 26%, 100% 52%, 50% 100%, 0 52%, 0 26%); }
+
+/* la fiche occupe la roche, sous les deux bassins peu profonds */
+.fiches { position: relative; z-index: 2; width: 50vw; margin-top: calc(var(--fosse) * -.6 - 0px); padding: 0 clamp(1.5rem, 4vw, 5rem) 0 var(--marge); min-height: calc(var(--fosse) * .6); }
+.fiche h3 { font-size: clamp(1.8rem, 3.3vw, 3.8rem); line-height: 1; }
+.qui { margin: 1rem 0 1.4rem; font-size: var(--t-chapo); line-height: 1.42; }
+.prix strong { margin-right: .4em; }
+.prix strong, .exemple strong { font: 400 var(--t-3)/1.1 var(--affiche); letter-spacing: -.025em; color: var(--accent); }
+.fiche dl { margin: 1.2rem 0 1.8rem; }
+.fiche dl > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0 1.2rem; padding: .6rem 0; border-top: 1px solid var(--ligne); }
+.fiche dt { font-weight: 650; color: var(--fort); line-height: 1.4; }
+.exemple { margin: 1rem 0 1.8rem; }
+.mention { margin-top: 1.4rem; max-width: 34em; }
+:global(.js) .fiche:not([data-actif]) { display: none; }
+:global(html:not(.js)) .fiches { width: auto; margin-top: 4rem; }
+:global(html:not(.js)) .fiche + .fiche { margin-top: 4rem; }
+@media (prefers-reduced-motion: no-preference) { .fiche[data-actif] { animation: fiche .5s .18s var(--tour) both; } @keyframes fiche { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-1rem -100vw -1rem -1rem); } } }
+
+@media (max-width: 1100px) and (min-width: 761px) { .offres { --fosse: 38rem; } .fiches { margin-top: calc(var(--fosse) * -.58); } .fiche dl > div { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .offres { --fosse: 17rem; }
+  .haut { display: block; }
+  .haut p { margin-top: 1rem; }
+  .coupe { margin-top: 6.5rem; }
+  .nom { left: .6rem; font-size: 4.5vw; letter-spacing: -.04em; white-space: nowrap; bottom: calc(100% + 1.5rem); }
+  .puits:nth-child(odd) .nom { bottom: calc(100% + 3.1rem); }
+  .puits:last-child .nom { left: auto; right: .5rem; }
+  .fond { right: .35rem; bottom: .5rem; font-size: 3.7vw; }
+  .puits[data-sans] .fond { left: .5rem; right: .3rem; font-size: .95rem; line-height: 1.2; }
+  .puits:not([data-sans]) .fond { bottom: auto; top: calc(100% + .9rem); }
+  .plomb::before { left: 50%; } .plomb i { left: calc(50% - .5rem); width: 1.1rem; height: 1.9rem; } .plomb::before { bottom: 1.8rem; } .plomb::after { left: calc(50% - 1.4rem); width: 2.8rem; height: .6rem; }
+  .fiches { width: auto; margin-top: 2.2rem; padding-inline: var(--marge); min-height: 0; }
+  .fiche dl > div { grid-template-columns: 1fr; }
+  .fiche h3 { font-size: 2rem; }
+}

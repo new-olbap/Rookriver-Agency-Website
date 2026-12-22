@@ -1,9 +1,12 @@
 import type { L } from '@/lib/i18n'
+import { ui } from './interface'
 
-/** Les sept concepts studio. Aucun n'est un client : l'étiquette « Concept studio » est affichée partout où ils apparaissent. */
+/** Deux outils réels et terminés, puis sept concepts du studio. L'étiquette de `marque()` est affichée partout où un projet apparaît. */
 export type Projet = {
   slug: string
   nom: string
+  /** outil réel et terminé, décrit avec les seuls faits de son dépôt ; absent : concept du studio, sans client */
+  reel?: true
   genre: L
   resume: L
   /** liquide dans lequel la couronne du projet est figée sur la page Créations */
@@ -16,6 +19,21 @@ export type Projet = {
 }
 
 export const projets: Projet[] = [
+  {
+    slug: 'majstock', nom: 'MAJSTOCK', reel: true,
+    genre: { fr: 'mise à jour de stock pour Shopify', en: 'stock updates for Shopify' },
+    resume: { fr: 'Le fichier du fournisseur d’un côté, la boutique de l’autre. L’outil compare, signale et prépare la mise à jour. Vous validez.', en: 'The supplier’s file on one side, the shop on the other. The tool compares, flags and prepares the update. You approve it.' },
+    liquide: { fr: 'encre de tampon', en: 'stamp ink' }, fond: '#c89a63', texte: '#1a120a', accent: '#0b6b34',
+    services: [{ fr: 'Outil web', en: 'Web tool' }, { fr: 'Automatisation', en: 'Automation' }, { fr: 'Fichiers Excel et CSV', en: 'Excel and CSV files' }],
+  },
+  {
+    // le nom de l'entreprise n'est pas affiché : à ajouter ici seulement avec son accord
+    slug: 'penelope', nom: 'PÉNÉLOPE', reel: true,
+    genre: { fr: 'agent IA d’une entreprise de chauffage', en: 'AI agent for a heating company' },
+    resume: { fr: 'Elle retrouve le client, propose les lignes du devis, puis s’arrête. Rien ne s’enregistre sans un clic humain.', en: 'It finds the customer, drafts the quote lines, then stops. Nothing is saved without a human click.' },
+    liquide: { fr: 'teinture', en: 'dye' }, fond: '#ddd04a', texte: '#211810', accent: '#8f1626',
+    services: [{ fr: 'Assistant IA', en: 'AI assistant' }, { fr: 'Dictée vocale', en: 'Voice dictation' }, { fr: 'Logiciel métier', en: 'Trade software' }],
+  },
   {
     slug: 'eclat', nom: 'ÉCLAT',
     genre: { fr: 'maison de parfum', en: 'perfume house' },
@@ -48,7 +66,7 @@ export const projets: Projet[] = [
     slug: 'velocity', nom: 'VELOCITY',
     genre: { fr: 'véhicule électrique', en: 'electric vehicle' },
     resume: { fr: 'Un configurateur qui se conduit : la peinture, la route et la lumière réagissent à la vitesse.', en: 'A configurator you can drive: paint, road and light all react to speed.' },
-    liquide: { fr: 'laque', en: 'lacquer' }, fond: '#0f1012', texte: '#f3f1ec', accent: '#e8371b',
+    liquide: { fr: 'laque', en: 'lacquer' }, fond: '#f3b6ae', texte: '#3a0d08', accent: '#b41c06',
     services: [{ fr: 'Configurateur 3D', en: '3D configurator' }, { fr: 'Temps réel', en: 'Real time' }, { fr: 'Lancement de produit', en: 'Product launch' }],
   },
   {
@@ -66,3 +84,7 @@ export const projets: Projet[] = [
     services: [{ fr: 'Portfolio', en: 'Portfolio' }, { fr: 'CV interactif', en: 'Interactive CV' }, { fr: 'Petit budget', en: 'Small budget' }],
   },
 ]
+
+export const reels = projets.filter(p => p.reel), concepts = projets.filter(p => !p.reel)
+export const marque = (p: Projet) => p.reel ? ui.marqueReel : ui.marqueConcept
+export const marqueLongue = (p: Projet) => p.reel ? ui.marqueReelLong : ui.marqueConceptLong

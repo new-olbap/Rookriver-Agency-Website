@@ -15,7 +15,7 @@ import { chiffrer, devisOffre, euros, fourchette, type Choix } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import type { Chute } from './Bassin'
 import { Champs } from './Champs'
-import { estSujet, facultatifs, fautes as verifierTout, fichiersBons, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Fautes, type Question, type Valeurs } from './lettre'
+import { deux, estSujet, facultatifs, fautes as verifierTout, fichiersBons, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Fautes, type Question, type Valeurs } from './lettre'
 import s from './Conversation.module.css'
 
 const Bassin = dynamic(() => import('./Bassin').then(m => m.Bassin), { ssr: false })
@@ -39,7 +39,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   const scene = useRef<HTMLElement>(null), poste = useRef<HTMLDivElement>(null), gouttes = useRef<Chute[]>([]), ouvert = useRef(0), bouge = useRef(false), piege = useRef<HTMLInputElement>(null)
 
   const suite = parcours(v.sujet), rang = ici === 'fin' ? suite.length : suite.indexOf(ici), nom = prenom(v.nom)
-  const joint = useMemo(() => [choix && resumer(choix, lang), depart.vu && `${T.vu[lang]} : ${depart.vu}`].filter(Boolean).join('\n\n'), [choix, depart.vu, lang])
+  const joint = useMemo(() => [choix && resumer(choix, lang), depart.vu && T.vu[lang] + deux(lang) + depart.vu].filter(Boolean).join('\n\n'), [choix, depart.vu, lang])
   const poser = (c: keyof Valeurs, x: string) => { setV(a => ({ ...a, [c]: x })); setFautes(({ [c]: _, ...reste }) => reste); if (etat !== 'envoi') setEtat('ecrit') }
 
   const zero = () => { setV(vide); setFaits([]); setFichiers([]); setFautes({}); setRestaure(false); setChoix(null); setEtat('ecrit'); setIci('nom'); ouvert.current = Date.now(); localStorage.removeItem(CLE) }
@@ -156,14 +156,14 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     const l = P.filter(p => liste.includes(p.champ) && (p.mot || (p.champ === ici && !tout)))
     return l.length > 0 && <p>{l.map(p => <span key={p.champ} className={s.phrase} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot
       ? <a href="#lettre-question" className={p.champ === 'description' ? s.recit : s.mot} data-mot={p.champ === 'description' ? undefined : ''} onClick={vers(p.champ)}>{p.champ === 'description' && p.mot.length > 230 ? p.mot.slice(0, 220).trimEnd() + '…' : p.mot}<span className="vh">, {T.modifier[lang]}</span></a>
-      : <span className={s.blanc} />}{p.mot && p.apres} </span>)}</p>
+      : <span className={s.blanc} />}{p.apres} </span>)}</p>
   }
   const lettre = <>
-    <p className={s.enseigne}><Nom />{nom && <span className={s.avec}> &amp; {nom}</span>}</p>
+    <p className={s.enseigne}><Nom />{' '}{nom && <span className={s.avec}>&amp; {nom}</span>}</p>
     <div className={s.corps}>
       {ecrire(['nom', 'entreprise', 'sujet'])}{ecrire(['description'])}{ecrire(['budget', 'date'])}{ecrire(['reponse', 'courriel'])}
       {fichiers.length > 0 && <p className={s.annexe}><Icone nom="jointe" /> {fichiers.map(x => x.name).join(', ')}</p>}
-      {depart.vu && <p className={s.annexe}>{T.vu[lang]} : {depart.vu}</p>}
+      {depart.vu && <p className={s.annexe}>{T.vu[lang]}{deux(lang)}{depart.vu}</p>}
       {choix && <Estimation {...{ choix, lang }} retirer={() => setChoix(null)} />}
     </div>
   </>
@@ -171,7 +171,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
 
   return (
     <section ref={scene} className={s.scene} data-theme="nuit" data-etat={etat === 'livre' ? 'livre' : undefined} data-tout={tout || undefined} aria-label={T.lettre[lang]}>
-      <div className={s.eau}><Bassin faits={tout ? 0 : poses} total={suite.length} {...{ phase, gouttes, scene }} /></div>
+      <div className={s.eau}><Bassin faits={tout ? 0 : poses} total={tout ? 0 : suite.length} {...{ phase, gouttes, scene }} /></div>
       <div className={s.plan}>
         <div className={s.titre}>
           <Titre niveau={1} className={etat === 'livre' ? 'vh' : s.h1} sortie={false}>{T.titre[lang]}</Titre>
@@ -203,7 +203,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
               {ici === 'sujet' && <div className={s.options}>{(Object.keys(sujets) as Sujet[]).map(k => option('sujet', k, sujets[k][lang]))}</div>}
               {ici === 'reponse' && <div className={s.options}>
                 {(Object.keys(reponses) as (keyof typeof reponses)[]).map(k => option('reponse', k, reponses[k][lang], k !== 'telephone'))}
-                {v.reponse === 'telephone' && <div className={s.tel}><label htmlFor="pas-telephone">{TEL[lang]}</label><input id="pas-telephone" className={s.saisie} type="tel" autoComplete="tel" enterKeyHint="next" value={v.telephone} onChange={e => poser('telephone', e.target.value)} aria-invalid={!!fautes.telephone || undefined} aria-describedby={fautes.telephone ? 'pas-faute' : undefined} /></div>}
+                {v.reponse === 'telephone' && <div className={s.tel}><label htmlFor="pas-telephone">{TEL[lang]}</label><input id="pas-telephone" autoFocus className={s.saisie} type="tel" autoComplete="tel" enterKeyHint="next" value={v.telephone} onChange={e => poser('telephone', e.target.value)} aria-invalid={!!fautes.telephone || undefined} aria-describedby={fautes.telephone ? 'pas-faute' : undefined} /></div>}
               </div>}
               {ici === 'budget' && <div className={`${s.options} ${s.serre}`}>
                 {(['essentiel', 'signature', 'immersion'] as const).map(k => { const prix = fourchette(devisOffre(k)!.cuivre, lang); return option('budget', `${offres[k].nom[lang]}, ${prix}`, <><span>{offres[k].nom[lang]}</span> <small>{prix}</small></>) })}
@@ -236,13 +236,13 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   )
 }
 const ordreEcran = ['nom', 'courriel', 'sujet', 'entreprise', 'description', 'budget', 'date', 'reponse', 'telephone', 'fichiers']
-const TEL = { fr: 'À quel numéro ?', en: 'On which number?' }
+const TEL = { fr: 'À quel numéro ?', en: 'On which number?' }
 
 function Estimation({ choix, lang, retirer }: { choix: Choix; lang: Lang; retirer: () => void }) {
   const d = chiffrer(choix)
   return (
     <details className={s.estimation}>
-      <summary>{T.estimation[lang]} : {fourchette(d.cuivre, lang)}</summary>
+      <summary>{T.estimation[lang]}{deux(lang)}{fourchette(d.cuivre, lang)}</summary>
       <ul>{d.lignes.map(l => <li key={l.id}><span>{l.nom[lang]}</span><span>{l.compris ? (lang === 'fr' ? 'compris' : 'included') : [l.cuivre[1] && fourchette(l.cuivre, lang), l.eau[1] && `${fourchette(l.eau, lang)} ${T.parMois[lang]}`].filter(Boolean).join(', ')}</span></li>)}</ul>
       <p className="petit">{mention[lang]}{!valide && ` ${provisoire[lang]}`}</p>
       <button type="button" className={s.trait} onClick={retirer}>{T.retirer[lang]}</button>

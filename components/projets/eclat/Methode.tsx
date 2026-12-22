@@ -25,7 +25,7 @@ export function Methode({ lang }: { lang: Lang }) {
     const io = new IntersectionObserver(async ([x]) => { // le film ne se calcule que si l'on s'en approche
       if (!x.isIntersecting) return
       io.disconnect(); const police = getComputedStyle(titre.current!).fontFamily.split(',')[0]; await document.fonts.load(`900 40px ${police}`)
-      await rassembler(encre(mot, police), 128, 72, P, (Q, k) => { if (k % 2 === 0 && vivant) { photos.push(Q.slice()); e.vu = -1 } })
+      await rassembler(encre(mot, police), 128, 72, P, (Q, k, n) => { if (k % 2 === 0 && vivant) { photos.push(k < n ? Q.map((v, i) => v / (i % 2 ? 72 : 128)) : Q.slice()); /* en cours de calcul, les points sont en cases de l'image */ e.vu = -1 } })
     }, { rootMargin: '100%' }); io.observe(section.current!)
     return () => { vivant = false; io.disconnect() }
   }, [mot])
@@ -38,7 +38,7 @@ export function Methode({ lang }: { lang: Lang }) {
     const e = f.current, c = toile.current!, w = c.clientWidth, h = c.clientHeight, dpr = Math.min(1.5, devicePixelRatio)
     if (e.vu === e.k && c.width === Math.round(w * dpr)) return
     e.vu = e.k; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
-    const x = c.getContext('2d')!, n = e.photos.length - 1, u = Math.min(n, e.k ** 1.15 * 27), i = Math.min(Math.max(0, n - 1), u | 0), v = u - i, A = e.photos[i], B = e.photos[Math.min(n, i + 1)] // le film s'affiche pendant qu'il se calcule
+    const x = c.getContext('2d')!, n = e.photos.length - 1, u = Math.min(n, e.k ** .75 * 27), i = Math.min(Math.max(0, n - 1), u | 0), v = u - i, A = e.photos[i], B = e.photos[Math.min(n, i + 1)] // le film s'affiche pendant qu'il se calcule
     const L = c.width, H = c.height, g = L / e.grille[0] * .5
     x.globalCompositeOperation = 'lighter'; x.fillStyle = `rgba(255, 214, 138, ${.42 + e.k * .2})`
     for (let j = 0; j < A.length; j += 2) x.fillRect((A[j] + (B[j] - A[j]) * v) * L - g / 2, (A[j + 1] + (B[j + 1] - A[j + 1]) * v) * H - g / 2, g, g)

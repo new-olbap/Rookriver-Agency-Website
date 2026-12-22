@@ -9,7 +9,7 @@
 .ligne h3 { font-size: clamp(1.9rem, 5.4vw, 6rem); line-height: 1.04; letter-spacing: -.045em; font-variation-settings: 'EROS' 0; transition: font-variation-settings .7s var(--riviere); }
 .prix { white-space: nowrap; } .prix b { margin-left: .25em; font: 400 var(--t-3)/1 var(--affiche); letter-spacing: -.02em; color: var(--fort); }
 @media (hover: hover) { .ligne:not([open]) summary:hover { padding-left: 3.5vw; background: var(--creux); } .ligne summary:hover h3 { font-variation-settings: 'EROS' 100; } }
-.ligne[open] summary { color: var(--bronze); } .ligne[open] h3, .ligne[open] b { color: var(--bronze); }
+.ligne[open] summary { color: var(--bronze); } .ligne[open] h3, .ligne[open] .prix b { color: var(--bronze); }
 .dedans { display: grid; grid-template-columns: 2fr 5fr; gap: clamp(1.4rem, 4vw, 5rem); padding: 1.2rem var(--marge) 3.4rem 0; }
 .ligne:nth-child(even) .dedans { grid-template-columns: 5fr 2fr; } .ligne:nth-child(even) .dedans > p { order: 2; }
 .dedans > p { font-size: var(--t-4); line-height: 1.45; max-width: 22em; }

@@ -52,7 +52,7 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
       <p className={`petit ${s.mention}`}>{mentions.join(' ')}</p>
 
       <div className={s.nommer}>
-        <p className={s.enseigne} aria-live="polite">{nomComplet(tour.nom)}</p>
+        <p className={s.enseigne} aria-live="polite">{nomComplet(tour.nom || (lang === 'fr' ? 'vous' : 'you'))}</p>
         <label><span>{R.nom[lang]}</span><input value={tour.nom} maxLength={80} autoComplete="name" onChange={e => nommer(e.target.value)} /></label>
         <p className="petit">{R.nomAide[lang]}</p>
       </div>

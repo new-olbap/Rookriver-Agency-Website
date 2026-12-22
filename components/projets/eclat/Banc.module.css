@@ -32,7 +32,7 @@
 .lampe:active svg { scale: .84; }
 
 /* ---- commandes : posées sur la table, elles s'en vont avec le défilement */
-.commandes { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 34rem; padding: 0 var(--marge) 2.2rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; pointer-events: none; }
+.commandes { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 34rem; padding: 0 var(--marge) 2.2rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; pointer-events: none; opacity: calc(1 - var(--q, 0) * 5); }
 .commandes > * { pointer-events: auto; }
 .legende { width: 21rem; }
 .marque { margin-bottom: .5rem; font-size: 1.0625rem; }
@@ -84,6 +84,9 @@
 }
 @media (max-width: 859px) {
   .commandes { padding-bottom: 5.4rem; }
+  /* une seule ligne : la lampe passe juste en dessous */
+  .marque { top: 5rem; font-size: 1rem; white-space: nowrap; }
+  .marque strong { display: inline; margin-right: .2em; }
   .plateau { --sol: 41svh; }
   .repli img { height: auto; width: 100%; }
   /* pendant la saisie, le champ prend toute la rangée */

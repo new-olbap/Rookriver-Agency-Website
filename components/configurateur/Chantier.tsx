@@ -19,7 +19,7 @@ const depart = () => ({ front: .8, chaud: .3, ouv: [0, 0] as [number, number], n
 export type Simulation = ReturnType<typeof depart>
 /** hauteur coulée après 0, 1, 2… réponses : les planchers de la tour, puis la couronne */
 const FRONTS = [.8, 2.2, 3.9, 5.6, 7.3, 8.46, 9.3]
-const PLANS = { large: { z: 25.5, sx: .5, part: .7, fin: { z: 31, sx: .56, part: .74 } }, moyen: { z: 27, sx: .46, part: .7, fin: { z: 36, sx: .6, part: .72 } }, etroit: { z: 21, sx: .44, part: .84, fin: { z: 21, sx: .44, part: .84 } } }
+const PLANS = { large: { z: 25.5, sx: .5, part: .7, fin: { z: 31, sx: .56, part: .74 } }, moyen: { z: 27, sx: .46, part: .7, fin: { z: 36, sx: .6, part: .72 } }, etroit: { z: 23.5, sx: .46, part: .87, fin: { z: 23.5, sx: .46, part: .87 } } }
 const OEIL = 1.7, TAN = 2 * Math.tan(Math.PI / 12)
 
 export function Chantier({ racine, lang, etape, choix, coules, quandBudget }: { racine: RefObject<HTMLElement | null>; lang: Lang; etape: number; choix: Choix; coules: number; quandBudget: (e: number) => void }) {
@@ -51,7 +51,7 @@ export function Chantier({ racine, lang, etape, choix, coules, quandBudget }: { 
     const K = k.z * TAN, part = k.part - (k.niveau + 1.35 - OEIL) / K, g = k.part * K + OEIL
     Object.assign(plan.current, { z: k.z, sx: k.sx, sy: 1 - 2 * part, tour: k.angle, niveau: k.niveau })
     const st = racine.current!.style, rgb = (c: number[]) => `rgb(${c.map(x => Math.round(255 * Math.min(1, x) ** .4545)).join(' ')})`
-    const vars: Record<string, string | number> = { g, K, u: `${H / K}px`, cx: `${(50 + k.sx * 50)}%`, horizon: `${part * 100}%`, front: Math.min(k.front, 12), chaud: k.chaud, o0: k.ouv[0], o1: k.ouv[1], niveau: k.niveau, nu: rgb(k.nu), brun: rgb(k.brun), vert: k.age }
+    const vars: Record<string, string | number> = { g, K, u: `${H / K}px`, cx: `${(50 + k.sx * 50)}%`, horizon: `${part * 100}%`, front: Math.min(k.front, 12), chaud: k.chaud, o0: k.ouv[0], o1: k.ouv[1], niveau: k.niveau, nu: rgb(k.nu), brun: rgb(k.brun), patine: k.age }
     for (const n in vars) { const x = vars[n], t = typeof x === 'number' ? x.toFixed(3) : x; st.setProperty('--' + n, t) }
   })
 
@@ -83,11 +83,12 @@ function Dessin({ choix, roue, fiches, etiquette }: { choix: Choix; roue: boolea
     <svg className={s.svg} viewBox="-9 -9 18 10" overflow="visible" role="img" aria-label={etiquette}>
       <clipPath id={id}><rect x="-9" y="0" width="18" height="20" className={s.coupe} /></clipPath>
       <clipPath id={id + 'v'}><rect x="-9" y="-20" width="18" height="20" className={s.coupe} /></clipPath>
+      <clipPath id={id + 'f'}><rect x="-9" y="0" width="18" height=".5" className={s.coupe} /></clipPath>
       {/* le plan de ce qui reste à couler, visible même derrière la 3D */}
       <g className={`${s.monte} ${s.plan}`}>{pieces.map((p, i) => <g key={i} style={{ '--d': decale[i] } as CSSProperties} className={s.piece}><g clipPath={`url(#${id}v)`}><Traces t={p.traces.filter(x => !['hachure', 'rivets', 'riviere'].includes(x.r))} /></g></g>)}</g>
       <g className={`${s.monte} ${s.solide}`}>
         {pieces.map((p, i) => p.salle && <g key={'s' + i} style={{ '--d': decaleSalle[i] } as CSSProperties} className={s.piece}><Traces t={p.salle} /></g>)}
-        {pieces.map((p, i) => <g key={i} style={{ '--d': decale[i] } as CSSProperties} className={s.piece}><g clipPath={`url(#${id})`}><Traces t={p.traces} /><rect x="-3" y="0" width="6" height=".42" className={s.fusion} /></g></g>)}
+        {pieces.map((p, i) => <g key={i} style={{ '--d': decale[i] } as CSSProperties} className={s.piece}><g clipPath={`url(#${id})`}><Traces t={p.traces} /><g clipPath={`url(#${id}f)`} className={s.fusion}><Traces t={p.traces.filter(x => ['gauche', 'centre', 'droite'].includes(x.r))} /></g></g></g>)}
         <g className={s.lac}><rect x="-60" y="0" width="120" height="40" /><path d="M-60 0H60" /></g>
         {(Object.keys(objets) as IdFonction[]).map(f => <g key={f} className={s.pose} data-ici={choix.fonctions.includes(f) || undefined}><Traces t={objets[f]!} /></g>)}
       </g>

@@ -73,7 +73,7 @@
 .page[data-style='surmesure'] { background: #e8ebe9; color: #1d2b27; outline: 2px dashed #1d2b27; outline-offset: -.7rem; }
 .page[data-style='surmesure'] .accroche { font-family: var(--affiche); font-variation-settings: 'EROS' calc(var(--x) * 100); font-size: calc(1.5rem + var(--y) * .9rem); }
 
-.fonctions { display: grid; gap: .8rem; width: 100%; }
+.fonctions { display: grid; gap: .6rem; width: 100%; }
 .pages { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 1rem; }
 .pages output { font: 400 1.6rem/1 var(--affiche); letter-spacing: -.03em; }
 .pages input, .vanne { grid-column: 1 / -1; appearance: none; width: 100%; height: 2.75rem; background: none; cursor: grab; }
@@ -86,11 +86,12 @@
 .assise { border: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 3px; }
 .assise legend { padding: 0; margin-bottom: .3rem; font-size: var(--t-petit); font-weight: 650; }
 .bloc { flex: 1 1 auto; padding: .55rem .9rem; min-height: 2.75rem; display: flex; align-items: center; background: var(--plaque); line-height: 1.2; }
-.detail { min-height: 4.7em; padding-top: .7rem; border-top: 1.5px solid var(--ciel-lettres); }
+.detail { min-height: 3.9em; padding-top: .7rem; border-top: 1.5px solid var(--ciel-lettres); }
 
 .budget { width: 100%; display: grid; gap: .6rem; }
-.somme { display: flex; align-items: baseline; width: fit-content; max-width: 100%; font: 400 min(10vw, 19svh)/1 var(--affiche); letter-spacing: -.05em; color: var(--ciel-lettres); border-bottom: 2px solid; }
-.somme input { field-sizing: content; width: calc(var(--n) * .76em); min-width: .8em; max-width: calc(50vw - .8em); height: 1.1em; line-height: 1; padding: 0; border: 0; background: none; letter-spacing: inherit; outline: none; }
+.somme { display: flex; align-items: baseline; width: fit-content; max-width: 100%; font: 400 min(10vw, 19svh)/.86 var(--affiche); letter-spacing: -.05em; color: var(--ciel-lettres); border-bottom: 2px solid; margin-top: .12em; }
+.somme > span[aria-hidden]:last-child { margin-left: .12em; }
+.somme input { field-sizing: content; width: calc(var(--n) * .76em); min-width: .8em; max-width: calc(50vw - .8em); height: 1.2em; line-height: 1.2; margin-block: -.16em; padding: 0; border: 0; background: none; letter-spacing: inherit; outline: none; }
 .somme:focus-within { border-bottom-width: 5px; margin-bottom: -3px; }
 .somme input::placeholder { color: inherit; opacity: .4; }
 .vanne { height: 4rem; }
@@ -98,12 +99,12 @@
 .vanne::-moz-range-track { height: 1.6rem; border: 2px solid var(--ciel-lettres); background: linear-gradient(var(--oxyde) 0 0) 0 / calc(var(--v) * 100%) 100% no-repeat var(--plaque); }
 .vanne::-webkit-slider-thumb { appearance: none; width: 2.75rem; height: 2.75rem; margin-top: calc(-.7rem); background: var(--ciel-lettres); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 .vanne::-moz-range-thumb { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0; background: var(--ciel-lettres); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-.verdict { display: grid; justify-items: start; gap: .8rem; padding: .9rem 1.1rem 1rem; background: var(--plaque); max-width: 36rem; min-height: 5.4rem; }
+.verdict { display: grid; justify-items: start; gap: .8rem; padding: .9rem 1.1rem 1rem; background: var(--plaque); max-width: 36rem; min-height: 5.4rem; margin-bottom: .8rem; }
 
 .rythmes { width: 100%; border-top: 1.5px solid var(--ciel-lettres); }
-.rythme { padding: 1rem .8rem 1.1rem 0; border-bottom: 1px solid var(--ligne); transition: padding .3s var(--tour); }
+.rythme { padding: .9rem .8rem 1rem 0; border-bottom: 1px solid var(--ligne); transition: padding .3s var(--tour); }
 .rythme:has(:checked) { padding-left: .8rem; padding-right: 0; }
-.rythme strong { display: block; font: 400 clamp(1.7rem, 3.3vw, 3.5rem)/1 var(--affiche); letter-spacing: -.04em; }
+.rythme strong { display: block; font: 400 clamp(1.5rem, 2.7vw, 3.2rem)/1 var(--affiche); letter-spacing: -.04em; }
 .rythme span { display: block; }
 .temps { display: block; position: relative; height: 10px; margin: .8rem 0 .5rem; }
 .temps::before, .temps::after { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--b) * 100%); border: 1.5px solid currentColor; }

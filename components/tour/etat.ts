@@ -13,6 +13,7 @@ export const creerEtat = () => {
     uNu: { value: new Color().setRGB(.95, .56, .437) }, uBrun: { value: new Color().setRGB(.36, .135, .085) }, uPoli: { value: 0 }, // métal nu, métal terni, brossage (négatif : miroir, positif : mat)
     uMiroir: { value: 0 },            // 1 pendant le rendu du reflet
     uNuit: { value: 0 },              // allume les fenêtres
+    uDebit: { value: 1 },             // largeur de la rivière sur la tour, suit la vanne
     // éclaboussure : présence, puis cotes calculées par poserCouronne
     uEclat: { value: 0 }, uH: { value: 0 }, uR0: { value: 1 }, uFl: { value: 0 }, uE: { value: .05 }, uDoigt: { value: 0 }, uPerle: { value: 0 }, uVol: { value: 0 }, uForme: { value: 0 },
     uHaut: { value: new Color('#8fc3b1') }, uHorizon: { value: new Color('#cfe3da') }, uProfond: { value: new Color('#0e3a33') }, uLettres: { value: new Color('#081714') },

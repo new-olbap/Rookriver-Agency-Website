@@ -1,6 +1,7 @@
 /* Sans JavaScript ou en mouvement réduit, tout est visible d'emblée. */
 @media (prefers-reduced-motion: no-preference) {
-  :global(.js:not([data-reduit])) .r:not([data-vu]) { animation-play-state: paused !important; }
+  /* opacity plutôt que la première image de l'animation : un élément entièrement masqué par clip-path n'est jamais « vu », et visibility le retirerait du clavier */
+  :global(.js:not([data-reduit])) .r:not([data-vu]) { animation: none !important; opacity: 0; }
   :global(.js:not([data-reduit])) .pose { animation: pose .75s var(--d) var(--tour) both; }
   :global(.js:not([data-reduit])) .monte { animation: monte 1.3s var(--d) var(--riviere) both; }
   :global(.js:not([data-reduit])) .bascule { animation: bascule 1.1s var(--d) var(--riviere) both; transform-origin: 50% 100%; }
