@@ -49,7 +49,7 @@ function Poste({ lang }: { lang: Lang }) {
       <fieldset className={s.essais}>
         <legend>{fr ? 'Écrivez sur l’étiquette, ou essayez :' : 'Write on the label, or try:'}</legend>
         {essais.map(([t, m]) => <button key={t} type="button" onClick={() => corriger(i, m)}>{t}</button>)}
-        {l.ref !== fournisseur[i].ref || l.qte !== fournisseur[i].qte ? <button type="button" className={s.sobre} onClick={() => corriger(i, fournisseur[i])}>{fr ? 'Remettre l’étiquette d’origine' : 'Put the original label back'}</button>
+        {l.ref !== fournisseur[i].ref || l.qte !== fournisseur[i].qte ? <button type="button" className={s.sobre} onClick={() => corriger(i, fournisseur[i])}>{fr ? 'Remettre l’original' : 'Restore the label'}</button>
           : t.route === 'boutique' && <button type="button" className={s.sobre} onClick={() => basculer(t.c.sku)}>{refusee ? (fr ? 'Accepter cette ligne' : 'Accept this row') : (fr ? 'Refuser cette ligne' : 'Decline this row')}</button>}
       </fieldset>
     </div>
@@ -84,7 +84,7 @@ function Registre({ lang }: { lang: Lang }) {
     </div>
     <div className={s.pied}>
       <button type="button" className={s.sortir} disabled={!n} onClick={telecharger}>{fr ? `Télécharger le fichier pour Shopify (${n})` : `Download the file for Shopify (${n})`}</button>
-      <p>{fr ? 'Un vrai fichier CSV, avec les 23 colonnes de l’export.' : 'A real CSV file, with the export’s 23 columns.'}{lang === 'en' && ' Product names stay in French, as in the demo files.'}</p>
+      <p aria-live="polite">{e.parti ? (fr ? 'Fichier téléchargé : inventaire_a_importer.csv.' : 'File downloaded: inventaire_a_importer.csv.') : fr ? 'Un vrai fichier CSV, avec les 23 colonnes de l’export.' : 'A real CSV file, with the export’s 23 columns.'}{lang === 'en' && ' Product names stay in French, as in the demo files.'}</p>
       <button type="button" className={s.zero} onClick={e.remettre}>{fr ? 'Tout remettre comme au départ' : 'Reset everything'}</button>
     </div>
   </div>

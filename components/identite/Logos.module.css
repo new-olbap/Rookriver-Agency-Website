@@ -15,11 +15,8 @@
 .fichiers a:hover { padding-left: 1.4rem; }
 .fichiers [data-bon] a { font-size: var(--t-3); }
 .regles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 6vw, 7rem); padding: clamp(4rem, 7vw, 7rem) var(--marge) 0; margin-left: 25vw; }
-.suite { display: flex; align-items: center; justify-content: flex-end; gap: 2rem; padding: clamp(4rem, 7vw, 7rem) var(--marge) 0; }
 @media (max-width: 860px) {
   .tete { display: block; }
   .tete p { margin-top: 1.2rem; }
   .regles { grid-template-columns: 1fr; margin-left: 0; gap: 1.2rem; }
-  .suite { display: block; }
-  .suite a { width: 100%; margin-top: 1rem; }
 }

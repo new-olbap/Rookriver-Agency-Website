@@ -66,7 +66,7 @@ function Scene({ m, lang }: { m: IdMetier; lang: Lang }) {
   const bilan = T.bilan[lang][b > 1 ? 1 : 0].replace('{a}', String(a)).replace('{b}', String(b)), dit = F.length === 1 ? T.une[lang] : b ? bilan : bilan.replace(/,.*/, '.')
   const avant = nouveaux.length > 3 ? [] : J.slice(0, -1).flat().slice(nouveaux.length - 4).reverse()
 
-  return <div className={s.scene}>
+  return <div>
     <div className={s.onglets} role="group" aria-label={T.changer[lang]}>{[T.client[lang], T.vous[lang]].map((x, i) => <button key={x} aria-pressed={cote === i} onClick={() => passer(i)}>{x}{i === 1 && attente > 0 && <b>+{attente}</b>}</button>)}</div>
     <div ref={ecrans} className={s.ecrans} data-cote={cote} onScroll={suivreGeste}>
       <div className={s.gauche}><Telephone m={m} lang={lang} etape={etape} r={r} erreur={erreur} repondre={repondre} suivre={suivre} sauter={sauter} fin={<div className={s.fin}>
@@ -86,9 +86,9 @@ function Scene({ m, lang }: { m: IdMetier; lang: Lang }) {
       </div>
     </div>
     <div className={s.commandes}>
-      <button onClick={() => { setLecture(false); aller(etape - 1) }} disabled={!etape} aria-label={T.retour[lang]}><Icone nom="gauche" /></button>
+      <button onClick={() => { setLecture(false); aller(etape - 1) }} aria-disabled={!etape} aria-label={T.retour[lang]}><Icone nom="gauche" /></button>
       <button className={s.lire} onClick={lire} aria-label={finie ? T.recommencer[lang] : lecture ? T.pause[lang] : T.lire[lang]}><Icone nom={finie ? 'rejouer' : lecture ? 'pause' : 'lecture'} /><span>{finie ? T.recommencer[lang] : lecture ? T.pause[lang] : T.lire[lang]}</span></button>
-      <button onClick={() => { setLecture(false); aller(etape + 1) }} disabled={finie} aria-label={T.suite[lang]}><Icone nom="droite" /></button>
+      <button onClick={() => { setLecture(false); if (!finie) aller(etape + 1) }} aria-disabled={finie} aria-label={T.suite[lang]}><Icone nom="droite" /></button>
       <ol style={{ '--e': etape / DERNIERE } as CSSProperties}>{T.etapes[lang].map((x, i) => <li key={x}><button aria-current={i === etape ? 'step' : undefined} data-fait={i <= etape || undefined} onClick={() => { setLecture(false); aller(i) }}>{x}</button></li>)}</ol>
       <p className={s.ou}>{T.etapes[lang][etape]}</p>
     </div>

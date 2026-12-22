@@ -57,7 +57,7 @@ export const suites: Partial<Record<Route, L>> = {
 /** Le menu suit la coupe de la tour, de la couronne jusqu'au lac. */
 export const etages = [
   { nom: { fr: 'La couronne', en: 'The crown' }, z: 8.6, liens: ['creations', 'labo'] },
-  { nom: { fr: 'Les étages', en: 'The floors' }, z: 5.5, liens: ['sites', 'ia', 'automatisations'] },
+  { nom: { fr: 'Les étages', en: 'The floors' }, z: 5.5, liens: ['sites', 'ia', 'automatisations', 'identite'] },
   { nom: { fr: 'La porte', en: 'The door' }, z: 1.6, liens: ['particuliers', 'professionnels'] },
   { nom: { fr: 'La rive', en: 'The shore' }, z: .4, liens: ['studio', 'tarifs', 'configurateur', 'faq', 'contact'] },
 ] as const
@@ -70,3 +70,8 @@ export const panne = {
   dire: { fr: 'Nous prévenir', en: 'Let us know' },
   accueil: { fr: 'Aller à l’accueil', en: 'Go to the home page' },
 }
+
+/** Couleurs de l'en-tête à la toute première image, avant que la page ne soit active : le thème de sa première section. tests/e2e/pages.spec.ts vérifie que c'est encore vrai. */
+const premiers: Partial<Record<Route, string>> = { accueil: 'ciel', sites: 'ciel', configurateur: 'ciel', faq: 'ciel', confidentialite: 'ciel', creations: 'chaux', studio: 'chaux', tarifs: 'chaux', mentions: 'chaux' }
+const premiersProjets: Record<string, string> = { eclat: 'ambre-banc', 'maison-aube': 'maison-vitre', individual: 'individual' }
+export const premierTheme = (route?: Route | null, slug?: string) => slug ? premiersProjets[slug] ?? 'chaux' : route ? premiers[route] ?? 'nuit' : 'chaux'

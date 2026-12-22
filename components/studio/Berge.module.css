@@ -49,9 +49,9 @@
 
 /* la consigne et le verdict n'ont de place que devant le titre */
 .berge:not([data-etape='0']) .geste { display: none; }
-.barre { position: absolute; left: var(--marge); right: var(--marge); bottom: 2.4svh; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.barre { position: absolute; left: var(--marge); right: var(--marge); bottom: 2.4svh; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 2rem; }
 .barre p { font-size: var(--t-4); line-height: 1.35; padding: .5rem .9rem; margin-left: -.9rem; background: rgb(226 234 230 / .82); }
-.barre div { display: flex; background: var(--encre); color: var(--ecume); }
+.barre div { display: flex; flex-wrap: wrap; background: var(--encre); color: var(--ecume); }
 .barre button { min-height: 2.75rem; padding: .3rem 1.1rem .4rem; font: 400 .98rem/1.1 var(--affiche); letter-spacing: -.012em; }
 .barre button[aria-pressed='true'] { background: var(--cuivre); color: #1a0903; }
 .barre button:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }

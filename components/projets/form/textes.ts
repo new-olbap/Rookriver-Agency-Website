@@ -5,7 +5,7 @@ type P = [number, number, number]
 /** Étiquettes accrochées au modèle, par dessin (0 plan, 1 coupe, 2 maquette, 3 visite). `suitLame` : reste dans le plan de coupe. `grand` : seulement sur grand écran. */
 export const REPERES: { etape: number; p: P; portrait?: P; l: L; cote?: boolean; suitLame?: boolean; grand?: boolean }[] = [
   { etape: 0, p: [-9.6, 9.4, 0], portrait: [2.6, 1.9, 0], l: { fr: 'Rue', en: 'Street' }, grand: true },
-  { etape: 0, p: [3.6, 1.7, 0], l: { fr: 'Accueil', en: 'Front desk' } },
+  { etape: 0, p: [2.8, 1.7, 0], l: { fr: 'Accueil', en: 'Front desk' } },
   { etape: 0, p: [14.9, 11.3, 0], portrait: [13.05, 11.4, 0], l: { fr: 'Niches', en: 'Reading nooks' } },
   { etape: 0, p: [12, 1.2, 0], portrait: [10.6, 2.2, 0], l: { fr: 'Ascenseur incliné', en: 'Inclined lift' } },
   { etape: 0, p: [30.4, 10.7, 0], l: { fr: 'Salon de thé', en: 'Tea room' }, grand: true },
@@ -29,7 +29,7 @@ export const COTES: { etape: number; a: P; b: P }[] = [
 
 export const T = {
   genre: { fr: 'Site d’une agence d’architecture', en: 'Website for an architecture practice' },
-  amorce: { fr: 'Ceci est un plan. Descendez : il se lève, on le coupe, on y entre.', en: 'This is a plan. Scroll down: it stands up, gets sliced, and lets you in.' },
+  amorce: { fr: 'Ceci est un plan. Descendez : il se lève, on le coupe, on y entre.', en: 'This is a plan. Scroll down: it stands up, gets sliced, and lets you in.' },
   dessins: { fr: ['Plan', 'Coupe', 'Maquette', 'Visite'], en: ['Plan', 'Section', 'Model', 'Visit'] },
   etapes: [
     { fr: ['La coupe', 'Une lame traverse la bibliothèque. Ce qu’elle touche devient bleu, le reste attend derrière.', 'Le toit reste de niveau, le sol descend vers la rivière : 3,20 m sous plafond à la porte, 7,70 m au bord de l’eau.'],

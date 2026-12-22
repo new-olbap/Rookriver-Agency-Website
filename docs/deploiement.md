@@ -74,9 +74,9 @@ Chaque service s'allume quand **toutes** ses variables sont remplies, et reste �
 | Resend | recevoir les messages par e-mail, pièces jointes comprises | `RESEND_API_KEY`, `CONTACT_DE`, `CONTACT_A` | un compte et un domaine d'envoi vérifié |
 | Zoho Mail | recevoir les messages par e-mail, sans les pièces jointes (leurs noms sont indiqués) | `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_ACCOUNT_ID`, `ZOHO_ZONE`, `CONTACT_DE`, `CONTACT_A` | une application dans la console Zoho, avec le droit d'envoyer |
 | n8n | lancer vos propres automatisations à chaque message, fichiers compris | `N8N_WEBHOOK_URL`, `N8N_WEBHOOK_SECRET` | un webhook n8n ; vérifier l'en-tête `x-rr-signature` (HMAC SHA-256 du corps reçu) |
-| Notion | créer une fiche par message | `NOTION_TOKEN`, `NOTION_DATABASE_ID`, `NOTION_TITRE` | une intégration interne, invitée dans la base |
-| CRM | créer un contact | `CRM_WEBHOOK_URL`, `CRM_WEBHOOK_TOKEN` | l'adresse d'entrée de votre CRM |
-| Base de données | garder une trace | `BDD_REST_URL`, `BDD_REST_CLE` | une table exposée en REST, par exemple Supabase |
+| Notion | créer une fiche par message, sans les pièces jointes | `NOTION_TOKEN`, `NOTION_DATABASE_ID`, `NOTION_TITRE` | une intégration interne, invitée dans la base |
+| CRM | créer un contact, sans les pièces jointes | `CRM_WEBHOOK_URL`, `CRM_WEBHOOK_TOKEN` | l'adresse d'entrée de votre CRM |
+| Base de données | garder une trace, sans les pièces jointes | `BDD_REST_URL`, `BDD_REST_CLE` | une table exposée en REST, par exemple Supabase |
 | Google Agenda | poser un rappel à la date souhaitée | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_CALENDAR_ID` | un compte de service invité dans l'agenda |
 | Assistant IA (Anthropic) | faire répondre la démonstration à des questions libres | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ASSISTANT_PLAFOND_JOUR` | une clé, le nom d'un modèle et un plafond de dépense chez Anthropic |
 | Stripe | encaisser un acompte | `PAIEMENTS_ACTIFS=oui`, `STRIPE_SECRET_KEY`, `LIENS_SECRET` | voir la partie 5 |
@@ -85,6 +85,7 @@ Chaque service s'allume quand **toutes** ses variables sont remplies, et reste �
 **Bon à savoir**
 
 - Un message n'est annoncé « envoyé » au visiteur que si l'un des services de réception l'a accepté. Google Agenda seul ne compte pas.
+- Seuls Resend et n8n transportent les pièces jointes. Sans eux, l'écran dit au visiteur que ses fichiers ne sont pas partis et lui demande de les envoyer par e-mail.
 - Tous les services branchés reçoivent le message. Si l'un tombe, les autres suffisent, et l'erreur est écrite dans le journal du serveur avec la référence du message, sans nom ni contenu.
 - Le visiteur ne reçoit pas d'accusé de réception par e-mail. C'est un choix : l'écran donne sa référence.
 - La page Confidentialité cite toute seule les services branchés.

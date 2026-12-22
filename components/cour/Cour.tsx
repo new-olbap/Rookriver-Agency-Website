@@ -4,7 +4,7 @@ import { bilan, cour as T, essayez, position } from '@/content/cour'
 import { nomsRoutes } from '@/content/routes'
 import { useIci } from '@/lib/contexte'
 import { fabriquer, glisser, N, resoudre, type Cour as Jeu, type Sens } from '@/lib/cour'
-import { pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { observerTaille, pointeur, quandPolices, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { Bouton } from '../Bouton'
@@ -24,12 +24,16 @@ const etat = (c: Jeu): Etat => ({ c, T: [], ou: milieu(c.depart), eau: 0, depuis
 export function Cour() {
   const { lang } = useIci(), reduit = useReduit(), palier = usePrefs(p => p.palier)
   const [graine, setGraine] = useState(7), c = useMemo(() => fabriquer(graine), [graine])
-  const [pos, setPos] = useState([c.depart]), [indice, setIndice] = useState<Sens | null>(null), [vise, setVise] = useState<Sens | null>(null), [arrive, setArrive] = useState(false), [pret, setPret] = useState(false)
+  const [pos, setPos] = useState([c.depart]), [indice, setIndice] = useState<Sens | null>(null), [vise, setVise] = useState<Sens | null>(null), [bute, setBute] = useState(false), [arrive, setArrive] = useState(false), [pret, setPret] = useState(false)
   const cadre = useRef<HTMLElement>(null), toile = useRef<HTMLCanvasElement>(null), plateau = useRef<HTMLDivElement>(null), texte = useRef<HTMLDivElement>(null), dessin = useRef<Dessin>(null), depart = useRef<[number, number]>(null)
   const ou = pos[pos.length - 1], chemin = useMemo(() => resoudre(c, ou), [c, ou]), mieux = useMemo(() => resoudre(c)!.length, [c])
 
-  const bouger = (x: Sens) => { setIndice(null); setPos(p => { const de = p[p.length - 1], a = glisser(c, de, x); return de === c.source || a === de ? p : [...p, a] }) }
-  const nouvelle = () => { const n = Math.floor(Math.random() * 1e9), j = fabriquer(n); setGraine(n); setPos([j.depart]); setIndice(null); setArrive(false) }
+  const bouger = (x: Sens) => {
+    const mur = glisser(c, ou, x) === ou; setIndice(null); setBute(mur)
+    if (mur) { if (dessin.current && !reduit) dessin.current.E.choc = 1; return jouer('erreur') }
+    setPos(p => { const de = p[p.length - 1], a = glisser(c, de, x); return de === c.source || a === de ? p : [...p, a] })
+  }
+  const nouvelle = () => { const n = Math.floor(Math.random() * 1e9), j = fabriquer(n); setGraine(n); setPos([j.depart]); setIndice(null); setBute(false); setArrive(false) }
 
   useEffect(() => {
     // peindre la vase et les reflets prend un instant : la page s'affiche d'abord
@@ -45,9 +49,10 @@ export function Cour() {
           return x > -w && x < C.width + w && y > w + 60 && y < C.height + w && !zones.some(r => X + w + s > r.left && X - w < r.right && Y + w + s > r.top && Y - w < r.bottom) // + s : son ombre
         })
         dessin.current = { g: t.getContext('2d')!, M: { ...M, arbres }, v, d, px, py, s: k, x: 0, y: 0, E: dessin.current?.E ?? etat(c), fond: sol(M, v, C.width, C.height, d, getComputedStyle(document.documentElement).getPropertyValue('--police-affiche') || 'sans-serif') }
+        const D = dessin.current; peindre(D.g, D.M, D.fond, D.v, D.E, 3 + D.E.depuis, D.d) // redimensionner vide la toile : on repeint tout de suite
       }
-      document.fonts.ready.then(() => { mesurer(); setPret(true) })
-      ro = new ResizeObserver(mesurer); ro.observe(cadre.current!)
+      quandPolices(cadre.current!, () => { mesurer(); setPret(true) })
+      ro = observerTaille(mesurer); ro.observe(cadre.current!)
     }, 60)
     let ro: ResizeObserver | undefined
     return () => { clearTimeout(attente); ro?.disconnect() }
@@ -81,7 +86,8 @@ export function Cour() {
     }
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
   })
-  useEffect(() => { if (arrive && cadre.current!.contains(document.activeElement)) texte.current!.focus({ preventScroll: true }) }, [arrive])
+  // les boutons changent quand l'eau revient ou repart : le foyer ne doit pas tomber dans le vide
+  useEffect(() => { const a = document.activeElement; if ((arrive || graine !== 7) && (a === document.body || cadre.current!.contains(a))) texte.current!.focus({ preventScroll: true }) }, [arrive, graine])
 
   const vers = (e: PointerEvent, de?: [number, number]): Sens | null => {
     const D = dessin.current; if (!D) return null
@@ -98,17 +104,17 @@ export function Cour() {
       <div ref={plateau} className={s.plateau} aria-hidden="true" onPointerDown={e => { depart.current = [e.clientX, e.clientY]; e.currentTarget.setPointerCapture(e.pointerId) }} onPointerUp={lacher} onPointerCancel={() => { depart.current = null }}
         onPointerMove={e => { if (e.pointerType === 'mouse') setVise(arrive ? null : vers(e)) }} onPointerLeave={() => setVise(null)} />
       <div ref={texte} className={s.texte} tabIndex={-1}>
-        <div className={s.tete}>
+        <div className={s.tete} aria-live="polite">
           <Titre key={String(arrive)} niveau={1} sortie={false}>{(arrive ? T.revenue : T.sec)[lang]}</Titre>
-          <p className="chapo">{arrive ? bilan[lang](pos.length - 1, mieux) : T.texte[lang]}</p>
+          <p className="chapo">{arrive ? bilan[lang](pos.length - 1, mieux) : <>{T.texte[lang]} <span className={s.jeu}>{T.jeu[lang]}</span></>}</p>
         </div>
         {arrive ? <div className={s.fin}><Bouton vers="accueil" grand>{T.maison[lang]}</Bouton><Bouton genre="ligne" onClick={nouvelle}>{T.autre[lang]}</Bouton></div> : <div className={s.commandes}>
           <div role="group" aria-label={T.groupe[lang]}>
             {([3, 0, 2, 1] as Sens[]).map(x => <button key={x} aria-label={T.sens[x][lang]} data-indice={indice === x || undefined} onClick={() => bouger(x)} onPointerEnter={() => setVise(x)} onPointerLeave={() => setVise(null)}><Icone nom={ICONES[x]} /></button>)}
-            <button className={s.ligne} aria-label={T.annuler[lang]} data-curseur={T.annuler[lang]} data-indice={!chemin || undefined} disabled={pos.length < 2} onClick={() => { setIndice(null); setPos(p => p.slice(0, -1)) }}><Icone nom="rejouer" /></button>
-            <button className={s.ligne} aria-label={T.indice[lang]} data-curseur={T.indice[lang]} disabled={!chemin} onClick={() => setIndice(chemin![0])}><Icone nom="loupe" /></button>
+            <button className={s.ligne} aria-label={T.annuler[lang]} data-curseur={T.annuler[lang]} data-indice={!chemin || undefined} aria-disabled={pos.length < 2} onClick={() => { setIndice(null); setBute(false); if (pos.length > 1) setPos(p => p.slice(0, -1)) }}><Icone nom="rejouer" /></button>
+            <button className={s.ligne} aria-label={T.indice[lang]} data-curseur={T.indice[lang]} aria-disabled={!chemin} onClick={() => { setBute(false); if (chemin) setIndice(chemin[0]) }}><Icone nom="loupe" /></button>
           </div>
-          <p role="status">{!chemin ? T.impasse[lang] : indice !== null ? essayez[lang](T.sens[indice][lang]) : pos.length > 1 ? position[lang](nom(ou), pos.length - 1) : <><span className={s.souris}>{T.aide[lang]}</span><span className={s.doigt}>{T.doigt[lang]}</span></>}</p>
+          <p role="status">{bute ? T.mur[lang] : !chemin ? T.impasse[lang] : indice !== null ? essayez[lang](T.sens[indice][lang]) : pos.length > 1 ? position[lang](nom(ou), pos.length - 1) : <><span className={s.souris}>{T.aide[lang]}</span><span className={s.doigt}>{T.doigt[lang]}</span></>}<span className="vh"> {T.source[lang]} {nom(c.source)}.</span></p>
         </div>}
         <p className={s.liens}><span>{T.sinon[lang]}</span> {!arrive && <Lien vers="accueil">{nomsRoutes.accueil[lang]}</Lien>} <Lien vers="creations">{nomsRoutes.creations[lang]}</Lien> <Lien vers="contact">{nomsRoutes.contact[lang]}</Lien> <button onClick={() => dispatchEvent(new Event('rr-chercher'))}>{T.chercher[lang]}</button></p>
       </div>

@@ -25,13 +25,14 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           const file = pris === null ? 0 : (i - pris + N) % N
           return (
             <button key={p.img} type="button" className={s.tirage} data-pris={i === pris || undefined} tabIndex={etat === 'boite' ? -1 : 0} aria-hidden={etat === 'boite' || undefined} aria-label={T.prendre[lang].replace('{t}', p.t[lang])} aria-pressed={i === pris}
-              onClick={() => { if (glisse.current) return; jouer('pierre'); setEtat(i === pris ? 'etale' : i) }}
+              data-suite={etat === 'etale' && !i ? '' : undefined}
+              onClick={e => { if (glisse.current && e.detail) return; jouer('pierre'); setEtat(i === pris ? 'etale' : i) }}
               style={{ '--x': ETALE[i][0], '--y': ETALE[i][1], '--a': ETALE[i][2], '--xm': ETROIT[i][0], '--ym': ETROIT[i][1], '--am': ETROIT[i][2], '--i': i, '--file': file } as React.CSSProperties}>
               <img src={`/img/particuliers/photo-${p.img}.avif`} width={640} height={800} alt="" loading="lazy" draggable={false} />
             </button>
           )
         })}
-        <button type="button" className={s.boite} onClick={() => { jouer('pierre'); setEtat('etale') }} aria-hidden={etat !== 'boite' || undefined} tabIndex={etat === 'boite' ? 0 : -1}>
+        <button type="button" className={s.boite} data-suite={etat === 'boite' ? '' : undefined} onClick={() => { jouer('pierre'); setEtat('etale') }} aria-hidden={etat !== 'boite' || undefined} tabIndex={etat === 'boite' ? 0 : -1}>
           <span className={s.etiquette}><b>{T.nom[lang]}</b>{T.sous[lang]}</span><span className={s.ouvre}>{T.boite[lang]}</span>
         </button>
       </div>

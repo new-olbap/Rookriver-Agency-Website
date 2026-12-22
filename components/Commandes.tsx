@@ -1,24 +1,27 @@
 'use client'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { optionsPrefs, ui } from '@/content/interface'
 import { href, nomsRoutes, type Route } from '@/content/routes'
 import { projets } from '@/content/projets'
 import { studio } from '@/content/studio'
 import { useIci } from '@/lib/contexte'
-import { useAller } from '@/lib/navigation'
+import { useAller, type Passage } from '@/lib/navigation'
 import { usePrefs } from '@/lib/prefs'
 import type { L } from '@/lib/i18n'
 import { Icone, type NomIcone } from './Icone'
 import { demonter } from './Demontage'
-import { figer } from './Vie'
+import { couler } from './Fonderie'
+import { defilerVers, figer } from './Vie'
 import s from './Commandes.module.css'
 
-type Commande = { nom: string; mots: string; icone: NomIcone; faire: () => void }
+/** `secret` : n'apparaît que si on la cherche */
+type Commande = { nom: string; mots: string; icone: NomIcone; faire: () => void; secret?: boolean }
 const simple = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 /** Mots que les gens tapent vraiment, page par page. */
 const alias: Partial<Record<Route, string>> = {
-  sites: 'site vitrine boutique e-commerce refonte landing web design', ia: 'chatbot assistant ia agent claude ai support', automatisations: 'n8n robot tache facture relance workflow automation',
+  accueil: 'debut index start', creations: 'projets exemples realisations portfolio projects examples', studio: 'equipe agence qui methode team agency about who', faq: 'questions aide delai help', confidentialite: 'donnees cookies rgpd gdpr data',
+  sites: 'creation creer site vitrine boutique e-commerce refonte landing web design', ia: 'chatbot assistant ia agent claude ai support', automatisations: 'n8n robot tache facture relance workflow automation',
   particuliers: 'cv portfolio mariage etudiant blog wedding student resume', professionnels: 'restaurant hotel artisan medecin immobilier commerce coach startup business',
   tarifs: 'prix cout combien offre abonnement price cost', configurateur: 'devis estimation budget quote estimate', contact: 'message mail rendez-vous telephone email appointment',
   labo: 'jeu experience 3d shader play experiment', identite: 'logo police couleur charte brand font', coulisses: 'technique performance accessibilite code',
@@ -26,8 +29,10 @@ const alias: Partial<Record<Route, string>> = {
 
 export default function Commandes({ fermer }: { fermer: () => void }) {
   const { lang, route, slug } = useIci()
-  const aller = useAller(), regler = usePrefs(p => p.regler), id = useId()
+  const passer = useAller(), regler = usePrefs(p => p.regler), id = useId()
   const dlg = useRef<HTMLDialogElement>(null), [q, setQ] = useState(''), [i, setI] = useState(0)
+  // déjà sur la page : on remonte, il n'y a pas de passage à attendre
+  const aller = (url: string, passage?: Passage) => url === location.pathname ? defilerVers(0) : passer(url, passage)
   const t = (l: L) => l[lang], deux = lang === 'fr' ? '\u00a0: ' : ': '
 
   const toutes = useMemo<Commande[]>(() => {
@@ -40,12 +45,14 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
       ...optionsPrefs.heure.map(o => ({ nom: t(ui.lumiere) + deux + t(o.l), mots: 'heure theme sombre clair dark light', icone: (o.v === 'nuit' ? 'nuit' : 'jour') as NomIcone, faire: () => regler({ heure: o.v }) })),
       ...optionsPrefs.qualite.map(o => ({ nom: t(ui.qualite) + deux + t(o.l), mots: 'performance graphisme 3d quality', icone: 'reglages' as const, faire: () => regler({ qualite: o.v }) })),
       { nom: lang === 'fr' ? 'Démonter cette page' : 'Take this page apart', mots: 'coulisses eclater 3d teardown inspect', icone: 'deplacer', faire: () => setTimeout(demonter, 60) },
+      ...(usePrefs.getState().webgl ? [{ nom: lang === 'fr' ? 'Couler du cuivre sur cette page' : 'Pour copper over this page', mots: 'dessiner verser metal creatif secret draw melt creative', icone: 'image' as const, faire: () => setTimeout(couler, 60), secret: true }] : []),
       ...(studio.courriel ? [{ nom: lang === 'fr' ? 'Copier notre adresse e-mail' : 'Copy our email address', mots: 'mail contact', icone: 'copier' as const, faire: () => { navigator.clipboard.writeText(studio.courriel) } }] : []),
     ]
   }, [lang, route, slug]) // eslint-disable-line
 
-  const vues = useMemo(() => { const m = simple(q).split(/\s+/).filter(Boolean); return toutes.filter(c => m.every(x => simple(c.nom + ' ' + c.mots).includes(x))) }, [q, toutes])
-  useEffect(() => { dlg.current!.showModal(); figer(true); return () => figer(false) }, [])
+  const vues = useMemo(() => { const m = simple(q).split(/\s+/).filter(Boolean); return toutes.filter(c => (!c.secret || m.some(x => x.length > 3)) && m.every(x => simple(c.nom + ' ' + c.mots).includes(x))) }, [q, toutes])
+  // avant le retrait du DOM : seul un dialogue encore en place rend le focus à l'élément d'avant
+  useLayoutEffect(() => { const d = dlg.current!; d.showModal(); figer(true); return () => { d.close(); figer(false) } }, [])
   useEffect(() => setI(0), [q])
   useEffect(() => { document.getElementById(`${id}${i}`)?.scrollIntoView({ block: 'nearest' }) }, [i, id])
   const lancer = (c?: Commande) => { if (!c) return; fermer(); c.faire() }
@@ -63,10 +70,10 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
           }} />
         <button onClick={fermer} aria-label={t(ui.fermer)}><Icone nom="fermer" /></button>
       </div>
-      <ul id={id} role="listbox" className={s.liste}>
+      <ul id={id} role="listbox" aria-label={t(ui.chercher)} className={s.liste}>
         {vues.map((c, k) => <li key={c.nom} id={`${id}${k}`} role="option" aria-selected={k === i} onPointerMove={() => setI(k)} onClick={() => lancer(c)}><Icone nom={c.icone} /><span>{c.nom}</span></li>)}
       </ul>
-      {!vues.length && <p className={s.rien}>{t(ui.rienTrouve)}</p>}
+      <p className={s.rien} role="status">{!vues.length && t(ui.rienTrouve)}</p>
     </dialog>
   )
 }

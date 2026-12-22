@@ -12,7 +12,7 @@ const T = essais.semaine, MAX = 14
 /** Des choses à faire en vrac, puis la semaine rangée : chaque papier rejoint son jour en ligne droite. */
 export default function Semaine({ lang }: { lang: Lang }) {
   const [taches, setTaches] = useState<Tache[]>(() => T.taches.map((x, id) => ({ id, t: x.t[lang], m: x.m, j: x.j }))), [range, setRange] = useState(false)
-  const [t, setT] = useState(''), [m, setM] = useState(30), [j, setJ] = useState(4), [err, setErr] = useState(false), num = useRef(T.taches.length)
+  const [t, setT] = useState(''), [m, setM] = useState(30), [j, setJ] = useState(4), [err, setErr] = useState<'' | 'manque' | 'plein'>(''), num = useRef(T.taches.length)
   const boite = useRef<HTMLDivElement>(null), avant = useRef(new Map<string, DOMRect>())
   const { jours, reste } = range ? ranger(taches) : { jours: [[], [], [], [], []] as Tache[][], reste: taches }
 
@@ -24,12 +24,12 @@ export default function Semaine({ lang }: { lang: Lang }) {
     avant.current.clear()
   }, [taches, range])
 
-  const ajouter = (e: FormEvent) => { e.preventDefault(); if (!t.trim()) return setErr(true); jouer('goutte'); bouger(() => setTaches(a => [...a, { id: num.current++, t: t.trim(), m, j }])); setT('') }
-  const papier = (x: Tache) => <li key={x.id} data-tache={x.id} style={{ '--a': `${(x.id * 37 % 7) - 3}deg` } as React.CSSProperties}><span>{x.t}</span><em>{x.m} min</em><button type="button" onClick={() => bouger(() => setTaches(a => a.filter(y => y.id !== x.id)))} aria-label={T.enlever[lang].replace('{t}', x.t)}>×</button></li>
+  const ajouter = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (taches.length >= MAX) { jouer('erreur'); return setErr('plein') } if (!t.trim()) { jouer('erreur'); (e.currentTarget.elements[0] as HTMLElement).focus(); return setErr('manque') } jouer('goutte'); bouger(() => setTaches(a => [...a, { id: num.current++, t: t.trim(), m, j }])); setT('') }
+  const papier = (x: Tache) => <li key={x.id} data-tache={x.id} style={{ '--a': `${(x.id * 37 % 7) - 3}deg` } as React.CSSProperties}><span>{x.t}</span><em>{x.m} min</em><button type="button" onClick={() => { setErr(''); bouger(() => setTaches(a => a.filter(y => y.id !== x.id))) }} aria-label={T.enlever[lang].replace('{t}', x.t)}>×</button></li>
   return (
     <div ref={boite} className={`${c.cadre} ${s.cadre}`} data-range={range || undefined}>
       <div className={s.vrac}>
-        <h3>{T.vrac[lang]}</h3>
+        <h3 tabIndex={-1} data-suite="">{T.vrac[lang]}</h3>
         <ul>{reste.map(papier)}</ul>
         {!reste.length && <p>{T.vracVide[lang]}</p>}
       </div>
@@ -39,11 +39,11 @@ export default function Semaine({ lang }: { lang: Lang }) {
         <p aria-live="polite">{range && (reste.length ? (reste.length > 1 ? T.restes : T.reste)[lang].replace('{n}', reste.length > 1 ? String(reste.length) : lang === 'fr' ? `« ${reste[0].t} »` : `“${reste[0].t}”`) : T.range[lang])}</p>
       </div>
       <form className={s.ajout} onSubmit={ajouter} noValidate>
-        <label className={c.champ}>{T.tache[lang]}<input value={t} maxLength={40} placeholder={T.tacheVide[lang]} onChange={e => { setT(e.target.value); setErr(false) }} aria-invalid={err} aria-describedby="semaine-err" autoComplete="off" /></label>
+        <label className={c.champ}>{T.tache[lang]}<input value={t} maxLength={40} placeholder={T.tacheVide[lang]} onChange={e => { setT(e.target.value); setErr('') }} aria-invalid={err === 'manque'} aria-describedby="semaine-err" autoComplete="off" /></label>
         <label className={c.champ}>{T.minutes[lang]}<select value={m} onChange={e => setM(+e.target.value)}>{[15, 30, 45, 60, 90].map(x => <option key={x} value={x}>{x} min</option>)}</select></label>
         <label className={c.champ}>{T.avant[lang]}<select value={j} onChange={e => setJ(+e.target.value)}>{T.jours[lang].map((x, i) => <option key={x} value={i}>{x}</option>)}</select></label>
-        <button className={`${c.bouton} ${c.creux}`} disabled={taches.length >= MAX}>{T.ajouter[lang]}</button>
-        <p id="semaine-err" className={c.erreur} aria-live="polite">{err && T.manque[lang]}</p>
+        <button className={`${c.bouton} ${c.creux}`} aria-disabled={taches.length >= MAX}>{T.ajouter[lang]}</button>
+        <p id="semaine-err" className={c.erreur} aria-live="polite">{err && T[err][lang]}</p>
       </form>
     </div>
   )

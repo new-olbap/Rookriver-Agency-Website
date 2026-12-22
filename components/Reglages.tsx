@@ -2,9 +2,10 @@
 import { optionsPrefs, ui } from '@/content/interface'
 import { useIci } from '@/lib/contexte'
 import { usePrefs } from '@/lib/prefs'
+import { Icone } from './Icone'
 import s from './Reglages.module.css'
 
-/** Qualité d'image, lumière et mouvement. Enregistrés sur l'appareil, jamais transmis. */
+/** Qualité d'image, lumière, mouvement et son. Enregistrés sur l'appareil, jamais transmis. */
 export function Reglages() {
   const { lang } = useIci()
   const p = usePrefs()
@@ -19,6 +20,7 @@ export function Reglages() {
           </select>
         </label>
       ))}
+      <button type="button" onClick={() => p.regler({ son: !p.son })}><Icone nom={p.son ? 'son' : 'muet'} />{(p.son ? ui.sonOff : ui.sonOn)[lang]}</button>
     </form>
   )
 }

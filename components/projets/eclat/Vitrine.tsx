@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { borner, suivre, useImage } from '@/lib/mouvement'
+import { borner, observerTaille, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { encre } from './encre'
 import { tailler, type Lentille } from './lentille'
@@ -38,7 +38,7 @@ export function Vitrine({ mot, note = 0, jour, mur, actif, echelle = 1, marge = 
   const m = useRef({ x: 0, y: 0, bx: 0, by: 0, main: false, t: 0, lentille: null as Lentille | null, k: null as Cadre | null, sol: 0, W: 0, H: 0, sale: true, img: null as ImageData | null, somme: new Float32Array(0) })
   const d = DETOURES[(jour ? 'jour-' : 'nuit-') + note], source = notes[note].taille.source, etroit = taille.w > 0 && taille.w < taille.h
 
-  useEffect(() => { const r = new ResizeObserver(([e]) => setTaille({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) })); r.observe(boite.current!); return () => r.disconnect() }, [])
+  useEffect(() => { const r = observerTaille(([e]) => setTaille({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) })); r.observe(boite.current!); return () => r.disconnect() }, [])
 
   // place tout avec la chambre photographique de la scène 3D
   useEffect(() => {

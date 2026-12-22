@@ -10,7 +10,7 @@
 .appoint { grid-column: 9 / -1; text-wrap: balance; }
 .nom { min-height: 0; font: inherit; letter-spacing: 0; line-height: 1; }
 @media (max-width: 860px) {
-  .ouverture { padding: 4.4rem var(--marge-i) 6.2rem; gap: 1rem; }
+  .ouverture { padding: 4.8rem var(--marge-i) 6.2rem; gap: 1rem; }
   .tete { grid-template-columns: 1fr; row-gap: .5rem; }
   .tete > * { grid-column: 1; }
 }
@@ -28,10 +28,10 @@
 .raisons h2 { max-width: 22em; margin: 0 0 clamp(3rem, 6vw, 6rem); font-family: inherit; font-size: clamp(1.75rem, 3.1vw, 3.4rem); font-weight: 560; line-height: 1.12; letter-spacing: -.01em; color: var(--encre); text-wrap: balance; }
 .raisons dl > div { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; padding: 1.1rem 0 clamp(2rem, 4vw, 4rem); border-top: 2px solid var(--bleu); }
 .raisons dt { grid-column: 1 / -1; font-size: clamp(2.3rem, 7.4vw, 8.4rem); font-weight: 760; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; color: var(--bleu); }
-.raisons dd { grid-column: 7 / 12; margin: .6rem 0 0; font-size: clamp(1.125rem, 1.45vw, 1.45rem); line-height: 1.45; }
+.raisons dd { grid-column: 7 / 12; margin: .6rem 0 0; font-size: clamp(1.125rem, 1.45vw, 1.45rem); line-height: 1.45; text-wrap: pretty; }
 /* Au milieu de l'écran, la ligne est grande ouverte ; en haut et en bas, elle se serre. */
 @supports (animation-timeline: view()) {
   :global(html:not([data-reduit])) .raisons dt { animation: ouvrir linear both; animation-timeline: view(); }
 }
 @keyframes ouvrir { 0%, 12% { font-stretch: 50%; } 45%, 60% { font-stretch: 128%; } 95%, 100% { font-stretch: 50%; } }
-@media (max-width: 860px) { .raisons dd { grid-column: 1 / -1; } .raisons dt { font-size: 8.2vw; } }
+@media (max-width: 860px) { .raisons dd { grid-column: 1 / -1; } .raisons dt { font-size: 7.7vw; } }

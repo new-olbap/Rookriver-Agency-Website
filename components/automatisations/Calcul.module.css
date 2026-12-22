@@ -29,7 +29,7 @@
 .axe { stroke: rgb(159 196 184 / .5); stroke-width: 1 !important; }
 .lv { stroke: #c96b3a; stroke-dasharray: 9 4; } .lr { stroke: #2fa58c; }
 .fil { stroke: var(--ecume); stroke-width: 1.5 !important; }
-.temps input { position: absolute; inset: 0 -.75rem 2rem; width: calc(100% + 1.5rem); height: calc(100% - 2rem); margin: 0; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
+.temps input { position: absolute; inset: 0 -.75rem 2rem; width: calc(100% + 1.5rem); height: calc(100% - 2rem); margin: 0; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; scroll-margin-block: 7rem; }
 .temps input::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; margin-top: 7rem; background: var(--ecume); clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
 .temps input::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 0; translate: 0 3.6rem; background: var(--ecume); clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%); }
 .temps input:focus-visible { outline-offset: 2px; }
@@ -40,7 +40,7 @@
 .point[data-droite] b { bottom: auto; top: 1rem; }
 
 .bilan { grid-column: 1 / 7; align-self: end; }
-.heros strong { display: block; font: 400 clamp(3.4rem, min(13.4vw, 58vw / var(--c)), 16rem)/.8 var(--affiche); letter-spacing: -.065em; color: var(--ecume); margin-left: -.04em; font-variation-settings: 'EROS' 100; white-space: nowrap; }
+.heros strong { display: block; font: 400 clamp(min(3.4rem, 17.7vw), min(13.4vw, 58vw / var(--c)), 16rem)/.8 var(--affiche); letter-spacing: -.065em; color: var(--ecume); margin-left: -.04em; font-variation-settings: 'EROS' 100; white-space: nowrap; }
 .heros { font-size: var(--t-chapo); }
 .verdict { margin-top: 1.2rem; max-width: 30em; font-size: var(--t-chapo); line-height: 1.4; color: var(--ecume); }
 .verdict:is([data-avis='loin'], [data-avis='jamais']) { padding-left: 1.1rem; border-left: .5rem solid var(--cuivre); }
@@ -77,6 +77,6 @@
   .vases { margin: 0; order: 2; }
   .bilan { order: 1; } .hyp { position: static; order: 3; } .registre { order: 4; }
   .heros strong { font-size: min(25vw, 112vw / var(--c)); }
-  .grad text { font-size: 21px; }
+  .grad text { font-size: 21px; } .pieds strong { font-size: min(1.8rem, 6.4vw); }
   .hyp label > span { grid-template-columns: 1fr; }
 }

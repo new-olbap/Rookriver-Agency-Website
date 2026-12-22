@@ -9,6 +9,7 @@ import { Patine } from '@/components/identite/Patine'
 import { Trait } from '@/components/identite/Trait'
 import { Usure } from '@/components/identite/Usure'
 import { Voix } from '@/components/identite/Voix'
+import { Votre } from '@/components/identite/Votre'
 import { page } from '@/content/identite'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
@@ -30,5 +31,6 @@ export default async function Identite({ params }: PageProps<'/[lang]/identite'>
     <Section theme="nuit"><Icones lang={lang} /></Section>
     <Section theme="cuivre"><Voix lang={lang} /></Section>
     <Section theme="nuit" className={logos.section}><Logos lang={lang} /></Section>
+    <Section theme="chaux"><Votre lang={lang} /></Section>
   </>
 }

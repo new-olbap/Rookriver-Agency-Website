@@ -4,7 +4,7 @@
 .noms button { min-height: 3rem; padding: 0; text-align: left; font: 400 clamp(.9375rem, 1.06vw, 1.35rem)/1.1 var(--affiche); letter-spacing: -.02em; color: var(--avant); opacity: .72; font-variation-settings: 'EROS' 100; border-bottom: 3px solid transparent; transition: font-variation-settings .6s var(--riviere), opacity .2s, border-color .2s; }
 .noms button:hover { opacity: 1; }
 .noms button[aria-pressed='true'] { opacity: 1; color: var(--fort); font-variation-settings: 'EROS' 0; border-color: var(--accent); }
-.scene { position: relative; margin-top: 1.6rem; perspective: 2400px; perspective-origin: 50% 42%; overflow: clip; overflow-clip-margin: 0; padding-block: 1rem 3rem; }
+.scene { position: relative; scroll-margin-top: 4.5rem; margin-top: 1.6rem; perspective: 2400px; perspective-origin: 50% 42%; overflow: clip; overflow-clip-margin: 0; padding-block: 1rem 3rem; }
 .rotor { position: relative; display: grid; width: var(--l); margin-inline: auto; }
 .face { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: var(--haut); background: var(--face, var(--chaux)); color: var(--encre); --fort: var(--encre); --avant: #1b3029; --accent: var(--oxyde); --ligne: rgb(8 23 20 / .22); --fond: var(--face, var(--chaux)); color-scheme: light; }
 :global(.js) .rotor { transform-style: preserve-3d; transform: translateZ(calc(var(--ap) * -1)) rotateY(var(--a)); transition: transform 1s var(--tour); }

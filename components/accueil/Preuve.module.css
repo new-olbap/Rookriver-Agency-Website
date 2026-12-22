@@ -1,6 +1,5 @@
 .preuve { padding-bottom: 5.5rem; }
-.tete { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.6rem var(--gouttiere); align-items: end; padding-inline: var(--marge); }
-.tete p { max-width: 27em; }
+.tete { display: grid; grid-template-columns: auto minmax(16rem, 27em); justify-content: space-between; gap: 1.6rem clamp(2.5rem, 6vw, 7rem); align-items: last baseline; padding-inline: var(--marge); }
 /* deux conduites de trois compteurs, d'un bord à l'autre de l'écran : l'image se raccorde à gauche et à droite */
 .rang { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(2.5rem, 5vw, 6rem); overflow: hidden; }
 .compteur { position: relative; aspect-ratio: 4.4 / 4.05; background: url('/img/accueil/compteur.webp') center top / 100% auto no-repeat; container-type: inline-size; }

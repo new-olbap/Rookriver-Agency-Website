@@ -40,7 +40,7 @@ export function Bouton({ genre = 'plein', grand, icone, children, className = ''
     })
   }
   const commun = {
-    className: `${s.b} ${s[genre]} ${grand ? s.grand : ''} ${className}`,
+    className: `${s.b} ${s[genre] ?? ''} ${grand ? s.grand : ''} ${className}`,
     onPointerEnter: (e: PointerEvent) => vivre(e, 'survol'),
     onPointerDown: (e: PointerEvent) => vivre(e, 'presse'),
   }

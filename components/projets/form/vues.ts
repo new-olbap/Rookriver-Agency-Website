@@ -36,7 +36,12 @@ const enchainer = (...K: [number, Partial<Vue>][]): Cle[] => { let v = {} as Vue
 /** longueur de la séquence, en hauteurs d'écran x 100, et arrêts de chaque dessin */
 export const DUREE = 800
 export const HALTES = [0, 235, 425, 640]
+/** ce que montre la visite quand on la parcourt sans mouvement : la rue, les gradins, la rivière, le retour */
+export const LIEUX = [545, 625, 708, 778]
 export const etapeA = (t: number) => t < 125 ? 0 : t < 335 ? 1 : t < 480 ? 2 : 3
+
+/** mouvement réduit : l'arrêt le plus proche, sans voyage entre les deux */
+export const arretA = (t: number) => etapeA(t) < 3 ? HALTES[etapeA(t)] : LIEUX.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a)
 
 /** la promenade est la même pour tous ; seule l'ouverture change avec le format */
 const visite = (f: number, plonge = 0): [number, Partial<Vue>][] => [
@@ -68,7 +73,7 @@ export const PAYSAGE = enchainer(
 
 /** Portrait : le plan pivote (la rue en haut, la rivière en bas) et la coupe devient transversale. On descend avec le pouce, comme dans le bâtiment. */
 export const PORTRAIT = enchainer(
-  [0, { x: -3.85, y: 7, z: 0, az: 90, el: 90, l: 19, h: 34, fov: .6, ancre: 1, haut: 1.2, lame: 80, platre: 0, site: 1, trait: 1, lettres: 0, brume: 0, expo: 1, heure: 8 }],
+  [0, { x: -4.6, y: 7, z: 0, az: 90, el: 90, l: 19, h: 34, fov: .6, ancre: 1, haut: 1.2, lame: 80, platre: 0, site: 1, trait: 1, lettres: 0, brume: 0, expo: 1, heure: 8 }],
   [20, {}],
   [75, { x: 14 }],
   [115, { x: 20, y: 6, z: -2, az: 68, el: 40, l: 25, h: 40, ancre: 0 }],

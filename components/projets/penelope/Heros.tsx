@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ui } from '@/content/interface'
 import type { Lang } from '@/lib/i18n'
-import { borner, melanger, pointeur, suivre, useImage } from '@/lib/mouvement'
+import { borner, melanger, observerTaille, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { Corde, peindre } from './corde'
@@ -27,7 +27,7 @@ export function Heros({ lang }: { lang: Lang }) {
 
   const monter = useCallback(() => {
     const b = boite.current; if (!b) return
-    const w = b.clientWidth, h = b.clientHeight, haut = w < 700, pas = haut ? 2.9 : Math.max(4, w / 345), L = Math.ceil(w / pas), fam = famille(b)
+    const w = b.clientWidth, h = fil.current!.clientHeight, haut = w < 700, pas = haut ? 2.9 : Math.max(4, w / 345), L = Math.ceil(w / pas), fam = famille(b)
     const tissu = Math.round(h * (haut ? .6 : .64) / pas), H = Math.round(h * (haut ? .67 : .76) / pas), police = `900 120px ${fam}`
     const c = carton(L, H, T.gaude, c => {
       const raie = (y: number, n: number, k: string) => { c.fillStyle = k; c.fillRect(0, Math.round(y), L, n) }
@@ -43,14 +43,15 @@ export function Heros({ lang }: { lang: Lang }) {
     }, e.current.carton ?? undefined)
     Object.assign(e.current, { carton: c, pas, plein: tissu, w, h, sale: true })
     if (!e.current.front) e.current.front = reduit ? tissu : 0
-    const a: [number, number] = [w * (haut ? .86 : .865), tissu * pas], n = h * (haut ? .05 : .1)
+    // la corde naît au rang déjà tissé : posée tout en bas, elle rebondissait par-dessus le nom à l'arrivée
+    const f = Math.min(e.current.front, tissu), a: [number, number] = [w * (haut ? .86 : .865), Math.min(tissu, f + 1) * pas], n = h * (haut ? .05 : .1) + (tissu - f) * pas * .72
     const k = new Corde(a, [a[0], a[1] + n], n, 14); k.libreB = true; k.m[13] = 9; k.poser(60); e.current.corde = k
   }, [reduit])
 
   useEffect(() => {
     let vif = true
     document.fonts.load(`900 40px ${famille(boite.current!)}`, 'PÉNÉLOPE').catch(() => null).then(() => { if (vif) monter() })
-    const ro = new ResizeObserver(() => { const b = boite.current!; if (e.current.carton && (b.clientWidth !== e.current.w || Math.abs(b.clientHeight - e.current.h) > 90)) monter() })
+    const ro = observerTaille(() => { const b = boite.current!; if (e.current.carton && (b.clientWidth !== e.current.w || Math.abs(fil.current!.clientHeight - e.current.h) > 90)) monter() })
     ro.observe(boite.current!)
     return () => { vif = false; ro.disconnect() }
   }, [monter])

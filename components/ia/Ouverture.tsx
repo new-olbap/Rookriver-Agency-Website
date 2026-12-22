@@ -8,14 +8,14 @@ import { Repli } from '@/components/tour/Repli'
 import { dossier, type Piece } from '@/content/assistant'
 import { onglets, ouverture as T, questions } from '@/content/ia'
 import type { Lang } from '@/lib/i18n'
-import { borner, melanger, progression, useImage } from '@/lib/mouvement'
+import { borner, melanger, observerTaille, progression, useImage } from '@/lib/mouvement'
 import { reduit } from '@/lib/prefs'
 import { repondre } from '@/lib/repondre'
 import { jouer } from '@/lib/son'
 import s from './Ouverture.module.css'
 
 const LARGE = { part: .43, plan: surEtage(1, { z: 7.9, sx: .56, part: .43, tour: .1 }) }, ETROIT = { part: .56, plan: surEtage(1, { z: 6.4, part: .56, tour: .1 }) }
-const HUITIEME = Math.PI / 4
+const HUITIEME = Math.PI / 4, LONG = 200
 const IMAGE = <Repli nom="intelligence-artificielle" part={LARGE.part} partEtroit={ETROIT.part} />
 // l'image est aussi envoyée par le serveur : la tour est là avant la 3D, et sans JavaScript
 const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false, loading: () => IMAGE })
@@ -36,7 +36,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
   const plan = useRef<Plan>({ ...LARGE.plan })
   // la première question est déjà posée : on comprend sans rien faire, et sans JavaScript
   const [fiche, setFiche] = useState(() => chercher(questions[0].dit[lang], lang)), [phase, setPhase] = useState<'la' | 'cherche'>('la')
-  const [saisie, setSaisie] = useState(''), [vide, setVide] = useState(false), [actif, setActif] = useState(false), [transmis, setTransmis] = useState(false), [trait, setTrait] = useState('')
+  const [saisie, setSaisie] = useState(''), [vide, setVide] = useState(false), [actif, setActif] = useState(false), [transmis, setTransmis] = useState(false), [redige, setRedige] = useState(false), [trait, setTrait] = useState('')
   const m = useRef({ t: 0, face: 0, piece: 'horaires' as string | null, but: 'horaires' as string | null, q: 1, depart: 0, nouveau: false, attend: null as (() => void) | null })
 
   useEffect(() => { fetch('/api/assistant').then(r => r.json()).then(r => setActif(!!r.actif)).catch(() => {}); return () => appel.current?.abort() }, [])
@@ -68,13 +68,13 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
   }, [])
 
   const demander = async (question: string) => {
-    appel.current?.abort()
+    appel.current?.abort(); setRedige(false)
     if (!question.trim()) { setVide(true); champ.current?.focus(); return }
     setVide(false)
     if (innerWidth <= 860) reponse.current!.parentElement!.scrollIntoView({ behavior: reduit() ? 'instant' : 'smooth' })
     if (!actif) { const f = chercher(question, lang); tourner(f.piece, () => setFiche(f)); return }
     const coupe = appel.current = new AbortController(), encore = () => !coupe.signal.aborted
-    setPhase('cherche'); setTrait(''); setTransmis(false)
+    setRedige(true); setPhase('cherche'); setTrait(''); setTransmis(false)
     let texte = '', piece: string | null = null, phrases: number[] = [], fin = ''
     const montrer = () => setFiche({ question, piece, phrases: [...phrases], texte, genre: fin === 'coupe' ? 'coupe' : 'ia' })
     try {
@@ -96,7 +96,10 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
       if (!texte || fin === 'erreur' || fin === 'refus') throw new Error(fin)
       if (encore()) { montrer(); if (!piece) tourner(null, montrer) }
     } catch { if (encore()) { const f = chercher(question, lang, 'repli'); tourner(f.piece, () => setFiche(f)) } }
+    if (encore()) setRedige(false)
   }
+  // arrêter : le meuble revient à la dernière fiche lue
+  const arreter = () => { appel.current?.abort(); setRedige(false); if (phase === 'cherche') tourner(fiche.piece, () => {}); champ.current?.focus({ preventScroll: true }) }
 
   // le ruban d'eau part de la phrase surlignée et rejoint la réponse
   const surligne = phase === 'la' && fiche.phrases.length > 0
@@ -109,7 +112,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
       setTrait(`M${x1} ${y1}C${x1 - dx} ${y1} ${bord + dx} ${y2} ${bord} ${y2}H${x2}`)
     }
     if (!surligne) return setTrait('')
-    const t = setTimeout(tracer, 60), ro = new ResizeObserver(tracer); ro.observe(cadre.current!); ro.observe(papier.current!)
+    const t = setTimeout(tracer, 60), ro = observerTaille(tracer); ro.observe(cadre.current!); ro.observe(papier.current!)
     return () => { clearTimeout(t); ro.disconnect() }
   }, [surligne, fiche])
 
@@ -125,8 +128,9 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
         <form className={s.guichet} onSubmit={e => { e.preventDefault(); demander(saisie) }}>
           <label htmlFor="question">{T.poser[lang]}</label>
           {vide && <p id="question-vide" role="alert" className={s.vide}>{T.vide[lang]}</p>}
+          {saisie.length >= LONG && <p role="status" className={s.vide}>{T.longue[lang]}</p>}
           <div className={s.champ}>
-            <input ref={champ} id="question" value={saisie} onChange={e => { setSaisie(e.target.value); setVide(false) }} maxLength={200} autoComplete="off" enterKeyHint="search" placeholder={T.exemple[lang]} aria-invalid={vide} aria-describedby={vide ? 'question-vide' : undefined} />
+            <input ref={champ} id="question" value={saisie} onChange={e => { setSaisie(e.target.value); setVide(false) }} maxLength={LONG} autoComplete="off" enterKeyHint="search" placeholder={T.exemple[lang]} aria-invalid={vide} aria-describedby={vide ? 'question-vide' : undefined} />
             <Bouton type="submit" icone="loupe">{T.envoyer[lang]}</Bouton>
           </div>
           <ul className={s.pretes}>{questions.map(q => <li key={q.dit.fr}><button type="button" aria-pressed={fiche.question === q.dit[lang]} onClick={() => { setSaisie(''); demander(q.dit[lang]) }}>{q.dit[lang]}</button></li>)}</ul>
@@ -143,11 +147,12 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
             {!doc && fiche.genre !== 'ia' && (transmis ? <p className={s.note} ref={garderFocus} tabIndex={-1}>{T.transmis[lang]}</p> : <Bouton genre="ligne" icone="personne" onClick={() => setTransmis(true)}>{T.transmettre[lang]}</Bouton>)}
           </>}
         </div>
+        {redige && <Bouton genre="ligne" onClick={arreter}>{T.arreter[lang]}</Bouton>}
       </div>
 
       <div ref={papier} className={s.papier} data-theme="chaux" data-attend={attend || undefined}>
         <div className={s.onglets} role="group" aria-label={T.lire[lang]}>
-          {dossier.map(d => <button key={d.id} type="button" aria-pressed={!attend && fiche.piece === d.id} onClick={() => { appel.current?.abort(); tourner(d.id, () => setFiche({ question: '', piece: d.id, phrases: [], texte: '', genre: 'lire' })) }}>{onglets[d.id][lang]}</button>)}
+          {dossier.map(d => <button key={d.id} type="button" aria-pressed={!attend && fiche.piece === d.id} onClick={() => { appel.current?.abort(); setRedige(false); tourner(d.id, () => setFiche({ question: '', piece: d.id, phrases: [], texte: '', genre: 'lire' })) }}>{onglets[d.id][lang]}</button>)}
         </div>
         <div className={s.feuille} key={fiche.piece ?? 'rien'}>
           {doc ? <><h2>{doc.titre[lang]}</h2><p>{doc.phrases.map((p, i) => fiche.phrases.includes(i) ? <mark key={i + fiche.question}>{p[lang]} </mark> : <span key={i}>{p[lang]} </span>)}</p></>

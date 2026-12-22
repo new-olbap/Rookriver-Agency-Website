@@ -23,7 +23,7 @@ export function Depart({ lang }: { lang: Lang }) {
         {!l.length && <em>{fr ? 'Vous avez tout refusé : le fichier serait vide.' : 'You declined everything: the file would be empty.'}</em>}
       </span></span></span>
       <Piece nom="ouvert-devant" />
-      <button type="button" className={s.emporter} style={{ transform: FACE }} disabled={!l.length} onClick={telecharger}>{fr ? 'Emporter le fichier' : 'Take the file'}</button>
+      <button type="button" className={s.emporter} style={{ transform: FACE }} disabled={!l.length} onClick={telecharger}>{e.parti ? (fr ? 'Fichier emporté' : 'File taken') : fr ? 'Emporter le fichier' : 'Take the file'}</button>
     </div>
   </div>
 }

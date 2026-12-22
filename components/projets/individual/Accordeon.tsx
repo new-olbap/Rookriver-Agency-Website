@@ -27,10 +27,10 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       const jeu = Math.max(0, cible - us.reduce((x, u, k) => x + largeur(e.T[a + k], u), 0)) / (z - a - 1) * e.F, taille = e.debout ? 16 : borner(innerWidth * .0132, 16, 19)
       let x = 0, bout = 0
       us.forEach((u, k) => {
-        const i = a + k, el = L[i], col = largeur(e.T[i], u) * e.F, long = mots[i].length * .53 * taille
+        const i = a + k, el = L[i], col = largeur(e.T[i], u) * e.F, long = mots[i].length * .6 * taille
         // le mot du dessous prend la largeur de sa colonne ; trop long, il pousse le suivant
-        const m = borner((col + (i === 9 ? fin * e.F : 0)) * .94 / long, .82, 1.15), pousse = Math.max(0, bout - x), g = blanc(NOM[i], u) * e.F + pousse
-        bout = x + pousse + long * m + taille * .3; x += col + (jeu > 1 ? jeu : 0)
+        const m = borner((col + (i === 9 ? fin * e.F : 0)) * .94 / long, .82, 1), pousse = Math.max(0, bout - x), g = blanc(NOM[i], u) * e.F + pousse
+        bout = x + pousse + long * m + taille * .4; x += col + (jeu > 1 ? jeu : 0)
         const f = axes(u) + jeu.toFixed(0) + '/' + pousse.toFixed(0)
         if (e.vu[i] === f) return
         e.vu[i] = f; el.style.fontVariationSettings = axes(u); el.style.marginLeft = (k ? jeu > 1 ? jeu : 0 : -g) + 'px'
@@ -91,7 +91,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       {[0, 1, 2].map(r => (
         <span key={r} className={s.r}>
           {NOM.slice(COUPES[r], COUPES[r + 1]).map((c, k) => <span key={k} className={s.l} data-mot={mots[COUPES[r] + k]}>{c}</span>)}
-          {r === 2 && <b className={s.point} data-point="" data-curseur={geste} onPointerDown={tirer} />}
+          {r === 2 && <b className={s.point} data-point="" data-curseur={fixe ? undefined : geste} onPointerDown={fixe ? undefined : tirer} />}
         </span>
       ))}
     </div>

@@ -30,8 +30,8 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
   const [panne, setPanne] = useState(false), [essai, setEssai] = useState(0), [pret, setPret] = useState(0), [lu, setLu] = useState({ hz: 0, eclat: 1 })
   const note = Number(valeurs.note), force = Number(valeurs.force), forme = valeurs.plaque as Forme, grain = valeurs.grain as Grain, nb = Number(valeurs.doigts), ecoute = valeurs.ecoute === 'note'
   const plat = !webgl || panne
-  // tout ce qui bouge vit ici, hors de React ; la note part du grave et monte à l'arrivée
-  const e = useRef({ hz: 92, vite: 2, tenus: [] as Tenu[], modes: new Map<Forme, Modes>(), onde: new Float32Array(2 * COTE * COTE), calcul: null as null | { f: Forme; g: Generator<void, Modes> }, cle: '', eclat: 0, force: .6, souffle: false, cadre: null as Cadre | null, tour: .2, plongee: .84, ech: 1, lent: 0, duree: 0, dit: 0, fond: [0, 0, 0] })
+  // tout ce qui bouge vit ici, hors de React
+  const e = useRef({ hz: note, avance: 120, tenus: [] as Tenu[], modes: new Map<Forme, Modes>(), onde: new Float32Array(2 * COTE * COTE), calcul: null as null | { f: Forme; g: Generator<void, Modes> }, cle: '', eclat: 0, force: .6, souffle: false, cadre: null as Cadre | null, tour: .2, plongee: .84, ech: 1, lent: 0, duree: 0, dit: 0, fond: [0, 0, 0] })
 
   const placer = useCallback((dt: number) => {
     const m = e.current, c = cadre.current!, at = c.closest('section'), b = c.getBoundingClientRect(), L = b.width, H = b.height, large = L > 860
@@ -39,7 +39,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     const pris = at?.hasAttribute('data-joue'), plein = at?.hasAttribute('data-plein'), panneau = large && !at?.querySelector('[data-ferme]') ? 372 : 0
     // la plaque prend la place que laissent la navigation, le titre, le clavier et le panneau
     const v: Cadre = large
-      ? { gauche: plein ? 40 : 150, droite: L - Math.max(panneau, plein ? 40 : 110), haut: plein ? 60 : 96, bas: plein ? H - 150 : (pris ? haut('header p') - 128 : haut('header h1') + 34) }
+      ? { gauche: plein ? 40 : 150, droite: L - Math.max(panneau, plein ? 40 : 110), haut: plein ? 60 : 96, bas: plein ? H - 150 : (pris ? haut('header p') - 128 : haut('header h1') - 4) }
       : { gauche: 14, droite: L - 14, haut: plein || pris ? 78 : (at?.querySelector('header h1')?.getBoundingClientRect().height ?? 200) + 4, bas: H - 84 }
     if (large) c.style.setProperty('--b', plein ? '1.6rem' : `${Math.round(H - haut('header p') + 14)}px`)
     if (v.bas - v.haut < 160) v.bas = v.haut + 160
@@ -62,10 +62,11 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     const m = e.current
     if (!m.modes.has(forme)) {
       if (m.calcul?.f !== forme) m.calcul = { f: forme, g: calculer(forme) }
-      const r = m.calcul.g.next(); if (r.done) { m.modes.set(forme, r.value); m.calcul = null } else return false
+      const t = performance.now(); let r; do r = m.calcul.g.next(); while (!r.done && performance.now() - t < 8)
+      if (r.done) { m.modes.set(forme, r.value); m.calcul = null } else return false
     }
-    m.hz = dt ? Math.exp(suivre(Math.log(m.hz), Math.log(note), m.vite, dt)) : note
-    if (Math.abs(m.hz - note) < .4) { m.hz = note; m.vite = 9 } else if (m.hz > note * .93 && m.vite < 9) m.vite = suivre(m.vite, 5, 2, dt)
+    m.hz = dt ? Math.exp(suivre(Math.log(m.hz), Math.log(note), 9, dt)) : note
+    if (Math.abs(m.hz - note) < .4) m.hz = note
     for (const d of m.tenus) d.s = dt ? Math.min(1, Math.max(0, d.s + Math.sign(d.but - d.s) * Math.min(Math.abs(d.but - d.s), dt * 5))) : d.but
     m.tenus = m.tenus.filter(d => d.but || d.s > .01)
     m.force = force; const cle = [forme, force, m.hz.toFixed(2), ...m.tenus.map(d => `${d.x.toFixed(3)},${d.y.toFixed(3)},${d.s.toFixed(2)}`)].join('|')
@@ -86,7 +87,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     const [grains, lectures, marches] = BUDGET[palier]
     try { moteur.current = creerMoteur(c, { grains: reduit ? Math.min(grains, 130000) : grains, lectures, marches }) } catch (x) { console.warn(x) }
     if (!moteur.current) { setPanne(true); return }
-    moteur.current.entasser(); setPret(n => n + 1)
+    moteur.current.entasser(); e.current.avance = 120; setPret(n => n + 1)
     const perdu = (x: Event) => x.preventDefault(), rendu = () => setEssai(n => n + 1)
     c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu)
     return () => { c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); moteur.current?.detruire(); moteur.current = null }
@@ -101,7 +102,11 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
   useImage(cadre, (_, dt) => {
     const m = e.current, mo = moteur.current; if (!mo || !cadre.current!.clientWidth) return
     placer(dt)
-    if (accorder(dt)) { mo.pas(Math.min(dt, .034), forme, pousse(), m.souffle); m.souffle = false }
+    if (accorder(dt)) {
+      // quatre secondes de sable d'avance, étalées sur vingt images : la figure se dessine d'un trait sans figer la page
+      for (let i = 0; i < 6 && m.avance; i++, m.avance--) mo.pas(.034, forme, pousse(), false)
+      mo.pas(Math.min(dt, .034), forme, pousse(), m.souffle); m.souffle = false
+    }
     mo.dessiner(vue(), ...taille())
     // plus de 24 ms par image pendant deux secondes : moins de points, jamais moins de la moitié
     m.duree += dt; m.lent += (dt - m.lent) * .05

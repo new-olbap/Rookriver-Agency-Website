@@ -5,7 +5,7 @@ import { Lien } from '@/components/Lien'
 import { berge as T, nom } from '@/content/studio-page'
 import { plein } from '@/lib/gl'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, pointeur, suivre, useImage } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
@@ -52,7 +52,7 @@ export function Berge({ lang }: { lang: Lang }) {
     let vivant = true
     const go = () => { if (vivant && scrollY < innerHeight * .4) mesurer() }
     Promise.all([document.fonts.load("40px 'Berge usee'"), document.fonts.ready]).then(() => { if (vivant) mesurer() }, mesurer)
-    const ro = new ResizeObserver(go); ro.observe(c)
+    const ro = observerTaille(go); ro.observe(c)
     return () => { vivant = false; ro.disconnect(); m?.detruire(); moteur.current = null; setGrave(false) }
   }, [pret, webgl, lang])
 
@@ -93,7 +93,8 @@ export function Berge({ lang }: { lang: Lang }) {
   const tirer = (e: PointerEvent) => { if (k.current.tient) etroit() ? placer(e.clientY / innerHeight, e.clientX / innerWidth) : placer(e.clientX / innerWidth, e.clientY / innerHeight) }
   const lacher = () => { k.current.tient = false }
   const clavier = (e: KeyboardEvent) => {
-    const v = ({ ArrowRight: but + .05, ArrowUp: but + .05, ArrowLeft: but - .05, ArrowDown: but - .05, PageUp: but + .2, PageDown: but - .2, Home: .06, End: .94 } as Record<string, number>)[e.key]
+    const bas = etroit() ? .05 : -.05 // debout, la berge descend quand sa valeur monte
+    const v = ({ ArrowRight: but + .05, ArrowUp: but - bas, ArrowLeft: but - .05, ArrowDown: but + bas, PageUp: but + .2, PageDown: but - .2, Home: .06, End: .94 } as Record<string, number>)[e.key]
     if (v !== undefined) { e.preventDefault(); placer(v) }
   }
   const zone = but > .72 ? 0 : but < .28 ? 2 : 1, prise = { onPointerDown: prendre, onPointerMove: tirer, onPointerUp: lacher, onPointerCancel: lacher, 'data-curseur': T.curseur[lang] }

@@ -5,3 +5,5 @@
 @keyframes file { to { mask-position: 24px 0; } }
 .nav::after { opacity: 0; transition: opacity .2s; }
 .nav:hover::after, .nav:focus-visible::after, .nav[aria-current]::after { opacity: 1; }
+/* au doigt : la cible déborde du texte, sans rien déplacer */
+@media (pointer: coarse) { .eau::before { content: ''; position: absolute; inset: -.6em -.4em; } p .eau::before { inset-block: -.2em; } }

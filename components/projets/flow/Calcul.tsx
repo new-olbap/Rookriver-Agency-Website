@@ -1,5 +1,5 @@
 'use client'
-import { useRef, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import type { Lang } from '@/lib/i18n'
 import { jouer } from '@/lib/son'
 import { avantApres, bornes, duree, useCalcul, type Cle } from './compte'
@@ -15,13 +15,13 @@ const T = {
 }
 
 function Nombre({ cle, lang }: { cle: Cle; lang: Lang }) {
-  const v = useCalcul(k => k[cle]), regler = useCalcul(k => k.regler), F = T[lang], [min, max] = bornes[cle], nom = F.mots[cle][v > 1 ? 0 : 1]
+  const v = useCalcul(k => k[cle]), regler = useCalcul(k => k.regler), F = T[lang], [min, max] = bornes[cle], nom = F.mots[cle][v > 1 ? 0 : 1], [vide, setVide] = useState(false)
   const pas = (d: number) => { regler(cle, v + d); jouer('goutte') }
   return (
     <div className={s.nombre} role="group" aria-label={nom}>
-      <button onClick={() => pas(-1)} disabled={v <= min} aria-label={`${F.moins}, ${nom}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17" /></svg></button>
-      <input type="number" inputMode="numeric" min={min} max={max} value={v} aria-label={nom} onChange={e => regler(cle, +e.target.value)} onFocus={e => e.target.select()} />
-      <button onClick={() => pas(1)} disabled={v >= max} aria-label={`${F.plus}, ${nom}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M10 3V17" /></svg></button>
+      <button onClick={() => pas(-1)} aria-disabled={v <= min} aria-label={`${F.moins}, ${nom}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17" /></svg></button>
+      <input type="number" inputMode="numeric" min={min} max={max} value={vide ? '' : v} aria-label={nom} onChange={e => { setVide(!e.target.value); if (e.target.value) regler(cle, +e.target.value) }} onBlur={() => setVide(false)} onFocus={e => e.target.select()} />
+      <button onClick={() => pas(1)} aria-disabled={v >= max} aria-label={`${F.plus}, ${nom}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M10 3V17" /></svg></button>
       <span>{nom}</span>
     </div>
   )

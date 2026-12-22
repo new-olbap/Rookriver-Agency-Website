@@ -53,7 +53,7 @@ export const canal = {
   finTexte: { fr: 'Il vous reste à relire la réponse et à cliquer sur « envoyer ». Ici, rien n’est parti : c’était un essai.', en: 'All that is left is to read the reply and press “send”. Here, nothing has gone out: it was a test.' },
   finHumain: { fr: 'La machine n’a pas compris ce que voulait cette personne. Elle ne devine pas : elle vous passe le message.', en: 'The machine could not tell what this person wanted. It does not guess: it hands you the message.' },
   finChiffres: { fr: 'Calculer mon temps rendu', en: 'Work out my time back' },
-  attente: { fr: 'En attente', en: 'Waiting' },
+  sansjs: { fr: 'L’essai a besoin de JavaScript. Voici ce que fait chaque bassin, dans l’ordre.', en: 'The trial needs JavaScript. Here is what each pool does, in order.' },
 }
 
 export type Demande = { nom: string; message: string; budget: string; date: string }

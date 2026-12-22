@@ -7,7 +7,7 @@
 /* rupture verte : une phrase énorme, puis un face-à-face barré */
 .limites { padding-bottom: clamp(5rem, 9vw, 10rem); }
 .teteLimites { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); padding-inline: var(--marge); }
-.saitpas { grid-column: 1 / -1; font-size: clamp(3rem, 10.4vw, 12.6rem); letter-spacing: -.055em; }
+.saitpas { grid-column: 1 / -1; font-size: clamp(min(3rem, 15.6vw), 10.4vw, 12.6rem); letter-spacing: -.055em; }
 .teteLimites > p { grid-column: 5 / 9; margin-top: 1.4rem; }
 .regles { margin: clamp(3.5rem, 7vw, 7rem) 0 0; padding-inline: var(--marge); }
 :is(.regles dl > div, .colonnes) { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem 5vw; align-items: center; padding-block: 1.9rem; border-top: 2px solid var(--fort); }
@@ -15,7 +15,7 @@
 .regles dt { position: relative; width: fit-content; font: 400 var(--t-2)/1 var(--affiche); letter-spacing: -.04em; color: var(--fort); opacity: .92; font-variation-settings: 'EROS' 70; text-wrap: balance; }
 .barre { position: absolute; z-index: 1; inset: 0; color: transparent; user-select: none; }
 .barre span { background: linear-gradient(var(--accent), var(--accent)) 0 56% / 100% .085em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .barre span { animation: barrer linear both; animation-timeline: view(); animation-range: entry 60% cover 30%; } } }
+@supports (animation-timeline: view()) { :global(html:not([data-reduit])) .barre span { animation: barrer linear both; animation-timeline: view(); animation-range: entry 60% cover 30%; } }
 @keyframes barrer { from { background-size: 0 .085em; } }
 .regles dd { margin: 0; max-width: 27em; font-size: var(--t-chapo); line-height: 1.38; }
 .ensemble { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.6rem 6vw; margin: clamp(3rem, 6vw, 6rem) 0 0 calc(var(--marge) + 12vw); padding: clamp(1.6rem, 3.4vw, 3.6rem) var(--marge) clamp(1.6rem, 3vw, 3rem) clamp(1.4rem, 3.4vw, 3.6rem); background: var(--fort); color: #d9e8e1; }
@@ -29,7 +29,7 @@
 .construction { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 3rem 6vw; padding-inline: var(--marge); }
 .teteConstruction { position: sticky; top: 7rem; align-self: start; }
 .teteConstruction p { margin-top: 1.8rem; max-width: 24em; }
-.teteConstruction :is(h2) { font-size: clamp(2.6rem, 5.4vw, 6.6rem); }
+.teteConstruction :is(h2) { font-size: clamp(min(2.6rem, 13.5vw), 5.4vw, 6.6rem); }
 .fiches { --onglet: 4.6rem; padding-bottom: 4rem; }
 .fiches li { position: sticky; top: calc(6.2rem + var(--i) * var(--onglet)); min-height: 25rem; margin-bottom: calc((3 - var(--i)) * var(--onglet)); padding: 1.2rem clamp(1.3rem, 2.8vw, 3rem) 2.2rem; box-shadow: 0 -1rem 2.5rem -1rem rgb(4 14 12 / .55); }
 .fiches h3 { font-size: clamp(1.5rem, 2.5vw, 2.9rem); line-height: 1; white-space: nowrap; letter-spacing: -.035em; min-height: calc(var(--onglet) - 1.2rem); }
@@ -42,10 +42,10 @@
 .cuivre { padding: clamp(4rem, 8vw, 9rem) clamp(1.5rem, 5vw, 6rem) clamp(4rem, 7vw, 7rem) var(--marge); }
 .cuivre h3, .mensuel h3 { font: 600 var(--t-corps)/1.3 var(--texte); letter-spacing: 0; }
 .cuivre h3 { margin-top: clamp(3rem, 7vw, 7rem); }
-.somme { margin: .9rem 0 1rem; font: 400 clamp(2.3rem, 5.2vw, 6.4rem)/.95 var(--affiche); letter-spacing: -.045em; color: var(--fort); text-wrap: balance; }
+.somme { margin: .9rem 0 1rem; font: 400 clamp(min(2.3rem, 12vw), 5.2vw, 6.4rem)/.95 var(--affiche); letter-spacing: -.045em; color: var(--fort); text-wrap: balance; }
 .cuivre :global(.chapo) { max-width: 27em; }
 .mensuel { position: relative; margin-top: clamp(7rem, 19vw, 22rem); padding: clamp(4.6rem, 6vw, 6rem) var(--marge) clamp(3rem, 5vw, 5rem) clamp(1.5rem, 3.4vw, 4rem); --fond: #1f6355; --avant: #e6f0ec; --ligne: rgb(244 248 246 / .4); }
-.mensuel .somme { font-size: clamp(2rem, 3.5vw, 4.2rem); } .mensuel .somme span { display: block; font-size: .5em; letter-spacing: -.02em; }
+.mensuel .somme { font-size: clamp(min(2rem, 10.4vw), 3.5vw, 4.2rem); } .mensuel .somme span { display: block; font-size: .5em; letter-spacing: -.02em; }
 .mensuel dl { margin: 1.4rem 0; } .mensuel dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-top: 1px solid var(--ligne); }
 .mensuel dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
 .mensuel p + p { margin-top: .9rem; }

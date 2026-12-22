@@ -34,13 +34,13 @@
 .lisse { fill: #dd8f67; }
 @keyframes tanguer { from { rotate: -.8deg; } to { rotate: .9deg; translate: 0 .3rem; } }
 .surface { --fond: color-mix(in oklab, var(--eau-fond), #8fc3b1 9%); position: absolute; inset: calc(100% - var(--sol) + 1svh) 0 0; background: var(--fond); pointer-events: none; }
-.bas { --fond: var(--eau-fond); --fort: #f4f8f6; --avant: #dcebe4; --accent: #f4f8f6; position: absolute; z-index: 2; inset: auto 0 0; min-height: calc(var(--sol) - .5svh); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 3vw, 3.5rem); padding: 0 var(--marge) 1rem; color: var(--avant); }
+.bas { --fond: var(--eau-fond); --fort: #f4f8f6; --avant: #dcebe4; --accent: #f4f8f6; position: absolute; z-index: 2; inset: auto 0 0; min-height: calc(var(--sol) - .5svh); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem clamp(1.5rem, 3vw, 3.5rem); padding: 0 var(--marge) 1rem; background: linear-gradient(transparent 3svh, color-mix(in oklab, var(--eau-fond), #8fc3b1 9%) 0); color: var(--avant); }
 .jai { font: 400 clamp(1.4rem, 2.15vw, 2.6rem)/1.1 var(--affiche); letter-spacing: -.03em; color: var(--fort); white-space: nowrap; }
 .choix { position: relative; display: inline-flex; align-items: center; border-bottom: 3px solid #dd8f67; }
 .choix select { appearance: none; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; field-sizing: content; padding: .15em 1.1em .15em 0; min-height: 2.75rem; cursor: pointer; }
 .choix option { background: #0b2320; color: #f4f8f6; font: 400 1.1rem var(--texte); }
 .choix svg { position: absolute; right: 0; pointer-events: none; }
-.prix { font-size: 1.08rem; line-height: 1.4; max-width: 38em; }
+.prix { flex: 1 1 14rem; font-size: 1.08rem; line-height: 1.4; max-width: 38em; }
 .prix strong { white-space: nowrap; font-weight: 650; color: var(--fort); }
 .prix small { display: block; font-size: var(--t-petit); text-wrap: balance; }
 .prix .court { display: none; }
@@ -60,7 +60,7 @@
   .dit h1 span:first-child, .dit h1:lang(en) span:first-child { font-size: min(11.6vw, 7.6svh); }
   .dit h1 span:last-child { font-size: min(6.9vw, 4.2svh); line-height: .95; max-width: 11em; }
   .offre { margin-top: .5rem; font-size: .97rem; line-height: 1.33; max-width: 83vw; }
-  .bas { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); align-content: end; }
+  .bas { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); align-content: end; }
   .jai { font-size: min(4.8vw, 1.9rem); }
   .prix { font-size: 1rem; line-height: 1.3; } .prix small { display: none; } .prix .court { display: block; }
   .gestes > :last-child { flex: 1; }
@@ -68,5 +68,5 @@
 }
 @media (max-height: 800px) and (min-width: 861px) { .rue { --h: 51svh; } .prix small { display: none; } .prix .court { display: block; } .dit { inset-block-start: 5.8rem; } .dit h1 span:first-child { font-size: min(7.7vw, 12.6svh); } .dit h1:lang(en) span:first-child { font-size: min(6vw, 11svh); } .dit h1 span:last-child { font-size: min(3.3vw, 5.6svh); } .offre { margin-top: .6rem; font-size: 1rem; } }
 @media (max-width: 860px) and (max-height: 720px) { .rue { --h: 31svh; --sol: 15.9rem; } .dit h1 span:first-child { font-size: 8.7vw; } .dit h1:lang(en) span:first-child { font-size: 7.2vw; } .dit h1 span:last-child { font-size: 6.2vw; } }
-@media (scripting: none) { .rue { height: 100svh; } .gestes { display: none; } }
+@media (scripting: none) { .rue { height: 100svh; } .bas > * { display: none; } }
 @media (min-width: 1201px) { .offre { max-width: none; } }

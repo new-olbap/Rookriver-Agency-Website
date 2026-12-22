@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { plein } from '@/lib/gl'
-import { pointeur, suivre, useImage } from '@/lib/mouvement'
+import { observerTaille, quandPolices, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import s from './LitRiviere.module.css'
 
@@ -52,8 +52,8 @@ export function LitRiviere() {
       if (etat.current) etat.current.tex = m.texture(mot, etat.current.tex)
     }
     etat.current = { m, tex: m.texture(mot), w: 0, rides: new Float32Array(24), k: 0, dx: 0, dy: 0, f: 1 }
-    document.fonts.ready.then(ecrire)
-    const ro = new ResizeObserver(ecrire); ro.observe(ref.current!)
+    quandPolices(ref.current!, ecrire)
+    const ro = observerTaille(ecrire); ro.observe(ref.current!)
     return () => { ro.disconnect(); m.detruire(); etat.current = null }
   }, [pret, webgl])
 

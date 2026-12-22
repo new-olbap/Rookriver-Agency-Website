@@ -84,7 +84,7 @@ export function Rue({ lang, dit: mention }: { lang: Lang; dit: string }) {
           <div className={s.lac} />
           <div ref={rail} onScroll={glisse} className={s.rail} role="toolbar" aria-label={T.label[lang] as string} onPointerDown={debut} onKeyDown={clavier} onDragStart={e => e.preventDefault()} data-curseur={T.geste[lang] as string}>
             {ids.map(m => (
-              <button key={m} data-m={m} className={s.maison} tabIndex={m === metier ? 0 : -1} aria-pressed={m === metier} aria-label={metiers[m].enseigne[lang]} onClick={() => { if (geste.current.bouge < 7) ouvrir(m); geste.current.bouge = 0 }}>
+              <button key={m} data-m={m} className={s.maison} tabIndex={m === metier ? 0 : -1} aria-pressed={m === metier} aria-label={metiers[m].enseigne[lang]} onClick={e => { if (geste.current.bouge < 7 || !e.detail) { if (m === metier) defilerVers('#simulation'); else ouvrir(m) } geste.current.bouge = 0 }}>
                 <Devanture id={m} enseigne={metiers[m].enseigne[lang]} vue="rue" ouvert={m === metier} reflet />
               </button>
             ))}

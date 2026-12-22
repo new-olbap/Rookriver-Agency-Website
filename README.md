@@ -2,7 +2,7 @@
 
 Site de l'agence Rook & River : sites web, assistants IA, automatisations, identités. Français (`/`) et anglais (`/en`).
 
-**Chantier en cours.** La branche `chantier` reçoit le travail au fur et à mesure ; la branche `main` recevra la version livrée.
+La branche `main` porte la version livrée ; la branche `chantier` garde le travail étape par étape.
 
 ## Lancer le site
 
@@ -28,9 +28,9 @@ Puis ouvrir <http://localhost:3000>.
 | `components/projets/` | deux outils réels (MajStock, Pénélope) et sept concepts |
 | `lib/` | moteur de prix, calcul de rentabilité, formulaire de contact, son, mouvement |
 | `assets-src/` | scripts Blender et sources qui produisent les modèles de `public/models/` |
-| `docs/` | [mise en ligne](docs/deploiement.md), [où modifier quoi](docs/modifier.md), [guide du code](docs/guide.md), direction artistique, cahier des charges |
+| `docs/` | [mise en ligne](docs/deploiement.md), [où modifier quoi](docs/modifier.md), [guide du code](docs/guide.md), [direction artistique](docs/direction-artistique.md), [trois passes de raffinement](docs/raffinement.md), [performances mesurées](docs/performance.md), [cahier des charges](docs/brief.md) |
 | `tests/` | calculs, prix, formulaires et contenus : `npm test` ; parcours dans un navigateur : `npm run e2e` |
-| `scripts/` | images de secours, images de partage, typographie, liens d'acompte |
+| `scripts/` | images de secours, images de partage, typographie, mesure du poids et de la fluidité des pages, liens d'acompte |
 
 ## À savoir
 

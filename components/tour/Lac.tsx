@@ -78,7 +78,7 @@ void main(){
   float oc=max(max(abs(p.x),abs(p.y)),(abs(p.x)+abs(p.y))*.70711);
   float brume=1.-exp(-dist*dist*.00016);
   col=mix(col,uHorizon,brume);
-  col=mix(col,uLettres,l*uPhraseForce*(1.-clamp(rf.a*uReel,0.,1.)*.12));
+  col=mix(col,uLettres,l*uPhraseForce*(1.-clamp(rf.a*uReel,0.,1.)*.02));
   float A=mix(mix(.60,.93,smoothstep(.2,3.,uTrouble)),1.,F);A=max(A,max(brume,l*uPhraseForce));
   gl_FragColor=vec4(min(col,1.),A);
   #include <colorspace_fragment>

@@ -86,7 +86,7 @@ export function Table({ lang }: { lang: Lang }) {
         <p key={voix(h).fr} className={s.voix}>{voix(h)[lang]}</p>
       </div>
       <div className={s.ourlet} data-theme="maison">
-        <p className={s.note}>{direct ? T.chezVous[lang] : <button onClick={() => { e.tour = false; aller(maintenant(), true) }}>{T.revenir[lang]}</button>}</p>
+        <p className={s.note}>{direct ? T.chezVous[lang] : <button onClick={ev => { e.tour = false; aller(maintenant(), true); ev.currentTarget.closest('section')!.querySelector('input')!.focus({ preventScroll: true }) /* ce bouton va disparaître */ }}>{T.revenir[lang]}</button>}</p>
         <div className={s.piste}>
           <input type="range" min={DEBUT} max={FIN - 1 / 6} step={1 / 6} value={h} aria-label={T.heure[lang]} aria-valuetext={`${dire(h, lang)}. ${voix(h)[lang]}`} onChange={ev => regler(+ev.target.value)} style={{ '--v': (h - DEBUT) / (FIN - 1 / 6 - DEBUT) } as CSSProperties} />
           {Object.values(carte).map(c => <button key={c.de} className={s.repas} style={{ left: jourDebut(c.de), width: `${(c.a - c.de) / 24 * 100}%` }} onClick={() => regler(c.h)} aria-label={`${c.nom[lang]}, ${dire(c.h, lang)}`}><span>{c.nom[lang]}</span></button>)}

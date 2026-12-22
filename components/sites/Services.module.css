@@ -20,3 +20,4 @@
   .prix b { margin-left: .25em; font-size: 1.2rem; }
   .dedans, .ligne:nth-child(even) .dedans { grid-template-columns: minmax(0, 1fr); padding-bottom: 2.4rem; } .ligne:nth-child(even) .dedans > p { order: 0; }
 }
+@media (max-width: 19em) { .prix { white-space: normal; } }

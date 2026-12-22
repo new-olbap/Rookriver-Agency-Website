@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { P, questions, R, T as C } from '@/content/configurateur'
 import { champs, contact as K, descriptions, livre, pannes, questions as Q } from '@/content/contact'
 import { ui } from '@/content/interface'
-import { nomsRoutes } from '@/content/routes'
+import { projets as creations } from '@/content/projets'
+import { href, nomsRoutes, routes, type Route } from '@/content/routes'
 import { directions, profils, projets } from '@/content/tarifs'
 import { sujets } from '@/lib/contact'
 import { titreVisible } from './outils'
@@ -48,7 +49,11 @@ test('le configurateur va jusqu’au résultat, se souvient et donne un PDF', as
   await repondre(0, [profils.independant.fr]); await repondre(1, [projets.site.nom.fr]); await repondre(2, [directions.editorial.nom.fr])
   await repondre(3, []); await repondre(4, []); await repondre(5, [])
   await expect(page.locator('tfoot')).toContainText('€')
-  const total = await page.locator('tfoot').innerText()
+  // un ajout conseillé change vraiment le total
+  const avant = await page.locator('tfoot').innerText()
+  await page.getByRole('region', { name: R.conseils.fr }).getByRole('button').first().click()
+  await expect(page.getByRole('status').filter({ hasText: R.ajoute.fr.split('.')[0] })).toBeVisible()
+  const total = await page.locator('tfoot').innerText(); expect(total).not.toBe(avant)
   await page.getByLabel(R.nom.fr).first().fill('Camille')
 
   const [fichier] = await Promise.all([page.waitForEvent('download'), bouton(page, R.pdf.fr).first().click()])
@@ -99,9 +104,30 @@ test('la lettre s’écrit question par question et n’annonce un envoi que s�
   await page.reload()
   await expect(page.getByText(K.brouillon.fr)).toBeVisible()
   await page.unroute('**/api/contact')
-  await page.route('**/api/contact', r => r.fulfill({ json: { etat: 'livre', reference: 'RR-ESSAI' } }))
+  // la lettre est arrivée sans ses pièces jointes : la page le dit
+  await page.route('**/api/contact', r => r.fulfill({ json: { etat: 'livre', reference: 'RR-ESSAI', sansFichiers: true } }))
   await bouton(page, K.envoyer.fr).click()
-  await expect(page.getByText('RR-ESSAI')).toBeVisible()
+  await expect(page.getByText('RR-ESSAI')).toBeVisible(); await expect(page.getByText(livre.sansFichiers.fr)).toBeVisible()
+})
+
+// une page qui s'en va pendant qu'elle mesure ou dessine : l'erreur ne se voit pas à l'écran, seulement ici
+for (const [nom, suite] of [['les pages', Object.keys(routes).map(r => href('fr', r as Route))], ['les projets', creations.flatMap(p => [href('fr', 'creations', p.slug), href('fr', 'creations')])]] as const) test(`${nom} s’enchaînent sans aucune erreur`, async ({ page }) => {
+  test.slow()
+  const fautes: string[] = []; page.on('pageerror', e => fautes.push(`${new URL(page.url()).pathname} : ${e.message}`))
+  await page.goto('/creations'); await page.waitForLoadState('networkidle')
+  const arriver = async (vers: string) => { await expect(page).toHaveURL(u => u.pathname === vers); await page.waitForTimeout(500); await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * .35)); await page.waitForTimeout(400) }
+  for (const vers of suite) { await page.locator(`a[href="${vers}"]`).first().evaluate((a: HTMLElement) => a.click()); await arriver(vers) }
+  // au retour, le navigateur retire la page d'un coup, sans la transition
+  for (const vers of suite.slice(0, -1).reverse()) { await page.goBack({ waitUntil: 'commit' }); await arriver(vers) }
+  expect(fautes).toEqual([])
+})
+
+test('un second clic pendant le passage d’eau l’emporte', async ({ page }) => {
+  await page.goto('/faq'); await page.waitForLoadState('networkidle')
+  const clic = (a: string) => page.locator(`a[href="${a}"]`).first().evaluate((e: HTMLElement) => e.click())
+  await clic('/tarifs'); await page.waitForTimeout(250); await clic('/studio')
+  await expect(page).toHaveURL(/\/studio$/)
+  await expect(page.locator('html[data-passage], html[data-attente]')).toHaveCount(0)
 })
 
 test('le formulaire refuse les envois douteux', async ({ request, baseURL }) => {
@@ -119,7 +145,37 @@ test('ce qui n’est pas configuré reste éteint et le dit', async ({ request }
   expect(await (await request.get('/api/assistant')).json()).toEqual({ actif: false })
 })
 
+test('le son se coupe à tout moment, même quand l’en-tête est caché', async ({ page }) => {
+  await page.goto('/faq')
+  await page.locator('html.js').waitFor()
+  await page.locator('header').getByRole('button', { name: 'Activer le son' }).click()
+  await page.evaluate(() => scrollTo(0, 900))
+  await expect(page.locator('header')).toHaveAttribute('data-cache')
+  await page.locator('header').getByRole('button', { name: 'Couper le son' }).click()
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('rr-prefs')!).state.son)).toBe(false)
+})
+
+test('« Mouvement réduit » arrête aussi les animations de la feuille de style', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rr-prefs', JSON.stringify({ state: { mouvement: 'reduit' }, version: 0 })))
+  await page.goto('/tarifs')
+  await expect(page.locator('html[data-reduit]')).toBeAttached()
+  await expect.poll(() => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && Number(a.effect?.getComputedTiming().duration) > 1).length)).toBe(0)
+})
+
+test('la fonderie cachée s’ouvre en tapant « cuivre » et se ferme avec Échap', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'sur téléphone, elle s’ouvre par la recherche')
+  await page.goto('/faq')
+  await page.locator('html.js').waitFor()
+  await page.waitForTimeout(500)
+  await page.keyboard.type('cuivre')
+  const fonderie = page.getByRole('dialog', { name: 'Vous avez trouvé la fonderie.' })
+  await expect(fonderie).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(fonderie).toBeHidden()
+})
+
 test('tout le contenu reste là en mouvement réduit', async ({ browser }) => {
+  test.slow() // quatre pages défilées en entier, avec la 3D calculée par le processeur
   const p = await (await browser.newContext({ reducedMotion: 'reduce', locale: 'fr-FR' })).newPage()
   for (const a of ['/', '/sites-web', '/creations', '/automatisations']) {
     await p.goto(a)

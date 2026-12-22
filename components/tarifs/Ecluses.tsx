@@ -15,7 +15,8 @@ import s from './Ecluses.module.css'
 
 const E = T.ecluses, IDS = Object.keys(offres) as IdOffre[]
 const FOND = devisOffre('immersion')!.cuivre[1]
-export const versBassin = () => defilerVers('#bassin')
+/** Le clavier et le lecteur d'écran suivent : le foyer va au bassin, pas seulement l'image. */
+export const versBassin = () => { document.getElementById('bassin')!.focus({ preventScroll: true }); defilerVers('#bassin') }
 
 /** Une seule coupe : la même eau au-dessus de quatre fonds, à l'échelle des prix. Un fil à plomb descend jusqu'à l'offre choisie. */
 export function Ecluses({ lang }: { lang: Lang }) {

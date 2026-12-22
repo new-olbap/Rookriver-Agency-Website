@@ -38,6 +38,7 @@
 .exemple { margin: 1rem 0 1.8rem; }
 .mention { margin-top: 1.4rem; max-width: 34em; }
 :global(.js) .fiche:not([data-actif]) { display: none; }
+:global(html:not(.js)) .fiche > button { display: none; }
 :global(html:not(.js)) .fiches { width: auto; margin-top: 4rem; }
 :global(html:not(.js)) .fiche + .fiche { margin-top: 4rem; }
 @media (prefers-reduced-motion: no-preference) { .fiche[data-actif] { animation: fiche .5s .18s var(--tour) both; } @keyframes fiche { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-1rem -100vw -1rem -1rem); } } }

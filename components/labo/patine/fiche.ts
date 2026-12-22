@@ -13,6 +13,7 @@ export const fiche: Experience = {
     { cle: 'sel', nom: { fr: 'Air marin', en: 'Sea air' }, type: 'curseur', min: 0, max: 1, pas: 0.05, defaut: 0.2 },
     { cle: 'geste', nom: { fr: 'Votre geste', en: 'Your gesture' }, type: 'choix', options: [{ v: 'mouiller', l: { fr: 'Mouiller', en: 'Wet' } }, { v: 'polir', l: { fr: 'Polir', en: 'Polish' } }, { v: 'graver', l: { fr: 'Graver', en: 'Engrave' } }], defaut: 'mouiller' },
     { cle: 'passer', nom: { fr: 'Le faire pour moi', en: 'Do it for me' }, type: 'action' },
+    { cle: 'incliner', nom: { fr: 'Incliner le téléphone', en: 'Tilt your phone' }, type: 'action', tactile: true },
     { cle: 'neuf', nom: { fr: 'Plaque neuve', en: 'New sheet' }, type: 'action' },
   ],
 }

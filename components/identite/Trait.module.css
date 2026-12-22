@@ -10,7 +10,7 @@
 .points { fill: var(--ecume); }
 .goutte { fill: none; stroke: var(--ecume); stroke-width: .5; }
 .texte { position: relative; width: min(41.5vw, 62rem); }
-.texte h1 { font-size: min(5.1vw, 10svh); line-height: .98; letter-spacing: -.045em; }
+.texte h1 { font-size: min(5.1vw, 9svh); line-height: 1.1; letter-spacing: -.045em; }
 .texte p { max-width: 24em; margin-top: 1.6rem; }
 .reglage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem 1.6rem; width: min(38vw, 34rem); }
 .reglage p { grid-column: 1 / -1; font-size: var(--t-petit); line-height: 1.3; }

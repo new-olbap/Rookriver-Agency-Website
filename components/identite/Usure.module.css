@@ -9,8 +9,8 @@
 .bloc { isolation: isolate; }
 .vide { position: absolute; font: 400 var(--t-2)/1 var(--affiche); }
 .commandes { display: grid; grid-template-columns: minmax(12rem, 20rem) minmax(0, 1fr) auto; align-items: end; gap: 1.4rem clamp(1.4rem, 4vw, 4rem); padding: clamp(2rem, 4vw, 4rem) var(--marge) 0; }
-.commandes label > span { display: block; font-size: var(--t-petit); }
-.champ input { width: 100%; height: 2.75rem; border: 0; border-bottom: 3px solid var(--fort); border-radius: 0; background: none; font: 400 1.5rem/1 var(--affiche); letter-spacing: -.02em; color: var(--fort); outline-offset: 6px; }
+.commandes label > span { display: block; padding-bottom: .3rem; font-size: var(--t-petit); }
+.champ input { width: 100%; height: 2.75rem; border: 0; border-bottom: 3px solid var(--fort); border-radius: 0; background: none; font: 400 1.5rem/1 var(--affiche); letter-spacing: -.02em; color: var(--fort); outline-offset: 3px; }
 .eros b { display: inline-block; min-width: 1.9em; }
 .notes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); padding: clamp(4rem, 8vw, 8rem) var(--marge) 0; }
 .notes p:first-child { grid-column: 1 / 5; font-size: var(--t-chapo); line-height: 1.42; }

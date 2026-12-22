@@ -37,7 +37,7 @@ export function Prix({ lang }: { lang: Lang }) {
               <td data-titre={T.colonnes.cuivre[lang]} className={s.metal}>{fourchette(l.devis.cuivre, lang)}</td>
               <td data-titre={T.colonnes.eau[lang]} className={s.flot}>{l.devis.eau[1] ? fourchette(l.devis.eau, lang) : T.rien[lang]}</td>
               <td data-titre={T.colonnes.temps[lang]}>{duree(l.devis.semaines, lang)}</td>
-              <td><Lien vers="configurateur" suite={`?${versAdresse(l.choix)}`}>{T.partir[lang]}<span className="vh"> : {l.nom[lang]}</span></Lien></td>
+              <td><Lien vers="configurateur" suite={`?${versAdresse(l.choix)}`}>{T.partir[lang]}<span className="vh">{lang === 'fr' ? '\u00a0: ' : ': '}{l.nom[lang]}</span></Lien></td>
             </tr>
           ))}
         </tbody>

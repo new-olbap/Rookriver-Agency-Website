@@ -13,6 +13,9 @@ p { text-wrap: pretty; }
 [hidden] { display: none !important; }
 ::selection { background: var(--accent); color: var(--fond); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+#contenu:focus { outline: 0; }
+/* atteint au clavier, un élément ne s'arrête ni sous l'en-tête ni sous la barre du téléphone */
+:where(:focus-visible:not([tabindex='-1'])) { scroll-margin-block: 5.5rem; }
 :where(h1, h2, h3, h4) { font: 400 var(--t-2)/.98 var(--affiche); letter-spacing: -.035em; color: var(--fort); text-wrap: balance; font-variation-settings: 'EROS' 0; }
 
 /* :where : la classe d’une section l’emporte toujours, quel que soit l’ordre des feuilles */
@@ -33,11 +36,12 @@ p { text-wrap: pretty; }
 
 /* Parallaxe native, sans JavaScript : --p est la profondeur (négatif = plus loin, positif = plus près). */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .par { animation: par linear both; animation-timeline: view(); }
-    @keyframes par { from { translate: 0 calc(var(--p, .2) * 50vh); } to { translate: 0 calc(var(--p, .2) * -50vh); } }
-  }
+  :where(html:not([data-reduit])) .par { animation: par linear both; animation-timeline: view(); }
+  @keyframes par { from { translate: 0 calc(var(--p, .2) * 50vh); } to { translate: 0 calc(var(--p, .2) * -50vh); } }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-}
+/* data-reduit suit le réglage du visiteur, ou à défaut celui de son appareil. Sans JavaScript, seul l'appareil parle. */
+html[data-reduit] *, html[data-reduit] *::before, html[data-reduit] *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-timeline: auto !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { html:not(.js) *, html:not(.js) *::before, html:not(.js) *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-timeline: auto !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; } }
+
+/* texte très agrandi sur un petit écran : les mots longs se coupent au lieu de pousser la page */
+@media (max-width: 19em) { body { overflow-wrap: anywhere; hyphens: auto; } }

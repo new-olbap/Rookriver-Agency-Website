@@ -8,6 +8,10 @@
 .chercher svg { width: 1.6rem; height: 1.6rem; }
 .chercher input { min-height: 3.6rem; width: 100%; background: none; border: 0; font: 400 var(--t-3)/1.2 var(--texte); outline-offset: .6rem; }
 .chercher input::placeholder { color: inherit; opacity: .62; }
+.chercher input:focus-visible { outline-offset: -3px; }
+/* la croix du navigateur était blanche sur le ciel clair */
+.chercher input::-webkit-search-cancel-button { appearance: none; width: 2.75rem; height: 2.75rem; background: currentColor; cursor: pointer; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5L19 19M19 5L5 19' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 50% / 1.3rem no-repeat; }
+:global(html:not(.js)) .chercher { display: none; }
 .chercher p { min-height: 1.6em; }
 /* le brin de gauche tombe à l'aplomb de la ligne dessinée sous l'eau (80 % de la largeur, 25 px du bord au téléphone) */
 .potence { --l: 15rem; position: absolute; top: 4.8rem; left: calc(80% - var(--l) * 44 / 170); width: var(--l); overflow: visible; color: var(--ciel-lettres); fill: currentColor; display: none; }
@@ -36,6 +40,9 @@
 .question[open]::details-content { height: auto; }
 .reponse { padding: 0 0 1.8rem 3rem; font-size: var(--t-chapo); line-height: 1.46; max-width: 38em; }
 .suite { margin-top: .9rem; font-size: var(--t-corps); }
+.suite a::before { content: ''; position: absolute; inset: -.6rem -.5rem; }
+/* un étage sans réponse ne laisse pas d'eau vide à traverser */
+.page .niveau:has(> .contenu[hidden]) { padding-block: 0; }
 .fond { min-height: 92svh; display: grid; align-content: center; padding-bottom: 30vh; }
 .fond .contenu { display: grid; justify-items: start; gap: 1.4rem; }
 .effacer { min-height: 2.75rem; text-decoration: underline; text-underline-offset: .25em; margin-bottom: 2rem; }

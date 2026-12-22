@@ -9,7 +9,7 @@
 @keyframes couler { to { stroke-dashoffset: 0; } }
 
 .gauche { grid-area: 1 / 1; }
-.h1 { font-size: clamp(3rem, min(5.9vw, 12.4vh), 8.2rem); line-height: .86; letter-spacing: -.05em; color: inherit; margin-left: -.05em; white-space: nowrap; }
+.h1 { font-size: clamp(min(3rem, 15.6vw), min(5.9vw, 12.4vh), 8.2rem); line-height: .86; letter-spacing: -.05em; color: inherit; margin-left: -.05em; white-space: nowrap; }
 .h1 span { display: block; }
 .chapo { margin-top: 1.2rem; max-width: 33em; font-size: var(--t-4); line-height: 1.4; }
 .guichet { margin-top: 1.4rem; }
@@ -52,33 +52,35 @@
 @keyframes surligner { from { background-size: 0 88%; } }
 .feuille { clip-path: inset(0); }
 .demo { padding: .8rem clamp(1.2rem, 2vw, 2rem) .9rem; background: var(--creux); font-size: var(--t-petit); line-height: 1.42; }
-:lang(en) .h1 { font-size: clamp(2.8rem, min(5vw, 12.4vh), 7.6rem); }
+:lang(en) .h1 { font-size: clamp(min(2.8rem, 14.6vw), min(5vw, 12.4vh), 7.6rem); }
 
 @media (min-width: 861px) and (max-width: 1400px) { .pretes { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .2rem 1.4rem; } .pretes button { font-size: 1rem; line-height: 1.25; } }
-@media (min-width: 861px) and (max-width: 1180px) { .h1 { font-size: 5.4vw; } .prix { padding-right: 2.5rem; } .guichet label { font-size: 1.05rem; } .o { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; } .onglets { padding-inline: 0; } .onglets button { padding: 0 .3rem; } }
+@media (min-width: 861px) and (max-width: 1180px) { .h1 { font-size: 5.4vw; } .prix p { margin-top: .5rem; } .o { padding-bottom: 2rem; } .guichet label { font-size: 1.05rem; } .o { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; } .onglets { padding-inline: 0; } .onglets button { padding: 0 .3rem; } }
 
 /* fenêtre basse : la réponse et sa phrase restent dans le premier écran, le prix passe dessous */
-@media (min-width: 861px) and (max-height: 800px) { .o { padding-top: 5.9rem; } .h1 { font-size: min(5.4vw, 9.8vh); } .chapo { margin-top: .8rem; } .guichet { margin-top: 1rem; } .guichet .champ { margin-top: .5rem; } .champ :is(input, button) { min-height: 3rem; } .pretes { margin-top: .3rem; } .reponse { margin-top: .7rem; } .papier { grid-row: 1 / 3; } }
+@media (min-width: 861px) and (max-height: 800px) { .o { padding-top: 5.9rem; } .h1 { font-size: min(5.4vw, 9.8vh); } .chapo { margin-top: .8rem; max-width: none; } .guichet { margin-top: 1rem; } .guichet .champ { margin-top: .5rem; } .champ :is(input, button) { min-height: 3rem; } .pretes { margin-top: .3rem; } .reponse { margin-top: .7rem; min-height: 8rem; } .dit { max-width: none; font-size: min(var(--t-3), 3.3vh); } .papier { grid-row: 1 / 3; } }
 
 /* Mobile : le meuble reste en haut, visible, pendant que le guichet défile dessous */
 @media (max-width: 860px) {
   .o { display: block; min-height: 0; padding: 0 var(--marge) 3rem; overflow: visible; background: var(--ciel-haut); }
-  .monde { position: sticky; top: 0; z-index: 3; height: 34svh; margin-inline: calc(var(--marge) * -1); --horizon: 56%; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), var(--ciel-haut)); box-shadow: 0 1px 0 var(--ligne); overflow: clip; }
+  .monde { position: sticky; top: 0; z-index: 3; height: 29svh; margin-inline: calc(var(--marge) * -1); --horizon: 56%; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), var(--ciel-haut)); box-shadow: 0 1px 0 var(--ligne); overflow: clip; }
   .monde::before { height: 5rem; }
-  .gauche { padding-top: 1.5rem; }
+  .gauche { padding-top: 1rem; } .guichet { margin-top: 1rem; }
   .h1, :lang(en) .h1 { font-size: min(11.3vw, 6rem); } :lang(en) .h1 { font-size: min(10.3vw, 6rem); }
-  .chapo { font-size: 1.0625rem; margin-top: 1rem; }
+  .chapo { font-size: 1.0625rem; margin-top: .7rem; }
   .champ { flex-direction: column; } .champ button { min-height: 3rem; }
-  .pretes { display: block; margin-top: .8rem; }
+  .pretes { display: block; margin-top: .4rem; }
   .pretes li + li { border-top: 1px solid var(--ligne); }
   .pretes button { width: 100%; min-height: 3rem; text-decoration: none; }
   .pretes button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: .32em; }
-  .reponse { min-height: 9rem; margin-top: 1.6rem; padding-bottom: 3.2rem; scroll-margin-top: calc(34svh + 1rem); }
+  .reponse { min-height: 9rem; margin-top: 1.6rem; padding-bottom: 3.2rem; scroll-margin-top: calc(29svh + 1rem); }
   .dit { font-size: 1.5rem; }
   .papier { width: auto; } .prix { margin-top: 1.8rem; }
   .onglets { padding: 0; gap: 1px; }
   .onglets button { flex: 1 1 0; padding: 0 .1rem; font-size: .9375rem; letter-spacing: -.03em; clip-path: none; }
   .eau { stroke-width: 6; }
 }
-@media (max-width: 860px) and (max-height: 520px) { .monde { position: relative; height: 80svh; } }
+@media (max-width: 860px) and (max-height: 520px) { .monde { position: relative; height: 52svh; } }
 :global([data-reduit]) .dit span, :global([data-reduit]) .feuille, :global([data-reduit]) .feuille mark, :global([data-reduit]) .eau path { animation-duration: .01ms !important; animation-delay: 0s !important; }
+/* sans script : il reste la première question, sa réponse et sa source */
+@media (scripting: none) { .champ, .pretes li:not(:first-child), .onglets button[aria-pressed='false'] { display: none; } }

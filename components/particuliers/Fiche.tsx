@@ -17,7 +17,7 @@ export function Fiche({ vise, lang, dit, choix, devis, prets, regler }: Commun &
         </div>
         <div className={`${s.feuille} par`} style={{ '--p': .08 } as React.CSSProperties}>
           <h3>{P.objet[lang]}</h3>
-          <div className={s.prix} aria-live="polite">
+          <div className={s.prix}>
             <p>{page.prix[lang]}</p>
             <strong>{fourchette(devis.cuivre, lang)}</strong>
             {devis.eau[1] > 0 && <p>{page.mois[lang].replace('{prix}', fourchette(devis.eau, lang))}</p>}

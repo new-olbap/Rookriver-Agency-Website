@@ -1,5 +1,5 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import { animer } from '@/lib/mouvement'
@@ -9,17 +9,20 @@ import { reglerSon } from '@/lib/son'
 
 let lenis: Lenis | null = null
 /** Bloque ou libère le défilement derrière un dialogue. */
-export const figer = (oui: boolean) => { if (lenis) oui ? lenis.stop() : lenis.start(); else document.documentElement.style.overflow = oui ? 'hidden' : '' }
+export const figer = (oui: boolean) => { document.documentElement.style.overflow = oui && !lenis ? 'hidden' : ''; if (oui) lenis?.stop(); else lenis?.start() }
 export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?: boolean; decalage?: number } = {}) => {
   if (lenis) return lenis.scrollTo(cible, { immediate: o.immediat, offset: o.decalage })
   const el = typeof cible === 'string' ? document.querySelector(cible) : cible
-  typeof el === 'number' ? scrollTo(0, el) : (el as HTMLElement | null)?.scrollIntoView()
+  const behavior = o.immediat || usePrefs.getState().reduit ? 'auto' : 'smooth'
+  typeof el === 'number' ? scrollTo({ top: el, behavior }) : (el as HTMLElement | null)?.scrollIntoView({ behavior })
+  if (o.decalage) scrollBy(0, o.decalage)
 }
 
 /** Tout ce qui vit au niveau du document : préférences, défilement, lumière du moment, parallaxe de secours. */
 export function Vie() {
   const chemin = usePathname()
-  const { mouvement, heure, reduit, palier, son, creatif } = usePrefs()
+  const { mouvement, heure, reduit, palier, son } = usePrefs()
+  const avant = useRef(''), retour = useRef(false)
 
   useEffect(() => {
     const p = usePrefs.getState(), u = new URLSearchParams(location.search).get('qualite')
@@ -34,8 +37,8 @@ export function Vie() {
   useEffect(() => {
     // lu dans le magasin : au montage, les deux effets du dessus viennent de le mettre à jour, pas encore les variables du rendu
     const d = document.documentElement, { reduit, palier } = usePrefs.getState()
-    d.toggleAttribute('data-reduit', reduit); d.dataset.palier = palier; d.dataset.heure = heure === 'auto' ? heureLocale() : heure; d.toggleAttribute('data-creatif', creatif)
-  }, [reduit, palier, heure, creatif])
+    d.toggleAttribute('data-reduit', reduit); d.dataset.palier = palier; d.dataset.heure = heure === 'auto' ? heureLocale() : heure
+  }, [reduit, palier, heure])
 
   // le son ne démarre qu'après un geste, comme les navigateurs l'exigent
   useEffect(() => {
@@ -52,7 +55,18 @@ export function Vie() {
     const stop = animer(t => lenis?.raf(t * 1000))
     return () => { stop(); lenis?.destroy(); lenis = null }
   }, [reduit])
-  useEffect(() => { if (!location.hash) lenis?.scrollTo(0, { immediate: true, force: true }) }, [chemin])
+  // nouvelle page : on part du haut, et le clavier repart du contenu. Au retour arrière, le navigateur rend la position lui-même.
+  useEffect(() => {
+    const ici = location.pathname, contenu = document.getElementById('contenu')
+    if (avant.current && avant.current !== ici) {
+      if (!retour.current && !location.hash) lenis?.scrollTo(0, { immediate: true, force: true })
+      if (!contenu?.contains(document.activeElement)) contenu?.focus({ preventScroll: true })
+    }
+    avant.current = ici; retour.current = false
+    const f = () => { retour.current = location.pathname !== ici }
+    addEventListener('popstate', f)
+    return () => removeEventListener('popstate', f)
+  }, [chemin])
 
   // parallaxe : le CSS s'en charge, sauf pour les navigateurs sans animation-timeline
   useEffect(() => {

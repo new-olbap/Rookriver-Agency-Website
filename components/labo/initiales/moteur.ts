@@ -10,12 +10,12 @@ export type Moteur = NonNullable<ReturnType<typeof creerMoteur>>
 
 /** Cadrage : le sujet occupe la largeur libre, entre les deux ombres. */
 export function cadrer(v: Vue, l: number, h: number, socle: number) {
-  const etroit = l < 700 && h > l, mur = Math.max(etroit ? 1.2 : 1.5, socle + .5), libre = l - v.panneau, ech = Math.min(libre / (etroit ? 2.95 : 1.72 * mur + 1.02), h / 1.85)
+  const etroit = l < 700 && h > l, ouvert = Math.min(1, v.panneau / 350), mur = Math.max(etroit ? 1.2 : 1.5, socle + .5), libre = l - v.panneau, ech = Math.min(libre / (etroit ? 2.95 : 1.72 * mur + 1.02), (h - 330 * ouvert) / 1.85)
   const R = 9.5, a = v.angle * Math.PI / 180, e = (2.2 + 7.5 * Math.max(0, Math.sin(2 * a))) * Math.PI / 180
   const av = [-Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e)], dr = [Math.cos(a), 0, -Math.sin(a)], ht = [dr[1] * av[2] - dr[2] * av[1], dr[2] * av[0] - dr[0] * av[2], dr[0] * av[1] - dr[1] * av[0]]
   // les deux ombres ne sont pas à égale distance du bloc : on vise leur milieu
   const milieu = (Math.sin(a) - Math.cos(a)) * mur * .5 * Math.sin(2 * a)
-  return { mur, ech, R, base: [...dr, ...ht, ...av], cam: [-av[0] * R, .47 - av[1] * R, -av[2] * R], cx: libre / 2 - milieu * ech, cy: h * (etroit ? .37 : .53 + .07 * Math.min(1, v.panneau / 350)) }
+  return { mur, ech, R, base: [...dr, ...ht, ...av], cam: [-av[0] * R, .47 - av[1] * R, -av[2] * R], cx: libre / 2 - milieu * ech, cy: etroit ? h * .37 : h * .5 + 30 + 75 * ouvert }
 }
 const lineaire = (c: string) => { const x = parseInt(c.trim().slice(1), 16); return [x >> 16, x >> 8 & 255, x & 255].map(y => { const s = y / 255; return s > .04045 ? ((s + .055) / 1.055) ** 2.4 : s / 12.92 }) }
 

@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { Lang } from '@/lib/i18n'
 import { jouer } from '@/lib/son'
 import { creneaux, jours, type Jour } from './creneaux'
@@ -46,7 +47,7 @@ export function Reservation({ lang }: { lang: Lang }) {
           <h2 ref={bilan} tabIndex={-1} id="aube-resa">{T.faite[lang]}</h2>
           <p className={s.phrase}>{phrase}</p>
           <p>{T.rien[lang]}</p>
-          <button className={s.valider} onClick={() => setEtat('saisie')}>{T.changer[lang]}</button>
+          <button className={s.valider} onClick={() => { flushSync(() => setEtat('saisie')); document.querySelector<HTMLElement>('#table-pour input:checked')?.focus() }}>{T.changer[lang]}</button>
         </div>
       ) : (
         <form className={s.form} noValidate onSubmit={e => { e.preventDefault(); if (t === null) { setEtat('manque'); jouer('erreur') } else { setEtat('faite'); jouer('reussite') } }}>

@@ -1,6 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
-import type { ComponentType } from 'react'
+import type { ComponentType, MouseEvent } from 'react'
 import { page, projets, type IdProjet } from '@/content/particuliers'
 import { Section } from '@/components/Eau'
 import { Titre } from '@/components/Titre'
@@ -12,6 +12,12 @@ import s from './Fabrique.module.css'
 const APERCUS: Record<IdProjet, ComponentType<{ lang: Lang }>> = {
   travail: dynamic(() => import('./apercus/Portfolio')), emploi: dynamic(() => import('./apercus/Cv')), evenement: dynamic(() => import('./apercus/Invitation')), activite: dynamic(() => import('./apercus/Vitrine')),
   vente: dynamic(() => import('./apercus/Boutique')), temps: dynamic(() => import('./apercus/Semaine')), idee: dynamic(() => import('./apercus/Dessin')),
+}
+
+/** Le bouton pressé vient de disparaître : le clavier et le lecteur d'écran passent à ce qui l'a remplacé, au lieu de repartir du haut de la page. */
+const rattraper = ({ currentTarget: boite }: MouseEvent<HTMLElement>) => {
+  if (!boite.contains(document.activeElement)) return
+  requestAnimationFrame(() => { const a = document.activeElement; if (a === document.body || a?.ariaHidden === 'true') (boite.querySelector<HTMLElement>('[data-suite]') ?? boite).focus({ preventScroll: true }) })
 }
 
 /** Ce qu'on fabriquerait, et de quoi l'essayer tout de suite. */
@@ -31,8 +37,8 @@ export function Fabrique({ vise, lang, choisir }: Commun & { choisir: (v: Vise) 
           </fieldset>
           <p className={s.texte} aria-live="polite">{cas.texte[lang]}</p>
         </div>
-        <div className={s.apercu} id="apercu">
-          <p className={s.essai}>{P.essai[lang]}</p>
+        <div className={s.apercu} id="apercu" role="group" aria-labelledby="essai" tabIndex={-1} onClick={rattraper}>
+          <p className={s.essai} id="essai">{P.essai[lang]}</p>
           <Apercu lang={lang} />
           <p className="petit">{page.exempleSeul[lang]}</p>
         </div>

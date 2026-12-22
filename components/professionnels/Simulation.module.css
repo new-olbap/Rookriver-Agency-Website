@@ -1,26 +1,27 @@
 /* la nuit monte par l'eau, pendant que la rue est encore là */
-.simu { position: relative; z-index: 1; margin-top: -74svh; padding: clamp(3rem, 7vh, 6rem) var(--marge) clamp(5rem, 9vw, 9rem); }
-.tete { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 24rem) auto; gap: 1rem clamp(1.5rem, 4vw, 5rem); align-items: end; margin-bottom: clamp(1.6rem, 4vh, 3rem); }
-.tete h2 { font-size: clamp(2.6rem, 5.5vw, 7rem); }
+.simu { --tel: clamp(34rem, 100svh - 5.5rem, 43rem); position: relative; z-index: 1; margin-top: -74svh; padding: clamp(3rem, 7vh, 6rem) var(--marge) clamp(5rem, 9vw, 9rem); }
+.tete { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1rem clamp(1.5rem, 4vw, 5rem); align-items: end; margin-bottom: clamp(1.6rem, 4vh, 3rem); }
+.tete h2 { flex: 1 0 auto; font-size: clamp(min(2.6rem, 13.5vw), 5.5vw, 7rem); }
 @media (min-width: 861px) { .tete h2 { white-space: nowrap; } }
-.tete p { font-size: 1.03rem; line-height: 1.45; }
+.tete p { flex: 1 1 18rem; max-width: 24rem; font-size: 1.03rem; line-height: 1.45; }
 .tete p i { font-style: normal; } .tete p i + i { display: none; }
 .tete p span { opacity: .8; }
 .metier { position: relative; display: grid; font-size: var(--t-petit); }
-.metier select { appearance: none; min-height: 2.9rem; padding: .3rem 2.2rem .3rem 0; background: none; border: 0; border-bottom: 2px solid var(--accent); color: var(--fort); font: 400 1.15rem/1.2 var(--affiche); cursor: pointer; }
+.metier select { appearance: none; min-width: 0; max-width: 100%; min-height: 2.9rem; padding: .3rem 2.2rem .3rem 0; background: none; border: 0; border-bottom: 2px solid var(--accent); color: var(--fort); font: 400 1.15rem/1.2 var(--affiche); cursor: pointer; }
 .metier option { background: var(--nuit); font-family: var(--texte); }
 .metier svg { position: absolute; right: .2rem; bottom: .95rem; pointer-events: none; }
 
 .ecrans { position: relative; display: grid; grid-template-columns: 21.5rem minmax(0, 1fr); column-gap: clamp(3rem, 7vw, 8rem); }
-.gauche { height: 43rem; }
-.filet { position: absolute; left: 21.5rem; top: 0; width: clamp(3rem, 7vw, 8rem); height: 43rem; overflow: visible; }
+/* le téléphone tient toujours entre le haut de l'écran et les commandes */
+.gauche { height: var(--tel); }
+.filet { position: absolute; left: 21.5rem; top: 0; width: clamp(3rem, 7vw, 8rem); height: var(--tel); overflow: visible; }
 .filet path { fill: none; stroke: #1f6355; stroke-width: 22; vector-effect: non-scaling-stroke; }
 .filet .flot { stroke: #a8dccb; stroke-width: 10; stroke-dasharray: .5 1; stroke-dashoffset: .5; animation: passer 1.7s var(--riviere) both; vector-effect: none; }
 @keyframes passer { from { stroke-dashoffset: .5; } to { stroke-dashoffset: -1; } }
 
-.droite { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: clamp(1.5rem, 3vw, 3.5rem); row-gap: 1.4rem; min-height: 43rem; }
+.droite { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: clamp(1.5rem, 3vw, 3.5rem); row-gap: 1.4rem; min-height: var(--tel); }
 .horloge { grid-area: 1 / 1; align-self: end; }
-.heure { font: 400 clamp(3.2rem, 6.3vw, 7.6rem)/.86 var(--affiche); letter-spacing: -.055em; color: var(--fort); white-space: nowrap; }
+.heure { font: 400 clamp(min(3.2rem, 16.6vw), 6.3vw, 7.6rem)/.86 var(--affiche); letter-spacing: -.055em; color: var(--fort); white-space: nowrap; }
 .jour { font: 400 clamp(1.3rem, 2.1vw, 2.3rem)/1 var(--affiche); font-variation-settings: 'EROS' 100; color: var(--accent); margin-top: .35rem; }
 .jour::first-letter { text-transform: uppercase; }
 .etat { margin-top: .8rem; font-size: var(--t-4); line-height: 1.35; max-width: 22em; }
@@ -54,6 +55,7 @@
 .agenda thead td { border: 0; height: auto; }
 .agenda td > span { display: flex; align-items: center; gap: .4rem; }
 .agenda svg { width: 1.1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.agenda [data-etat='lui'] > span { white-space: normal; line-height: 1.1; overflow-wrap: anywhere; }
 .agenda [data-etat='pris'] { background: #17443b; }
 
 .bord { height: 100%; }
@@ -83,10 +85,11 @@
 
 .commandes { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: .3rem; margin: 1.6rem calc(var(--marge) * -1) 0; padding: .7rem var(--marge); background: var(--creux); border-top: 1px solid var(--ligne); }
 .commandes > button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-width: 2.75rem; min-height: 2.75rem; }
-.commandes > button:disabled { opacity: .35; }
+.commandes > button[aria-disabled='true'] { opacity: .35; cursor: not-allowed; }
+.commandes > button:active:not([aria-disabled='true']) { translate: 0 2px; }
 .commandes .lire { padding: 0 1.1rem; background: var(--fort); color: var(--nuit); font: 400 1rem/1 var(--affiche); min-width: 14.4rem; }
 .ou { display: none; }
-.commandes ol { position: relative; flex: 1; display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; margin-left: 1.5rem; }
+.commandes ol { position: relative; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; margin-left: 1.5rem; }
 .commandes ol::before, .commandes ol::after { content: ''; position: absolute; inset: -.72rem 0 auto; height: 3px; background: var(--vert); transform-origin: 0 0; scale: var(--e) 1; transition: scale .5s var(--tour); }
 .commandes ol::before { display: none; }
 .commandes li button { min-height: 2.75rem; padding: 0 .4rem; font-size: 1rem; opacity: .78; }
@@ -95,7 +98,7 @@
 .onglets { display: none; }
 
 @media (min-width: 861px) and (max-width: 1200px) {
-  .tete { grid-template-columns: minmax(0, 1fr) auto; } .tete h2 { grid-column: 1 / -1; }
+  .tete { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .tete h2 { grid-column: 1 / -1; } .tete p { max-width: none; }
   .ecrans { grid-template-columns: 19rem minmax(0, 1fr); column-gap: 3rem; } .filet { left: 19rem; width: 3rem; }
   .droite { column-gap: 1.4rem; }
   .commandes ol { display: none; } .ou { display: block; margin-left: auto; font: 400 1.05rem/1 var(--affiche); }
@@ -104,7 +107,7 @@
   .simu { padding-inline: 0; padding-top: 3.5rem; margin-top: -74svh; }
   .tete p i { display: none; } .tete p i + i { display: inline; }
   .tete { display: block; padding-inline: var(--marge); margin-bottom: 1.2rem; }
-  .tete p { margin: 1rem 0 1.1rem; font-size: var(--t-corps); }
+  .tete p { max-width: none; margin: 1rem 0 1.1rem; font-size: var(--t-corps); }
   .onglets { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; margin-inline: var(--marge); background: var(--nuit); }
   .onglets button { min-height: 3.1rem; font: 400 1.05rem/1 var(--affiche); border-bottom: 3px solid var(--ligne); }
   .onglets [aria-pressed='true'] { color: var(--fort); border-color: var(--cuivre); }
@@ -126,6 +129,7 @@
   .ou { display: block; margin-left: auto; font: 400 1.05rem/1 var(--affiche); color: var(--fort); }
 }
 :global([data-reduit]) .simu { margin-top: 0; }
-@media (scripting: none) { .simu { margin-top: 0; } }
-@media (min-width: 861px) and (max-width: 1200px) { .agenda th, .agenda td { font-size: .9rem; padding-inline: 0 .2rem; } .agenda td { padding-inline: .35rem; } }
+/* sans JavaScript rien n'y répondrait : la liste des douze métiers la remplace */
+@media (scripting: none) { .simu { display: none; } }
+@media (min-width: 861px) and (max-width: 1200px) { .agenda th, .agenda td { font-size: .9rem; padding-inline: 0 .2rem; } .agenda td { padding-inline: .35rem; } .agenda thead td { width: 28%; } .agenda th { font-size: clamp(.7rem, 1.28vw, .9rem); } .agenda svg { display: none; } }
 :global([data-reduit]) .simu *, :global([data-reduit]) .simu *::before, :global([data-reduit]) .simu *::after { animation-delay: 0s !important; transition-delay: 0s !important; }

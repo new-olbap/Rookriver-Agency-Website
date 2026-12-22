@@ -5,6 +5,7 @@
 .texte { grid-column: 1 / 5; margin-top: 1.4rem; text-wrap: balance; }
 .geste { position: absolute !important; right: var(--marge); bottom: 1.6rem; font-style: italic; }
 @media (max-width: 860px), (hover: none) { .geste { display: none; } }
+:global(html:not(.js)) .geste { display: none; }
 
 .partie, .paires, .note, .date { margin-inline: var(--marge); }
 .partie > :global(.chapo) { max-width: 38em; }
@@ -29,7 +30,8 @@
 .paires { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.6rem, 5vw, 5rem) calc(var(--gouttiere) * 3); margin-top: clamp(4rem, 9vw, 8rem); }
 .paires h2 { margin-bottom: .7rem; font-size: var(--t-3); }
 .paires p { max-width: 34em; }
-.paires p:not(.gestes) > a { text-decoration: underline; text-underline-offset: .25em; }
+.paires p:not(.gestes) > a { position: relative; text-decoration: underline; text-underline-offset: .25em; }
+.paires p:not(.gestes) > a::before { content: ''; position: absolute; inset: -.6rem 0; }
 .paires p + p { margin-top: .9em; }
 .gestes { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin-top: 1.6rem; }
 .partie .notes { margin-inline: 0; }
@@ -37,7 +39,7 @@
 .date { margin-top: 1.4rem; font-size: var(--t-petit); }
 
 @media (max-width: 860px) {
-  .titre { font-size: clamp(2.3rem, 10.6vw, 4rem); }
+  .titre { font-size: clamp(min(2.3rem, 12vw), 10.6vw, 4rem); }
   .texte { grid-column: 1 / -1; }
   .notes, .paires { grid-template-columns: 1fr; }
   .registre :is(thead) { position: absolute; clip-path: inset(50%); }

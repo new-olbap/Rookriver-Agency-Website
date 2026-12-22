@@ -13,7 +13,7 @@
 .aujourdhui { position: relative; max-width: 24em; margin-top: clamp(4rem, 9vw, 9rem); padding-top: 1rem; border-top: 6px solid var(--encre); font-size: var(--t-chapo); line-height: 1.4; }
 
 .choix { position: relative; margin: clamp(6rem, 11vw, 12rem) var(--marge) 0; }
-.choix h3 { font-size: clamp(2.6rem, 6.3vw, 7rem); line-height: .96; max-width: 11em; }
+.choix h3 { font-size: clamp(min(2.6rem, 13.5vw), 6.3vw, 7rem); line-height: .96; max-width: 11em; }
 .choix > p { margin-top: 1rem; font-size: var(--t-chapo); }
 .jauge { position: relative; height: clamp(8rem, 13vw, 13rem); margin: 2.4rem calc(var(--marge) * -1) 0; overflow: clip; }
 .jauge span { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 var(--marge) .1em; font: 400 min(clamp(2.4rem, 6.3vw, 7.4rem), calc((var(--part) * 100vw - var(--marge) - 1.4rem) / (var(--n) * .72)))/1 var(--affiche); letter-spacing: -.045em; white-space: nowrap; pointer-events: none; }

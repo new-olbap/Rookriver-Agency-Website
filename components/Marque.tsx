@@ -1,7 +1,7 @@
 import { LIT, RIVIERE, TOUR } from '@/content/marque'
 import s from './Marque.module.css'
 
-/** Monogramme : la tour monte en droites, la rivière coule de sa couronne et s'élargit. `anime` le fait se construire. */
+/** Monogramme : la tour monte en droites, la rivière coule de sa couronne et s'élargit. `anime` : il se construit à l'arrivée, et la rivière recoule au survol du lien. */
 export function Monogramme({ anime, className = '' }: { anime?: boolean; className?: string }) {
   return (
     <svg viewBox="4 6 96 88" className={`${s.mono} ${anime ? s.anime : ''} ${className}`} aria-hidden="true">

@@ -82,7 +82,7 @@ export function Patine({ lang }: { lang: Lang }) {
     return () => { io.disconnect(); stop.current?.() }
   }, [reduit])
   const mouiller = (e: PointerEvent) => {
-    const k = moteur.current; if (!k) return
+    const k = moteur.current; if (!k) return regler(borner(t + .003)) // sans WebGL, le doigt vieillit toute la plaque
     const r = toile.current!.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 512, y = (e.clientY - r.top) / r.height * 288, d = k.eau.createRadialGradient(x, y, 0, x, y, 34)
     d.addColorStop(0, 'rgb(255 255 255 / .16)'); d.addColorStop(1, 'rgb(255 255 255 / 0)')
     k.eau.fillStyle = d; k.eau.fillRect(x - 34, y - 34, 68, 68); k.sale = true
@@ -103,8 +103,8 @@ export function Patine({ lang }: { lang: Lang }) {
           const la = t >= c.t
           return (
             <li key={c.nom} data-la={la || undefined} style={{ '--c': c.hex, '--e': contraste(c.hex, '#081714') > contraste(c.hex, '#f4f8f6') ? '#081714' : '#f4f8f6' } as CSSProperties}>
-              <button disabled={!la} onClick={() => copier(c.hex)} aria-label={`${T.copier[lang]} ${c.l[lang]}, ${c.hex}`}>
-                <b>{c.l[lang]}</b><span>{la ? c.dit[lang] : T.attendre[lang]}</span><span className={s.hex}>{copie?.ok && copie.hex === c.hex ? T.copie[lang] : c.hex}</span>
+              <button disabled={!la} onClick={() => copier(c.hex)}>
+                <span className="vh">{T.copier[lang]} </span><b>{c.l[lang]}</b><span>{la ? c.dit[lang] : T.attendre[lang]}</span><span className={s.hex}>{copie?.ok && copie.hex === c.hex ? T.copie[lang] : c.hex}</span>
               </button>
             </li>
           )

@@ -63,7 +63,7 @@ export function Prenom({ lang }: { lang: Lang }) {
       <div className={s.saisie}>
         <label htmlFor="champ-prenom">{t.champ}</label>
         <input ref={champ} id="champ-prenom" type="text" value={lettres.map(l => l.c).join('')} maxLength={MAX} autoComplete="off" autoCapitalize="words" spellCheck={false} aria-describedby="note-prenom" onFocus={e => { derniere.current = performance.now(); if (lettres === LOU) e.target.select() }} onChange={e => ecrire(e.target.value)} />
-        <button type="button" onClick={rejouer} disabled={fixe || lettres.length < 2}>{t.rejouer}</button>
+        {!fixe && <button type="button" onClick={rejouer} disabled={lettres.length < 2}>{t.rejouer}</button>}
         <p id="note-prenom">{t.note}</p>
       </div>
     </section>

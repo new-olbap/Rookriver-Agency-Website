@@ -149,6 +149,8 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
   const aller = (but: number, net = false) => { const k = e.current; k.but = borner(but, 0, 2 * HEURES - .001); if (net) k.h = k.but }
   const basculer = (m: Mode) => { const k = e.current; if (m === k.mode) return; const d = m === 'apres' ? HEURES : -HEURES; aller(Math.min(k.but, m === 'apres' ? HEURES - .01 : 2 * HEURES) + d); k.h = borner(k.h + d, m === 'apres' ? HEURES : 0, m === 'apres' ? 2 * HEURES : HEURES - .01); setObjet(null) }
   const choisir = (o: Objet) => { const k = e.current; aller(reperes[k.mode][o] - OUVRE + (k.mode === 'apres' ? HEURES : 0)); setObjet(o); setLecture(false); jouer(k.mode === 'apres' ? 'goutte' : 'pierre') }
+  /** referme le document et rend le clavier à l'étiquette qui l'a ouvert */
+  const fermer = () => { scene.current!.querySelector<HTMLElement>('ul [aria-pressed=true]')?.focus({ preventScroll: true }); setObjet(null) }
   useEffect(() => { e.current.lecture = lecture }, [lecture])
   // où tombe la citerne à l'écran : le tuyau de l'enseigne s'y raccorde
   useEffect(() => {
@@ -220,7 +222,7 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
 
   return (
     <div ref={piste} className={s.piste}>
-      <div ref={scene} className={s.scene} data-mode="avant">
+      <div ref={scene} className={s.scene} data-mode="avant" onKeyDown={ev => { if (ev.key === 'Escape' && objet) fermer() }}>
         <div className={s.soleil} />
         <div className={s.fenetre} onPointerDown={jauge} onPointerMove={jauge} onPointerUp={jauge} onPointerCancel={jauge} onPointerLeave={jauge} onClick={ev => { const o = (ev.target as Element).closest<SVGElement>('[data-objet]')?.dataset.objet as Objet | undefined; setObjet(o ?? null); if (o) jouer('goutte') }}>
           <div ref={camera} className={s.camera}>
@@ -239,20 +241,20 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
 
         <div className={s.objets}>
           <p className={s.titreObjets}>{F.circule[mode]}</p>
-          <ul>{objets.map(o => <li key={o.id}><button className={s.etiquette} aria-pressed={objet === o.id} onClick={() => choisir(o.id)}><svg viewBox="-20 -24 40 48" aria-hidden="true" fill="none" stroke={E} strokeWidth={2}>{mode === 'avant' ? <Papier type={o.id} /> : <PictoGoutte type={o.id} />}</svg><span><i>{o.nom[lang].split(' ')[0]} </i>{o.nom[lang].split(' ')[1]}</span></button></li>)}</ul>
+          <ul>{objets.map(o => <li key={o.id}><button className={s.etiquette} aria-pressed={objet === o.id} onClick={() => objet === o.id ? setObjet(null) : choisir(o.id)}><svg viewBox="-20 -24 40 48" aria-hidden="true" fill="none" stroke={E} strokeWidth={2}>{mode === 'avant' ? <Papier type={o.id} /> : <PictoGoutte type={o.id} />}</svg><span><i>{o.nom[lang].split(' ')[0]} </i>{o.nom[lang].split(' ')[1]}</span></button></li>)}</ul>
         </div>
-        {objet && <Document lang={lang} mode={mode} objet={objet} fermer={() => setObjet(null)} />}
+        {objet && <Document lang={lang} mode={mode} objet={objet} fermer={fermer} />}
 
         <div className={s.terre}>
-          <button className={s.levier} role="switch" aria-checked={mode === 'apres'} aria-label={F.interrupteur} onClick={() => basculer(mode === 'avant' ? 'apres' : 'avant')} data-curseur={F.tourner}>
+          <button className={s.levier} role="switch" aria-checked={mode === 'apres'} aria-label={F.interrupteur} onClick={() => basculer(mode === 'avant' ? 'apres' : 'avant')}>
             <span data-ici={mode === 'avant' || undefined}>{F.avant}</span>
             <svg viewBox="0 0 120 64" aria-hidden="true"><path d="M2 40H118" stroke={W} strokeWidth={20} /><path d="M0 40H120" stroke={mode === 'apres' ? 'var(--eau-5)' : E} strokeWidth={14} /><path d="M34 28h52v24H34z" fill={W} /><g className={s.manette}><path d="M60 40L22 14" stroke={M} strokeWidth={11} strokeLinecap="round" /><circle cx={60} cy={40} r={9} fill={M} /></g></svg>
             <span data-ici={mode === 'apres' || undefined}>{F.apres}</span>
           </button>
           <div className={s.temps}>
-            <p className={s.recit}><output ref={bulle} className={s.heure}>8 h 00</output><span aria-live="polite">{recit[mode][Math.min(ligne, recit[mode].length - 1)][2][lang]}</span></p>
+            <p className={s.recit}><output ref={bulle} className={s.heure} aria-live="off">8 h 00</output><span aria-live="polite">{recit[mode][Math.min(ligne, recit[mode].length - 1)][2][lang]}</span></p>
             <div className={s.reglette}>
-              <button className={s.lire} onClick={() => { if (e.current.but >= 2 * HEURES - .05) aller(0, true); setLecture(!lecture) }} aria-pressed={lecture} aria-label={lecture ? F.pause : F.lire}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={lecture ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 3l13 9-13 9z'} fill="currentColor" /></svg></button>
+              <button className={s.lire} onClick={() => { if (e.current.but >= 2 * HEURES - .05) aller(0, true); setLecture(!lecture) }} aria-label={lecture ? F.pause : F.lire}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={lecture ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 3l13 9-13 9z'} fill="currentColor" /></svg></button>
               <div className={s.tube}>
                 <input ref={curseur} type="range" min={OUVRE} max={FERME} step={1 / 12} defaultValue={OUVRE} aria-label={F.curseur} onChange={ev => { setLecture(false); aller(+ev.target.value - OUVRE + (e.current.mode === 'apres' ? HEURES : 0) - (+ev.target.value === FERME ? .002 : 0)) }} />
                 <span className={s.reperes} aria-hidden="true">{(mode === 'avant' ? recopies : vannes).map(([a]) => <i key={a} style={{ left: `${(a - OUVRE) / HEURES * 100}%` }} />)}</span>

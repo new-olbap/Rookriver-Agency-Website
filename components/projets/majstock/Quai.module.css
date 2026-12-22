@@ -18,6 +18,6 @@
 :global([data-reduit]) .carton { transform: translate(calc(-8.713em + 15.786em * var(--x)), calc(1.283em - 2.697em * var(--x))); }
 :global([data-reduit]) .carton:nth-of-type(-n+4) [data-encre] { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .carton, .carton [data-encre] { animation: none !important; }
-  .carton { transform: translate(calc(-8.713em + 15.786em * var(--x)), calc(1.283em - 2.697em * var(--x))); }
+  :global(html:not(.js)) :is(.carton, .carton [data-encre]) { animation: none !important; }
+  :global(html:not(.js)) .carton { transform: translate(calc(-8.713em + 15.786em * var(--x)), calc(1.283em - 2.697em * var(--x))); }
 }

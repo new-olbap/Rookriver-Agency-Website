@@ -11,11 +11,11 @@ import { habiller } from '@/components/tour/habiller'
 import { Lac, Rides } from '@/components/tour/Lac'
 import { Patine } from '@/components/tour/patine'
 import { Tour } from '@/components/tour/Tour'
-import { borner, lisser, melanger, pointeur, suivre } from '@/lib/mouvement'
+import { borner, lisser, melanger, observerTaille, pointeur, suivre } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { Freux } from './Freux'
-import { BESOIN, ETROIT, etroit, FIN, LARGE, planDe, type Horloge } from './plans'
+import { BESOIN, ETROIT, etroit, FIN, LARGE, MOYEN, planDe, type Horloge } from './plans'
 
 type Textes = Record<'debout' | 'dansLeau' | 'rook' | 'river', RefObject<HTMLElement | null>>
 type Props = { horloge: RefObject<Horloge>; cadre: RefObject<HTMLElement | null>; textes: Textes; fini: () => void }
@@ -28,7 +28,7 @@ function Realisateur({ horloge, cadre, textes, fini, etat, rides }: Props & { et
   const tracer = useMemo(() => (mot: number) => { const c = cadre.current; if (c) texte.tracer(c, [null, textes.rook, textes.river][mot]?.current ?? null, mot ? null : textes.dansLeau.current) }, [texte, cadre, textes])
   useEffect(() => {
     etat.u.uPhrase.value = texte.tex
-    const f = () => tracer(m.current.mot), ro = new ResizeObserver(f)
+    const f = () => tracer(m.current.mot), ro = observerTaille(f)
     f(); if (cadre.current) ro.observe(cadre.current)
     return () => { ro.disconnect(); texte.detruire() }
   }, [texte, etat, cadre, tracer, size])
@@ -44,8 +44,8 @@ function Realisateur({ horloge, cadre, textes, fini, etat, rides }: Props & { et
 
   useFrame(({ camera }, dt) => {
     const h = horloge.current, u = etat.u, T = h.t, k = m.current, s = Math.max(0, h.s), net = usePrefs.getState().reduit
-    if (h.marche) h.t = Math.min(FIN + 9, T + Math.min(dt, .05) * h.vitesse)
-    const V = etroit(size.width, size.height) ? ETROIT : LARGE
+    if (h.marche) h.t = Math.min(FIN + 9, T + Math.min(dt, h.vitesse > 1 ? .5 : .05) * h.vitesse) // passer l'ouverture prend moins d'une seconde, même sur une machine lente
+    const V = etroit(size.width, size.height) ? ETROIT : size.width < size.height * 1.5 ? MOYEN : LARGE
 
     // 1. l'éclaboussure, ralentie à son sommet, puis la même eau prend la forme du rempart
     u.uEclat.value = T > 0 && T < 2.65 ? 1 : 0
@@ -65,7 +65,7 @@ function Realisateur({ horloge, cadre, textes, fini, etat, rides }: Props & { et
     const mot = h.pose ? 1 : s < 1.3 ? 0 : 2
     if (mot !== k.mot) { k.mot = mot; k.force = 0; tracer(mot) }
     u.uPhraseForce.value = mot ? 0 : lisser(3.9, 5.2, T) * (1 - lisser(.04, .42, s)); u.uTremble.value = 1 + 7 * (1 - lisser(3.9, 5.6, T)) + s * 16
-    k.force = suivre(k.force, mot === 1 ? lisser(1.05, 1.2, s) * (1 - lisser(1.62, 1.75, s)) : 0, 6, dt); u.uMot.value = k.force * (V === ETROIT ? .4 : 1); u.uHorizonY.value = (1 + p.sy) / 2
+    k.force = suivre(k.force, mot === 1 ? lisser(1.05, 1.2, s) * (1 - lisser(1.62, 1.75, s)) : 0, 6, dt); u.uMot.value = k.force * (V === ETROIT ? .4 : .55); u.uHorizonY.value = (1 + p.sy) / 2
     if (Math.abs(p.sy - k.sy) > .001) { k.sy = p.sy; cadre.current?.style.setProperty('--horizon', `${((1 - p.sy) * 50).toFixed(2)}%`) } // le ciel et les mots restent posés sur la ligne d'eau
     if (k.son < 1 && T > 0) { k.son = 1; jouer('goutte'); rides.toucher(0, 0, .5, 3) }
     if (k.son < 2 && T > 1.7) { k.son = 2; jouer('cuivre') }

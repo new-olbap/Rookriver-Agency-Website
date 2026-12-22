@@ -25,6 +25,13 @@ test('tous les canaux en panne : échec ; un seul qui accepte : livré', async (
   const vus = reseau(u => u.includes('crm') ? 500 : 200); assert.equal(await remettre(message()), 'livre')
   const r = vus.find(v => v.url.includes('resend'))!; assert.equal(JSON.parse(r.corps).reply_to, 'camille@exemple.fr'); assert.equal(r.h.get('idempotency-key'), 'RR-TEST')
 })
+test('des pièces jointes restées en route sont signalées', async () => {
+  const joint = { ...message(), fichiers: [{ nom: 'plan.pdf', type: 'application/pdf', donnees: Buffer.from('%PDF-') }] }
+  Object.assign(process.env, { CRM_WEBHOOK_URL: 'https://crm.exemple.fr/h' }); reseau(() => 200)
+  assert.equal(await remettre(joint), 'livre_sans_fichiers', 'le CRM ne reçoit que les noms'); assert.equal(await remettre(message()), 'livre', 'rien à signaler sans fichier')
+  Object.assign(process.env, { RESEND_API_KEY: 'k', CONTACT_DE: 'a@b.fr', CONTACT_A: 'c@d.fr' })
+  assert.equal(await remettre(joint), 'livre'); reseau(u => u.includes('resend') ? 500 : 200); assert.equal(await remettre(joint), 'livre_sans_fichiers', 'le seul canal qui les porte est tombé')
+})
 test('le webhook n8n est signé sur le corps exact', async () => {
   Object.assign(process.env, { N8N_WEBHOOK_URL: 'https://n8n.exemple.fr/w', N8N_WEBHOOK_SECRET: 's3cret' }); const vus = reseau(() => 200)
   assert.equal(await remettre(message()), 'livre'); assert.equal(vus[0].h.get('x-rr-signature'), signer(vus[0].corps, 's3cret'))

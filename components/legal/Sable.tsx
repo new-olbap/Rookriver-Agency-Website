@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { hasard } from '@/lib/hasard'
-import { borner, lisser, pointeur, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, pointeur, useImage, useReduit } from '@/lib/mouvement'
 import s from './Traces.module.css'
 
 const toile = (l: number, h: number) => { const c = document.createElement('canvas'); c.width = l; c.height = h; return c }
@@ -43,7 +43,7 @@ export function Sable() {
         const G = c.getContext('2d')!; G.drawImage(sol, 0, 0); for (let k = 0; k < 9; k++) poser(G, l * (.5 + k * .055), h * (.2 + .05 * Math.sin(k)), 1.35, k % 2 ? 1 : -1, 1 - k * .07); eau(G, () => h * .8, l, h, d, 0)
       }
     }
-    const ro = new ResizeObserver(mesurer); ro.observe(c); return () => ro.disconnect()
+    const ro = observerTaille(mesurer); ro.observe(c); return () => ro.disconnect()
   }, [reduit])
 
   const poser = (g: CanvasRenderingContext2D, x: number, y: number, a: number, cote: number, force = 1) => {

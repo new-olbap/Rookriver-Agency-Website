@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { bornes, brief, ecrire, hauteurPrix, mini, prixHauteur, relire, resumer, tourVide, type Tour } from '../components/configurateur/calcul.ts'
+import { adresseTour, bornes, brief, ecrire, hauteurPrix, mini, prixHauteur, relire, reportesDe, resumer, styleConseille, suggerer, tourVide, type Tour } from '../components/configurateur/calcul.ts'
 import { directions, fonctions, projets, type Direction, type IdFonction, type TypeProjet } from '../content/tarifs.ts'
-import { chiffrer, choixVide, possible, type Choix } from '../lib/prix.ts'
+import { chiffrer, choixVide, depuisAdresse, possible, type Choix } from '../lib/prix.ts'
 
 const F = [false, false, false, false, false, false]
 test('chaque réponse resserre les deux repères, sans jamais les écarter', () => {
@@ -33,4 +33,34 @@ test('le résumé se lit comme une phrase, dans les deux langues', () => {
 test('le brief complet tient dans le champ du formulaire', () => {
   const t: Tour = { ...tourVide, nom: 'x'.repeat(80), choix: { ...choixVide, projets: Object.keys(projets) as TypeProjet[], fonctions: Object.keys(fonctions) as IdFonction[], budget: 90000 } }
   for (const l of ['fr', 'en'] as const) assert.ok(brief(t, l, 'https://exemple.fr/' + 'a'.repeat(400), ['mention']).length < 8000)
+})
+test('le lien partagé garde ce qui est mis de côté, jamais le nom', () => {
+  const t: Tour = { ...tourVide, choix: { ...choixVide, projets: ['site'], fonctions: ['ia'] }, reportes: ['animations', 'troisd'], nom: 'Camille' }, q = adresseTour(t), c = depuisAdresse(q)!
+  assert.deepEqual([c, reportesDe(q, c)], [t.choix, t.reportes]); assert.ok(!q.includes('Camille'))
+  assert.deepEqual(reportesDe('quoi=site&avec=ia&tard=ia.nimporte', c), [])
+})
+
+test('les ajouts conseillés sont utiles, chiffrés, et ne dépassent jamais le budget', () => {
+  const pour = (c: Partial<Choix>, reportes: IdFonction[] = []) => suggerer({ choix: { ...choixVide, ...c }, reportes })
+  for (const p of Object.keys(projets) as TypeProjet[]) for (const profil of [null, 'particulier', 'entreprise', 'association'] as const) {
+    const c: Choix = { ...choixVide, projets: [p], profil, direction: 'luxe' }, avant = chiffrer(c)
+    for (const x of pour(c)) {
+      assert.ok(!c.projets.includes(x.id as TypeProjet) && !x.ligne.compris, `${p} : ${x.id} déjà là`)
+      const apres = chiffrer({ ...c, ...x.ajout })
+      assert.ok(apres.lignes.length === avant.lignes.length + 1 || p === 'identite', `${p} : ${x.id} ajoute une ligne`)
+      assert.ok(x.ligne.cuivre[1] + x.ligne.eau[1] > 0, `${p} : ${x.id} a un prix`)
+    }
+    assert.ok(pour(c).length <= 3)
+  }
+  const ids = (l: ReturnType<typeof suggerer>) => l.map(x => x.id)
+  assert.deepEqual(ids(pour({ projets: ['boutique'], profil: 'entreprise' })), ['maintenance', 'seo', 'identite'])
+  assert.ok(!ids(pour({ projets: ['site'] }, ['seo'])).includes('seo'), 'mis de côté : on n’insiste pas')
+  assert.ok(!ids(pour({ projets: ['assistant'] })).some(x => x === 'seo' || x === 'cms'), 'rien de visuel pour un projet sans interface')
+  const serre = chiffrer({ ...choixVide, projets: ['site'] }).cuivre[0]
+  assert.ok(pour({ projets: ['site'], budget: serre }).every(x => x.ligne.cuivre[1] === 0), 'budget atteint : seulement ce qui ne coûte rien au départ')
+})
+
+test('un style est toujours proposé, et jamais « rien de tout ça »', () => {
+  for (const p of Object.keys(projets) as TypeProjet[]) assert.notEqual(styleConseille({ ...choixVide, projets: [p] }), 'surmesure')
+  assert.equal(styleConseille({ ...choixVide, projets: ['site'], profil: 'entreprise' }), 'corporate')
 })

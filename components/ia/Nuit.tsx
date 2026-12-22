@@ -3,7 +3,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { LigneEau } from '@/components/Eau'
 import { nuit as T } from '@/content/ia'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, melanger, useProgression } from '@/lib/mouvement'
+import { borner, lisser, melanger, observerTaille, useProgression } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { heure } from './calcul'
 import s from './Nuit.module.css'
@@ -27,7 +27,7 @@ export function Nuit({ lang }: { lang: Lang }) {
       const course = rue.current!.scrollWidth - innerWidth
       mesure.current = { course, centres: [...rue.current!.querySelectorAll<HTMLElement>('[data-maison]')].map(e => borner((e.offsetLeft + e.offsetWidth / 2 - innerWidth / 2) / course)) }
     }
-    mesurer(); const ro = new ResizeObserver(mesurer); ro.observe(rue.current!)
+    mesurer(); const ro = observerTaille(mesurer); ro.observe(rue.current!)
     return () => ro.disconnect()
   }, [])
   useProgression(cadre, p => {

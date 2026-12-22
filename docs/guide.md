@@ -48,14 +48,15 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 - `<Icone nom="agenda" />` : des droites et une seule courbe.
 - `data-curseur="Glisser"` : le mot que porte la goutte du curseur quand un geste est possible.
 - Classe `.par` avec `--p: .2` : parallaxe native (négatif = plus loin, positif = plus près). Le parent doit masquer ce qui dépasse.
-- `lib/mouvement.ts` : `useImage(ref, (t, dt) => …)` boucle partagée qui s'arrête hors écran, `useProgression(ref, p => …, 'collant')` pour les séquences au défilement (avec `position: sticky`), `suivre`, `lisser`, `borner`, `melanger`, `pointeur`.
+- `lib/mouvement.ts` : `useImage(ref, (t, dt) => …)` boucle partagée qui s'arrête hors écran, `useProgression(ref, p => …, 'collant')` pour les séquences au défilement (avec `position: sticky`), `suivre`, `lisser`, `borner`, `melanger`, `pointeur`. Pour mesurer un élément : `observerTaille(f)` au lieu de `new ResizeObserver(f)` et `quandPolices(element, f)` au lieu de `document.fonts.ready.then(f)`. React retire la page avant d'arrêter ses mesures : sans cette garde, quitter une page lève une erreur.
 - `lib/onde.ts` : ligne d'eau physique. `lib/gl.ts` : effet 2D plein cadre en WebGL2 sans three.js. `lib/son.ts` : `jouer('pierre' | 'goutte' | 'vague' | 'cuivre' | 'reussite' | 'erreur')`, muet par défaut.
 - `components/scene/Scene.tsx` : toile R3F avec repli, chargement à l'approche, suspension hors écran et réglage automatique. Toujours lui donner un `repli` soigné et une `etiquette`.
 - Le pied de page porte déjà un grand appel (« C'est votre tour. », estimer, écrire) sur toutes les pages sauf contact et configurateur : ne pas le répéter juste au-dessus. Une page se termine sur son propre geste, lié à ce que le visiteur vient de manipuler.
-- `lib/navigation.tsx` : `nommer(el)` désigne la pièce qui voyage d'une page à l'autre (`passage="projet"`), `inonder(cadre, changer)` recouvre un cadre d'une vague pendant que son contenu change.
+- `lib/navigation.tsx` : `useAller()` change de page avec la vague (plus courte à partir de la troisième) ; si la page met plus d'une seconde à venir, l'écran est rendu et un filet de cuivre court en haut. `nommer(el)` désigne la pièce qui voyage d'une page à l'autre (`passage="projet"`), `inonder(cadre, changer)` recouvre un cadre d'une vague pendant que son contenu change.
 - `<Temoin slug="penelope" titre={…} />` : bandeau de preuve tiré d'un projet réel, posé sur la page IA (Pénélope) et la page Automatisations (MajStock).
 - En-tête : la seconde ligne sous la marque (« & Tarifs ») vient de `suites` dans `content/interface.ts`. Elle passe cinq secondes à l'arrivée, puis revient au survol ou au clavier ; elle n'existe pas sur un écran d'ordinateur de moins de 800 px de haut. Prévoir 7 rem libres en haut d'une page.
-- Barre fixe du téléphone : son texte prend la vraie couleur de fond de la section. Une section au fond clair ne doit donc jamais porter `data-theme="nuit"`.
+- Barre fixe du téléphone : elle prend les couleurs de la section en bas de l'écran et pose une bande pleine de 4,7 rem une fois la page défilée. Son texte prend la vraie couleur de fond de la section. Une section au fond clair ne doit donc jamais porter `data-theme="nuit"`.
+- `components/Fonderie.tsx` : le mode caché. On l'ouvre en tapant « cuivre » (« copper » en anglais) n'importe où, ou en cherchant ce mot dans ⌘K. L'énigme de la page Coulisses y mène.
 - `lib/hasard.ts` : hasard reproductible, pour qu'un dessin soit le même sur le serveur et dans le navigateur.
 - `usePrefs` : `palier` (performance, equilibre, cinema), `reduit`, `heure`, `son`. `useIci()` : `lang`, `route`, `slug`.
 
@@ -87,4 +88,11 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 - Mobile (390 px) dessiné pour lui-même, pas réduit. Rien ne déborde en largeur. Une barre fixe occupe les 5 rem du bas de l'écran sous 860 px.
 - Images dans `public/img` en AVIF ou WebP, `width` et `height` renseignés, `loading="lazy"` sous la ligne de flottaison.
 - Pas de nouvelle dépendance npm sans nécessité absolue.
+- Mouvement réduit : le réglage du visiteur passe avant celui de l'appareil. En CSS, écrire `:global(html[data-reduit])`, jamais `@media (prefers-reduced-motion)` seul.
+- Couleurs de l'en-tête au premier affichage : `premierTheme` dans `content/interface.ts`. Si la première section d'une page change de climat, mettre cette table à jour (`npm run e2e` le vérifie).
+- Un projet a son propre dossier dans `app/[lang]/creations/`, même s'il ne contient que trois lignes : c'est ce qui évite d'envoyer le code des neuf projets à chaque page.
+- Dans un fichier `.module.css`, chaque sélecteur contient au moins une classe du fichier. Sinon tout le site de développement répond une erreur 500.
+- Un élément animé en CSS se place avec `left` et `top` : `translate` et `transform` écrits dans la même règle sont fondus en un seul, et l'animation efface la position.
+- Un modèle 3D se charge avec `useModele` (`lib/modele.ts`) : les fichiers `.glb` sont rangés compressés, `npm test` vérifie qu'ils sont entiers.
+- Avant de livrer, mesurer : `npm run build`, `npm start`, puis `BASE=http://localhost:3000 node scripts/mesurer.mjs 390x844` (poids, affichage, script par image, mémoire de chaque page). `docs/performance.md` garde les dernières valeurs.
 - Un raccourci connu s'écrit `// shortcut: <limite>, <quand passer à mieux>`. Une logique non triviale laisse un petit test dans `tests/*.test.ts` (`npm test`). Un fichier testé par Node importe les autres avec un chemin relatif et l'extension `.ts`, sauf les imports de types.

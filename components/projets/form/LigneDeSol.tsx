@@ -13,7 +13,7 @@ const serie = (n: number, f: (i: number) => string) => Array.from({ length: n },
 
 type Batiment = { nom: L; usage: L; l: number; h: number; fort: string; moyen: string; fin: string; gens: number[] }
 const BATIMENTS: Batiment[] = [
-  { nom: { fr: 'Affût du guetteur', en: 'Lookout hut' }, usage: { fr: 'observer les oiseaux', en: 'bird watching' }, l: 5, h: 7.1, gens: [5.6],
+  { nom: { fr: 'Affût du guetteur', en: 'Lookout hut' }, usage: { fr: 'observer les oiseaux', en: 'bird watching' }, l: 5, h: 7.1, gens: [5.6],
     fort: boite(.4, 3.4, 4.2, 2.8) + ligne(0, 6.2, 5, 6.9, 5, 7.1, 0, 6.4, 0, 6.2) + boite(.7, 0, .18, 3.4) + boite(4.1, 0, .18, 3.4),
     moyen: boite(1, 4.7, 3, .55) + ligne(.8, .2, 4.2, 3.3) + ligne(4.2, .2, .8, 3.3) + ligne(2.2, 0, 2.2, 3.4) + ligne(2.8, 0, 2.8, 3.4),
     fin: serie(27, i => ligne(.55 + i * .15, 3.4, .55 + i * .15, i > 2 && i < 23 ? 4.7 : 6.2)) + serie(20, i => ligne(1.05 + i * .15, 5.25, 1.05 + i * .15, 6.2)) + serie(11, i => ligne(2.2, .3 + i * .3, 2.8, .3 + i * .3)) },
@@ -46,7 +46,7 @@ const MIN = 60, MAX = 500, versN = (v: number) => MAX * (MIN / MAX) ** v, versV 
 /** L'index des projets : des façades posées sur la même ligne de sol, à une échelle qu'on règle. */
 export function LigneDeSol({ lang }: { lang: Lang }) {
   const bande = useRef<HTMLDivElement>(null), curseur = useRef<HTMLInputElement>(null), sortie = useRef<HTMLOutputElement>(null)
-  const e = useRef({ k: 0, but: PX / 150, vers: -1, x: 0, prise: false }), [choisi, choisir] = useState(-1)
+  const e = useRef({ k: 0, but: PX / 150, vers: -1, x: 0, prise: false, bouge: 0 }), [choisi, choisir] = useState(-1)
   const fixe = usePrefs(p => p.reduit)
   const place = (i: number) => bande.current!.querySelectorAll<HTMLElement>('[data-bat]')[i]
 
@@ -70,17 +70,17 @@ export function LigneDeSol({ lang }: { lang: Lang }) {
     const b = bande.current!, q = e.current, o = BATIMENTS[i]; choisir(i); q.vers = i
     q.but = Math.min(PX / MIN, Math.max(PX / MAX, Math.min(b.clientWidth * .72 / o.l, (b.clientHeight - 170) * .82 / o.h)))
   }
-  const glisse = (v: PointerEvent<HTMLDivElement>) => { const q = e.current; if (q.prise) { bande.current!.scrollLeft -= v.clientX - q.x; q.x = v.clientX } }
+  const glisse = (v: PointerEvent<HTMLDivElement>) => { const q = e.current; if (q.prise) { bande.current!.scrollLeft -= v.clientX - q.x; q.bouge += Math.abs(v.clientX - q.x); q.x = v.clientX } }
 
   return (
     <div className={s.boite}>
       <div className={s.reglage}>
         <label htmlFor="form-echelle">{P.sol.echelle[lang]}</label>
-        <output ref={sortie} htmlFor="form-echelle">1:150</output>
+        <output ref={sortie} htmlFor="form-echelle" aria-live="off">1:150</output>
         <input ref={curseur} id="form-echelle" type="range" min={0} max={1} step={.01} defaultValue={versV(150)} onChange={x => { e.current.vers = -1; e.current.but = PX / versN(+x.target.value); choisir(-1) }} />
       </div>
       <div ref={bande} className={s.bande} tabIndex={0} role="group" aria-label={P.sol.ligne[lang]} data-curseur={P.sol.glisser[lang]} style={{ '--k': PX / 150 } as CSSProperties}
-        onPointerDown={v => { if (v.pointerType === 'mouse') { e.current.prise = true; e.current.x = v.clientX; e.current.vers = -1 } }} onPointerMove={glisse} onPointerUp={() => { e.current.prise = false }} onPointerLeave={() => { e.current.prise = false }} onWheel={() => { e.current.vers = -1 }} onTouchStart={() => { e.current.vers = -1 }}>
+        onPointerDown={v => { e.current.bouge = 0; if (v.pointerType === 'mouse') { e.current.prise = true; e.current.x = v.clientX; e.current.vers = -1 } }} onPointerMove={glisse} onPointerUp={() => { e.current.prise = false }} onPointerLeave={() => { e.current.prise = false }} onWheel={() => { e.current.vers = -1 }} onTouchStart={() => { e.current.vers = -1 }}>
         <ul>
           {BATIMENTS.map((b, i) => (
             <li key={b.l} data-bat data-choisi={choisi === i ? '' : undefined} style={{ '--l': b.l, '--h': b.h } as CSSProperties}>
@@ -88,7 +88,7 @@ export function LigneDeSol({ lang }: { lang: Lang }) {
                 <path className={s.fin} d={b.fin} /><path className={s.moyen} d={b.moyen} /><path className={s.fort} d={b.fort} />
                 {b.gens.map((x, k) => <path key={x} className={s.gens} d={CORPS} transform={`translate(${x} ${b.l === 48 && x > 3 && x < 45 ? -1.95 : 0}) scale(${k % 3 === 1 ? '-.94 .94' : 1})`} />)}
               </svg>
-              <button type="button" aria-pressed={choisi === i} onClick={() => viser(i)}><b>{b.nom[lang]}</b><span>{b.h.toLocaleString(lang, { minimumFractionDigits: 2 })}&nbsp;m {P.sol.haut[lang]}, {b.usage[lang]}</span></button>
+              <button type="button" aria-current={choisi === i || undefined} onClick={v => { if (!v.detail || e.current.bouge < 6) viser(i) }}><b>{b.nom[lang]}</b><span>{b.h.toLocaleString(lang, { minimumFractionDigits: 2 })}&nbsp;m {P.sol.haut[lang]}, {b.usage[lang]}</span></button>
             </li>
           ))}
         </ul>

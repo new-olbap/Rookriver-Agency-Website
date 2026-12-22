@@ -50,7 +50,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     let vivant = true; const m = e.current, famille = getComputedStyle(cadre.current!).getPropertyValue('--affiche')
     Promise.all([a, b].map(async (x, i) => { if (m.signes[i] === x && m.prets) return null; const c = x ? await dessiner(x, famille) : null; return c ? champ(c) : plein })).then(r => {
       if (!vivant) return
-      r.forEach((c, i) => { if (!c) return; moteur.current?.changer(i, c, m.fonte[i]); m.champs[i] = c; m.fonte[i] = 0; m.signes[i] = [a, b][i] })
+      r.forEach((c, i) => { if (!c) return; moteur.current?.changer(i, c, m.fonte[i]); m.champs[i] = c; m.fonte[i] = m.prets ? 0 : 1; m.signes[i] = [a, b][i] })
       if (m.prets && r.some(Boolean)) jouer('pierre'); m.prets++
       setMot(!a || !b ? (lang === 'fr' ? 'Il manque une lettre : ce côté reste un bloc brut.' : 'One letter is missing: that side stays a raw block.') : verdict(a, b, ...m.champs, lang))
     })
@@ -61,8 +61,8 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
   useEffect(() => { e.current.ech = 1; e.current.vu = '' }, [palier])
 
   const vue = (): Vue => {
-    const m = e.current, l = (x: number, y: number) => lisser(x, y, m.t)
-    return { angle: m.ang, panneau: m.panneau, lampes: [l(.05, .7), l(.5, 1.2), .35 + .65 * l(0, 1.2)], usure: m.usure, fonte: m.fonte.map(x => lisser(0, 1, x)) as [number, number], matiere: [m.de, m.vers, m.front], temps: m.temps, palier }
+    const m = e.current
+    return { angle: m.ang, panneau: m.panneau, lampes: [1, 1, 1], usure: m.usure, fonte: m.fonte.map(x => lisser(0, 1, x)) as [number, number], matiere: [m.de, m.vers, m.front], temps: m.temps, palier }
   }
   useImage(cadre, (_, dt) => {
     const m = e.current, g = moteur.current, c = cadre.current!; if (!g || !c.clientWidth || !m.prets) return
@@ -70,15 +70,14 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     if (reduit) { m.t = 9; m.fonte = [1, 1]; m.front = 2; m.usure = usure; m.ang = m.cible; m.vit = 0 }
     else {
       m.t += dt; m.usure = Math.abs(usure - m.usure) < .002 ? usure : suivre(m.usure, usure, 9, dt)
-      // la première fonte sort les lettres du bloc brut
-      m.fonte = m.fonte.map(x => Math.min(1, x + dt / (m.prets < 2 ? 1.5 : .8))) as [number, number]; if (m.front < 1.1) m.front = m.front > 1.06 ? 2 : m.front + dt * 1.5
+      m.fonte = m.fonte.map(x => Math.min(1, x + dt / .8)) as [number, number]; if (m.front < 1.1) m.front = m.front > 1.06 ? 2 : m.front + dt * 1.5
       // un seul ressort, amorti juste ce qu'il faut : il suit la main, porte l'élan et s'arrête sur les faces
       const w = m.tenu ? 20 : m.t < 2 ? 2.6 : 5.5; for (let i = 0; i < 4; i++) { m.vit += (w * w * (m.cible - m.ang) - 2 * w * m.vit) * dt / 4; m.ang += m.vit * dt / 4 }
       if (Math.abs(m.cible - m.ang) < .02 && Math.abs(m.vit) < .05) { m.ang = m.cible; m.vit = 0 }
     }
     const eau = !reduit && (m.vers === 2 || (m.front < 2 && m.de === 2)); if (eau) m.temps += dt
     const v = vue(), cle = [v.angle.toFixed(3), v.panneau.toFixed(1), v.lampes, v.usure.toFixed(4), v.fonte, m.de, m.vers, m.front.toFixed(3), palier, m.ech, c.clientWidth, c.clientHeight, m.prets].join('|'), bouge = cle !== m.vu
-    m.vu = cle; m.n = bouge ? 0 : m.n + 1
+    m.vu = cle; m.n = bouge ? 0 : m.n + 1; toile.current!.style.opacity = '1'
     if (m.n > reprises(palier) && !eau) return // plus rien ne bouge et l'image est lisse : la carte graphique se repose
     const [max, points] = DEFINITION[palier], def = Math.min(palier === 'cinema' ? Math.max(1.25, devicePixelRatio) : devicePixelRatio, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * m.ech
     // en mouvement, deux ou trois images se fondent ; à l'arrêt, la moyenne de toutes lisse les arêtes

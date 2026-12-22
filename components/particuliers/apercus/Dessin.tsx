@@ -46,8 +46,8 @@ export default function Dessin({ lang }: { lang: Lang }) {
       </div>
       <div className={s.outils}>
         <div className={s.couleurs} role="group">{T.couleurs[lang].map((n, i) => <button key={n} type="button" aria-pressed={coul === i} onClick={() => setCoul(i)} style={{ '--c': COULEURS[i] } as React.CSSProperties}>{n}</button>)}</div>
-        <button type="button" className={`${c.bouton} ${c.creux}`} disabled={!traits.length} onClick={() => setTraits(a => a.slice(0, -1))}>{T.annuler[lang]}</button>
-        <button type="button" className={`${c.bouton} ${c.creux}`} disabled={!traits.length && !mot} onClick={() => { setTraits([]); setMot(''); setDit('') }}>{T.effacer[lang]}</button>
+        <button type="button" className={`${c.bouton} ${c.creux}`} aria-disabled={!traits.length} onClick={() => setTraits(a => a.slice(0, -1))}>{T.annuler[lang]}</button>
+        <button type="button" className={`${c.bouton} ${c.creux}`} aria-disabled={!traits.length && !mot} onClick={() => { setTraits([]); setMot(''); setDit('') }}>{T.effacer[lang]}</button>
       </div>
       <div className={s.bas}>
         <label className={c.champ}>{T.mot[lang]}<input value={mot} maxLength={60} placeholder={T.motVide[lang]} onChange={e => { setMot(e.target.value); setDit('') }} autoComplete="off" /></label>

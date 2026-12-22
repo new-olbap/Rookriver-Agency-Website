@@ -10,19 +10,25 @@ import { jouer } from '@/lib/son'
 import { demeler } from './trace'
 import s from './Trait.module.css'
 
-const DUREE = 6.5, FIN_TOUR = .56
+const DUREE = 6.5, RETOUR = .8, FIN_TOUR = .56
 /** Le monogramme se construit sous la main : lignes de construction, droites une à une, puis la goutte qui roule le long de sa courbe en s'élargissant. */
 export function Trait({ lang }: { lang: Lang }) {
   const droites = useMemo(() => demeler(TOUR).droites.map(d => (d.match(/-?[\d.]+/g) as string[]).map(Number) as [number, number, number, number]), [])
   const [p, setP] = useState(1), [cercles, setCercles] = useState<[number, number, number][]>([])
-  const lit = useRef<SVGPathElement>(null), stop = useRef<(() => void) | null>(null)
+  const lit = useRef<SVGPathElement>(null), stop = useRef<(() => void) | null>(null), ou = useRef(1)
 
+  const aller = (v: number) => { ou.current = v; setP(v) }
   const arreter = () => { stop.current?.(); stop.current = null }
   const jouerTout = () => {
     arreter()
-    if (reduit()) return setP(1)
-    let v = 0
-    stop.current = animer((_, dt) => { v = Math.min(1, v + dt / DUREE); setP(v); if (v === 1) arreter() })
+    // le dessin se défait d'abord, d'où qu'il soit : jamais de saut
+    let defait = false
+    stop.current = animer((_, dt) => {
+      if (reduit()) { aller(1); return arreter() }
+      aller(defait ? Math.min(1, ou.current + dt / DUREE) : Math.max(0, ou.current - dt / RETOUR))
+      if (!ou.current) defait = true
+      if (defait && ou.current === 1) arreter()
+    })
   }
   useEffect(() => {
     const l = lit.current!, L = l.getTotalLength()
@@ -54,7 +60,7 @@ export function Trait({ lang }: { lang: Lang }) {
       </div>
       <div className={s.reglage}>
         <input type="range" min={0} max={1} step={.005} value={p} aria-label={T.curseur[lang]} aria-valuetext={T.compte[lang].replace('{n}', String(Math.floor(a))).replace('{total}', String(n)).replace('{c}', r >= 1 ? '1' : '0')}
-          onPointerDown={arreter} onKeyDown={arreter} onChange={e => { const v = +e.target.value; if (Math.floor(borner(v / FIN_TOUR) * n) !== Math.floor(a)) jouer('pierre'); setP(v) }} />
+          onPointerDown={arreter} onKeyDown={arreter} onChange={e => { const v = +e.target.value; if (Math.floor(borner(v / FIN_TOUR) * n) !== Math.floor(a)) jouer('pierre'); aller(v) }} />
         <p aria-hidden="true">{T.compte[lang].replace('{n}', String(Math.floor(a))).replace('{total}', String(n)).replace('{c}', r >= 1 ? '1' : '0')}</p>
         <Bouton genre="ligne" icone="rejouer" onClick={jouerTout}>{T.retracer[lang]}</Bouton>
       </div>

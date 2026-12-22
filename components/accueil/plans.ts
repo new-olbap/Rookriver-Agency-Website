@@ -20,8 +20,9 @@ const vues = (ho: number, fov: number, v: { goutte: Partial<Plan>; heros: Partia
     etages: [0, 1, 2, 3].map(i => ({ ...base, tour: TAU + .2, ...v.etage(i) })), entiere: { ...base, tour: TAU * 1.5 + .4, ...v.entiere },
   }
 }
-/** Un cadrage par format : au mobile la tour occupe le haut de l'écran et le texte le bas. */
-export const LARGE = vues(.66, 30, { goutte: { z: 9.6, sx: .34 }, heros: { z: 25.5, sx: .56 }, mots: { h: 3.1, z: 17.5 }, etage: i => ({ h: 2.15 + i * 1.7, z: 11, sx: .42 }), entiere: { h: 2, z: 24, sx: .44 } })
+/** Un cadrage par format : au mobile la tour occupe le haut de l'écran et le texte le bas ; en 4/3 elle recule pour laisser sa colonne au texte. */
+const large = (recul: number, sx: number) => vues(.66, 30, { goutte: { z: 9.6, sx: .34 }, heros: { z: 25.5, sx: .56 }, mots: { h: 3.1, z: 17.5 * recul }, etage: i => ({ h: 2.15 + i * 1.7, z: 11 * recul, sx }), entiere: { h: 2, z: 24, sx: .44 } })
+export const LARGE = large(1, .42), MOYEN = large(1.24, .56)
 export const ETROIT = vues(.645, 34, { goutte: { z: 15, sx: .22 }, heros: { h: 1.4, z: 39, sx: .42 }, mots: { h: 3, z: 33, sy: horizon(.48) }, etage: i => ({ h: 2.35 + i * 1.7, z: 16.5, sy: horizon(.36) }), entiere: { h: 2.4, z: 44, sy: horizon(.38) } })
 
 export const etroit = (l: number, h: number) => l / h < .85

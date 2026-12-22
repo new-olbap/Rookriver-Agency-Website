@@ -11,3 +11,7 @@
 .feuille s { text-decoration-thickness: 2px; opacity: .8; }
 .fermer { position: absolute; top: .6rem; right: .6rem; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--accent); cursor: pointer; }
 .fermer svg { width: 20px; }
+@media (max-width: 860px) {
+  .panneau { padding: 1.1rem 1.2rem; } .panneau > p { margin-top: .8rem; padding-top: .7rem; }
+  .feuille dl > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: baseline; }
+}

@@ -3,8 +3,8 @@
 .scene canvas:active { cursor: grabbing; }
 /* le titre et la consigne restent lisibles sur le lait comme sur l'eau ; l'image exportée, elle, garde son bas */
 .scene::before, .scene::after { content: ''; position: absolute; inset: auto 0 0; pointer-events: none; transition: opacity .7s; }
-.scene::before { height: 36%; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 88%, transparent) 30%, transparent); }
-.scene::after { height: 62%; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 80%, transparent) 40%, transparent); }
+.scene::before { height: 30%; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 88%, transparent) 30%, transparent); }
+.scene::after { height: 44%; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 80%, transparent) 40%, transparent); }
 :global([data-joue]) .scene::after, :global([data-plein]) .scene::before { opacity: 0; }
 .repli img { width: 100%; height: 100%; object-fit: cover; object-position: 36% 50%; }
 .repli p { position: absolute; top: 6.5rem; left: var(--marge); max-width: 20rem; padding: .8rem 1.1rem; background: var(--fond); }

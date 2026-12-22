@@ -14,6 +14,7 @@ export const contact = {
   tout: { fr: 'Tout voir d’un coup', en: 'Show me everything at once' },
   parPas: { fr: 'Revenir aux questions une par une', en: 'Go back to one question at a time' },
   brouillon: { fr: 'Votre brouillon est resté sur cet appareil.', en: 'Your draft was kept on this device.' },
+  brouillonJoints: { fr: 'Les fichiers, eux, ne peuvent pas être gardés : il faudra les joindre à nouveau.', en: 'Files cannot be kept, so you will need to attach them again.' },
   effacer: { fr: 'Tout effacer', en: 'Clear everything' },
   suivant: { fr: 'Suivant', en: 'Next' },
   passer: { fr: 'Passer', en: 'Skip' },
@@ -32,7 +33,8 @@ export const contact = {
   retirer: { fr: 'Retirer', en: 'Remove' },
   copier: { fr: 'Copier ma lettre', en: 'Copy my letter' },
   copie: { fr: 'Lettre copiée', en: 'Letter copied' },
-  copieRatee: { fr: 'Le navigateur a refusé. Sélectionnez la lettre à la main.', en: 'The browser refused. Please select the letter by hand.' },
+  copieRatee: { fr: 'Ce navigateur bloque la copie. Voici votre lettre, à copier à la main :', en: 'This browser blocks copying. Here is your letter, to copy by hand:' },
+  aJoindre: { fr: 'Fichiers à joindre', en: 'Files to attach' },
   parCourriel: { fr: 'L’envoyer depuis ma messagerie', en: 'Send it from my own email' },
   encore: { fr: 'Réessayer', en: 'Try again' },
   estimation: { fr: 'Votre estimation est jointe', en: 'Your estimate is attached' },
@@ -82,9 +84,11 @@ export const pannes = {
   coupe: { t: { fr: 'La connexion a coupé.', en: 'The connection dropped.' }, p: { fr: 'Nous n’avons pas eu de réponse du site : nous ne savons pas si votre lettre est arrivée. Elle est gardée ici, vous pouvez la renvoyer.', en: 'We got no answer from the site, so we cannot tell whether your letter arrived. It is kept here and you can send it again.' } },
 } satisfies Record<string, { t: L; p: L }>
 export const livre = {
-  titre: { fr: 'C’est parti.', en: 'It’s gone.' },
+  titre: { fr: 'C’est parti.', en: 'It’s arrived.' },
   texte: { fr: 'Votre lettre est arrivée au studio. Notez sa référence, elle nous aidera à la retrouver.', en: 'Your letter has reached the studio. Note its reference, it will help us find it.' },
   suite: { courriel: { fr: 'Nous vous répondrons par e-mail, à', en: 'We will reply by email, to' }, telephone: { fr: 'Nous vous appellerons au', en: 'We will call you on' }, visio: { fr: 'Nous vous proposerons un appel vidéo, par e-mail à', en: 'We will suggest a video call, by email to' } },
+  sansFichiers: { fr: 'Vos fichiers, eux, ne sont pas partis : ce formulaire n’a pas pu les transmettre. Gardez-les, vous pourrez les joindre à notre premier échange.', en: 'Your files did not go with it: this form could not pass them on. Keep them, you can attach them to our first exchange.' },
+  fichiersCourriel: { fr: 'Les envoyer par e-mail maintenant', en: 'Email them now' },
   relire: { fr: 'Relire ma lettre', en: 'Read my letter again' },
   autre: { fr: 'Écrire une autre lettre', en: 'Write another letter' },
 }

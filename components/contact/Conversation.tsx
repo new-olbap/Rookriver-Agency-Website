@@ -32,35 +32,35 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   const [fautes, setFautes] = useState<Fautes>({})
   const [fichiers, setFichiers] = useState<File[]>([])
   const [etat, setEtat] = useState<Etat>('ecrit')
-  const [reference, setReference] = useState('')
-  const [restaure, setRestaure] = useState(false)
+  const [reference, setReference] = useState(''), [sansFichiers, setSansFichiers] = useState(false)
+  const [restaure, setRestaure] = useState<boolean | 'joints'>(false)
   const [copie, setCopie] = useState<'non' | 'oui' | 'rate'>('non')
   const [choix, setChoix] = useState(depart.choix)
   const scene = useRef<HTMLElement>(null), poste = useRef<HTMLDivElement>(null), gouttes = useRef<Chute[]>([]), ouvert = useRef(0), bouge = useRef(false), piege = useRef<HTMLInputElement>(null)
 
   const suite = parcours(v.sujet), rang = ici === 'fin' ? suite.length : suite.indexOf(ici), nom = prenom(v.nom)
   const joint = useMemo(() => [choix && resumer(choix, lang), depart.vu && T.vu[lang] + deux(lang) + depart.vu].filter(Boolean).join('\n\n'), [choix, depart.vu, lang])
-  const poser = (c: keyof Valeurs, x: string) => { setV(a => ({ ...a, [c]: x })); setFautes(({ [c]: _, ...reste }) => reste); if (etat !== 'envoi') setEtat('ecrit') }
+  const poser = (c: keyof Valeurs, x: string) => { setV(a => ({ ...a, [c]: x })); setFautes(f => { const reste = { ...f }; delete reste[c]; if (c === 'reponse') delete reste.telephone; return reste }); setCopie('non'); if (etat !== 'envoi') setEtat('ecrit') }
 
   const zero = () => { setV(vide); setFaits([]); setFichiers([]); setFautes({}); setRestaure(false); setChoix(null); setEtat('ecrit'); setIci('nom'); ouvert.current = Date.now(); localStorage.removeItem(CLE) }
   // le brouillon vit sur l'appareil, jamais ailleurs
   useEffect(() => {
     ouvert.current = Date.now()
     try {
-      const b = JSON.parse(localStorage.getItem(CLE) ?? 'null') as { v?: Record<string, unknown>; faits?: unknown[] } | null
+      const b = JSON.parse(localStorage.getItem(CLE) ?? 'null') as { v?: Record<string, unknown>; faits?: unknown[]; joints?: unknown } | null
       if (b?.v) {
         const w = { ...vide }
         for (const c of Object.keys(vide) as (keyof Valeurs)[]) if (typeof b.v[c] === 'string') w[c] = b.v[c].slice(0, 6000)
         if (depart.sujet) w.sujet = depart.sujet
         const f = [...new Set([...(Array.isArray(b.faits) ? b.faits : []), ...(depart.sujet ? ['sujet'] : [])])].filter(c => typeof c === 'string' && c in vide) as string[]
-        setV(w); setFaits(f); setIci(suivante(w, f)); setRestaure(true)
+        setV(w); setFaits(f); setIci(suivante(w, f)); setRestaure(b.joints ? 'joints' : true)
       }
     } catch { /* brouillon illisible : on repart d'une page blanche */ }
     addEventListener('rr-effacer', zero)
     return () => removeEventListener('rr-effacer', zero)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule lecture, à l'ouverture
   }, [])
-  useEffect(() => { if (etat !== 'livre' && (v.nom || v.description || v.courriel)) try { localStorage.setItem(CLE, JSON.stringify({ v, faits })) } catch { /* stockage plein ou interdit : la lettre reste à l'écran */ } }, [v, faits, etat])
+  useEffect(() => { if (etat !== 'livre' && (v.nom || v.description || v.courriel)) try { localStorage.setItem(CLE, JSON.stringify({ v, faits, joints: fichiers.length > 0 || restaure === 'joints' })) } catch { /* stockage plein ou interdit : la lettre reste à l'écran */ } }, [v, faits, etat, fichiers.length, restaure])
   // une estimation jointe depuis le bas de la page arrive par l'adresse
   const cleChoix = JSON.stringify(depart.choix)
   useEffect(() => { if (!depart.choix) return; setChoix(depart.choix); setV(a => a.sujet ? a : { ...a, sujet: 'devis' }); setFaits(a => a.includes('sujet') ? a : [...a, 'sujet']) }, [cleChoix]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -110,12 +110,12 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     for (const x of fichiers) corps.append('fichiers', x)
     corps.append('langue', lang); corps.append('estimation', joint.slice(0, 8000)); corps.append('rr_site', piege.current?.value ?? ''); corps.append('rr_duree', String(Date.now() - ouvert.current))
     let r: Retour
-    try { r = await (await fetch('/api/contact', { method: 'POST', body: corps, signal: AbortSignal.timeout(45e3) })).json() } catch { jouer('erreur'); return setEtat(navigator.onLine ? 'coupe' : 'hors_ligne') }
+    try { r = await (await fetch('/api/contact', { method: 'POST', body: corps, signal: AbortSignal.timeout(45e3) })).json() } catch { jouer('erreur'); setIci('fin'); return setEtat(navigator.onLine ? 'coupe' : 'hors_ligne') }
     if (r.etat === 'invalide') return fautif(r.champs)
-    if (r.etat === 'livre') { localStorage.removeItem(CLE); setReference(r.reference); jouer('reussite'); bouge.current = true; scrollTo({ top: 0, behavior: 'instant' }) } else jouer('erreur')
+    if (r.etat === 'livre') { localStorage.removeItem(CLE); setReference(r.reference); setSansFichiers(!!r.sansFichiers); jouer('reussite'); bouge.current = true; scrollTo({ top: 0, behavior: 'instant' }) } else { jouer('erreur'); setIci('fin') } // la panne se lit à la dernière question, même si on relisait une réponse
     setEtat(r.etat)
   }
-  const texte = texteLettre(v, lang, [fichiers.map(f => f.name).join(', '), joint].filter(Boolean).join('\n\n'))
+  const texte = texteLettre(v, lang, [fichiers.length && T.aJoindre[lang] + deux(lang) + fichiers.map(f => f.name).join(', '), joint].filter(Boolean).join('\n\n'))
   const copier = () => navigator.clipboard.writeText(texte).then(() => setCopie('oui'), () => setCopie('rate'))
   const ajouter = (l: FileList | null) => { if (!l?.length) return; const n = [...fichiers, ...l]; if (fichiersBons(n)) { setFichiers(n); setFautes(({ fichiers: _, ...r }) => r) } else setFautes(f => ({ ...f, fichiers: 'fichiers' })) }
 
@@ -123,7 +123,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
     <div className={s.pieces}>
       <label className={s.fichier}><Icone nom="jointe" />{T.joindre[lang]}<input id="tout-fichiers" type="file" className="vh" multiple accept={FICHIERS.types.map(x => '.' + x).join()} aria-describedby="aide-fichiers" onChange={e => { ajouter(e.target.files); e.target.value = '' }} /></label>
       <p id="aide-fichiers" className={fautes.fichiers ? s.faute : 'petit'} role={fautes.fichiers ? 'alert' : undefined}>{fautes.fichiers ? erreur('fichiers', lang) : T.joindreAide[lang]}</p>
-      {fichiers.length > 0 && <ul>{fichiers.map((f, i) => <li key={i}><span>{f.name}</span><button type="button" onClick={() => setFichiers(fichiers.filter((_, k) => k !== i))} aria-label={`${T.retirer[lang]} ${f.name}`}><Icone nom="fermer" /></button></li>)}</ul>}
+      {fichiers.length > 0 && <ul>{fichiers.map((f, i) => <li key={i}><span>{f.name}</span><button type="button" onClick={() => { setFichiers(fichiers.filter((_, k) => k !== i)); document.getElementById('tout-fichiers')?.focus() }} aria-label={`${T.retirer[lang]} ${f.name}`}><Icone nom="fermer" /></button></li>)}</ul>}
     </div>
   )
   const panne = etat in pannes ? pannes[etat as keyof typeof pannes] : null
@@ -136,7 +136,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
             <button type="button" className={s.trait} onClick={copier}>{copie === 'oui' ? T.copie[lang] : T.copier[lang]}</button>
             {studio.courriel && <a className={s.trait} href={`mailto:${studio.courriel}?subject=${encodeURIComponent(v.nom)}&body=${encodeURIComponent(texte.slice(0, 1800))}`}>{T.parCourriel[lang]}</a>}
           </div>
-          {copie === 'rate' && <p>{T.copieRatee[lang]}</p>}
+          {copie === 'rate' && <><p role="status">{T.copieRatee[lang]}</p><textarea className={s.saisie} readOnly rows={7} value={texte} aria-label={T.lettre[lang]} onFocus={e => e.target.select()} /></>}
         </div>
       )}
       <Bouton type="submit" grand aria-disabled={etat === 'envoi'}>{etat === 'envoi' ? T.enCours[lang] : panne ? T.encore[lang] : T.envoyer[lang]}</Bouton>
@@ -154,7 +154,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   const P = phrases(v, lang), vers = (q: Question) => (e: { preventDefault: () => void }) => { e.preventDefault(); aller(q) }
   const ecrire = (liste: Question[]) => {
     const l = P.filter(p => liste.includes(p.champ) && (p.mot || (p.champ === ici && !tout)))
-    return l.length > 0 && <p>{l.map(p => <span key={p.champ} className={s.phrase} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot
+    return l.length > 0 && <p>{l.map(p => <span key={p.champ} className={s.phrase} data-ici={p.champ === ici || undefined}>{p.avant}{p.mot && etat === 'livre' ? <strong data-recit={p.champ === 'description' || undefined}>{p.mot}</strong> : p.mot
       ? <a href="#lettre-question" className={p.champ === 'description' ? s.recit : s.mot} data-mot={p.champ === 'description' ? undefined : ''} onClick={vers(p.champ)}>{p.champ === 'description' && p.mot.length > 170 ? p.mot.slice(0, 160).replace(/[\s,.;:]*\S*$/, '') + '…' : p.mot}<span className="vh">, {T.modifier[lang]}</span></a>
       : <span className={s.blanc} />}{p.apres} </span>)}</p>
   }
@@ -185,6 +185,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
             <p className="chapo">{L.texte[lang]}</p>
             <p className={s.reference}>{reference}</p>
             <p>{L.suite[(v.reponse || 'courriel') as 'courriel'][lang]} <strong>{v.reponse === 'telephone' ? v.telephone : v.courriel}</strong>.</p>
+            {sansFichiers && <div className={s.panne}><p>{L.sansFichiers[lang]}</p>{studio.courriel && <div className={s.secoursActions}><a className={s.trait} href={`mailto:${studio.courriel}?subject=${encodeURIComponent(reference)}`}>{L.fichiersCourriel[lang]}</a></div>}</div>}
             <details className={s.relire}><summary>{L.relire[lang]}</summary>{lettre}</details>
             <Bouton genre="ligne" onClick={() => { bouge.current = true; zero() }}>{L.autre[lang]}</Bouton>
           </div>
@@ -227,7 +228,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
           <div className={s.autres}>
             <button type="button" className={s.trait} onClick={() => { bouge.current = true; setFautes({}); setTout(true) }}>{T.tout[lang]}</button>
             {(v.nom || v.description || restaure) && <button type="button" className={s.trait} onClick={() => { bouge.current = true; zero() }}>{T.effacer[lang]}</button>}
-            {restaure && <p className="petit" role="status">{T.brouillon[lang]}</p>}
+            {restaure && <p className="petit" role="status">{T.brouillon[lang]}{restaure === 'joints' && !fichiers.length && ` ${T.brouillonJoints[lang]}`}</p>}
           </div>
         </>}
         <input ref={piege} className={s.piege} name="rr_site" tabIndex={-1} autoComplete="off" aria-hidden="true" />

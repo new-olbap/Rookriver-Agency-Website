@@ -1,0 +1,295 @@
+# Trois passes de raffinement
+
+Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahier des charges. Chaque ligne dit ce qu’on voyait avant, puis ce qu’on voit après.
+
+## En images
+
+À gauche avant, à droite après.
+
+**Configurateur, tablette** (passe 01) : la page débordait sur le côté ; la tour passe en haut et les questions dessous.
+
+![Configurateur, tablette, avant puis après](captures/avant-apres/configurateur-tablette.jpg)
+
+**Intelligence artificielle, 1024×768** (passe 01) : le titre touchait la tour et la réponse sortait de l’écran ; question, réponse et source tiennent ensemble.
+
+![Intelligence artificielle, 1024×768, avant puis après](captures/avant-apres/ia-1024.jpg)
+
+**Particuliers, aperçu de la boutique, 1024×768** (passe 01) : le panier cachait le troisième objet ; il passe sous l’étagère.
+
+![Particuliers, aperçu de la boutique, 1024×768, avant puis après](captures/avant-apres/particuliers-boutique-1024.jpg)
+
+**Maison Aube, 1280×745** (passe 01) : l’heure se perdait sur la bougie et la lampe ; elle est groupée en haut à droite.
+
+![Maison Aube, 1280×745, avant puis après](captures/avant-apres/maison-aube-1280.jpg)
+
+**Éclat, 1024×768** (passe 01) : le titre, serré, prend presque toute la largeur ; les mentions descendent près des réglages.
+
+![Éclat, 1024×768, avant puis après](captures/avant-apres/eclat-1024.jpg)
+
+**Barre du téléphone** (passe 01) : deux avant / après côte à côte : la barre était sombre sur sombre, le texte défilait entre ses boutons ; elle prend les couleurs du bas de l’écran.
+
+![Barre du téléphone, avant puis après](captures/avant-apres/barre-telephone.jpg)
+
+**Accueil, 1024×768** (passe 01) : le texte de River passait sur le pied de la tour ; la tour recule.
+
+![Accueil, 1024×768, avant puis après](captures/avant-apres/accueil-river-1024.jpg)
+
+**Accueil, les quatre écluses, 1280×680** (passe 01) : le texte passait sur les portes en bois ; le décor descend.
+
+![Accueil, les quatre écluses, 1280×680, avant puis après](captures/avant-apres/accueil-ecluses-1280x680.jpg)
+
+**Flow, téléphone** (passe 01) : le document ouvert couvrait toutes les commandes ; il s’ouvre dans la case du dessin.
+
+![Flow, téléphone, avant puis après](captures/avant-apres/flow-document-390.jpg)
+
+**Velocity, téléphone** (passe 01) : le compteur et les onglets passaient sur la voiture ; tout a sa place.
+
+![Velocity, téléphone, avant puis après](captures/avant-apres/velocity-heure-390.jpg)
+
+**R&R LABS, Figures, 1440×900** (passe 01) : la plaque arrivait en désordre sous un titre de trois lignes ; la figure est déjà formée et se voit en entier.
+
+![R&R LABS, Figures, 1440×900, avant puis après](captures/avant-apres/labo-figures-1440.jpg)
+
+**R&R LABS, Initiales, 1440×900** (passe 01) : la pièce arrivait sombre ; elle est éclairée dès la première image.
+
+![R&R LABS, Initiales, 1440×900, avant puis après](captures/avant-apres/labo-initiales-1440.jpg)
+
+**Coulisses, 1024×768** (passe 01) : le titre passait sur la tour ; titre et chiffres se règlent sur la place libre.
+
+![Coulisses, 1024×768, avant puis après](captures/avant-apres/coulisses-1024.jpg)
+
+**Configurateur, téléphone** (passe 02) : le dernier chiffre du budget était coupé ; le montant rapetisse au lieu d’être coupé.
+
+![Configurateur, téléphone, avant puis après](captures/avant-apres/configurateur-budget-390.jpg)
+
+**Sites web, style futuriste** (passe 02) : des mots clignotaient et devenaient illisibles ; le titre reste net.
+
+![Sites web, style futuriste, avant puis après](captures/avant-apres/sites-futuriste.jpg)
+
+**Professionnels, la simulation, 1280×680** (passe 02) : le bouton du téléphone passait sous les commandes ; il reste visible.
+
+![Professionnels, la simulation, 1280×680, avant puis après](captures/avant-apres/professionnels-simulation-1280x680.jpg)
+
+**MajStock** (passe 02) : « sur commande » était coupé dans le champ ; le texte rapetisse sans bouger la ligne.
+
+![MajStock, avant puis après](captures/avant-apres/majstock-champ.jpg)
+
+**Pénélope** (passe 02) : la navette rebondissait par-dessus le nom à l’arrivée ; elle descend avec le tissu et s’arrête.
+
+![Pénélope, avant puis après](captures/avant-apres/penelope-navette.jpg)
+
+## Passe 01, direction artistique
+
+128 corrections.
+
+| Page | Avant | Après |
+| --- | --- | --- |
+| Accueil, premier écran | « Ensuite, ça coule de source. » passait sur le reflet de la tour et devenait brun sur brun. | La phrase est plus petite et s'arrête avant le reflet sur ordinateur (à 1024, seul le point final y touche). Au téléphone et sur tablette, la cédille ne touche plus la ligne du dessous. À 375, « We build » ne touche plus le bord. |
+| Accueil, « Où est-ce que ça coince ? » | À 1024, les phrases et la mention passaient sur la tour. À 1440 et 2560, « question. » restait seul sur sa ligne. Sur un portable de faible hauteur, le titre touchait l'en-tête. | La tour se décale à 1024, les phrases tiennent sur une ligne à 1440 et 2560, et le titre a de l'air. Au téléphone, « Voir comment la nôtre est faite » tient sur une ligne. |
+| Accueil, les deux portes | « Agence immobilière » passait sur deux lignes et décalait les rangées. | Les douze métiers tiennent chacun sur une ligne sur ordinateur. |
+| Accueil, les prix | « artisan » et « étudiante » restaient seuls sur leur ligne, et le texte caché du lien était mal ponctué. | Les noms sont plus petits et coupés au bon endroit. Le deux-points caché est correct en français et en anglais. |
+| Accueil, les quatre écluses | Sur un portable de faible hauteur, le texte passait sur les portes en bois. Au téléphone, le titre touchait le dessin. Sur tablette, le texte était trop petit. | Le décor descend et le texte se resserre à faible hauteur. Il y a de l'air sous le dessin au téléphone, et le texte est plus grand sur tablette. |
+| Accueil, « Vous êtes en train de l'essayer » | Le paragraphe touchait presque la fin du titre à 1024, 1280 et 1440. | Le paragraphe est rangé à droite, avec un vrai blanc entre les deux. |
+| Accueil sans JavaScript | Le grand titre restait collé et recouvrait « Où est-ce que ça coince ? ». | Les deux blocs se suivent, sans recouvrement. |
+| Accueil à 1024, ROOK et RIVER | Le texte de River et celui de Rook passaient sur le pied de la tour. | La tour recule en format 4/3 et laisse sa colonne au texte. |
+| Accueil à 1280x680, River | La dernière ligne du texte était coupée en bas de l'écran. | Le bloc remonte et se resserre : tout se lit. |
+| /automatisations (toutes tailles) | La consigne « Tournez la vanne » disparaissait à 1024 et passait sous l'encadré du prix à 1280. | Elle se lit au-dessus de la roue, sans encadré, et reste visible à toutes les tailles. |
+| /automatisations et /en/automation (1024 et 1440) | Le titre touchait la tour à 1024 en français ; après ma première correction, l'anglais la touchait encore à 1024 et à 1440. | Les deux titres sont plus petits et laissent un vide avant la tour. |
+| /automatisations (téléphone) | La première ligne du titre tombait sur le pied de la tour, et les deux phrases se croisaient pendant le défilement. | Le titre est sous le balcon, sur une brume plus dense ; la première phrase sort par la gauche et la seconde ne bouge plus. |
+| /automatisations | La goutte passait sur le nom des bassins, et l'extrait du message s'arrêtait au milieu d'un mot. | Les noms sont plus hauts et plus à droite, la goutte est plus petite, et l'extrait s'arrête après un mot entier. |
+| /automatisations | Le calcul disait « 85 pour cent » et le titre de cette partie tenait en six lignes d'un mot au téléphone. | Il dit « 85 % » (« 85% of it » en anglais) et le titre tient en quatre lignes au téléphone. |
+| /confidentialite | Au téléphone, le registre se lisait mal ; les vagues pouvaient monter jusqu'au texte. | Une fiche par ligne avec son intitulé, colonnes égales sur grand écran, et les vagues s'arrêtent sous le texte. |
+| /configurateur | À 820 px de large, la page débordait sur le côté (918 px pour 820), « EN » était coupé et le nom d'un étage passait sur le texte. | La mise en page du téléphone s'applique jusqu'à 860 px : la tour est en haut, les questions dessous, et rien ne déborde. |
+| /configurateur | Sur écran bas, les boutons flottaient sur un voile pâle où le texte se lisait au travers. | Les boutons reposent sur une bande pleine et nette, sous laquelle le contenu défile. |
+| /configurateur | Le bandeau « Votre tour vous attendait » collait au titre et restait affiché d'étape en étape. | Il est moins haut, séparé du titre, et doit disparaître dès l'étape suivante. |
+| /configurateur | Les oiseaux passaient sur le prix « au plus » et sur les noms d'étages ; « au moins » disparaissait sous la mention. | Les oiseaux volent au-dessus de la couronne, et « au moins » reste visible au-dessus de la mention. |
+| /configurateur | Au résultat, une bande cuivrée au bord net barrait tout le ciel. | C'est maintenant une lueur douce autour du bas de la tour. |
+| /configurateur | L'explication de l'écart de prix prenait jusqu'à six lignes, et « Passer cette question » se cassait en deux sur téléphone. | L'explication tient en une phrase, dans les deux langues, et le bouton tient sur une ligne. |
+| /contact | Le damier du fond se lisait comme des carrés sombres mal raccordés. | Il se devine à peine sous le texte et ne s'affirme qu'au moment où la tour se dresse. |
+| /contact | En 1024×768 et 1280×680, la lettre dépassait des cercles et du bas de l'écran. | Le texte est un peu plus petit, l'extrait du message plus court et les cercles suivent la taille de la lettre : tout tient à l'écran. |
+| /contact | Sur téléphone, les cercles barraient « Question précédente ». | Les cercles sont plus petits : ils ne font plus que frôler le lien. |
+| /coulisses, ouverture | Le texte passait sur la couronne de la tour à 390, et « basse, » passait sur la tour à 1024. | Titre et chiffres se règlent sur la place laissée par la tour, qui recule un peu au téléphone. Les quatre images de repli (jour, aube, soir, nuit) ont été refaites à ce cadrage. |
+| /coulisses, leviers | Au téléphone, les mots des leviers étaient trop petits et débordaient de la plaque. | Plaque plus large, mots plus courts (« Couper le mouvement », « Remettre la qualité »). |
+| /coulisses, « Remettre les réglages du site » | Le lien éteint se lisait à peine (contraste mesuré à 3,7). | Il reste éteint tant que rien n'a bougé, mais plus clair (opacité 0,65 au lieu de 0,45). |
+| /creations/eclat | À 1024x768, le titre occupait moins des deux tiers de la largeur, serré entre l'en-tête et des mentions posées dans les coins. | L'horizon descend, le titre prend presque toute la largeur, et les mentions et liens se rangent sur une ligne au-dessus des réglages. |
+| /creations/eclat | Au téléphone, la flèche de la lampe touchait « Concept studio », qui n'était pas aligné avec « Voir de nuit ». | Le dessin de la lampe est plus petit, avec un vrai vide autour ; les deux mentions sont sur la même ligne. |
+| /creations/eclat | Les petits textes sombres sur la table brune étaient trop fins, et un rayon clair passait sous le texte de la question. | Lettres plus grasses pour la consigne, les notes et « Votre mot » ; le rayon s'efface sous les paragraphes. |
+| /creations/eclat | À la fin du film du calcul, le biais de la section suivante coupait la dernière ligne de texte. | Le film s'arrête avant le biais, et les étapes en attente sont un peu plus lisibles. |
+| /creations/flow | Au téléphone et en tablette, le document ouvert couvrait toutes les commandes. La première correction n'avait pas marché. | Il s'ouvre dans la case du dessin ; les commandes restent visibles, et ses lignes sont plus compactes. |
+| /creations/flow | Sur un écran bas (1280x680, 1280x800), « Le rappel » et « La facture » se perdaient sur les poutres et l'arbre. | La liste devient une feuille blanche bordée, comme le document ouvert. |
+| /creations/flow | Au téléphone, « Commande » débordait sous l'onglet voisin et le texte du calcul touchait le tuyau. | Les étiquettes tiennent dans leur case et le texte garde une marge. |
+| /creations/form | L'en-tête, les onglets et les légendes se lisaient sur les traits du plan. | Le plan tient entre une bande de papier en haut et un cartouche en bas ; les textes sont posés sur des étiquettes. |
+| /creations/form | Au téléphone, le haut des lettres FORM touchait le trait de l'en-tête. | Le plan, le dessin de repli et le titre descendent ensemble d'environ 15 px, et « Accueil » reste lisible en entier. |
+| /creations/form | Dans « La coupe », « La maquette » et « La visite », le texte collait au bord gauche de son étiquette. | L'étiquette déborde aussi à gauche, le texte respire. |
+| /creations/form | Dans « Tous les projets, à la même échelle », l'accent du « à » se fondait dans le « p » de la ligne du dessus. | L'interligne des titres est un peu plus ouvert, l'accent se voit. |
+| /creations/form | Le réglage « Échelle du dessin » n'était pas aligné avec le texte au-dessus. | Il suit la même colonne. |
+| /creations/form | Le tableau des poids annonçait 803 ko pour le modèle (1 189 ko en tout au téléphone), alors que le serveur l'envoie compressé. Au téléphone, « Ordinateur » et « Téléphone » se touchaient. | Le tableau donne le poids qui voyage : 375 ko pour le modèle, 694 ko en tout sur ordinateur, 612 ko au téléphone. Les colonnes sont séparées. |
+| /creations/individual | Sous le grand nom, « Idées » était trop serré, et « nouées, » touchait « dépliées » quand le V s'ouvrait. | Les mots gardent toujours un espace entre eux pendant l'animation. |
+| /creations/individual | Au téléphone, une parenthèse fermante pouvait se retrouver seule en début de ligne, et les mots cliquables ne faisaient que 34 px de haut. | La parenthèse suit son mot, et la zone à toucher monte à 44 px sans changer le dessin. |
+| /creations/individual | Au téléphone, « Une seule encre » dépassait la marge et l'introduction collait à l'en-tête. | Les titres sont un peu plus petits et l'introduction descend un peu. |
+| /creations/maison-aube | L'heure et la phrase d'accueil passaient sur la bougie, la carafe et l'abat-jour ; elles étaient illisibles à 1280x745 et 2560x1080, et l'en-tête se perdait sur les montants de la fenêtre. | Sur ordinateur, l'heure et sa phrase sont groupées en haut à droite, hors des objets. Un voile de lumière (sombre la nuit) descend de la fenêtre et rend l'en-tête, l'heure et la phrase lisibles. |
+| /creations/maison-aube | Sur tablette, l'heure géante recouvrait la bougie et la lampe. | L'heure est plus petite et tient au-dessus de la table. |
+| /creations/maison-aube | Dans le nuancier, la couleur du moment se confondait avec la page et faisait un trou. | Un trait fin en haut et en bas ferme la bande de couleurs. |
+| /creations/majstock | Au téléphone, le portique cachait le bas du « S » et du « T » de STOCK, et les deux lignes du nom se touchaient. | Le nom se lit en entier : lettres un peu moins hautes, vraie séparation entre MAJ et STOCK, portique plus petit et plus bas |
+| /creations/majstock | Le tampon cachait la référence des cartons et, sur les petits cartons, une partie de la quantité. | La référence passe sous le code-barres Sur les petits cartons, le tampon se pose à gauche : le « 7 » se lit. Sur « 120 → 12 », le tampon frôle encore le « 12 ». |
+| /creations/majstock | Les accents des grands titres touchaient la ligne du dessus, et des mots restaient seuls en fin de note ou de légende. | Interligne des titres plus grand Coupures de lignes équilibrées dans le tableau et sous les images ; ce dernier point n'a pas été recapturé. |
+| /creations/orbit | À 390, une petite goutte peut rester sans nom et rien ne disait qu'on pouvait la toucher. | La consigne dit « Touchez une goutte pour la nommer » (en anglais aussi). Essayé au doigt : le nom et l'explication apparaissent. |
+| /creations/orbit | Sur tablette, « plateforme d'analyse » passait sous le crochet de métal. | Le texte tient sur deux lignes et s'arrête juste avant le crochet. |
+| /creations/penelope | Au téléphone, les fils passaient sur la deuxième ligne de la phrase et sur « Éva Petit ». | Les fils passent derrière les mots, avec un liseré de la couleur du fond : tout se lit, dans la phrase comme dans le mail |
+| /creations/penelope | Les ombres des bobines étaient coupées net, et les rayures du titre commençaient dans les accents. | Les ombres s'éteignent avant le bord de l'image. Les accents sont d'une seule teinte et les rayures partent du haut des lettres |
+| /creations/velocity | Pendant les premières secondes, aucun titre n'était visible. | Le nom s'affiche dès la première image, avec un reflet discret en attendant la 3D. |
+| /creations/velocity | Au téléphone, le compteur passait sur « Concept studio », puis « km/h » se perdait sous la voiture. | Il reste à gauche de la voiture, au-dessus du texte, sans rien toucher. |
+| /creations/velocity | Au téléphone, les options défilaient en largeur, et dans « Heure » les onglets passaient sur la voiture. | Tout tient dans l'écran, et la caméra remonte la voiture au-dessus des onglets. |
+| /creations/velocity | La traversée de nuit restait toujours vermillon. | Elle prend la laque choisie. |
+| /creations/velocity | Avec une laque foncée comme « Encre et soufre », la deuxième couleur devenait presque noire sur la voiture sans 3D. | Les deux teintes ne se multiplient plus l'une par l'autre : le jaune est bien jaune, de profil et dans le téléphone. |
+| /creations/velocity | Sur la section rouge, la barre fixe du téléphone écrivait en rouge sur noir. | Elle passe en clair quand la laque demande un texte clair, et reste foncée sur le jaune. |
+| /creations/velocity | « Coucher » et « 18 h 30 » étaient presque illisibles sur l'orange, et « vite ? » restait seul sur sa ligne. | Le texte est foncé sur l'orange, les coupures de ligne sont corrigées et le poids annoncé est le bon : 896 ko. |
+| /creations/velocity | Le bouton « Choisir sa voiture » touchait presque la règle au téléphone et à 1280x680. | Un vrai espace les sépare. |
+| /faq | Au téléphone, le champ de recherche était trop grand et « sont-elles » pouvait se couper au trait d'union. | Champ réduit, mot insécable. |
+| /identite, titre d'ouverture | Le « p » de « pour » se soudait au « U » de « Une ». | Interligne ouvert à 1,1 et taille plafonnée à 9 % de la hauteur : les lettres sont séparées et tout tient encore à 1280x680. |
+| /identite, bouton « Retailler » | Éteint au repos, son mot était presque invisible sur le cuivre (contraste mesuré à 1,6). | Toujours éteint tant que le mot est neuf, mais lisible (opacité 0,75 au lieu de 0,45). |
+| /identite, plaque de cuivre en mouvement réduit | La plaque restait terne et vide. | Tous les âges du métal se lisent d'un coup, du cuivre neuf à gauche au vert-de-gris à droite. |
+| /identite, réglette du logo et licence | Le logo montait sous l'en-tête, la phrase de compte était serrée contre le bouton, et le lien de licence cassait l'interligne. | Logo descendu, phrase sur toute la largeur, lien sur sa propre ligne. |
+| /intelligence-artificielle (1024 à 1440) | Le premier écran dépassait la fenêtre, la tour grossissait avec lui, et la réponse passait sous le bord à 1024. | Le prix est passé sous la réponse et les questions prêtes se rangent sur deux colonnes : question, réponse et source tiennent dans le premier écran. |
+| /intelligence-artificielle (1024) | Le titre mordait sur la tour et collait au logo. | Le titre est plus petit et plus bas : il ne touche plus ni l'un ni l'autre. |
+| /intelligence-artificielle (téléphone) | Le champ et le bouton de recherche étaient cachés par la barre fixe. | Le prix est passé après le document : le champ et le bouton sont visibles dès l'arrivée, en français et en anglais. |
+| /intelligence-artificielle (téléphone) | Dans « Résumer », la dernière ligne visible du document était coupée net. | Le bas du document s'estompe, ce qui montre qu'il reste du texte à faire défiler. |
+| /intelligence-artificielle | La réponse « Je ne sais pas » était longue et rallongeait le premier écran. | Elle tient en deux phrases courtes, en français et en anglais. |
+| /intelligence-artificielle | Le titre du coût se coupait au hasard, et « À / décider » et « 18 h / 30 » se séparaient en fin de ligne. | Le titre du coût a des lignes choisies ; les heures et « À décider » restent d'un bloc, comme « 9 am » en anglais. |
+| /mentions-legales | « Gravé dans la pierre. » était pâle au téléphone et une tache blanche brûlait la gauche du mur. | Les petites lettres sont creusées plus profond et la pierre pâlit sous la lampe sans devenir blanche. |
+| /page-perdue | Titre trop gros face au jeu, bassin trop petit sur grand écran, et l'aide parlait de clavier au téléphone. | Titre réduit, bassin plus grand, et une aide pour le doigt : « Glissez le doigt, ou touchez une flèche. » |
+| /particuliers | À 1280, 1440 et 1920, le texte d'introduction touchait le mot « tour. » du grand titre. | Titre un peu plus petit et introduction plus étroite : les deux sont séparés. Le titre anglais, plus long, a sa propre taille. |
+| /particuliers | Au téléphone, le prix sous la tour était à moitié caché par la barre fixe, et la question passait sur deux lignes à 375. | La rangée de tours se règle sur la hauteur de l'écran : à 390x844, le prix et le lien « Essayer l'aperçu » se lisent au-dessus de la barre. La question tient sur une ligne à 375. |
+| /particuliers | Les étiquettes des tours se touchaient à 1280, le texte de l'étiquette noire collait au bord haut, et elles se décalaient beaucoup au défilement. | Étiquettes plus étroites, texte recentré, décalage au défilement réduit de plus de moitié. |
+| /particuliers, aperçu boutique | À 1024, le panier cachait le troisième objet et son prix. | Dans un cadre étroit, le panier passe sous l'étagère et les trois objets sont visibles. |
+| /particuliers, aperçu enseigne | À 1024, l'enseigne « Chez Lou » était coupée. | Le nom se règle sur la largeur de la façade étroite. |
+| /particuliers, aperçu invitation | L'enveloppe fermée restait en bas sous un grand vide, et son bouton passait sous la barre fixe au téléphone. | Fermée, elle attend au milieu. Elle descend quand la carte sort. Au téléphone, le vide a disparu. |
+| /particuliers, autres aperçus | Mots seuls en fin de ligne (« table », « flèche… », « vu », « vous ») et trou vide sous « Ranger ma semaine » au téléphone. | Lignes équilibrées. La règle qui retire le trou est écrite, mais je n'ai pas repris cet aperçu au téléphone après. |
+| /particuliers | Titres mal coupés : « Ce qu'on / n'ose / pas / demander. » et « Elle vous / attend / sur la table. » | Les deux tiennent sur deux lignes propres. |
+| /particuliers | Mots seuls dans les leviers et la légende de la tour, prix collé à « À payer une fois », bouton de la fiche sur deux lignes au téléphone. | Lignes équilibrées, air au-dessus du prix, bouton sur une ligne. |
+| /professionnels, maison annotée | Un trait de rappel barrait le mot « Restaurant » sur l'enseigne, et un repère touchait « Agence immobilière ». | Le trait du client passe par le côté et entre dans la pièce. Les longues enseignes sont un peu plus petites : plus rien ne barre un nom. |
+| /professionnels, maison annotée | Un mot géant pâle répétait le métier derrière les notes et touchait le titre au téléphone. Ce titre s'étalait sur cinq lignes. | Mot géant supprimé. Titre sur trois lignes à 390 et 820. |
+| /professionnels, rivière | « Construire » et « Vivre avec » touchaient les bords de l'eau, à 1024 comme à 1440. Un texte touchait la rive. À 820, les textes « Vous » partaient à droite. | Noms plus petits avec de la marge, texte sur deux lignes loin de la rive, colonne de tablette alignée. |
+| /professionnels, plongée | La rue devenait presque noire avant d'être couverte par l'eau. | L'assombrissement s'arrête à 70 % : la rue reste lisible jusqu'à l'arrivée de l'eau. |
+| /professionnels, premier écran | Titre collé au logo sur portable, prix coupé au milieu (« de 20 € à / 95 € »), mention sur trois lignes, tour coupée à 1024. | Titre descendu, montants jamais coupés, mention courte sous 800 px de haut (la mention complète est dans « Ce que cela coûte »), tour rentrée dans l'écran. |
+| /professionnels, téléphone peu haut | Sous 720 px de haut, la phrase qui dit ce que nous faisons était cachée. | Elle est affichée : le titre passe sur une ligne pour lui faire de la place. |
+| /professionnels, simulation | « Vous êtes le client. » et sa version anglaise se coupaient en trois lignes à 1280. Le tuyau touchait l'heure. Un bouton du téléphone laissait un mot seul. | Titre sur deux lignes en français et en anglais à 1280, tuyau arrêté avant l'heure, texte des boutons équilibré. |
+| /professionnels | « 70 pour cent : » dans le calcul, et bouton « Ouvrir cette estimation » sur deux lignes au téléphone. | « 70 % : » avec espaces insécables (« % » aussi en anglais), et bouton sur une ligne. |
+| /sites-web (téléphone) | La barre des styles flottait au-dessus de la barre fixe et cachait le bas du site d'essai. | La barre des styles est posée juste au-dessus du site d'essai, dans la page, et ne flotte plus. |
+| /sites-web et /en/websites (téléphone) | Le mot « debout. » tombait sur le pied de la tour pendant le défilement. | La tour finit plus haut et un peu plus loin : son pied s'arrête au-dessus du mot, qui se lit sur le reflet. Le titre est un peu plus petit. |
+| /sites-web | L'étiquette « Téléphone » était touchée par la vague de la page qu'on serre. | L'étiquette est remontée de 14 pixels et reste entière. |
+| /sites-web (1024) | Le titre était trop près de la tour. | Le titre est un peu plus petit entre 861 et 1200 px de large. |
+| /sites-web | La durée du devis se coupait entre « 2 à » et « 4 semaines ». | La durée ne se coupe plus |
+| /sites-web et /automatisations (tablette debout) | Une tablette debout de 1024x1366 mélangeait le cadrage 3D du téléphone et la mise en page du bureau. | Elle prend la mise en page du téléphone, avec les boutons d'action visibles. |
+| /studio, descente par étages, téléphone | La rivière blanche passait derrière plusieurs lignes et touchait « Ce que vous voyez » à presque chaque étage. | Elle traverse d'un coup dans le vide entre deux textes. |
+| /studio, étage « Rester » | Sous la vanne fermée, rien ne montrait où l'eau allait passer. | Le lit à sec est dessiné en creux sous la vanne. |
+| /studio, dernier curseur | Au repos, « Du solide » et « Du courant » étaient coupés par la berge. | Chaque mot prend la taille de la place qui lui reste : il rétrécit, il n'est plus coupé. |
+| /studio, ouverture | Les joints de pierre barraient les paragraphes, et le grand titre du bas était mal calé au bord droit sur écran très large. | La pierre est poncée sous le texte, et le titre s'arrête à la marge à 2560. |
+| /tarifs | Sur certains choix, des blocs dépassaient de l'eau (103 piles sur 1 500 essayées), ce qui contredisait l'idée de la page. | Les blocs s'élargissent quand la pile est trop haute : aucune pile ne dépasse dans le test, qui l'exige désormais à chaque tour. |
+| /tarifs | Sur téléphone, certains noms gravés faisaient moins de 15 px et ne se lisaient pas. | Les blocs y sont plus larges et les noms font au moins 15 px, sur deux lignes si besoin ; un nom qui ne tient pas n'est pas gravé. « Référencement » devient « Référencé ». |
+| /tarifs | La mention sur les prix était coupée ou collée au bas du premier écran. | « Vider » monte à côté du titre des offres et l'introduction est plus courte : la mention est entière en 1440×900, 1440×780, 1280×680 et 1024×768. |
+| /tarifs | Le prix mensuel près du tuyau et les prix anglais se coupaient au mauvais endroit. | Ils se coupent proprement : « de 5 € / à 25 € / par mois », « €2,600 / to €5,400 ». |
+| /tarifs | Dans « Quatre profondeurs » sur téléphone, les noms des offres touchaient la vague. | Les noms sont remontés dans le noir, au-dessus de l'eau. |
+| /tarifs | « À l'hébergeur », « Ça descend » et la troisième phrase à compléter se cassaient mal ; les grands pourcentages touchaient leur filet ; un grand vide suivait « Complétez la phrase ». | Chaque titre et chaque phrase tient sur sa ligne, les pourcentages respirent et le vide a disparu. |
+| Barre fixe du téléphone (tout le site) | Elle prenait les couleurs du haut de l'écran : bouton sombre sur fond sombre, et texte qui défilait entre les deux boutons. | Elle prend les couleurs du bas de l'écran et repose sur une bande pleine dès qu'on défile. Sur Contact et le configurateur, « Menu » est seul et devient un vrai bouton contrasté. |
+| Bouton « Surprenez-moi » | Il ne changeait jamais le mot ni les lettres. | Il tire aussi un mot (Lumière) ou deux lettres (Initiales) dans une liste écrite dans la fiche. |
+| Couronne, Rempart, Initiales, Lumière | Le cadrage suivait la hauteur de l'écran sans compter le titre : à 680 px de haut, bassin, bloc, murs et couronne passaient dessous. | Le cadrage retire la place de l'en-tête et du titre : le sujet rapetisse sur un écran bas au lieu de se cacher. |
+| Créations | À 1280x680, le titre touchait presque la tour MAJSTOCK et le texte touchait « La dixième ». Sur tablette, le texte des fiches était petit et l'accent d'ÉCLAT touchait l'étiquette. | Le titre et le texte se resserrent à faible hauteur. Le texte et les étiquettes grandissent sur tablette, et j'ai ajouté un blanc au-dessus du nom. |
+| En-tête sans JavaScript (tout le site) | Le bandeau vert foncé couvrait le premier écran des projets et suivait le défilement. | Il est posé au-dessus de la page et part avec elle. |
+| En-tête sur la scène | Contraste mesuré de 3,1 à 3,6 autour des liens et du logo dans les zones les plus faibles. | Un voile de la couleur du fond en haut de la scène : 8,0 à 11,5 aux mêmes endroits (Couronne à 1440 et 390, Initiales à 1440). |
+| Figures | La plaque arrivait couverte de sable en désordre, sans dessin pendant plusieurs secondes. | La figure est déjà formée quand la plaque paraît. La montée de la note à l'arrivée est supprimée. |
+| Initiales | Au chargement, la toile était noire puis sombre, avec un titre et un en-tête illisibles. | Le fond vert clair reste visible jusqu'à la première image, et la pièce est éclairée dès le départ. |
+| Les six expériences, ordinateur | Le titre tenait sur trois lignes, avec « commandé. » seul sur la sienne, et couvrait le bas du sujet. | Titre sur deux lignes et consigne plus large, souvent sur une seule ligne : environ 100 px rendus à l'image à 1440x900. |
+| Liens partagés | Chaque expérience s'ouvrait d'abord avec les textes et les couleurs de Couronne, puis changeait. | Le serveur envoie tout de suite la bonne expérience, ses couleurs et ses réglages. La page est donc calculée à chaque visite, comme Contact et Particuliers. |
+| Menu plein écran | À 375x667, les réglages recouvraient les liens. À 390, « Configurateur » et « FAQ » se touchaient. À 1024, la recherche passait sur deux lignes. | Tout le menu tient au-dessus des réglages, les colonnes sont séparées et la recherche tient sur une ligne. |
+| Panneau de réglages, les six | Des réglages étaient coupés en bas et rien ne disait que le panneau défile. | Panneau plus serré : Patine, Rempart, Figures, Initiales et Lumière tiennent en entier à 1440x900. Quand il reste des réglages, le bas du panneau s'efface en fondu, et ce fondu disparaît une fois en bas. |
+| Panneau de réglages | La phrase de présentation prenait la place des réglages. | Elle ouvre maintenant le texte « Ce qui se passe vraiment », sous la scène. |
+| Pied de page | Au téléphone et sur tablette, « C'est votre tour. » restait bloqué dans une colonne étroite. « Effacer mes traces » était décalé de la marge. | Le titre prend toute la largeur (une seule ligne à 820) et le bouton s'aligne sur la marge. |
+| Tablette 820x1180 | Titre sur trois lignes, posé sur le haut des murs de Rempart. | Titre sur deux lignes. |
+| Textes sous la scène | Deux colonnes égales pour un texte très long et un très court, décalées de l'appel placé dessous. | Colonnes de cinq et trois, alignées sur celles de l'appel. |
+| Téléphone, les six | Titre sur quatre lignes avec « même. » seul, et boutons coincés sous la barre fixe dès le premier écran. | Titre sur trois lignes. Le premier écran s'arrête sur la consigne, juste au-dessus de la barre, et les outils commencent après. |
+| Téléphone, rang des expériences | L'onglet ouvert (Figures, Initiales, Lumière) était hors de l'écran. | Le rang se place tout seul sur l'onglet ouvert. |
+| Téléphone, outils | « Remettre au départ » et « Partager ces réglages » passaient sur deux lignes, et les mots n'étaient pas alignés. | « Recommencer » et « Partager » (Share en anglais), tous alignés à gauche contre leur icône. |
+| /en/pricing | Sur téléphone, le titre finissait sur « sly. » seul, à la quatrième ligne. | Il tient en trois lignes. |
+| /en/work/penelope | Sur la page anglaise, la grande toile tissée restait en français : « ballon 200 L » et « 459,00 € ». | La toile anglaise porte « tank 200 L » et « €459.00 ». |
+
+## Passe 02, interaction et mouvement
+
+74 corrections.
+
+| Page | Avant | Après |
+| --- | --- | --- |
+| /automatisations | Après une pause, si on changeait la demande, « Rouvrir l’eau » continuait avec l’ancienne demande. Un message vidé ne donnait aucune erreur. | Modifier la demande met en pause. Le bouton devient « Lancer la demande » et repart de zéro avec le nouveau texte. Un message vide affiche une erreur et le champ garde le focus. |
+| /automatisations | Au téléphone, la barre fixe cachait les boutons de vitesse. | Les commandes sont rangées autrement. À 390x844, la vitesse se trouve entre 719 et 763 px, au-dessus de la barre fixe. Seul « Voir sous le capot » demande encore de faire défiler. |
+| /automatisations | Sans JavaScript, le canal montrait des bassins vides et coupés, les vases du calcul étaient vides et la vanne ne servait à rien. | Les huit bassins se lisent en liste, avec une phrase qui explique que l’essai a besoin de JavaScript. Les vases ont un niveau dès le départ et la vanne est masquée. |
+| /automatisations | À 1024x768, l’encadré du prix cachait le bas de la machine. | Sur les fenêtres de cette taille, le prix passe au début de l’essai et la machine est visible en entier. |
+| /automatisations | À 820x1180, « Tournez la vanne » passait sous le titre. | Le titre est un peu plus petit au téléphone et sur tablette debout. Les deux textes ne se touchent plus. |
+| /automatisations | Au téléphone, les montants du calcul touchaient le bord droit. Le curseur des mois s’arrêtait au ras du bas de l’écran quand on l’atteignait au clavier. | Les montants tiennent dans la page et le curseur garde une marge quand il reçoit le focus. |
+| /configurateur | Le lien partagé perdait les fonctions mises de côté. | Le lien les garde ; seul le prénom reste absent, et le message le dit. Un test couvre ce cas. |
+| /configurateur | Le foyer se perdait après « Repousser » ; « Remettre », « D'accord » et « Repartir de zéro » avaient le même défaut dans le code. | Après « Repousser », le foyer suit la fonction dans l'autre liste. Les trois autres sont corrigés dans le code, sans essai séparé au clavier. |
+| /configurateur | Si la connexion coupait pendant l'envoi, la page affirmait que la demande n'était pas partie, sans le savoir, et l'attente n'avait pas de fin. | L'attente s'arrête à 45 secondes et la page dit qu'elle ne sait pas si la demande est arrivée. Hors ligne, rien n'est envoyé et c'est dit. |
+| /configurateur | Une erreur restait affichée après correction, et l'adresse et le message tapés étaient perdus en changeant d'étape. | L'erreur part dès qu'on corrige, et le texte tapé reste là au retour. |
+| /configurateur | « Effacer mes traces » n'agissait pas sur la tour affichée. | La tour affichée se vide aussi. |
+| /configurateur | À partir de 48 000 €, le dernier chiffre du budget était coupé, sur téléphone comme sur ordinateur. | Le montant rapetisse au lieu d'être coupé, jusqu'à 1 000 000 €. |
+| /configurateur | « Une expérience sur mesure » passait sur deux lignes. | Le titre tient sur une ligne aux tailles revues : 1280, 1440 et 1920. |
+| /configurateur | En fenêtre basse ou en zoom à 200 %, les deux prix se chevauchaient et la barre de boutons couvrait la question. | Les prix ne se touchent plus et la barre suit la page. |
+| /configurateur | Sur téléphone, le bandeau d'arrivée prenait beaucoup de place. | Son texte est plus petit et le bandeau moins haut. |
+| /contact | Les fichiers joints disparaissaient sans un mot après un rechargement. | Le brouillon prévient que les fichiers ne peuvent pas être gardés et qu'il faut les joindre à nouveau. |
+| /contact | Retirer un fichier faisait perdre le foyer. | Le foyer revient sur le bouton pour joindre un fichier. |
+| /contact | Si le navigateur refusait la copie, la page demandait de sélectionner une lettre pourtant tronquée à l'écran. | La lettre entière s'affiche dans un champ à copier, et les fichiers y sont annoncés comme « Fichiers à joindre ». |
+| /contact | Après l'envoi, la lettre relue gardait des liens « modifier » et un texte coupé. | Elle s'affiche en entier, sans lien de modification. |
+| /contact | Sur téléphone, les cercles touchaient « Question précédente », le message d'erreur et le titre de la lettre. | Les cercles sont plus petits et ne touchent plus ces textes. |
+| /contact | À 1280x680, le haut des cercles passait derrière le menu. | Leur taille est limitée pour rester sous l'en-tête. |
+| /contact | Un menu déroulant de la phrase à compléter faisait 36 px de large sur téléphone. | Il fait au moins 44 px. |
+| /creations/eclat | Le champ du mot n'avait pas de contour visible au clavier. Tailler un mot, vider le panier ou finir la commande faisait perdre la sélection. | Le champ a un contour. La sélection passe à la lampe après la taille, et à la phrase du panier quand il se vide. |
+| /creations/eclat | Grand vide à droite de « Une seule couleur » sur ordinateur. | Titre à gauche, texte à droite. Le téléphone garde l'ordre d'avant. |
+| /creations/maison-aube | Le soir au téléphone, la petite mention bordeaux sur la nappe mauve descendait à 3,6:1. | Encre plus sombre : au moins 4,5:1 pour la mention et 5,4:1 pour la phrase, à 23 h en 390. |
+| /creations/maison-aube | « Revenir à maintenant » et « Changer la réservation » faisaient perdre la sélection au clavier. | Elle va sur le réglage de l'heure, ou sur le jour choisi. |
+| /creations/majstock | Au téléphone, choisir un autre carton ou refuser une ligne ne montrait souvent rien : le carton était hors de la vue. | La vue suit le carton choisi ou refusé et le place au milieu. |
+| /creations/majstock | Le téléchargement ne donnait aucun retour visible. | Le registre écrit « Fichier téléchargé : inventaire_a_importer.csv. » et le bouton du carton final devient « Fichier emporté ». |
+| /creations/majstock | « sur commande » était coupé dans le grand champ, le bouton « 0 » faisait 36 px de large, un bouton changeait de ligne et déplaçait le panneau, et deux niveaux de titre étaient sautés. | Le texte long rapetisse sans bouger la ligne, le bouton a une largeur minimale de 44 px, le panneau reste stable et les titres se suivent. |
+| /creations/orbit | Au clavier, avant l'ouverture de l'outil, le contour de sélection d'une goutte se calculait sur une taille nulle : 33 millions de pixels mesurés. Il remplissait l'écran, la capture échouait et le navigateur a été coupé une fois faute de mémoire. C'est la cause très probable de l'écran rouge ou gris. | Le contour a une taille plancher (6 px mesurés), et l'outil s'ouvre dès qu'une goutte est sélectionnée au clavier. |
+| /creations/orbit | En mouvement réduit et au doigt, la page n'allait pas jusqu'à l'outil quand on le sélectionnait ou qu'on ouvrait un mois. | La page va au bon endroit et l'outil est ouvert. Le fichier CSV reste aussi disponible 10 secondes au lieu d'être retiré aussitôt. |
+| /creations/orbit | Sur tablette, la mention « Concept studio » touchait presque le crochet du point d'interrogation. | La mention est à droite, sur la deuxième ligne du texte, en français (768) comme en anglais (820). |
+| /creations/penelope | Après dix minutes, l'outil disait « Délai dépassé » mais le fil confirmait encore le devis. | Le fil disparaît à l'échéance. Défaire puis Retisser redonne dix minutes. |
+| /creations/penelope | Au clavier, chaque réponse faisait perdre la sélection : il fallait repartir du haut de la page. | La sélection passe à la question suivante, puis au dernier fil, puis à « Défaire ». Le lecteur d'écran annonce aussi combien de réponses manquent. |
+| /creations/penelope | À l'arrivée, la navette rebondissait par-dessus le nom et le menu pendant environ deux secondes. | Elle descend avec le tissu et s'arrête en place. |
+| /creations/penelope | Avec un texte agrandi à 200 % sur téléphone, le texte d'accueil passait sur le nom tissé. | L'accueil s'allonge et les deux restent lisibles. Le bas du mot « enregistré » n'est plus coupé non plus. |
+| /intelligence-artificielle | On ne pouvait pas arrêter une réponse en cours. | Un bouton « Arrêter la réponse » apparaît pendant la recherche et l’écriture. La dernière réponse reste et le focus revient au champ. |
+| /intelligence-artificielle | Une question de plus de 200 caractères était coupée sans prévenir. | Un message dit que la suite n’est pas lue, en français et en anglais. |
+| /intelligence-artificielle | L’estimation du prix était coupée à 1024x768 et presque invisible en fenêtre basse. | Elle est entière à 1024x768. À 1280x720, le prix et le délai sont visibles, mais la fin de la mention légale reste coupée. |
+| /intelligence-artificielle | Au téléphone, la barre fixe cachait les questions prêtes 2 et 3. | L’image du haut est moins haute et les trois premières questions sont visibles à 390x844. |
+| /intelligence-artificielle | Au téléphone, les flèches sous le meuble laissaient au milieu ou en bas de la face suivante. | Chaque nouvelle face s’affiche depuis son début, à 80 px du haut. |
+| /intelligence-artificielle | Sans JavaScript, le champ, les onglets et les questions restaient visibles sans rien faire. En fenêtre très basse, l’image prenait presque tout l’écran. | Sans JavaScript, il reste une question, sa réponse et sa source. En fenêtre basse, l’image prend environ la moitié de l’écran. |
+| /particuliers | Au clavier, dans cinq aperçus sur sept (portfolio, invitation, vitrine, boutique, semaine), le bouton pressé disparaissait ou s'éteignait et le focus repartait en haut de la page. Dans le dessin, « Feuille blanche » faisait de même. | Le focus passe à ce qui remplace le bouton : premier tirage, prénoms de l'invitation, panier, champ du prénom, titre « En vrac ». Les boutons arrivés à leur limite restent atteignables et sont annoncés comme indisponibles. |
+| /particuliers | « Essayer l'aperçu » passait avant les tours dans l'ordre de tabulation, et ne déplaçait pas le focus. | On choisit la tour, puis on essaie. Le lien amène le clavier dans l'aperçu. |
+| /particuliers | Presser la tour déjà choisie ne faisait rien. | Elle descend à son aperçu. |
+| /particuliers | Les sept tours se chargeaient en priorité, même au téléphone. | Seules la table et la tour choisie sont préchargées. Les voisines attendent, les lointaines se chargent à l'approche. |
+| /particuliers | À 375x667 le prix passait sous la barre fixe. À 820x1180 c'était le champ. | Le prix finit à 571 px sur 667. Le champ finit à 1090 px sur 1180, avec son bouton sur la même ligne. |
+| /particuliers | Changer de projet faisait parler plusieurs zones annoncées à la fois au lecteur d'écran. | Une phrase résume le choix. Le grand prix n'est annoncé que si l'on touche un levier. |
+| /particuliers | Dans la semaine, « Ajouter » s'éteignait à quatorze tâches sans dire pourquoi, et l'erreur de champ vide laissait le focus sur le bouton. | Un message explique que la semaine est pleine (français et anglais), et le champ vide reprend le focus. |
+| /particuliers | Dans le portfolio, après un balayage, la touche Entrée pouvait être ignorée sur un tirage. Défaut vu à la lecture du code. | Seul le clic qui suit le balayage est ignoré. |
+| /particuliers | Le petit chevalet devant la tour sautait d'un coup à sa nouvelle hauteur. | Il descend en même temps que la tour, avec la même courbe. |
+| /particuliers | Avec un texte à 200 %, le chapô recouvrait le prix et les tours disparaissaient. | Le chapô pousse la suite et les tours restent visibles. |
+| /particuliers | Sans JavaScript, l'aperçu, les leviers et la copie du lien restaient affichés sans répondre. | Ils sont cachés. Restent les sept liens, la recherche, les prix, les explications et les questions. |
+| /professionnels | Sans JavaScript, la simulation, le calculateur et la liste de métiers étaient inertes, et les liens de la version écrite affichaient « Estimer pour {m} ». | Ces parties cèdent la place à la liste des douze métiers, et chaque lien nomme son métier. |
+| /professionnels | À 1280x680 le bas du téléphone dessiné, avec son bouton, passait sous les commandes. | Le téléphone s'adapte à la hauteur de l'écran et le bouton reste visible. |
+| /professionnels | Presser la maison déjà ouverte ne faisait rien. | On entre dedans : la page descend à la simulation, à la souris comme au clavier. |
+| /professionnels | Dans l'agenda, le nom du client était coupé (« Zoé Mar ») pour l'hôtel, l'agence immobilière, le commerce et la boutique en ligne. | Le nom s'écrit en entier, sur deux lignes si besoin. |
+| /professionnels | Les boutons précédent, suivant, plus et moins s'éteignaient sous le doigt et pouvaient faire perdre le focus. | Ils gardent le focus et montrent la pression. |
+| /professionnels | Avec un texte à 200 %, le prix s'écrivait en colonne d'un mot par-dessus le ciel et les étapes sortaient de l'écran. | Le bas de la rue a son fond d'eau et passe à la ligne, les étapes aussi. |
+| /sites-web | Le titre du style futuriste clignotait sans fin et des mots devenaient illisibles. | Les points se resserrent une seule fois à l’arrivée, puis le titre reste net. |
+| /sites-web | Le passage d’ordinateur à téléphone montrait une bande noire à droite du site d’essai. | L’eau monte, le format change derrière elle, puis elle redescend. La bande noire a disparu. |
+| /sites-web | Au clavier, le focus se perdait après avoir fermé la réponse du site d’essai, recommencé l’inscription, vidé le panier ou annulé une réservation. | Le focus revient chaque fois sur un élément utile : bouton du site, champ e-mail, bouton « Ajouter » ou heure choisie. |
+| /sites-web | Au téléphone, quand on serrait la page d’exemple, le grand mot « Montre » recouvrait le texte d’explication. | La scène est plus haute et le mot ne touche plus le texte, en français comme en anglais. |
+| /sites-web | Ouvrir une ligne de services fermait l’autre, ce qui pouvait faire sauter le titre touché. | Les lignes sont indépendantes. Plusieurs peuvent rester ouvertes et le titre touché ne bouge pas. |
+| /sites-web | La démo 3D des services gardait son mouvement progressif même en mouvement réduit. Sans JavaScript, des commandes sans effet restaient visibles. | En mouvement réduit, elle va droit à sa position. Sans JavaScript, ces commandes et les démos sont masquées. |
+| /tarifs | Sur téléphone, balayer la page en partant d'un bloc déplaçait le bloc au lieu de faire défiler. | Le balayage fait défiler la page ; pour tirer un bloc au doigt, on le garde appuyé un court instant, et l'aide le dit. |
+| /tarifs | Au clavier, le foyer se perdait après « Vider » et aux limites de 1 et 30 pages. | Ces boutons restent sur place, annoncés comme indisponibles, et le foyer ne se perd plus. |
+| /tarifs | « Verser » remontait l'image au bassin mais laissait le foyer sur un bouton hors écran. | Le foyer va au bassin en même temps que l'image. |
+| /tarifs | Un glisser commencé à la souris ne pouvait pas être annulé. | La touche Échap annule le geste et le bloc revient à sa place. |
+| /tarifs | Quand on vidait le bassin, le texte « Le bassin est vide » s'écrivait par-dessus les blocs en train de partir. | Le texte attend que les blocs soient partis. |
+| /tarifs | Sur téléphone, le bas du prix passait sous la barre fixe au premier écran. | Le bassin est un peu moins haut et tout le prix se lit au-dessus de la barre. |
+| /tarifs | « à la commande » et « aux dates écrites dans le devis » manquaient de contraste (3,1 à 3,7). | Le cuivre reste clair derrière ces mots : contraste calculé de 5,0 et 5,6. |
+| /tarifs | « Partez de Immersion » était du mauvais français, et des colonnes du tableau comparatif collaient à leur voisine. | « Partez de l'offre Immersion. », et toutes les colonnes ont la même marge. |
+| /tarifs | Sans JavaScript, la page montrait des boutons et des cases qui ne faisaient rien. | Ces commandes sont cachées ; il reste une liste de prix lisible. |

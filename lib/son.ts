@@ -26,21 +26,22 @@ function demarrer() {
     const o = ctx.createOscillator(), a = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain()
     o.type = 'triangle'; o.frequency.value = f; a.gain.value = g; l.frequency.value = f / 1100; lg.gain.value = g * .6; l.connect(lg).connect(a.gain); l.start(); o.connect(a).connect(sortie); o.start()
   }
+  // la rivière suit le pointeur d'une oreille à l'autre, et grossit quand la page défile
+  let y = scrollY
+  addEventListener('pointermove', e => placer(e.clientX / innerWidth * 1.6 - .8), { passive: true })
+  addEventListener('scroll', () => { const v = Math.min(1, Math.abs(scrollY - y) / 90); y = scrollY; debit(.5 + v * .7) }, { passive: true })
+  addEventListener('scrollend', () => debit(.5))
   riviere = { gain, pan }
   return ctx
 }
+const placer = (x: number) => riviere?.pan.pan.setTargetAtTime(x, ctx!.currentTime, .25)
+const debit = (d: number) => riviere?.gain.gain.setTargetAtTime(d, ctx!.currentTime, .3)
 
 export function reglerSon(actif: boolean) {
   if (!actif && !ctx) return
   const c = demarrer(); c.resume()
   sortie.gain.cancelScheduledValues(c.currentTime); sortie.gain.setTargetAtTime(actif ? .55 : 0, c.currentTime, actif ? .8 : .12)
   if (!actif) setTimeout(() => { if (!usePrefs.getState().son) c.suspend() }, 700)
-}
-
-/** Place la rivière dans l'espace (-1 gauche, 1 droite) et règle son débit. */
-export function placerRiviere(x: number, debit = .5) {
-  if (!ctx || !riviere || ctx.state !== 'running') return
-  riviere.pan.pan.setTargetAtTime(Math.max(-1, Math.min(1, x)), ctx.currentTime, .15); riviere.gain.gain.setTargetAtTime(debit, ctx.currentTime, .3)
 }
 
 export function jouer(b: Bruit, x = 0) {

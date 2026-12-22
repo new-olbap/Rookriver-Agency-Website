@@ -71,7 +71,7 @@ export const P = {
     poids: { fr: 'Poids mesuré', en: 'Measured weight' },
     colonnes: { fr: ['Ordinateur', 'Téléphone'], en: ['Computer', 'Phone'] } satisfies L<string[]>,
     pesees: [
-      { l: { fr: 'Modèle, traits compris', en: 'Model, lines included' }, ko: [375, 375] },
+      { l: { fr: 'Modèle et traits', en: 'Model and lines' }, ko: [375, 375] },
       { l: { fr: 'Lumière', en: 'Light' }, ko: [157, 75] },
       { l: { fr: 'Dessins vectoriels', en: 'Vector drawings' }, ko: [57, 57] },
       { l: { fr: 'Code et textes', en: 'Code and copy' }, ko: [70, 70] },

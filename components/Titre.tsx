@@ -1,6 +1,6 @@
 'use client'
 import { createElement, useEffect, useRef } from 'react'
-import { animer, lisser, pointeur, suivre } from '@/lib/mouvement'
+import { animer, lisser, observerTaille, quandPolices, pointeur, suivre } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import s from './Titre.module.css'
 
@@ -42,8 +42,8 @@ export function Titre({ children, niveau = 2, taille, className = '', id, base =
     }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { mesurer(); stop ??= animer(pas) } else { stop?.(); stop = null } }, { rootMargin: '6%' })
     io.observe(el)
-    const ro = new ResizeObserver(mesurer); ro.observe(el)
-    document.fonts?.ready.then(mesurer)
+    const ro = observerTaille(mesurer); ro.observe(el)
+    quandPolices(el, mesurer)
     return () => { io.disconnect(); ro.disconnect(); stop?.() }
   }, [children, base, sortie, fixe])
 

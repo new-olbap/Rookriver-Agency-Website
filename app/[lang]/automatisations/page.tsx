@@ -28,6 +28,7 @@ export default async function Automatisations({ params }: PageProps<'/[lang]/aut
     <Section theme="vert" eau id="essai" className={s.canal}>
       <div className={s.prix}>{prix}</div>
       <div className={s.tete}><Titre taille={1}>{canal.titre[lang]}</Titre><p>{canal.chapo[lang]}</p></div>
+      <noscript><p className={s.sansjs}>{canal.sansjs[lang]}</p></noscript>
       <Canal lang={lang} />
     </Section>
     <Section theme="nuit" eau id="calcul">

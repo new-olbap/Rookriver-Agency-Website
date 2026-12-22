@@ -5,17 +5,17 @@ import type { L, Lang } from '@/lib/i18n'
 export type Param =
   | { cle: string; nom: L; type: 'curseur'; min: number; max: number; pas: number; defaut: number; unite?: L }
   | { cle: string; nom: L; type: 'choix'; options: { v: string; l: L }[]; defaut: string }
-  | { cle: string; nom: L; type: 'texte'; max: number; defaut: string }
+  | { cle: string; nom: L; type: 'texte'; max: number; defaut: string; /** ce que propose le bouton au hasard */ idees: readonly string[] }
   | { cle: string; nom: L; type: 'couleur'; defaut: string }
-  /** déclenche poignee.action(cle) */
-  | { cle: string; nom: L; type: 'action' }
+  /** déclenche poignee.action(cle) ; tactile : proposé seulement sur un écran qu'on touche */
+  | { cle: string; nom: L; type: 'action'; tactile?: boolean }
 export type Valeurs = Record<string, number | string>
 
 export type Poignee = {
   /** image nette de l'état courant, au moins 2000 px de large quand c'est possible */
   image: () => Promise<Blob | null>
-  /** répond aux paramètres de type 'action' */
-  action?: (cle: string) => void
+  /** répond aux paramètres de type 'action' ; la phrase rendue est dite au visiteur */
+  action?: (cle: string) => void | Promise<L>
   /** autre fichier proposé au téléchargement, par exemple un STL */
   fichier?: { nom: L; extension: string; creer: () => Promise<Blob> }
 }
@@ -25,7 +25,7 @@ export type PropsExperience = { valeurs: Valeurs; lang: Lang; actif: boolean; ch
 export type Experience = {
   slug: string
   nom: L
-  /** une phrase concrète : ce qu'on voit et ce qu'on y fait */
+  /** une phrase concrète : ce qu'on voit et ce qu'on y fait ; elle ouvre l'explication sous la scène */
   phrase: L
   /** le geste à faire, à l'impératif */
   consigne: L

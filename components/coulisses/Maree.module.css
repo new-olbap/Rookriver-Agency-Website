@@ -7,12 +7,13 @@
 .tete h1 { font-size: min(5.7vw, 12svh, calc((73vw - 18svh - var(--marge) - 1.6rem) / 10.1)); }
 .tete p { max-width: 27em; }
 .faits { grid-area: 2 / 1; position: relative; z-index: 1; display: grid; gap: clamp(4rem, 14svh, 9rem); max-width: 50vw; padding: clamp(3rem, 9svh, 7rem) var(--marge) 9rem; color: var(--fort); list-style: none; pointer-events: none; }
-.faits strong { display: block; margin-left: -.05em; font: 400 clamp(4.6rem, min(12.4vw, calc((73vw - 22svh - var(--marge) - 1rem) / 4.4)), 15rem)/.82 var(--affiche); letter-spacing: -.045em; white-space: nowrap; }
-.maree[data-plat] .faits strong { font-size: clamp(4.6rem, 10vw, 12rem); }
+.faits strong { display: block; margin-left: -.05em; font: 400 clamp(min(4.6rem, 23.9vw), min(12.4vw, calc((73vw - 22svh - var(--marge) - 1rem) / 4.4)), 15rem)/.82 var(--affiche); letter-spacing: -.045em; white-space: nowrap; }
+.maree[data-plat] .faits strong { font-size: clamp(min(4.6rem, 23.9vw), 10vw, 12rem); }
 .faits b { display: block; margin-top: .5rem; font: 400 var(--t-2)/1 var(--affiche); }
 .faits p { margin-top: .7rem; max-width: 25em; }
+/* [inert] : la copie que soulève le démontage reste à plat */
 /* la mer se retire : le titre s'en va avec elle, puis les trois chiffres passent l'un après l'autre */
-:global(html.js:not([data-reduit])) .maree:not([data-plat]) {
+:global(html.js:not([data-reduit])) .maree:not([data-plat], [inert]) {
   height: 380svh;
   & .colle { position: sticky; top: 0; overflow: clip; height: 100svh; }
   & .monde, & .faits { grid-area: auto; }
@@ -31,7 +32,7 @@
   .monde::after { content: ''; position: absolute; inset: 74% 0 0; background: linear-gradient(transparent, var(--eau-fond)); pointer-events: none; }
   .faits { grid-area: 3 / 1; max-width: none; padding-block: 1rem 8rem; gap: 3.4rem; background: var(--eau-fond); color: var(--ecume); }
   .maree[data-plat] .faits strong, .faits strong { font-size: 19.5vw; }
-  :global(html.js:not([data-reduit])) .maree:not([data-plat]) {
+  :global(html.js:not([data-reduit])) .maree:not([data-plat], [inert]) {
     & .monde, & .faits { grid-area: auto; } & .monde { position: absolute; height: auto; margin: 0; } & .monde::after { content: none; }
     & .faits { background: none; color: var(--fort); }
     & .faits li { top: 6.4rem; bottom: auto; right: var(--marge); translate: 0 calc((.5 - var(--t)) * 5svh); }

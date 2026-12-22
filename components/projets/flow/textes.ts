@@ -21,13 +21,13 @@ export const objets: { id: Objet; nom: L; /** ce que l'objet fait, avant et apr�
 
 export const tx = {
   fr: {
-    avant: 'Avant', apres: 'Après', interrupteur: 'Voir la journée après', tourner: 'Basculer', lireObjet: 'Lire',
+    avant: 'Avant', apres: 'Après', interrupteur: 'Voir la journée après', lireObjet: 'Lire',
     circule: { avant: 'Les papiers', apres: 'Ce que l’eau porte' },
     lire: 'Lire la journée', pause: 'Mettre en pause', curseur: 'Heure de la journée', recopie: 'Temps passé à recopier', relecture: 'Temps passé à relire',
     pourVelos: (n: number) => `exemple, pour ${n} vélo${n > 1 ? 's' : ''}`,
   },
   en: {
-    avant: 'Before', apres: 'After', interrupteur: 'See the day after', tourner: 'Switch', lireObjet: 'Read',
+    avant: 'Before', apres: 'After', interrupteur: 'See the day after', lireObjet: 'Read',
     circule: { avant: 'The papers', apres: 'What the water carries' },
     lire: 'Play the day', pause: 'Pause', curseur: 'Time of day', recopie: 'Time spent copying', relecture: 'Time spent checking',
     pourVelos: (n: number) => `example, for ${n} bike${n > 1 ? 's' : ''}`,

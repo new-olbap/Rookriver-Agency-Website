@@ -43,6 +43,13 @@
 .etiquette i { font-style: normal; }
 .scene > section { position: absolute; z-index: 3; top: 6rem; right: calc(var(--marge) + 16rem); width: 21rem; }
 
+/* écran bas : le bâtiment monte derrière la liste, elle devient une feuille */
+@media (min-width: 1101px) and (max-height: 800px) {
+  .objets { background: var(--papier); box-shadow: 0 0 0 .8rem var(--papier), 0 0 0 calc(.8rem + 2.5px) var(--encre); }
+  .objets li:last-child .etiquette { border-bottom: 0; }
+  .etiquette:hover, .etiquette[aria-pressed='true'] { background: var(--ciel); }
+}
+
 /* terre : les commandes */
 .terre { position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1.2rem, 3vw, 3.2rem); padding: .4rem var(--marge) 1.3rem; background: var(--encre); color: var(--papier); }
 .levier { display: grid; grid-template-columns: auto 7.2rem auto; align-items: end; gap: .5rem; padding: .4rem .2rem; border: 0; background: none; color: var(--papier); font: 700 1.5rem/1 var(--flux), sans-serif; cursor: pointer; }
@@ -88,18 +95,19 @@
   .etiquette, .objets li:last-child .etiquette { flex-direction: column; gap: .15rem; min-height: 60px; padding: .3rem 0; border: 0; color: var(--papier); font-size: 1.05rem; text-align: center; }
   .etiquette:hover, .etiquette[aria-pressed='true'] { padding: .3rem 0; background: var(--eau-6); }
   /* dans la case du dessin, jamais sur les commandes */
-  .scene > section { grid-area: 1 / 1; top: auto; bottom: 1rem; right: var(--marge); max-height: calc(100% - 6rem); overflow-y: auto; }
+  .scene > section { grid-area: 1 / 1 / 2 / 2; top: auto; bottom: 1rem; right: var(--marge); max-height: calc(100% - 5.6rem); overflow-y: auto; }
 }
 @media (max-width: 860px) {
   .terre { grid-template-columns: auto minmax(0, 1fr); padding: .7rem var(--marge) 5.4rem; gap: .35rem 1rem; }
   .recit { display: block; min-height: 2.4em; margin: 0 0 .6rem; font-size: 1.3rem; }
   .heure { min-width: 0; margin-right: .5em; }
-  .levier { grid-template-columns: auto 4.4rem auto; padding: 0; font-size: 1.25rem; gap: .35rem; } .levier svg { width: 4.4rem; } .levier span { padding-bottom: .2rem; }
+  .levier { grid-template-columns: auto 4.4rem auto; padding: 0; min-height: 2.75rem; font-size: 1.25rem; gap: .35rem; } .levier svg { width: 4.4rem; } .levier span { padding-bottom: .2rem; }
   .cadran { grid-column: 2; } .cadran span:first-child { font-size: 1rem; } .exemple { display: none; } .rouleau { font-size: 1.7rem; }
   .graduations b:nth-child(even) { display: none; }
-  .etiquette svg { width: 30px; height: 34px; }
+  .etiquette, .objets li:last-child .etiquette { font-size: .9375rem; } .etiquette svg { width: 30px; height: 34px; }
   .scene > section { left: var(--marge); width: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .courant { animation: none; } }
-:global([data-reduit]) .courant { animation: none; }
+:global(html[data-reduit]) .courant { animation: none; }
 :global([data-reduit]) .piste { height: auto; }
+/* sans JavaScript : la coupe seule, sans les commandes ni la hauteur à parcourir */
+@media (scripting: none) { .piste { height: auto; } .terre, .scene :has(> ul) { display: none; } }

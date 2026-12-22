@@ -29,7 +29,7 @@ export function Arrivage({ lang }: { lang: Lang }) {
     </figure>
     <div className={s.lire}>
       <label htmlFor="maj-essai">{fr ? 'Écrivez une quantité comme un fournisseur l’écrirait' : 'Write a quantity the way a supplier would'}</label>
-      <input id="maj-essai" value={essai} maxLength={18} autoComplete="off" onChange={e => setEssai(e.target.value)} />
+      <input id="maj-essai" value={essai} maxLength={18} autoComplete="off" data-long={essai.length > 7 || undefined} onChange={e => setEssai(e.target.value)} />
       <p aria-live="polite" data-bon={q !== null}>{q !== null ? (fr ? `L’outil comprend ${q}.` : `The tool reads ${q}.`) : (fr ? 'L’outil ne devine pas : il met la ligne de côté.' : 'The tool does not guess: it sets the row aside.')}</p>
       <ul>{['6,0', '12.0', 'sur commande', '-3'].map(t => <li key={t}><button type="button" onClick={() => setEssai(t)}>{t}</button></li>)}</ul>
     </div>

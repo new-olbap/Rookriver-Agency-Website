@@ -4,6 +4,7 @@ import { Icone } from '@/components/Icone'
 import { demos as T, metiers, type Metier } from '@/content/sites'
 import type { Lang } from '@/lib/i18n'
 import { suivre, useImage } from '@/lib/mouvement'
+import { reduit } from '@/lib/prefs'
 import { euros } from '@/lib/prix'
 import { jouer } from '@/lib/son'
 import { Dessin } from './Dessin'
@@ -40,7 +41,7 @@ function Unique({ lang }: P) {
   return (
     <div className={s.unique}>
       <p>{T.accrocheUnique[lang]}</p>
-      {etat === 'bon' ? <div role="status"><p>{T.emailBon[lang]}</p><button type="button" onClick={() => setEtat('')}>{T.recommencer[lang]}</button></div>
+      {etat === 'bon' ? <div role="status"><p>{T.emailBon[lang]}</p><button type="button" autoFocus onClick={() => { setEtat(''); requestAnimationFrame(() => champ.current?.focus()) }}>{T.recommencer[lang]}</button></div>
         : <form onSubmit={envoyer} noValidate><label>{T.email[lang]}<input ref={champ} type="email" autoComplete="off" aria-invalid={etat ? true : undefined} aria-describedby="demo-email" onChange={() => etat && setEtat('')} /></label><button>{T.inscrire[lang]}</button><p id="demo-email" role="alert">{etat === 'vide' ? T.emailVide[lang] : etat === 'faux' ? T.emailFaux[lang] : ''}</p></form>}
     </div>
   )
@@ -48,11 +49,11 @@ function Unique({ lang }: P) {
 
 const PRIX = [64, 18, 42], STOCK = [2, 6, 3] // objets d'exemple
 function Boutique({ lang }: P) {
-  const [n, setN] = useState([0, 0, 0]), total = n.reduce((a, x, i) => a + x * PRIX[i], 0)
-  const bouger = (i: number, d: number) => { setN(n.map((x, k) => k === i ? Math.min(STOCK[i], Math.max(0, x + d)) : x)); jouer(d > 0 ? 'pierre' : 'goutte') }
+  const [n, setN] = useState([0, 0, 0]), rayon = useRef<HTMLUListElement>(null), total = n.reduce((a, x, i) => a + x * PRIX[i], 0)
+  const bouger = (i: number, d: number) => { setN(n.map((x, k) => k === i ? Math.min(STOCK[i], Math.max(0, x + d)) : x)); jouer(d > 0 ? 'pierre' : 'goutte'); if (n[i] + d < 1) rayon.current!.querySelectorAll('button')[i].focus() } // la ligne du panier disparaît : le clavier retourne au rayon
   return (
     <div className={s.boutique}>
-      <ul>{T.objets[lang].map((x, i) => <li key={x}><Dessin metier="boutique" cadre={['50 150 200 270', '195 330 165 105', '238 150 150 275'][i]} /><b>{x}</b><span>{n[i] >= STOCK[i] ? T.epuise[lang] : euros(PRIX[i], lang)}</span><button type="button" disabled={n[i] >= STOCK[i]} onClick={() => bouger(i, 1)}>{T.ajouter[lang]}<span className="vh"> {x}</span></button></li>)}</ul>
+      <ul ref={rayon}>{T.objets[lang].map((x, i) => <li key={x}><Dessin metier="boutique" cadre={['50 150 200 270', '195 330 165 105', '238 150 150 275'][i]} /><b>{x}</b><span>{n[i] >= STOCK[i] ? T.epuise[lang] : euros(PRIX[i], lang)}</span><button type="button" disabled={n[i] >= STOCK[i]} onClick={() => bouger(i, 1)}>{T.ajouter[lang]}<span className="vh"> {x}</span></button></li>)}</ul>
       <div className={s.panier} aria-live="polite"><b>{T.panier[lang]}</b>
         {total ? <><ul>{n.map((x, i) => x > 0 && <li key={i}>{x} × {T.objets[lang][i]}<button type="button" onClick={() => bouger(i, -1)} aria-label={`${T.retirer[lang]} ${T.objets[lang][i]}`}><Icone nom="moins" /></button></li>)}</ul><p>{T.total[lang]} <strong>{euros(total, lang)}</strong></p></> : <p>{T.panierVide[lang]}</p>}
       </div>
@@ -66,7 +67,7 @@ function Reservation({ lang }: P) {
   return (
     <div className={s.agenda}>
       <div>{T.jours[lang].map((j, i) => <div key={j} role="group" aria-label={j}><b>{j}</b>{H.map((h, k) => { const id = `${i}-${k}`, pris = PRIS.includes(id); return <button key={h} type="button" disabled={pris} aria-pressed={c === id} aria-label={pris ? `${h}, ${T.pris[lang]}` : h} onClick={() => { setC(id); jouer('pierre') }}>{h}</button> })}</div>)}</div>
-      <p role="status">{dit ? <>{T.retenu[lang]} <strong>{dit}</strong>. <button type="button" onClick={() => setC(null)}>{T.annuler[lang]}</button></> : T.choisir[lang]}</p>
+      <p role="status">{dit ? <>{T.retenu[lang]} <strong>{dit}</strong>. <button type="button" onClick={e => { e.currentTarget.closest<HTMLElement>(`.${s.agenda}`)!.querySelector<HTMLElement>('[aria-pressed=true]')!.focus(); setC(null) }}>{T.annuler[lang]}</button></> : T.choisir[lang]}</p>
     </div>
   )
 }
@@ -101,7 +102,7 @@ function Tour({ lang }: P) {
   const toile = useRef<HTMLCanvasElement>(null), e = useRef({ a: .5, but: .5, vu: 9, pris: false })
   useImage(toile, (_, dt) => {
     const k = e.current, c = toile.current!; if (!k.pris && k.but === .5) k.but = 1.9
-    k.a = suivre(k.a, k.but, 5, dt)
+    k.a = reduit() ? k.but : suivre(k.a, k.but, 5, dt)
     const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio); if (c.width !== Math.round(w * d)) { c.width = w * d; c.height = h * d; k.vu = 99 }
     if (Math.abs(k.a - k.vu) < 5e-4) return; k.vu = k.a
     const x = c.getContext('2d')!, ech = Math.min(h * 1.8, w * 1.6), T = k.a, face: { z: number; p: number[][]; l: number }[] = []

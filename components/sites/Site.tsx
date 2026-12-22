@@ -3,16 +3,16 @@ import { useRef, useState, type CSSProperties } from 'react'
 import { constructeur as T, metiers, type Metier, type Style } from '@/content/sites'
 import type { Lang } from '@/lib/i18n'
 import { Dessin, vignettes } from './Dessin'
-import { teinte } from './essai'
+import { teinte, titrer } from './essai'
 import m from './site.module.css'
 
 /** Le petit site d'essai. Un seul balisage, huit feuilles de style : les mots ne bougent pas, le site change. */
-export function Site({ style, metier, nom, lang, couleur, espace = 1, anim = 2, cle = 0, cache }: { style: Style; metier: Metier; nom: string; lang: Lang; couleur: string | null; espace?: number; anim?: number; /** change à chaque pose : relance l'arrivée des blocs */ cle?: number; cache?: boolean }) {
+export function Site({ style, metier, nom, lang, couleur, lettres = null, espace = 1, anim = 2, cle = 0, cache }: { style: Style; metier: Metier; nom: string; lang: Lang; couleur: string | null; lettres?: Style | null; espace?: number; anim?: number; /** change à chaque pose : relance l'arrivée des blocs */ cle?: number; cache?: boolean }) {
   const M = metiers[metier], n = nom.trim() || M.exemple[lang]
   const cadre = useRef<HTMLDivElement>(null), [reponse, setReponse] = useState(false)
   const aller = (i: number) => cadre.current!.scrollTo({ top: cadre.current!.querySelectorAll<HTMLElement>('[data-ancre]')[i].offsetTop, behavior: anim ? 'smooth' : 'auto' })
   return (
-    <div className={`${m.ecran} ${m[style]}`} data-anim={anim} style={{ ...teinte(style, couleur), '--e': espace, '--n': Math.max(6, n.length), '--mots': M.accroche[lang].length } as CSSProperties} aria-hidden={cache} inert={cache}>
+    <div className={`${m.ecran} ${m[style]}`} data-anim={anim} data-lettres={(lettres && lettres !== style) || undefined} style={{ ...teinte(style, couleur), ...titrer(style, lettres), '--e': espace, '--n': Math.max(6, n.length), '--mots': M.accroche[lang].length } as CSSProperties} aria-hidden={cache} inert={cache}>
       <div ref={cadre} key={cle} className={m.defile} data-lenis-prevent tabIndex={cache ? -1 : 0} role="group" aria-label={T.apercu[lang]}
         onPointerMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); e.currentTarget.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)) }}
         onScroll={e => e.currentTarget.style.setProperty('--sy', String(e.currentTarget.scrollTop))}>
@@ -37,7 +37,7 @@ export function Site({ style, metier, nom, lang, couleur, espace = 1, anim = 2, 
           {M.infos[lang].map(x => <p key={x}>{x}</p>)}
         </div>
       </div>
-      {reponse && <div className={m.reponse} role="status"><p>{M.suite[lang]}</p><button type="button" autoFocus onClick={() => setReponse(false)}>{T.fermer[lang]}</button></div>}
+      {reponse && <div className={m.reponse} role="status"><p>{M.suite[lang]}</p><button type="button" autoFocus onClick={() => { setReponse(false); cadre.current!.querySelector<HTMLElement>(`.${m.action}`)!.focus() }}>{T.fermer[lang]}</button></div>}
     </div>
   )
 }

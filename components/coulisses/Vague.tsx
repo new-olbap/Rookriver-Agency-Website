@@ -47,14 +47,14 @@ export function Vague({ lang, code }: { lang: Lang; code: string }) {
         <form onSubmit={e => e.preventDefault()}>
           {(Object.keys(SITE) as Cle[]).map(k => (
             <label key={k} onPointerEnter={() => setVu(k)} onPointerLeave={() => setVu(null)}>
-              <span><b>{T.reglages[k].nom[lang]}</b> {T.reglages[k].dit[lang]}</span><output>{r[k].toLocaleString(lang, { minimumFractionDigits: 3 })}</output>
+              <span><b>{T.reglages[k].nom[lang]}</b> {T.reglages[k].dit[lang]}</span><output aria-hidden="true">{r[k].toLocaleString(lang, { minimumFractionDigits: 3 })}</output>
               <input type="range" min={BORNES[k][0]} max={BORNES[k][1]} step={BORNES[k][2]} value={r[k]} onChange={e => change(k, +e.target.value)} onFocus={() => setVu(k)} onBlur={() => setVu(null)} />
             </label>
           ))}
-          <button type="button" disabled={r === SITE} onClick={() => { setR(SITE); Object.assign(m.current.o, SITE) }}>{T.remettre[lang]}</button>
+          <button type="button" aria-disabled={r === SITE} onClick={() => { setR(SITE); Object.assign(m.current.o, SITE) }}>{T.remettre[lang]}</button>
         </form>
         <figure>
-          <figcaption>{T.fichier[lang]} : <code>lib/onde.ts</code></figcaption>
+          <figcaption>{T.fichier[lang]}{lang === 'fr' ? '\u00a0: ' : ': '}<code>lib/onde.ts</code></figcaption>
           <pre tabIndex={0} aria-label="lib/onde.ts"><code>{lignes.map((x, i) => <span key={i} data-vu={vu && x.includes(`this.${vu}`) ? '' : undefined}>{x || ' '}{'\n'}</span>)}</code></pre>
         </figure>
       </div>

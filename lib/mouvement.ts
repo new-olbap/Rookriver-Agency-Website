@@ -39,6 +39,12 @@ export function useImage(ref: RefObject<Element | null>, f: Pas, actif = true) {
   }, [ref, actif])
 }
 
+/** Un ResizeObserver qui se tait une fois sa page partie : React la retire avant d'arrêter les observateurs, et la mesure lirait alors des éléments absents. */
+export const observerTaille = (f: ResizeObserverCallback) => new ResizeObserver((l, o) => { if (l[0].target.isConnected) f(l, o) })
+
+/** Rappelle f une fois les polices là, si l'élément est encore dans la page. */
+export const quandPolices = (e: Element, f: () => void) => { void document.fonts.ready.then(() => { if (e.isConnected) f() }) }
+
 /** Avancement du défilement dans un élément, 0 à 1.
  *  'traverse' : du moment où il entre par le bas à celui où il sort par le haut.
  *  'collant' : pendant que son contenu collant est figé à l'écran. */

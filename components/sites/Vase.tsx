@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { Titre } from '@/components/Titre'
 import { vase as T } from '@/content/sites'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, melanger, suivre, useImage, progression } from '@/lib/mouvement'
+import { borner, lisser, melanger, observerTaille, progression, suivre, useImage } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { reduit } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
@@ -17,7 +17,7 @@ export function Vase({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     const k = e.current; k.onde = new Onde(64, .24, .975, .006)
-    const ro = new ResizeObserver(() => { const max = piece.current!.clientWidth; const part = k.max ? k.but / k.max : 1; k.max = max; k.min = max < 600 ? 196 : 300; k.but = borner(part * max, k.min, max); if (!k.l) { k.l = max } })
+    const ro = observerTaille(() => { const max = piece.current!.clientWidth; const part = k.max ? k.but / k.max : 1; k.max = max; k.min = max < 600 ? 196 : 300; k.but = borner(part * max, k.min, max); if (!k.l) { k.l = max } })
     ro.observe(piece.current!)
     return () => ro.disconnect()
   }, [])

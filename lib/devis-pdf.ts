@@ -1,6 +1,6 @@
 import fontkit from '@pdf-lib/fontkit'
 import { LineCapStyle, PDFDocument, PDFString, rgb, type PDFFont, type PDFPage, type RGB } from 'pdf-lib'
-import { brief, hypotheses, liste, mini, nomComplet, nomStyle, resumer, visuel, type Tour } from '../components/configurateur/calcul.ts'
+import { brief, hypotheses, liste, mini, nomComplet, nomStyle, prixLigne, resumer, suggerer, visuel, type Tour } from '../components/configurateur/calcul.ts'
 import { elever, objets, sommet, type Motif, type Trace } from '../components/configurateur/elevation.ts'
 import { metaux, P, R, T } from '../content/configurateur.ts'
 import { directions, fonctions, mention, provisoire, valide } from '../content/tarifs.ts'
@@ -87,6 +87,7 @@ export async function dessinerDevis({ tour, lang, lien, date, polices }: { tour:
   const bloc = (x: number, l: number, y0: number, titre: string, points: string[], puce: (i: number) => string) => { ecrire(p2, titre, x, y0, tenir(titre, A, 14, l), A); trait(p2, x, y0 - 8, x + l, y0 - 8, .8); let k = y0 - 24; points.forEach((q, i) => { ecrire(p2, puce(i), x, k, 9.5, G, cuivre); for (const t of couper(q, B, 9.5, l - 16)) { ecrire(p2, t, x + 16, k); k -= 13 } k -= 3 }); return k - 18 }
   const c1 = M + 14, c2 = 310, l = 232, tiret = () => '+'
   const a = bloc(c1, l, y, R.dedans[lang], [...R.dedansListe[lang], R.dedansNote[lang]], tiret); bloc(c1, l, a, R.suite[lang], R.suiteListe[lang], i => `${i + 1}.`)
-  const b = tour.reportes.length ? bloc(c2, l, y, R.plusTard[lang], [liste(tour.reportes.map(f => mini(fonctions[f].nom[lang])), lang)], tiret) : y; bloc(c2, l, b, R.hypotheses[lang], hypotheses(tour, lang), tiret)
+  const b = tour.reportes.length ? bloc(c2, l, y, R.plusTard[lang], [liste(tour.reportes.map(f => mini(fonctions[f].nom[lang])), lang)], tiret) : y, idees = suggerer(tour)
+  const e = idees.length ? bloc(c2, l, b, R.conseils[lang], idees.map(x => `${x.ligne.nom[lang]}${lang === 'fr' ? '\u00a0' : ''}: ${prixLigne(x.ligne, lang)}`), tiret) : b; bloc(c2, l, e, R.hypotheses[lang], hypotheses(tour, lang), tiret)
   return doc.save()
 }

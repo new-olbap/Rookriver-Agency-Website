@@ -15,9 +15,9 @@ export function touche(e: { key: string; preventDefault(): void }) {
 /** La règle : zéro à droite, sous le nez, cinq cents à gauche, sous la queue. Un vrai curseur, doublé de la molette. */
 export function Reglette({ nom, className = '' }: { nom: string; className?: string }) {
   const boite = useRef<HTMLDivElement>(null), champ = useRef<HTMLInputElement>(null)
-  useImage(boite, () => { const v = String(Math.round(piste.cible * VMAX)); if (champ.current!.value !== v) { champ.current!.value = v; champ.current!.setAttribute('aria-valuetext', `${v} km/h`) } })
+  useImage(boite, () => { const v = String(Math.round(piste.cible * VMAX)), dit = `${v} km/h`, c = champ.current!; if (c.getAttribute('aria-valuetext') !== dit) { c.value = v; c.setAttribute('aria-valuetext', dit) } })
   useEffect(() => {
-    const el = boite.current!, tourner = (e: WheelEvent) => { e.preventDefault(); piste.cible = borner(piste.cible - (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .0007) }
+    const el = boite.current!, tourner = (e: WheelEvent) => { const v = borner(piste.cible - (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .0007); if (v !== piste.cible) { e.preventDefault(); piste.cible = v } } // en butée, la molette rend la page
     el.addEventListener('wheel', tourner, { passive: false }); return () => el.removeEventListener('wheel', tourner)
   }, [])
   return (

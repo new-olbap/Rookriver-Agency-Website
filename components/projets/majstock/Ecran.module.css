@@ -1,8 +1,8 @@
 /* couleurs et police de l'outil réel */
 .outil { container-type: inline-size; height: 100%; overflow: hidden auto; overscroll-behavior: auto; background: #fff; color: #111; color-scheme: light; font: 400 1rem/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --gris: #5f6673; --trait: rgb(0 0 0 / .13); --pale: rgb(0 0 0 / .035); --ok: #15803d; --amb: #a34a08; --dan: #c81f1f; }
 .dans { padding: 1.6rem 1.8rem 2rem; }
-.outil h4 { font-family: inherit; font-weight: 900; font-size: 1.85rem; line-height: 1.15; letter-spacing: 0; color: inherit; }
-.outil h5 { font-family: inherit; font-weight: 700; font-size: 1.2rem; line-height: 1.3; letter-spacing: 0; color: inherit; margin: 1.8rem 0 .7rem; }
+.outil h3 { font-family: inherit; font-weight: 900; font-size: 1.85rem; line-height: 1.15; letter-spacing: 0; color: inherit; }
+.outil h4 { font-family: inherit; font-weight: 700; font-size: 1.2rem; line-height: 1.3; letter-spacing: 0; color: inherit; margin: 1.8rem 0 .7rem; }
 .gris { color: var(--gris); font-size: .9375rem; }
 .depots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.3rem; }
 .depots > div { display: grid; gap: .25rem; border: 1px dashed rgb(0 0 0 / .3); padding: 1rem 1.1rem; min-width: 0; }

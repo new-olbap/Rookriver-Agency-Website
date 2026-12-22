@@ -5,6 +5,7 @@
 .l::after { content: attr(data-mot); position: absolute; left: var(--g, 0); top: calc(100% + .55rem); font-size: clamp(1rem, 1.32vw, 1.1875rem); line-height: 1.2; font-variation-settings: 'wdth' var(--m, 60), 'wght' 520; color: var(--encre); }
 .point { align-self: flex-end; width: .125em; height: .125em; margin-left: .02em; border-radius: 50%; background: var(--point); cursor: grab; touch-action: none; flex: none; }
 .point:active { cursor: grabbing; }
+:global(html[data-reduit]) .point { cursor: auto; touch-action: auto; }
 .acc[data-debout] { flex-direction: column; justify-content: space-between; --mot: 1.8; }
 .acc[data-debout] .r { height: calc(.675em + var(--mot) * 1rem); }
 .acc[data-debout] .point { width: .19em; height: .19em; margin: 0 0 calc(var(--mot) * 1rem) .035em; }

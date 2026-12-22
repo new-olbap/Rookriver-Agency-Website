@@ -1,7 +1,9 @@
 .atelier { display: grid; grid-template-columns: minmax(13rem, 2.1fr) 7fr; column-gap: clamp(1.4rem, 3vw, 3.4rem); padding-inline: var(--marge); }
 .phrase { grid-column: 1 / -1; font: 400 clamp(1.5rem, 3.1vw, 3.3rem)/1.28 var(--affiche); letter-spacing: -.03em; color: var(--fort); text-wrap: balance; }
 .phrase input, .phrase select { font: inherit; letter-spacing: inherit; color: var(--bronze); background: none; border: 0; border-bottom: .07em solid var(--cuivre); border-radius: 0; padding: 0; line-height: 1.15; max-width: 100%; }
-.phrase input { width: calc(var(--l) * .68em); field-sizing: content; min-width: 4em; }
+.phrase input { width: calc(var(--l) * .74em); max-width: 100%; }
+/* le champ suit la largeur réelle du nom ; sans cette règle, un « m » était coupé et un « i » laissait un blanc */
+@supports (field-sizing: content) { .phrase input { width: auto; field-sizing: content; min-width: 2em; padding-right: .06em; } }
 .phrase input::placeholder { color: var(--bronze); opacity: .85; }
 .phrase select { appearance: none; field-sizing: content; cursor: pointer; padding-right: .9em; background: linear-gradient(45deg, transparent 50%, var(--cuivre) 0) calc(100% - .28em) 60% / .28em .28em no-repeat, linear-gradient(-45deg, transparent 50%, var(--cuivre) 0) 100% 60% / .28em .28em no-repeat; }
 .phrase option { font: 400 1rem var(--texte); color: var(--encre); background: #fff; }
@@ -27,7 +29,7 @@
 .cotes [aria-pressed='true'] { background: var(--bronze); color: #fff; }
 
 .boite { grid-row: 3; height: min(76svh, 47rem); min-height: 34rem; display: grid; justify-content: center; align-content: start; background: linear-gradient(var(--creux), var(--creux)) 0 100% / 100% 34% no-repeat; }
-.cadre { --c: 50%; position: relative; background: var(--encre); transition: width .7s var(--tour); box-shadow: 0 2.2rem 3rem -2.4rem rgb(8 23 20 / .7); max-height: 100%; }
+.cadre { --c: 50%; position: relative; background: var(--encre); box-shadow: 0 2.2rem 3rem -2.4rem rgb(8 23 20 / .7); max-height: 100%; }
 .barre { height: 38px; padding: 0 1rem; line-height: 38px; font-size: var(--t-petit); color: var(--ecume); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vitre { position: relative; overflow: hidden; }
 .echelle { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -49,13 +51,15 @@
 .couleurs .libre { white-space: nowrap; width: auto; margin-left: .5rem; gap: .5rem; }
 .libre input { width: 2.75rem; height: 2rem; padding: 0; border: 1px solid var(--ligne); background: none; cursor: pointer; }
 .couleurs .libre > span { width: auto; height: auto; }
+.lettres { grid-column: 1 / -1; }
+.reglages .lettres > div { gap: 2px 0; }
 .espace { font-size: var(--t-petit); display: block; }
 .espace > span { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin-top: .35rem; }
 .espace i { font-style: normal; }
 .espace input { flex: 1; min-width: 5rem; max-width: 14rem; height: 2.75rem; accent-color: var(--oxyde); }
 .reglages .choix:not(.couleurs) label { padding: 0 .85rem; background: var(--creux); margin-right: 2px; font-size: 1rem; }
 .reglages .choix:not(.couleurs) label:has(:checked) { background: var(--encre); color: var(--ecume); }
-.comparer { align-self: start; margin-top: .6rem; min-height: 3rem; padding: 0 1.1rem; background: var(--bronze); color: #fff; font: 400 1rem/1.1 var(--affiche); }
+.comparer { align-self: start; margin-top: .6rem; min-height: 3rem; padding: 0 .6rem; background: var(--bronze); color: #fff; font: 400 1rem/1.1 var(--affiche); }
 .comparer[aria-pressed='true'] { background: none; color: var(--bronze); box-shadow: inset 0 0 0 2px; }
 .comparer:hover { background: var(--encre); color: #fff; }
 

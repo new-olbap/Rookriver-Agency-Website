@@ -75,3 +75,4 @@
 }
 @container (min-width: 1100px) { .feuille { --marge-g: 190px; } }
 @media (forced-colors: active) { .point i { background: Highlight; forced-color-adjust: none; } .vues button { border: 1px solid ButtonText; } }
+@media (scripting: none) { .barre { display: none; } }

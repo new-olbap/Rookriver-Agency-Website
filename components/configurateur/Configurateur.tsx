@@ -12,7 +12,7 @@ import { animer, suivre } from '@/lib/mouvement'
 import { reduit } from '@/lib/prefs'
 import { chiffrer, choixVide, depuisAdresse, euros, fourchette, type Choix } from '@/lib/prix'
 import { jouer } from '@/lib/son'
-import { bornes, ecrire, etagesCoules, hauteurPrix, liste, relire, tourVide, type Tour } from './calcul'
+import { bornes, ecrire, etagesCoules, hauteurPrix, liste, relire, reportesDe, tourVide, type Tour } from './calcul'
 import { Chantier } from './Chantier'
 import { ecrans } from './Questions'
 import s from './Configurateur.module.css'
@@ -62,7 +62,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
     const u = new URLSearchParams(location.search), lien = depuisAdresse(location.search), slug = u.get('depuis') ?? '', concept = Object.hasOwn(departs, slug) ? departs[slug] : null
     const mienne = sauvee?.fait.some(Boolean) ? sauvee : undefined
     let i = lireEtape(), t = tourVide
-    if (lien) { t = { ...tourVide, choix: lien, fait: [!!lien.profil, true, true, true, !!lien.budget, true], atteint: 6 }; i = 6; setNote({ texte: T.duLien[lang], mienne }) }
+    if (lien) { t = { ...tourVide, choix: lien, reportes: reportesDe(location.search, lien), fait: [!!lien.profil, true, true, true, !!lien.budget, true], atteint: 6 }; i = 6; setNote({ texte: T.duLien[lang], mienne }) }
     else if (concept) { t = { ...tourVide, choix: { ...choixVide, ...concept }, fait: [false, true, true, true, false, false] }; i = 0; setNote({ texte: T.duProjet[lang].replace('{nom}', concepts.find(p => p.slug === slug)?.nom ?? slug), mienne }) }
     else if (mienne) {
       const reste = mienne.fait.filter(f => !f).length, trou = mienne.fait.indexOf(false)
@@ -87,7 +87,9 @@ export function Configurateur({ lang }: { lang: Lang }) {
     const choix = { ...t.choix, ...p }, fait = t.fait.map((f, k) => k === i ? (i === 1 ? choix.projets.length > 0 : i === 4 ? !!choix.budget : true) : f)
     return { ...t, choix, fait, reportes: [...new Set([...t.reportes, ...reportes])].filter(f => !choix.fonctions.includes(f)) }
   }), [changer])
-  const zero = () => { setNote(null); setTour(tourVide); try { localStorage.removeItem(CLE) } catch { /* rien à effacer */ } history.pushState(null, '', `?etape=${etapes[0]}`); etapeRef.current = 0; setEtape(0); setTour(tourVide) }
+  const vider = useCallback(() => { touchee.current = false; setNote(null); setTour(tourVide) }, [])
+  useEffect(() => { addEventListener('rr-effacer', vider); return () => removeEventListener('rr-effacer', vider) }, [vider])
+  const zero = () => { try { localStorage.removeItem(CLE) } catch { /* rien à effacer */ } history.pushState(null, '', `?etape=${etapes[0]}`); montrer(0); vider() }
 
   const { choix, fait } = tour, fin = etape === 6, q = questions[etape], Ecran = ecrans[etape]
   const [bas, haut] = fin && choix.projets.length ? chiffrer(choix).cuivre : bornes(choix, fait)
@@ -119,7 +121,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
         <p className="vh" aria-live="polite">{T.vocal[lang].replace('{f}', fourchette([bas, haut], lang))}</p>
         {note && <div className={s.note} role="status"><p>{note.texte}</p>
           {note.mienne ? <button onClick={() => { const m = note.mienne!; setTour(m); setNote(null); aller(m.atteint === 6 ? 6 : Math.max(0, m.fait.indexOf(false))) }}>{T.mienne[lang]}</button> : <button onClick={zero}>{T.zero[lang]}</button>}
-          <button onClick={() => setNote(null)}>{T.garder[lang]}</button></div>}
+          <button onClick={() => { setNote(null); panneau.current?.focus({ preventScroll: true }) }}>{T.garder[lang]}</button></div>}
         {fin ? <Resultat {...{ lang, tour, garde, aller, repondre }} nommer={nom => changer(t => ({ ...t, nom }))} /> : (
           <form key={etape} className={s.question} data-recul={recul || undefined} onSubmit={e => { e.preventDefault(); suivant() }}>
             <Titre niveau={2} taille={etape ? 2 : 3} id="question" sortie={false}>{q.titre[lang]}</Titre>

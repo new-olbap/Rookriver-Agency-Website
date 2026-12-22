@@ -19,12 +19,15 @@ const T = {
 
 /** L'écran du téléphone. L'ouverture de la vanne est un vrai curseur : clavier, souris et doigt sans une ligne de plus. */
 function Ecran({ lang }: { lang: Lang }) {
-  const F = T[lang], [i, setI] = useState(0), [v, setV] = useState(0), suite = useRef(0), o = SUITE[i], ouverte = v > 94, nom = objets.find(x => x.id === o)?.nom[lang]
+  const F = T[lang], [i, setI] = useState(0), [v, setV] = useState(0), suite = useRef(0), ecran = useRef<HTMLDivElement>(null), o = SUITE[i], ouverte = v > 94, nom = objets.find(x => x.id === o)?.nom[lang]
   useEffect(() => () => clearTimeout(suite.current), [])
+  // le curseur disparaît après la dernière vanne, le bouton après « Recommencer » : le clavier passe à ce qui prend leur place
+  const remplace = useRef(!o)
+  useEffect(() => { if (remplace.current !== !o) { remplace.current = !o; if (document.activeElement === document.body) ecran.current!.querySelector<HTMLElement>('input, button')!.focus({ preventScroll: true }) } }, [o])
   const regler = (x: number) => { if (ouverte) return; if (x > 94) { setV(100); jouer('vague'); suite.current = window.setTimeout(() => { setI(n => n + 1); setV(0) }, 1300) } else setV(x) }
   const lacher = () => { if (!ouverte) setV(0) }
   return (
-    <div className={s.ecran} style={{ '--v': o ? v / 100 : .55 } as CSSProperties} data-ouverte={ouverte || undefined}>
+    <div ref={ecran} className={s.ecran} style={{ '--v': o ? v / 100 : .55 } as CSSProperties} data-ouverte={ouverte || undefined}>
       <p className={s.barre}><strong>Flow</strong><span>{F.exemple}</span></p>
       <p className={s.reste} aria-live="polite">{o ? ouverte ? F.parti : F.encore(SUITE.length - i) : F.fin}</p>
       {o ? <>

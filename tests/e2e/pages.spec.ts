@@ -21,6 +21,8 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
   expect((await page.locator('meta[name=description]').getAttribute('content'))!.length).toBeGreaterThan(50)
   await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(3)
   await page.waitForTimeout(1500)
+  // l'en-tête arrive déjà dans les couleurs de la première section
+  await expect(page.locator('header').first()).toHaveAttribute('data-theme', (await r!.text()).match(/<header[^>]*data-theme="([^"]+)"/)![1])
   // jusqu'en bas, par paliers : les images et les scènes se chargent en chemin
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .8) { scrollTo(0, y); await new Promise(f => setTimeout(f, 120)) } })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)

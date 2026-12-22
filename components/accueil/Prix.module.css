@@ -1,5 +1,5 @@
 .prix { padding-inline: var(--marge); }
-.phrase { font: 400 clamp(2.3rem, 6.8vw, 9.2rem)/1 var(--affiche); letter-spacing: -.035em; text-wrap: balance; }
+.phrase { font: 400 clamp(min(2.3rem, 12vw), 6.8vw, 9.2rem)/1 var(--affiche); letter-spacing: -.035em; text-wrap: balance; }
 .cuivre, .eau { display: block; background-clip: text; -webkit-background-clip: text; color: transparent; padding-block: .06em .12em; }
 /* métal : un ciel, un horizon sombre, un sol ; le reflet suit le pointeur */
 .cuivre { background-image: radial-gradient(34vw 24vw at var(--x, 34%) var(--y, 30%), #fff6ea 0, rgb(255 226 200 / .85) 14%, transparent 62%), linear-gradient(178deg, #f0b48f 0, #c9754c 24%, #6d311a 47%, #a4532f 53%, #e39b74 76%, #8f4427 100%); }
@@ -16,7 +16,7 @@
 .table tbody tr:last-child { border-bottom: 1px solid var(--ligne); }
 .table tbody th, .table td { padding: clamp(1.1rem, 1.9vw, 2.2rem) 1.6rem clamp(1.1rem, 1.9vw, 2.2rem) 0; vertical-align: top; font-weight: 400; }
 .table tbody th { width: 38%; }
-.table b { display: block; font: 400 var(--t-3)/1.1 var(--affiche); letter-spacing: -.02em; color: var(--fort); }
+.table b { display: block; font: 400 clamp(1.3rem, 1.9vw, 2.2rem)/1.1 var(--affiche); letter-spacing: -.02em; text-wrap: balance; color: var(--fort); }
 .table th span { display: block; max-width: 26em; margin-top: .5rem; line-height: 1.4; }
 .table td { white-space: nowrap; }
 .table td:last-child { padding-right: 0; text-align: right; }
@@ -24,16 +24,16 @@
 .flot { color: var(--oxyde); font: 400 var(--t-4)/1.5 var(--affiche); font-variation-settings: 'EROS' 100; letter-spacing: -.01em; }
 .bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 2.4rem; }
 
-@media (max-width: 899px) {
-  .phrase { font-size: clamp(2.5rem, 12.6vw, 6rem); }
+@media (max-width: 56.2em) {
+  .phrase { font-size: clamp(min(2.5rem, 13vw), 12.6vw, 6rem); }
   .cuivre { background-image: radial-gradient(70vw 50vw at var(--x, 34%) var(--y, 30%), #fff6ea 0, rgb(255 226 200 / .85) 14%, transparent 62%), linear-gradient(178deg, #f0b48f 0, #c9754c 24%, #6d311a 47%, #a4532f 53%, #e39b74 76%, #8f4427 100%); }
   .table, .table tbody, .table tr { display: block; }
   .table thead { display: none; }
-  .table tbody tr { display: grid; grid-template-columns: auto 1fr; padding-block: 1.6rem; gap: .3rem 1rem; }
+  .table tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr); padding-block: 1.6rem; gap: .3rem 1rem; }
   .table tbody th { grid-column: 1 / -1; width: auto; padding: 0 0 .7rem; }
   .table td { display: contents; }
   .table td::before { content: attr(data-titre); font: 400 var(--t-petit)/1.9 var(--texte); color: var(--avant); }
   .table td:last-child { display: block; grid-column: 1 / -1; padding: .7rem 0 0; text-align: left; }
   .table td:last-child::before { content: none; }
-  .table td > *, .metal, .flot { white-space: nowrap; }
+  .table td, .table td > * { white-space: normal; }
 }

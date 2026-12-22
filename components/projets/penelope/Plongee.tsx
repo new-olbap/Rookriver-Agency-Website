@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, type ReactNode } from 'react'
-import { borner, lisser, progression, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, quandPolices, progression, useImage, useReduit } from '@/lib/mouvement'
+import { useIci } from '@/lib/contexte'
 import { usePrefs } from '@/lib/prefs'
 import { carton, percer, TEINTES as T, tisser } from './tissu'
 import s from './Plongee.module.css'
@@ -8,7 +9,7 @@ import s from './Plongee.module.css'
 const RANGS = [T.client, T.article, T.quantite, T.prix]
 /** La caméra descend dans la toile du devis : des mots tissés jusqu'aux brins d'un seul fil. */
 export function Plongee({ children }: { children: ReactNode }) {
-  const boite = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), c = useRef<HTMLCanvasElement | null>(null), vu = useRef(-1), fixe = useReduit(), palier = usePrefs(p => p.palier)
+  const boite = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), c = useRef<HTMLCanvasElement | null>(null), vu = useRef(-1), fixe = useReduit(), palier = usePrefs(p => p.palier), fr = useIci().lang === 'fr'
   const cible = useRef<[number, number]>([150, 96])
   useEffect(() => {
     const monter = () => {
@@ -19,14 +20,14 @@ export function Plongee({ children }: { children: ReactNode }) {
       vu.current = -1
       c.current = carton(L, H, T.lin, g => {
         percer(g, 'Louis Vidal', pol, m, y(0), 0, h, () => T.client)
-        percer(g, '1', pol, m, y(1), 0, h, () => T.quantite); percer(g, 'ballon 200 L', pol, m + Math.round(h * .9), y(1), 0, h, () => T.article)
-        percer(g, '459,00 €', pol, L - m - Math.round(h * 4.1), y(2) + 6, h * 4.1, h * .92, () => T.prix)
+        percer(g, '1', pol, m, y(1), 0, h, () => T.quantite); percer(g, fr ? 'ballon 200 L' : 'tank 200 L', pol, m + Math.round(h * .9), y(1), 0, h, () => T.article)
+        percer(g, fr ? '459,00 €' : '€459.00', pol, L - m - Math.round(h * 4.1), y(2) + 6, h * 4.1, h * .92, () => T.prix)
         for (let j = -3; j < 5; j++) { g.fillStyle = RANGS[(j + 8) % 4]; g.fillRect(0, y(2) - 4 + j, L, 1) }
       }, c.current ?? undefined)
     }
-    document.fonts.ready.then(monter)
-    const ro = new ResizeObserver(monter); ro.observe(toile.current!); return () => ro.disconnect()
-  }, [])
+    quandPolices(toile.current!, monter)
+    const ro = observerTaille(monter); ro.observe(toile.current!); return () => ro.disconnect()
+  }, [fr])
   useImage(boite, () => {
     if (!c.current) return
     const p = fixe ? .3 : progression(boite.current!, 'collant')

@@ -44,6 +44,8 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
       figure.current!.querySelector(`[data-l="${i}"]`)!.setAttribute('d', d + `L${VX[i] + VL} ${BAS}Z`)
     })
   })
+  // niveau envoyé par le serveur : sans JavaScript, les vases ne sont pas vides
+  const [depart] = useState(() => total(DUREE).map((v, i) => `M${VX[i]} ${BAS}V${melanger(BAS, HAUT, v / y).toFixed(1)}h${VL}V${BAS}Z`))
   const [verse, rendu] = total(mois), pm = r.pointMort, X = (m: number) => m / DUREE * 1000, Y = (v: number) => 200 - v / y * 200
   const ligne = (c: 'verse' | 'rendu') => points.map((p, i) => `${i ? 'L' : 'M'}${X(p.mois).toFixed(1)} ${Y(p[c]).toFixed(1)}`).join('')
   const n = (v: number, d = 0) => new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d }).format(v), pc = (v: number) => `${n(v * 100)}${fr ? '\u00a0' : ''}%`
@@ -70,7 +72,7 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
           <defs><linearGradient id="v-cuivre" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#dc8152" /><stop offset="1" stopColor="#a34f25" /></linearGradient><linearGradient id="v-eau" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#46c0a5" /><stop offset="1" stopColor="#1d7a66" /></linearGradient><linearGradient id="v-tuyau"><stop stopColor="#a34f25" /><stop offset="1" stopColor="#1d7a66" /></linearGradient></defs>
           {[0, .25, .5, .75, 1].map(u => <g key={u} className={s.grad}><path d={`M250 ${melanger(BAS, HAUT, u)}H262M358 ${melanger(BAS, HAUT, u)}H370`} /><text x="310" y={melanger(BAS, HAUT, u) + 5}>{euros(y * u, lang)}</text></g>)}
           <path className={s.tuyau} d={`M${VX[0] + 60} ${BAS - 1}V436H${VX[1] + 120}V${BAS - 1}H${VX[1] + 96}V414H${VX[0] + 84}V${BAS - 1}Z`} />
-          <path data-l="0" fill="url(#v-cuivre)" /><path data-l="1" fill="url(#v-eau)" />
+          <path data-l="0" d={depart[0]} fill="url(#v-cuivre)" /><path data-l="1" d={depart[1]} fill="url(#v-eau)" />
           <path className={s.verre} d={`M${VX[0] - 12} 4H${VX[0]}V${BAS}H${VX[0] + 60}V436H${VX[1] + 120}V${BAS}H${VX[1] + VL}V24C${VX[1] + VL} 10 ${VX[1] + VL + 6} 4 ${VX[1] + VL + 18} 4M${VX[1] - 18} 4C${VX[1] - 6} 4 ${VX[1]} 10 ${VX[1]} 24V${BAS}H${VX[1] + 96}V414H${VX[0] + 84}V${BAS}H${VX[0] + VL}V4H${VX[0] + VL + 12}`} />
           {pm != null && pm <= DUREE && <path className={s.niveau} d={`M${VX[0] - 40} ${melanger(BAS, HAUT, (q.cuivre + q.eau * pm) / y)}H${VX[1] + VL + 40}`} />}
         </svg>

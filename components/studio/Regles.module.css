@@ -19,10 +19,10 @@
 .mur > .projets { grid-column: 1 / 9; }
 .mouvement { grid-column: 1 / 6; }
 .clavier { grid-column: 6 / 9; }
-.mur > .suivi h3 { font-size: clamp(2.6rem, 6.4vw, 7.6rem); line-height: .88; }
+.mur > .suivi h3 { font-size: clamp(min(2.6rem, 13.5vw), 6.4vw, 7.6rem); line-height: .88; }
 
 .comptes li { display: flex; align-items: baseline; gap: 1rem; padding-block: .5rem; border-top: 1.5px solid var(--ligne); }
-.comptes b { min-width: 1.1em; font: 400 clamp(2.6rem, 4.6vw, 5rem)/.9 var(--affiche); font-variation-settings: 'EROS' 100; color: var(--fort); }
+.comptes b { min-width: 1.1em; font: 400 clamp(min(2.6rem, 13.5vw), 4.6vw, 5rem)/.9 var(--affiche); font-variation-settings: 'EROS' 100; color: var(--fort); }
 .montant { font-size: var(--t-chapo); line-height: 1.35; margin-bottom: .7rem; }
 .montant b { display: block; font: 400 clamp(1.5rem, 2.3vw, 2.5rem)/1.05 var(--affiche); letter-spacing: -.03em; font-variation-settings: 'EROS' 100; color: var(--fort); }
 .tri { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .2rem 1.6rem; margin-bottom: 1rem; }

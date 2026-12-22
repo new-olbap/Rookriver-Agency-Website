@@ -1,0 +1,112 @@
+@font-face { font-family: 'V Imbue'; src: url('/fonts/sites/imbue.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'V League'; src: url('/fonts/sites/league-gothic.woff2') format('woff2'); font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'V Climate'; src: url('/fonts/sites/climate-crisis.woff2') format('woff2'); font-display: swap; }
+.votre { --platre: #f1f5f3; --bord: rgb(8 23 20 / .1); }
+.tete { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-items: end; padding-inline: var(--marge); }
+.tete h2 { grid-column: 1 / 6; line-height: .9; }
+.tete p { grid-column: 6 / 9; }
+.commandes { display: grid; grid-template-columns: minmax(12rem, 20rem) auto 1fr; align-items: end; gap: 1.4rem clamp(1.4rem, 4vw, 4rem); padding: clamp(2.4rem, 4vw, 4rem) var(--marge) 0; }
+.commandes > :last-child { justify-self: end; padding-bottom: .7rem; }
+.champ span, .tons legend { display: block; padding: 0 0 .3rem; font-size: var(--t-petit); }
+.champ input { width: 100%; height: 2.75rem; border: 0; border-bottom: 3px solid var(--fort); border-radius: 0; background: none; font: 400 1.5rem/1 var(--affiche); letter-spacing: -.02em; color: var(--fort); outline-offset: 3px; }
+.tons { border: 0; padding: 0; margin: 0; min-width: 0; }
+.tons div { display: flex; margin-top: .35rem; }
+.tons label { position: relative; }
+.tons input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tons span { display: grid; place-items: center; min-height: 3rem; padding: 0 1.3rem; border: 1.5px solid var(--fort); margin-left: -1.5px; font-size: 1.5rem; line-height: 1; transition: background .3s, color .3s; }
+.tons [data-t='pose'] span { font-family: 'V Imbue', serif; font-weight: 500; }
+.tons [data-t='franc'] span { font-family: 'V League', sans-serif; text-transform: uppercase; font-size: 1.75rem; }
+.tons [data-t='joueur'] span { font-family: 'V Climate', sans-serif; font-size: 1.05rem; }
+.tons input:checked + span { background: var(--fort); color: var(--fond); }
+.tons input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; z-index: 1; position: relative; }
+
+.table { position: relative; display: grid; grid-template: 'logo lettres interface couleurs' auto 'mouvement lettres interface boite' 1fr / 4.2fr 3.2fr 2.3fr 3fr; gap: clamp(2.4rem, 4vw, 4.5rem) clamp(1.6rem, 3vw, 3.6rem); align-items: start; padding: clamp(3rem, 6vw, 6.5rem) var(--marge) 0; }
+.table figure { margin: 0; container-type: inline-size; }
+.logo { grid-area: logo; } .lettres { grid-area: lettres; margin-top: clamp(0rem, 3vw, 3.4rem) !important; } .couleurs { grid-area: couleurs; } .interface { grid-area: interface; } .mouvement { grid-area: mouvement; } .boite { grid-area: boite; }
+.table button { position: relative; display: block; width: 100%; cursor: pointer; filter: drop-shadow(0 1.4rem 1.5rem rgb(8 23 20 / .2)) drop-shadow(0 .15rem .15rem rgb(8 23 20 / .16)); transition: filter .5s var(--riviere), translate .5s var(--riviere); }
+.table button:hover { translate: 0 -.3rem; filter: drop-shadow(0 2rem 1.8rem rgb(8 23 20 / .22)) drop-shadow(0 .15rem .15rem rgb(8 23 20 / .14)); }
+.table button:focus-visible { outline: 3px solid var(--accent); outline-offset: .8rem; }
+.logo button { aspect-ratio: 1.62; rotate: -2.5deg; } .lettres button { aspect-ratio: .69; rotate: 1.2deg; } .couleurs button { aspect-ratio: 1.5; } .interface button { aspect-ratio: .49; } .mouvement button { aspect-ratio: 1.78; } .boite button { aspect-ratio: 1.12; }
+.blanc, .peint { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--r, 3px); }
+.blanc { background: linear-gradient(160deg, #fff, var(--platre) 40%, #dfe7e3); box-shadow: inset 0 0 0 1px var(--bord), inset 0 -2px 3px rgb(8 23 20 / .08); }
+.interface { --r: 11cqw; } .interface button { border-radius: 2.2rem; }
+/* la couleur s'étale depuis le point frappé */
+.peint { visibility: hidden; background: var(--papier); color: var(--encre-v); }
+[data-fait] .peint { visibility: visible; animation: couler .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes couler { from { clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); } to { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); } }
+.table b { font-weight: 400; white-space: nowrap; line-height: 1; }
+.table[data-ton='pose'] :is(b, em, text, strong) { font-family: 'V Imbue', serif; font-weight: 450; } .table[data-ton='franc'] :is(b, em, text, strong) { font-family: 'V League', sans-serif; text-transform: uppercase; } .table[data-ton='joueur'] :is(b, em, text, strong) { font-family: 'V Climate', sans-serif; }
+.marque { display: block; width: 100%; overflow: visible; }
+.trait { fill: none; stroke: var(--a); stroke-width: 2.4; } .plein { fill: var(--a); }
+.marque text { fill: var(--papier); } .table[data-ton='pose'] .marque text { fill: var(--encre-v); }
+/* largeur moyenne d'une lettre, en em : la taille du nom en dépend */
+.table[data-ton='pose'] { --l: .47; } .table[data-ton='franc'] { --l: .4; } .table[data-ton='joueur'] { --l: .92; }
+
+.logo .marque { position: absolute; left: 9cqw; top: 9cqw; width: 23cqw; }
+.logo b { position: absolute; left: 9cqw; bottom: 8cqw; font-size: min(17cqw, calc(80cqw / var(--n) / var(--l))); }
+.logo .peint::after { content: ''; position: absolute; right: 0; top: 0; width: 7cqw; height: 100%; background: var(--b); }
+.table[data-ton='pose'] .logo .peint::after { width: 1px; right: 9cqw; top: 9cqw; height: auto; bottom: 9cqw; }
+
+.lettres .peint { display: flex; flex-direction: column; background: var(--a); color: var(--papier); }
+/* la lettre géante est coupée net par le filet, le nom reste dessous */
+.cadre { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.lettres em { display: block; font-style: normal; line-height: 1; white-space: nowrap; font-size: calc(var(--g) * 1cqw); translate: 0 var(--dy); }
+.table[data-ton='pose'] .lettres { --g: 162; --dy: -3cqw; } .table[data-ton='franc'] .lettres { --g: 172; --dy: -3cqw; } .table[data-ton='joueur'] .lettres { --g: 100; --dy: 2cqw; }
+.table[data-ton='pose'] .lettres .peint { background: var(--encre-v); }
+.table[data-ton='joueur'] .lettres .peint { background: var(--b); color: var(--encre-v); }
+.table[data-ton='joueur'] .lettres em { rotate: -12deg; }
+.lettres b { margin: 0 7cqw; padding: 4cqw 0 6cqw; border-top: 1cqw solid; font-size: min(15cqw, calc(84cqw / var(--n) / var(--l))); }
+
+.couleurs .blanc, .couleurs .peint { display: flex; padding-inline: 9cqw; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+.couleurs i { position: relative; flex: 1; border-radius: 3px; background: linear-gradient(170deg, #fff, var(--platre) 40%, #dfe7e3); box-shadow: inset 0 0 0 1px var(--bord), -.6cqw 0 1.4cqw rgb(8 23 20 / .16); transform-origin: 50% 140%; }
+.couleurs i:nth-child(1) { rotate: -6deg; } .couleurs i:nth-child(2) { rotate: -2deg; } .couleurs i:nth-child(3) { rotate: 2deg; } .couleurs i:nth-child(4) { rotate: 6deg; }
+.couleurs small { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4cqw 1cqw; background: #fff; color: #15110e; font: 400 max(4cqw, .7rem)/1 var(--texte); font-style: normal; }
+
+.interface .blanc::before, .interface .peint::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 3cqw; width: 26cqw; height: 5cqw; translate: -50%; border-radius: 9cqw; background: #15110e; }
+.interface .blanc::before { background: rgb(8 23 20 / .1); }
+.interface .peint { box-shadow: inset 0 0 0 2cqw #15110e; padding: 15cqw 9cqw 9cqw; display: flex; flex-direction: column; gap: 6cqw; text-align: left; }
+.haut { display: flex; align-items: center; gap: 4cqw; } .haut .marque { width: 13cqw; } .haut b { font-size: min(9cqw, calc(62cqw / var(--n) / var(--l))); }
+.interface strong { font-size: min(24cqw, calc(80cqw / 8 / var(--l))); line-height: .95; font-weight: 400; }
+.motif { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 5cqw; padding: 5cqw; background: var(--b); overflow: hidden; }
+.table[data-ton='joueur'] .motif, .table[data-ton='joueur'] .interface u { border-radius: 7cqw; }
+.interface u { display: grid; place-items: center; height: 17cqw; background: var(--encre-v); color: var(--papier); text-decoration: none; font: 400 7.5cqw/1 var(--texte); }
+
+.mouvement .peint { background: var(--encre-v); color: var(--papier); display: flex; align-items: center; justify-content: center; gap: 5cqw; }
+.mouvement .marque { width: 22cqw; } .mouvement b { font-size: min(17cqw, calc(60cqw / var(--n) / var(--l))); } .mouvement b i { display: inline-block; font-style: normal; }
+.table[data-ton='pose'] .mouvement .marque text { fill: var(--papier); } .table[data-ton='pose'] .mouvement .trait { stroke: var(--b); }
+
+/* une boîte : trois faces visibles, qui tourne avec le défilement */
+.boite .blanc, .boite .peint { background: none; box-shadow: none; overflow: visible; perspective: 190cqw; }
+.cube { position: absolute; left: 25cqw; top: calc(50% - 25cqw); width: 50cqw; height: 50cqw; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(-34deg); animation: tourner linear both; animation-timeline: view(); }
+:global(html[data-reduit]) .cube { animation: none; }
+@keyframes tourner { from { transform: rotateX(-34deg) rotateY(-74deg); } to { transform: rotateX(-14deg) rotateY(-12deg); } }
+.cube i { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(170deg, #fff, var(--platre)); box-shadow: inset 0 0 0 1px var(--bord); backface-visibility: hidden; }
+.cube i:nth-child(1) { transform: translateZ(25cqw); } .cube i:nth-child(2) { transform: rotateY(90deg) translateZ(25cqw); filter: brightness(.86); } .cube i:nth-child(3) { transform: rotateX(90deg) translateZ(25cqw); filter: brightness(1.05); }
+.peint .cube i:nth-child(1) { background: var(--b); padding: 11cqw; } .peint .cube i:nth-child(2) { background: var(--encre-v); color: var(--papier); } .peint .cube i:nth-child(3) { background: var(--b); }
+.cube b { font-size: min(12cqw, calc(42cqw / var(--n) / var(--l))); }
+
+.table figcaption { margin-top: clamp(1.3rem, 2vw, 2rem); }
+.table h3 { font: 400 var(--t-4)/1.1 var(--affiche); letter-spacing: -.02em; color: var(--fort); }
+.table figcaption p { margin-top: .45rem; max-width: 26em; font-size: var(--t-petit); line-height: 1.45; }
+.table .prix { font-weight: 700; word-spacing: .1em; color: var(--fort); }
+.poincon { position: absolute; z-index: 5; left: 0; top: 0; width: clamp(3.6rem, 6vw, 6.5rem); translate: -50% -200%; opacity: 0; pointer-events: none; filter: drop-shadow(1.2rem 1rem 1rem rgb(8 23 20 / .3)); }
+
+.fin { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gouttiere); align-items: end; padding: clamp(5rem, 9vw, 9rem) var(--marge) 0; }
+.somme { grid-column: 1 / 6; font: 400 var(--t-1)/.95 var(--affiche); letter-spacing: -.04em; color: var(--fort); text-wrap: balance; }
+.fin > div { grid-column: 6 / 9; display: grid; justify-items: start; gap: 1.3rem; }
+
+/* sans script, tout est déjà marqué */
+:global(html:not(.js)) .peint { visibility: visible; animation: none; }
+:global(html:not(.js)) :is(.commandes, .poincon) { display: none; }
+
+@media (max-width: 1180px) and (min-width: 861px) { .table { grid-template: 'logo lettres interface' auto 'mouvement lettres interface' auto 'couleurs boite boite' auto / 4fr 3.4fr 2.6fr; } .boite { width: 100%; max-width: 19rem; justify-self: center; } }
+@media (max-width: 860px) {
+  .tete, .fin { display: block; }
+  .tete p { margin-top: 1.2rem; }
+  .commandes { grid-template-columns: 1fr; } .commandes > :last-child { justify-self: start; padding: 0; }
+  .tons div { display: grid; grid-template-columns: 1fr 1fr 1.25fr; } .tons span { padding: 0 .4rem; }
+  .table { grid-template: 'logo logo' auto 'lettres interface' auto 'mouvement mouvement' auto 'couleurs boite' auto / 1.18fr 1fr; gap: 2.6rem 1.4rem; }
+  .fin > div { margin-top: 1.4rem; } .fin a { width: 100%; }
+}
+/* nuancier trop étroit pour six signes : la bande blanche reste seule */
+@container (max-width: 15rem) { .couleurs small { color: transparent; } }

@@ -48,6 +48,7 @@
 .rempart [data-la] button span { translate: 0 -7.4rem; }
 .rempart p { padding: 1.2rem 1.6rem 0 0; font-size: 1.03rem; line-height: 1.45; }
 .rempart button:focus-visible { outline-offset: 2px; z-index: 2; }
+:global(html:not(.js)) .rempart button { pointer-events: none; } :global(html:not(.js)) .rempart span { text-decoration: none; }
 .fin { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.4rem var(--gouttiere); padding-inline: var(--marge); margin-top: clamp(4.5rem, 9vw, 9rem); align-items: end; }
 .fin h2 { grid-column: 1 / 5; font-size: var(--t-1); line-height: .9; font-variation-settings: 'EROS' 100; }
 .fin p { grid-column: 5 / 9; font-size: var(--t-chapo); line-height: 1.4; }

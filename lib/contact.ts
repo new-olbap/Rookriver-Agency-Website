@@ -65,4 +65,4 @@ export function verifier(brut: unknown): { ok: true; demande: Demande } | { ok: 
 }
 
 /** Réponse de /api/contact. `non_configure` et `echec` : rien n'est parti, l'interface doit le dire. */
-export type Retour = { etat: 'livre'; reference: string } | { etat: 'invalide'; champs: Partial<Record<Champ | 'fichiers', string>> } | { etat: 'non_configure' | 'echec' | 'trop' | 'refuse' }
+export type Retour = { etat: 'livre'; reference: string; sansFichiers?: true } | { etat: 'invalide'; champs: Partial<Record<Champ | 'fichiers', string>> } | { etat: 'non_configure' | 'echec' | 'trop' | 'refuse' }

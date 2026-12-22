@@ -20,10 +20,11 @@ li[data-coupe] .levier i::after { transform: translateY(3.6rem) scaleY(-1); filt
 .touche[data-bas] { translate: 0 .45rem; box-shadow: 0 .1rem 0 #7d8f89, 0 .1rem 0 1px #050b0a; background: var(--menthe, #8fc3b1); }
 .nu { display: block; width: 100%; height: min(70svh, 40rem); margin-top: 1.6rem; border: 0; background: var(--ecume); }
 .bilan { display: flex; flex-wrap: wrap; gap: 1.4rem 3rem; align-items: center; justify-content: space-between; margin-top: clamp(2.4rem, 4vw, 4rem); }
+:global(html:not(.js)) :is(.levier, .bilan) { visibility: hidden; }
 .bilan p { font: 400 var(--t-3)/1.1 var(--affiche); }
 @media (max-width: 860px) {
   .tete { grid-template-columns: minmax(0, 1fr); }
-  .tableau { --plaque: 8rem; } .tableau h3 { font-size: 1.5rem; } .tableau li { gap: 0 1.2rem; }
-  .levier { padding: 0 .2rem; } .levier i { width: 3rem; } .touche { width: 4.8rem; height: 3.6rem; }
+  .tableau { --plaque: min(8rem, 34vw); } .tableau h3 { font-size: min(1.5rem, 6.2vw); } .tableau li { gap: 0 1.2rem; }
+  .levier { padding: 0 .2rem; } .levier span { font-size: .875rem; } .levier i { width: 3rem; } .touche { width: 4.8rem; height: 3.6rem; }
   .nu { width: calc(100% + 9.2rem); margin-left: -9.2rem; position: relative; }
 }

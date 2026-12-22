@@ -22,7 +22,7 @@
 .gammes [data-ton='midi'] b { font-weight: 700; }
 .gammes [data-ton='soir'] b { font-weight: 400; font-size: clamp(2.3rem, 5.6vw, 6rem); }
 .gammes [data-ton='nuit'] b { font-weight: 200; font-size: clamp(1.7rem, 3.6vw, 4rem); }
-.nuancier { display: flex; height: clamp(16rem, 30vw, 32rem); margin-inline: calc(var(--marge) * -1); }
+.nuancier { display: flex; border-block: 1.5px solid var(--ligne); height: clamp(16rem, 30vw, 32rem); margin-inline: calc(var(--marge) * -1); }
 .nuancier button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: .2rem; padding: 1.4rem clamp(.8rem, 1.6vw, 1.8rem); text-align: left; background: var(--c); color: var(--e); transition: flex-grow .9s var(--riviere); }
 .nuancier button:is(:hover, :focus-visible, [aria-pressed='true']) { flex-grow: 2; }
 .nuancier button:focus-visible { outline-offset: -8px; outline-color: var(--e); }

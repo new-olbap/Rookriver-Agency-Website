@@ -20,6 +20,7 @@
 .bloc h2 { font-size: var(--t-3); margin-bottom: 1.1rem; color: #33463f; text-shadow: 0 1px 0 rgb(255 255 255 / .9); }
 .bloc p { max-width: 38em; }
 .bloc p + p { margin-top: .9em; }
+.bloc p > a::before { content: ''; position: absolute; inset: -.6rem -.5rem; }
 .champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem var(--gouttiere); }
 .bloc p + .champs { margin-top: 1.6rem; }
 .champs dt { font-size: var(--t-petit); }
@@ -30,7 +31,7 @@
 
 @media (max-width: 860px) {
   .mur { min-height: 62svh; }
-  .mur h1 { font-size: clamp(2.4rem, 11.7vw, 5rem); }
+  .mur h1 { font-size: clamp(min(2.4rem, 12.5vw), 11.7vw, 5rem); }
   .entree { grid-template-columns: 1fr; gap: 1.4rem; }
   .bloc, .bloc[data-large] { grid-column: 1 / -1; }
 }

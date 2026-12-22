@@ -3,7 +3,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSP
 import { Icone } from '@/components/Icone'
 import { defilerVers } from '@/components/Vie'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, melanger, pointeur, progression, suivre, useImage } from '@/lib/mouvement'
+import { borner, lisser, melanger, observerTaille, pointeur, progression, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { annee, centres, IDS, lien, mesurer, MOIS, SEUIL, type Id } from './calcul'
@@ -78,7 +78,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
       const Rs = etroit ? borner(z.h * .18, 70, 80) : borner(z.h * .165, 88, 116), cx = z.x + z.l / 2, cy = etroit ? z.y + z.h - Rs - 4 : z.y + z.h / 2
       setG({ W, H, etroit, zone: z, bande: boiteDe(bande.current!), cx, cy, Rs, R0: Rs + (etroit ? 22 : 40), R1: Math.max(Rs + 90, etroit ? cy - z.y - 24 : Math.min(z.l / 2 - 40, z.h / 2 - 18)), e: etroit ? .62 : 1, largeurs: parId(id => (boutons.current[id]!.lastElementChild as HTMLElement).offsetWidth) })
     }
-    const ro = new ResizeObserver(mesure); for (const el of [scene, zone, bande]) ro.observe(el.current!)
+    const ro = observerTaille(mesure); for (const el of [scene, zone, bande]) ro.observe(el.current!)
     document.fonts.ready.then(mesure)
     return () => ro.disconnect()
   }, [lang])
@@ -221,11 +221,12 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   const glisser = (e: PointerEvent) => { if (!G) return; const w = semaineA(e); if (e.type === 'pointerdown') { setLit(false); S.tire = w } if (S.tire !== null) { S.tire = w; setMois(moisDe(Math.round(w))) } setVu(e.pointerType === 'mouse' && S.tire === null ? Math.round(w) : null) }
   const finir = () => { S.tire = null; S.veille = 0 }
   const jouerLAnnee = () => { if (!lit && S.sem > 50) S.sem = 0; setLit(!lit) }
-  const telecharger = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv(lang)], { type: 'text/csv' })); a.download = 'orbit-exemple.csv'; a.click(); URL.revokeObjectURL(a.href) }
-  const montrer = () => { if (!mini && S.p < .95) defilerVers(racine.current!, { immediat: true, decalage: racine.current!.offsetHeight - innerHeight }) }
+  const telecharger = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv(lang)], { type: 'text/csv' })); a.download = 'orbit-exemple.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4) }
+  const bas = () => racine.current!.getBoundingClientRect().bottom + scrollY - innerHeight // en pixels : au doigt et en mouvement réduit, `decalage` n'est pas suivi
+  const montrer = () => { if (!mini && S.p < .95) defilerVers(bas(), { immediat: true }) }
   useEffect(() => { // « Douze mois, douze réponses » renvoie ici
     if (mini) return
-    const f = (e: Event) => { setSujet('ventes'); setChoisi(null); setTableau(false); setMois((e as CustomEvent<number>).detail); defilerVers(racine.current!, { decalage: racine.current!.offsetHeight - innerHeight }); scene.current!.querySelector('input')!.focus({ preventScroll: true }) }
+    const f = (e: Event) => { setSujet('ventes'); setChoisi(null); setTableau(false); setMois((e as CustomEvent<number>).detail); defilerVers(bas()); scene.current!.querySelector('input')!.focus({ preventScroll: true }) }
     addEventListener('orbit:mois', f); return () => removeEventListener('orbit:mois', f)
   }, [mini])
 
@@ -266,7 +267,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
         <div className={s.outil} onFocus={montrer}>
           <div className={s.texte}>
             <h2 className={s.consigne}>{fr ? 'Tirez un chiffre au centre' : 'Pull a number to the centre'}</h2>
-            <p className={s.legende}>{fr ? 'Plus une goutte est proche, plus elle explique. ' : 'The closer a drop, the more it explains. '}{G?.etroit ? (fr ? 'Au‑delà du pointillé, c’est peut-être le hasard.' : 'Beyond the dashes, it may be chance.') : fr ? 'Plus elle est grosse, plus elle a bougé.' : 'The bigger it is, the more it moved.'}</p>
+            <p className={s.legende}>{fr ? 'Plus une goutte est proche, plus elle explique. ' : 'The closer a drop, the more it explains. '}{G?.etroit ? (fr ? 'Au‑delà du pointillé, peut-être le hasard. Touchez une goutte pour la nommer.' : 'Beyond the dashes, maybe chance. Tap a drop to name it.') : fr ? 'Plus elle est grosse, plus elle a bougé.' : 'The bigger it is, the more it moved.'}</p>
             <div className={s.lecture} aria-live="polite">
               <p className={s.sujet}><span className="vh">{titre} </span>{constat(le, lang)}</p>
               <p className={s.reponse}>{phrase}</p>
@@ -312,7 +313,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
           {IDS.map(id => { const m = M.find(x => x.id === id)!, f = Math.abs(m.r), c = id === sujet; return (
             <button key={id} ref={el => { boutons.current[id] = el }} data-sujet={c || undefined} data-fort={f >= SEUIL || undefined} data-actif={(id === actif.id && !!choisi) || undefined}
               style={{ '--f': f, '--w': borner(m.ampleur / 3) } as CSSProperties} aria-label={c ? titre : `${fiches[id].nom[lang]}, ${ecart(m, lang)}, ${fr ? 'corrélation' : 'correlation'} ${nombre(m.r, lang, 2)}`}
-              onPointerEnter={e => { if (e.pointerType === 'mouse' && !S.prise && !c) setChoisi(id) }} onFocus={e => { if (e.currentTarget.matches(':focus-visible') && !c) setChoisi(id) }}
+              onPointerEnter={e => { if (e.pointerType === 'mouse' && !S.prise && !c) setChoisi(id) }} onFocus={e => { if (!e.currentTarget.matches(':focus-visible')) return; montrer(); if (!c) setChoisi(id) }}
               onPointerDown={saisir(id)} onPointerMove={tirer} onPointerUp={lacher} onPointerCancel={lacher} onClick={cliquer(id)}>
               <i />{c ? <span key="q" className={s.question} style={{ width: G ? G.Rs * 1.7 : 180, fontSize: G ? Math.max(15, G.Rs * (titre.length < 34 ? .235 : titre.length < 52 ? .185 : .155)) : 24 }}>{insecable(titre)}</span> : <span key="e" className={s.etiquette}><b>{ecart(m, lang)}</b> {nomDe(id)}</span>}
             </button>) })}

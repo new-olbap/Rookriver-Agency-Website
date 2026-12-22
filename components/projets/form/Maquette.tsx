@@ -10,7 +10,7 @@ import {
 import { borner, lisser, melanger, pointeur, suivre } from '@/lib/mouvement'
 import { COTES, REPERES } from './textes'
 import s from './Traversee.module.css'
-import { etapeA, HALTES, PAYSAGE, PORTRAIT, soleil, vueA } from './vues'
+import { arretA, etapeA, PAYSAGE, PORTRAIT, soleil, vueA } from './vues'
 
 export const PAPIER = '#e9e7e1', ENCRE = '#1b1b19', BLEU = '#1c2bdc'
 
@@ -219,7 +219,7 @@ function Maquette({ etat }: { etat: RefObject<Etat> }) {
 
   useFrame((f, brut) => {
     const e = etat.current, q = k.current, neuf = q.t < 0, dt = neuf || e.direct ? 9 : brut, port = f.size.width < f.size.height, T = e.direct ? 0 : f.clock.elapsedTime
-    q.t = suivre(q.t, e.direct ? HALTES[etapeA(e.t)] : e.t, 9, dt)
+    q.t = suivre(q.t, e.direct ? arretA(e.t) : e.t, 9, dt)
     const vue = vueA(port ? PORTRAIT : PAYSAGE, q.t); const et = etapeA(q.t)
     q.haut = suivre(q.haut, (et === 0 ? e.regle[0] : null) ?? vue.haut, 12, dt); q.lame = suivre(q.lame, (et === 1 ? e.regle[1] : null) ?? vue.lame, 12, dt); q.heure = suivre(q.heure, e.regle[2] ?? vue.heure, 7, dt)
     q.az = suivre(q.az, e.tour[0], 9, dt); q.el = suivre(q.el, e.tour[1], 9, dt)

@@ -3,7 +3,7 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react
 import { flotte as T } from '@/content/accueil'
 import { marque, projets } from '@/content/projets'
 import type { Lang } from '@/lib/i18n'
-import { borner, pointeur, progression, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, observerTaille, quandPolices, pointeur, progression, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { jouer } from '@/lib/son'
 import { Bouton } from '../Bouton'
@@ -46,8 +46,8 @@ export function Flotte({ lang }: { lang: Lang }) {
       for (const k of [fond.current!, devant.current!]) { k.width = Math.round(l * d); k.height = Math.round(h * d) }
     }
     mesurer()
-    const ro = new ResizeObserver(mesurer); ro.observe(scene.current!); large.addEventListener('change', mesurer)
-    document.fonts?.ready.then(mesurer)
+    const ro = observerTaille(mesurer); ro.observe(scene.current!); large.addEventListener('change', mesurer)
+    quandPolices(scene.current!, mesurer)
     return () => { ro.disconnect(); large.removeEventListener('change', mesurer) }
   }, [reduit])
 
@@ -155,7 +155,7 @@ export function Flotte({ lang }: { lang: Lang }) {
             const [l, h] = TAILLES[p.slug] ?? [80, 52], Apercu = apercus[p.slug]
             return (
               <article key={p.slug} className={s.barge} style={{ '--l': l, '--h': h, '--n': p.nom.length, background: 'none', '--c': p.accent, '--f': p.fond, '--e': p.texte } as CSSProperties}>
-                <Lien vers="creations" slug={p.slug} passage="projet" trait="nu" className={s.bord} data-curseur={T.monter[lang]} aria-label={`${p.nom}, ${p.genre[lang]}, ${marque(p)[lang]}`}
+                <Lien vers="creations" slug={p.slug} passage="projet" trait="nu" className={s.bord} data-curseur={T.monter[lang]} aria-label={`${p.nom} ${marque(p)[lang]}, ${p.genre[lang]}`}
                   onFocus={e => { if (e.currentTarget.matches(':focus-visible')) venir(i) }}
                   onPointerEnter={() => { const b = monde.current?.barges[i]; if (b) b.survol = true }} onPointerLeave={() => { const b = monde.current?.barges[i]; if (b) b.survol = false }}
                   onClick={e => { nommer(e.currentTarget.querySelector('strong')!) }}>

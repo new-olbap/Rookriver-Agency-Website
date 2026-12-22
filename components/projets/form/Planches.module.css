@@ -1,4 +1,4 @@
-.question h2, .gradins h2, .sol h2, .poche h2, .dessous h2 { font: 400 clamp(2.7rem, 6.4vw, 7.4rem)/1 var(--plaster); letter-spacing: 0; color: inherit; text-wrap: balance; }
+.question h2, .gradins h2, .sol h2, .poche h2, .dessous h2 { font: 400 clamp(2.7rem, 6.4vw, 7.4rem)/1.08 var(--plaster); letter-spacing: 0; color: inherit; text-wrap: balance; }
 .chapo { font-size: clamp(1.2rem, 1.75vw, 1.9rem); line-height: 1.32; }
 
 /* la question : une planche presque vide, le texte calé sur la trame du plan */
@@ -49,6 +49,7 @@
 .pesee p { margin-top: 1rem; font-size: 1rem; line-height: 1.4; max-width: 34rem; }
 .pesee table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1.0625rem; }
 .pesee th { text-align: left; font-weight: 450; } .pesee td, .pesee thead th + th { text-align: right; }
+.pesee th + th { padding-left: .8rem; }
 .pesee thead th, .pesee tfoot * { font-weight: 650; }
 .pesee :is(th, td) { padding: .5rem 0; border-bottom: 1px solid rgb(255 255 255 / .55); }
 .pesee tfoot :is(th, td) { border: 0; }

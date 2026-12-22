@@ -62,6 +62,9 @@ export function Boutique({ lang }: { lang: Lang }) {
   )
 }
 
+/** Le dernier bouton du panier vient de disparaître : le foyer passe à la phrase qui le remplace. */
+const lire = (e: HTMLElement | null) => e?.focus()
+
 function Panier({ lang }: { lang: Lang }) {
   const { panier, ouvert, regler } = useMaison(), dlg = useRef<HTMLDialogElement>(null), [fini, setFini] = useState(false)
   useEffect(() => { const d = dlg.current!; if (ouvert && !d.open) { setFini(false); d.showModal() } else if (!ouvert && d.open) d.close() }, [ouvert])
@@ -71,7 +74,7 @@ function Panier({ lang }: { lang: Lang }) {
     <dialog ref={dlg} className={s.panier} data-theme="ambre-miel" aria-label={t.panier[lang]} onClose={fermer} onClick={e => { if (e.target === dlg.current) fermer() }} data-lenis-prevent>
       <div className={s.tiroir}>
         <header><h2>{t.panier[lang]}</h2><button type="button" className={s.nu} onClick={fermer}>{t.fermer[lang]}</button></header>
-        {panier.length === 0 ? <p className={s.vide} role="status">{(fini ? t.fin : t.vide)[lang]}</p> : <>
+        {panier.length === 0 ? <p ref={lire} tabIndex={-1} className={s.vide}>{(fini ? t.fin : t.vide)[lang]}</p> : <>
           <ul>
             {panier.map((a, i) => (
               <li key={a.taille + a.mot}>

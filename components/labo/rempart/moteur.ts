@@ -201,8 +201,8 @@ export function creerMoteur(toile: HTMLCanvasElement, r0: Reglages, couleurs: { 
   const ombrer = () => { muets.forEach(m => { m.visible = false }); const r = ruban.visible; ruban.visible = false; for (const m of porteurs) m.material = paires.get(m)![1]; rendu.setRenderTarget(cible); rendu.render(scene, soleil); rendu.setRenderTarget(null); for (const m of porteurs) m.material = paires.get(m)![0]; for (const m of muets) m.visible = true; ruban.visible = r }
 
   function cadrer(v: Vue) {
-    const haut = v.h > v.l, libre = v.l - v.panneau, ech = haut ? Math.max(v.l / 168, v.h / 330) : Math.min(libre / 186, v.h / 121), fov = camera.fov * Math.PI / 180, dist = v.h / (2 * Math.tan(fov / 2) * ech), az = (haut ? -.95 : -.42) + v.tour + v.dx * .045, pl = (haut ? .84 : .74) + v.dy * .03, c = haut ? [6, 0] : [-2, -2]
-    camera.aspect = v.l / v.h; camera.setViewOffset(v.l, v.h, v.panneau / 2, v.h * (haut ? -.035 : .025), v.l, v.h); camera.near = dist - 330; camera.far = dist + 700
+    const haut = v.h > v.l, bas = Math.max(0, 800 - v.h) /* écran bas : la carte se retire au-dessus du titre */, libre = v.l - v.panneau, ech = haut ? Math.max(v.l / 168, v.h / 330) : Math.min(libre / 186, v.panneau ? (v.h - 285 - bas * .4) / 117 : v.h / 121), fov = camera.fov * Math.PI / 180, dist = v.h / (2 * Math.tan(fov / 2) * ech), az = (haut ? -.95 : -.42) + v.tour + v.dx * .045, pl = (haut ? .84 : .74) + v.dy * .03, c = haut ? [6, 0] : [-2, -2]
+    camera.aspect = v.l / v.h; camera.setViewOffset(v.l, v.h, v.panneau / 2, haut ? v.h * -.035 : v.panneau ? 34 + bas * .25 : v.h * .025, v.l, v.h); camera.near = dist - 330; camera.far = dist + 700
     camera.position.set(c[0] + Math.sin(az) * Math.cos(pl) * dist, 2 + Math.sin(pl) * dist, c[1] + Math.cos(az) * Math.cos(pl) * dist); camera.lookAt(c[0], 2, c[1]); camera.updateProjectionMatrix(); camera.updateMatrixWorld()
   }
   function conclure() {

@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { notFound } from 'next/navigation'
 import { Bouton } from '@/components/Bouton'
 import { Section } from '@/components/Eau'
@@ -24,10 +25,10 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/coulisses'
 
 /** Les chiffres de la page sont lus dans les fichiers du site quand il est construit. */
 function mesurer() {
-  const tour = readFileSync(join(process.cwd(), 'public/models/tour.glb')), g = JSON.parse(tour.subarray(20, 20 + tour.readUInt32LE(12)).toString())
+  const fichier = readFileSync(join(process.cwd(), 'public/models/tour.glb')), tour = gunzipSync(fichier), g = JSON.parse(tour.subarray(20, 20 + tour.readUInt32LE(12)).toString())
   const triangles = g.meshes.flatMap((m: { primitives: { indices: number }[] }) => m.primitives).reduce((t: number, p: { indices: number }) => t + g.accessors[p.indices].count / 3, 0) as number
   const fichiers = readdirSync(join(process.cwd(), 'public'), { recursive: true }) as string[], de = (r: RegExp) => fichiers.filter(f => r.test(f)).length
-  return { triangles, ko: Math.round(tour.length / 1024), videos: de(/\.(mp4|webm|mov)$/), images: de(/^img\/.*\.(webp|avif|jpg)$/), onde: readFileSync(join(process.cwd(), 'lib/onde.ts'), 'utf8') }
+  return { triangles, ko: Math.round(fichier.length / 1024), videos: de(/\.(mp4|webm|mov)$/), images: de(/^img\/.*\.(webp|avif|jpg)$/), onde: readFileSync(join(process.cwd(), 'lib/onde.ts'), 'utf8') }
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/coulisses'>) {
@@ -53,6 +54,7 @@ export default async function Page({ params }: PageProps<'/[lang]/coulisses'>) {
           <Titre taille="geant">{T.fin.titre[lang]}</Titre>
           <p className="chapo">{T.fin.chapo[lang]}</p>
           <p className={s.actions}><Demonter>{T.fin.demonter[lang]}</Demonter><Bouton vers="contact" suite="?sujet=projet" genre="ligne" grand>{T.fin.contact[lang]}</Bouton></p>
+          <p className={s.secret}>{T.fin.secret[lang]}</p>
         </div>
       </Section>
     </>

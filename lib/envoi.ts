@@ -37,15 +37,15 @@ async function poster(url: string, corps: unknown, entetes: Record<string, strin
 }
 export const signer = (corps: string, secret: string) => 'sha256=' + createHmac('sha256', secret).update(corps).digest('hex')
 
-/** `remet` : ce canal suffit à prouver que quelqu'un recevra le message. L'agenda seul ne suffit pas. */
-type Canal = { nom: string; besoin: string[]; remet: boolean; envoyer: (m: Message) => Promise<unknown> }
+/** `remet` : ce canal suffit à prouver que quelqu'un recevra le message. L'agenda seul ne suffit pas. `joint` : il transporte aussi les pièces jointes, pas seulement leurs noms. */
+type Canal = { nom: string; besoin: string[]; remet: boolean; joint?: true; envoyer: (m: Message) => Promise<unknown> }
 export const canaux: Canal[] = [
   {
-    nom: 'Resend', besoin: ['RESEND_API_KEY', 'CONTACT_DE', 'CONTACT_A'], remet: true,
+    nom: 'Resend', besoin: ['RESEND_API_KEY', 'CONTACT_DE', 'CONTACT_A'], remet: true, joint: true,
     envoyer: m => poster('https://api.resend.com/emails', { from: E('CONTACT_DE'), to: E('CONTACT_A').split(',').map(s => s.trim()), reply_to: m.courriel, subject: titre(m), text: texte(m), attachments: m.fichiers.map(f => ({ filename: f.nom, content: f.donnees.toString('base64') })) }, { authorization: `Bearer ${E('RESEND_API_KEY')}`, 'idempotency-key': m.reference }),
   },
   {
-    nom: 'n8n', besoin: ['N8N_WEBHOOK_URL', 'N8N_WEBHOOK_SECRET'], remet: true,
+    nom: 'n8n', besoin: ['N8N_WEBHOOK_URL', 'N8N_WEBHOOK_SECRET'], remet: true, joint: true,
     envoyer: m => { const d = donnees(m); return poster(E('N8N_WEBHOOK_URL'), d, { 'x-rr-signature': signer(JSON.stringify(d), E('N8N_WEBHOOK_SECRET')) }) },
   },
   {
@@ -77,12 +77,13 @@ export const canaux: Canal[] = [
   },
 ]
 
-/** Essaie tous les canaux configurés. « livre » seulement si l'un d'eux a accepté le message. */
-export async function remettre(m: Message): Promise<'livre' | 'non_configure' | 'echec'> {
+/** Essaie tous les canaux configurés. « livre » seulement si l'un d'eux a accepté le message, « livre_sans_fichiers » si ses pièces jointes n'ont pas suivi. */
+export async function remettre(m: Message): Promise<'livre' | 'livre_sans_fichiers' | 'non_configure' | 'echec'> {
   const actifs = canaux.filter(c => c.besoin.every(E))
   if (!actifs.some(c => c.remet)) return 'non_configure'
   const r = await Promise.allSettled(actifs.map(c => c.envoyer(m)))
   // le journal ne contient ni nom ni contenu, seulement la référence
   r.forEach((x, i) => { if (x.status === 'rejected') console.error(`[contact ${m.reference}] ${actifs[i].nom} :`, x.reason instanceof Error ? x.reason.message : 'échec') })
-  return r.some((x, i) => x.status === 'fulfilled' && actifs[i].remet) ? 'livre' : 'echec'
+  const recus = actifs.filter((c, i) => c.remet && r[i].status === 'fulfilled')
+  return !recus.length ? 'echec' : m.fichiers.length && !recus.some(c => c.joint) ? 'livre_sans_fichiers' : 'livre'
 }

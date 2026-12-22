@@ -18,7 +18,7 @@ Trois règles évitent les surprises :
 | la mention « provisoire » | `content/tarifs.ts`, `valide` | `true` quand les montants sont confirmés |
 | les offres Essentiel, Signature, Immersion | `content/tarifs.ts` pour les nombres, `content/tarifs-page.ts` pour les mots | |
 | les questions du configurateur | `content/configurateur.ts` | |
-| les projets présentés | `content/projets.ts`, puis le dossier du projet dans `components/projets/` | `reel: true` affiche « Projet réel », sans lui c'est « Concept studio » |
+| les projets présentés | `content/projets.ts`, puis le dossier du projet dans `components/projets/` (voir plus bas pour en ajouter un) | `reel: true` affiche « Projet réel », sans lui c'est « Concept studio » |
 | la FAQ | `content/faq.ts` | |
 | la page d'accueil | `content/accueil.ts` | |
 | une page de service | `content/sites.ts`, `content/ia.ts`, `content/automatisations.ts` | |
@@ -43,6 +43,15 @@ export const equipe: Membre[] = [
 ]
 ```
 
+## Ajouter un projet
+
+1. Dans `content/projets.ts`, une entrée de plus. Un vrai projet porte `reel: true` ; sans cette ligne, il est annoncé comme un concept du studio.
+2. Dans `components/projets/<nom>/`, sa page (`Etude.tsx`) et sa vignette animée (`Apercu.tsx`), à déclarer dans `components/projets/index.ts`.
+3. Dans `app/[lang]/creations/<nom>/page.tsx`, une copie du fichier d'un autre projet avec le nouveau nom. Un projet a sa propre page pour que son code ne ralentisse pas les autres.
+4. Son image de partage (1200 × 630) dans `public/img/projets/<nom>/partage.jpg`.
+
+Ne citez une entreprise qu'avec son accord écrit.
+
 ## Changer un prix
 
 Dans `content/tarifs.ts`, chaque prix est une fourchette `[bas, haut]` en euros. Exemple : `site: { … prix: [690, 1100], page: [110, 190] … }` veut dire de 690 à 1 100 € pour un site d'une page, et de 110 à 190 € par page en plus.
@@ -63,4 +72,14 @@ Les images de partage (celles qu'on voit quand on envoie un lien) :
 node scripts/partage.mjs
 ```
 
-Les modèles 3D viennent des scripts Blender de `assets-src/`. Ils ne servent que si vous changez la forme des objets.
+Les modèles 3D viennent des scripts Blender de `assets-src/`. Ils ne servent que si vous changez la forme des objets. Les fichiers `.glb` de `public/models/` sont rangés déjà compressés, pour voyager légers chez n'importe quel hébergeur. Pour en ouvrir un dans un autre logiciel :
+
+```bash
+gunzip -c public/models/tour.glb > tour.glb
+```
+
+Pour en ranger un nouveau :
+
+```bash
+gzip -9 -n < nouveau.glb > public/models/tour.glb
+```

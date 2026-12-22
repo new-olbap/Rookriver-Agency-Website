@@ -36,7 +36,7 @@ function gauss(n: number) {
 }
 
 /** valeurs et vecteurs propres d'une matrice symétrique, rotations de Jacobi ; vecteurs en lignes */
-function jacobi(a: Float64Array[], n: number) {
+function* jacobi(a: Float64Array[], n: number): Generator<void, Float64Array[]> {
   const v = a.map((_, i) => Float64Array.from({ length: n }, (_, j) => +(i === j)))
   for (let tour = 0; tour < 14; tour++) {
     let hors = 0
@@ -49,6 +49,7 @@ function jacobi(a: Float64Array[], n: number) {
       for (let k = 0; k < n; k++) { const r = a[k], x = r[p], y = r[q]; r[p] = c * x - s * y; r[q] = s * x + c * y }
     }
     if (!hors) break
+    yield
   }
   return v
 }
@@ -57,7 +58,7 @@ function jacobi(a: Float64Array[], n: number) {
 type Famille = [number, number, number]
 const FAMILLES: Famille[] = [[0, 0, 1], [0, 0, -1], [1, 1, 1], [1, 1, -1], [0, 1, 0]]
 
-function famille(f: Forme, [px, py, signe]: Famille, points: { x: number; y: number; p: number }[]) {
+function* famille(f: Forme, [px, py, signe]: Famille, points: { x: number; y: number; p: number }[]) {
   // hors du carré, les produits de haut degré se ressemblent trop : on borne le degré total
   const base: [number, number][] = []
   for (let i = 0; i < ORDRE; i++) for (let j = 0; j < ORDRE; j++) if ((!signe || (signe > 0 ? j <= i : j < i)) && (f === 'carree' || i + j <= DEGRE)) base.push([2 * i + px, 2 * j + py])
@@ -71,14 +72,16 @@ function famille(f: Forme, [px, py, signe]: Famille, points: { x: number; y: num
     })
   })
   const produit = (M: Float64Array[]) => M.map((a, i) => { const l = new Float64Array(n); for (let j = 0; j <= i; j++) { const b = M[j]; let s = 0; for (let k = 0; k < a.length; k++) s += a[k] * b[k]; l[j] = s } return l })
-  const L = produit(B), K = produit(A)
+  yield
+  const L = produit(B); yield
+  const K = produit(A); yield
   for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) K[j][i] = K[i][j]
   // Cholesky de la masse, puis K devient L⁻¹ K L⁻ᵀ
   for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = L[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; L[i][j] = i === j ? Math.sqrt(s) : s / L[j][j] }
   const descendre = (M: Float64Array[]) => { for (let i = 0; i < n; i++) { for (let k = 0; k < i; k++) { const l = L[i][k]; for (let j = 0; j < n; j++) M[i][j] -= l * M[k][j] } for (let j = 0; j < n; j++) M[i][j] /= L[i][i] } }
   const tourner = (M: Float64Array[]) => { for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) { const t = M[i][j]; M[i][j] = M[j][i]; M[j][i] = t } }
   descendre(K); tourner(K); descendre(K)
-  const V = jacobi(K, n), sortie: { w2: number; c: number[][] }[] = []
+  const V = yield* jacobi(K, n), sortie: { w2: number; c: number[][] }[] = []
   for (let k = 0; k < n; k++) {
     const w2 = Math.max(0, K[k][k]); if (w2 > PLAFOND * PLAFOND) continue
     const v = V[k]; for (let i = n - 1; i >= 0; i--) { for (let j = i + 1; j < n; j++) v[i] -= L[j][i] * v[j]; v[i] /= L[i][i] }
@@ -90,7 +93,7 @@ function famille(f: Forme, [px, py, signe]: Famille, points: { x: number; y: num
   return sortie
 }
 
-/** Se calcule famille par famille : la page garde la main entre deux morceaux. */
+/** Se calcule par petits morceaux : la page garde la main entre deux. */
 export function* calculer(f: Forme): Generator<void, Modes> {
   const G = gauss(20), points: { x: number; y: number; p: number }[] = []
   const poser = (x: number, p: number) => { const h = demiHauteur(f, x); for (const [v, q] of G) points.push({ x, y: v * h, p: 4 * p * q * h }) }
@@ -98,15 +101,16 @@ export function* calculer(f: Forme): Generator<void, Modes> {
   if (f === 'ronde') for (const [u, p] of G) poser(Math.sin(u * Math.PI / 2), p * Math.PI / 2 * Math.cos(u * Math.PI / 2))
   if (f === 'tour') for (const [u, p] of G) { poser(u * T8, p * T8); poser(T8 + u * (1 - T8), p * (1 - T8)) }
   const aire = points.reduce((s, q) => s + q.p, 0), tous: { w2: number; c: number[][] }[] = []
-  for (const g of FAMILLES) { tous.push(...famille(f, g, points)); yield }
+  for (const g of FAMILLES) { tous.push(...yield* famille(f, g, points)); yield }
   tous.sort((a, b) => a.w2 - b.w2)
   const n = tous.length, NN = COTE * COTE, table = new Float32Array(n * NN), P = Array.from({ length: COTE }, (_, i) => legendre((2 * i + 1) / COTE - 1)[0]), norme = Math.sqrt(aire)
   // hors de la plaque, on répète la valeur du bord : la carte graphique interpole sans trou
-  const source = Int32Array.from({ length: NN }, (_, k) => {
+  const source = new Int32Array(NN)
+  for (let k = 0; k < NN; k++) {
     let i = k % COTE, j = Math.floor(k / COTE); const x = (2 * i + 1) / COTE - 1, y = (2 * j + 1) / COTE - 1
     for (let e = 1; bord(f, x * e, y * e) > -.4 / COTE && e > .5; e -= .004) { i = Math.round((x * e + 1) * COTE / 2 - .5); j = Math.round((y * e + 1) * COTE / 2 - .5) }
-    return j * COTE + i
-  })
+    source[k] = j * COTE + i; if (k % 2048 === 2047) yield
+  }
   for (let k = 0; k < n; k++) {
     const c = tous[k].c, l = new Float32Array(NN)
     for (let i = 0; i < COTE; i++) {
@@ -114,7 +118,7 @@ export function* calculer(f: Forme): Generator<void, Modes> {
       for (let j = 0; j < COTE; j++) { let s = 0; for (let b = 0; b < q.length; b++) s += q[b] * P[j][b]; l[j * COTE + i] = s }
     }
     for (let i = 0; i < NN; i++) table[k * NN + i] = l[source[i]]
-    if (k % 16 === 15) yield
+    if (k % 4 === 3) yield
   }
   return { n, w2: Float64Array.from(tous, t => t.w2), table }
 }

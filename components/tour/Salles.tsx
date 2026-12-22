@@ -1,8 +1,8 @@
 'use client'
-import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, InstancedMesh, Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
+import { useModele } from '@/lib/modele'
 import type { Etat } from './etat'
 import { aplatir } from './geometrie'
 import { greffer } from './matieres'
@@ -19,7 +19,7 @@ const matiere = (e: Etat) => greffer(new MeshStandardMaterial({ vertexColors: tr
 
 /** Mécanisme d'un étage. `ouvert` va de 0 à 1 : fermé, il ne coûte rien. */
 export function Salle({ i, etat, eau }: { i: 0 | 1 | 2 | 3; etat: Etat; eau: MeshStandardMaterial }) {
-  const { scene } = useGLTF(MODELE_SALLES, false, true)
+  const { scene } = useModele(MODELE_SALLES)
   const ref = useRef<Group>(null), godets = useRef<InstancedMesh>(null)
   const { racine, p, repos, mat } = useMemo(() => {
     const mat = matiere(etat), racine = new Group(), p: Record<string, Mesh> = {}, repos: Record<string, Vector3> = {}

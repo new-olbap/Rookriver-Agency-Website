@@ -1,7 +1,7 @@
 .scene { position: absolute; inset: 0; overflow: hidden; background: var(--fond); }
 .scene canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 /* le titre et la consigne restent lisibles sur la carte ; le voile part au premier geste */
-.scene::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; pointer-events: none; transition: opacity .7s; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 92%, transparent) 32%, transparent); }
+.scene::after { content: ''; position: absolute; inset: auto 0 0; height: 38%; pointer-events: none; transition: opacity .7s; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 92%, transparent) 32%, transparent); }
 .scene::before { content: ''; position: absolute; inset: auto 0 0; height: 24%; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--fond) 82%, transparent) 30%, transparent); }
 :global([data-joue]) .scene::after, :global([data-plein]) .scene::before { opacity: 0; }
 .bord { display: none; }

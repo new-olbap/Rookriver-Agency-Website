@@ -8,7 +8,7 @@ import s from './document.module.css'
 export type Souci = 'roue' | 'freins' | 'pneu'
 export type Fiche = { nom: string; velo: string; souci: Souci; jour: string }
 export const soucis: Record<Souci, { nom: L; travail: L; piece: L; prix: number }> = {
-  roue: { nom: { fr: 'Roue arrière voilée', en: 'Buckled back wheel' }, travail: { fr: 'Dévoiler la roue, changer 3 rayons', en: 'True the wheel, replace 3 spokes' }, piece: { fr: '3 rayons de 292 mm', en: '3 spokes, 292 mm' }, prix: 38 },
+  roue: { nom: { fr: 'Roue arrière voilée', en: 'Buckled back wheel' }, travail: { fr: 'Dévoiler la roue, changer 3 rayons', en: 'True the wheel, replace 3 spokes' }, piece: { fr: '3 rayons de 292 mm', en: '3 spokes, 292 mm' }, prix: 38 },
   freins: { nom: { fr: 'Freins qui grincent', en: 'Squealing brakes' }, travail: { fr: 'Changer les 4 patins, régler les freins', en: 'Fit 4 brake pads, adjust the brakes' }, piece: { fr: '4 patins de 70 mm', en: '4 brake pads, 70 mm' }, prix: 32 },
   pneu: { nom: { fr: 'Pneu avant à plat', en: 'Flat front tyre' }, travail: { fr: 'Changer la chambre à air avant', en: 'Replace the front inner tube' }, piece: { fr: '1 chambre à air 700 × 35', en: '1 inner tube, 700 × 35' }, prix: 16 },
 }
@@ -46,7 +46,7 @@ const usure: Record<Objet, number> = { demande: 0, devis: .3, commande: .55, rap
 export function Document({ lang, mode, objet, fermer }: { lang: Lang; mode: Mode; objet: Objet; fermer: () => void }) {
   const o = objets.find(x => x.id === objet)!, l = lignes(objet, exemple[lang], lang), u = usure[objet]
   return (
-    <section className={s.panneau} data-mode={mode} aria-label={o.nom[lang]} aria-live="polite" onKeyDown={e => { if (e.key === 'Escape') fermer() }}>
+    <section className={s.panneau} data-mode={mode} aria-label={o.nom[lang]} aria-live="polite">
       <div key={objet + mode} className={s.feuille} data-neuf={objet === 'demande' || undefined} style={mode === 'avant' ? { fontVariationSettings: `'INFM' ${u * 100}, 'BNCE' ${u * 60}` } : undefined}>
         <h3>{o.nom[lang]}</h3>
         <dl>{(mode === 'avant' ? abimes[objet]?.(l, lang) ?? l : l).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

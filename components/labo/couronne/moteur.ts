@@ -12,8 +12,9 @@ export const lineaire = (hex: string) => [1, 3, 5].map(i => { const v = parseInt
 /** Cadrage : la couronne à son plus haut remplit la place laissée par le titre et le panneau, quelle que soit la goutte. */
 export function cadrer(v: Vue, w: number, h: number) {
   const r = v.regime, large = (r.levre(r.tMax) * 100 + .35) * 1.12, sujet = 2.6 * (large / 2.6) ** .85, etroit = w < h
-  const demi = Math.max(sujet * 1.02, sujet * 1.0 / ((w - v.panneau) / h)), el = v.plongee * rad
-  return { demi, dist: demi / TAN, vise: r.hMax * 45, el, dx: -v.panneau / h, dy: etroit ? -.1 : .16, bord: sujet * 3.5 }
+  // l'en-tête et le titre prennent 350 px : sur un écran bas, la couronne se fait plus petite au lieu de passer dessous
+  const demi = Math.max(sujet * (v.panneau ? Math.max(1.02, .62 * h / (h - 350)) : 1.02), sujet * 1.0 / ((w - v.panneau) / h)), el = v.plongee * rad
+  return { demi, dist: demi / TAN, vise: r.hMax * 45, el, dx: -v.panneau / h, dy: etroit ? -.2 : v.panneau ? 150 / h : .16, bord: sujet * 3.5 }
 }
 /** Point de l'eau sous le pointeur, dans le repère du bassin ; rien si l'on vise à côté. */
 export function viser(v: Vue, w: number, h: number, px: number, py: number) {

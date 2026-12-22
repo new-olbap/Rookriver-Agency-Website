@@ -22,7 +22,7 @@ export default function Etude({ lang }: { lang: Lang }) {
   return (
     <div ref={ref} className={`${s.velocity} ${anybody.variable}`} style={{ '--a': config.laque.a, '--b': config.laque.b, '--sur': config.laque.sur, '--marque': config.laque.marque } as CSSProperties}>
       <Piste lang={lang} config={config} choisir={c => setConfig(k => ({ ...k, ...c }))} />
-      <Raisons lang={lang} />
+      <Raisons lang={lang} encreClaire={config.laque.sur > '#8'} />
       <Nuit lang={lang} />
       <Bord lang={lang} />
       <Fiche lang={lang} config={config} />

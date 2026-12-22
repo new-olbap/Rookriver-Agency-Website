@@ -6,7 +6,7 @@
 @keyframes pose { from { translate: -5vw 0; opacity: 0; } to { translate: 0; } }
 
 /* une vraie feuille : coin plié, ombre du jour, elle mord sur la section d'avant */
-.feuille { grid-column: 6 / -1; margin-top: clamp(-13rem, -14vw, -9rem); display: grid; gap: 1.5rem; align-content: start; padding: 2.4rem clamp(1.4rem, 2.2vw, 2.6rem) 2.2rem; background: linear-gradient(225deg, transparent 2.4rem, var(--ecume) 0); color: var(--encre); filter: drop-shadow(.8rem 1.4rem 1.4rem rgb(40 34 20 / .24)); position: relative; z-index: 2; }
+.feuille { grid-column: 6 / -1; margin-top: clamp(-13rem, -14vw, -9rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; padding: 2.4rem clamp(1.4rem, 2.2vw, 2.6rem) 2.2rem; background: linear-gradient(225deg, transparent 2.4rem, var(--ecume) 0); color: var(--encre); filter: drop-shadow(.8rem 1.4rem 1.4rem rgb(40 34 20 / .24)); position: relative; z-index: 2; }
 .feuille::before { content: ''; position: absolute; top: 0; right: 0; width: 3.4rem; height: 3.4rem; background: linear-gradient(225deg, transparent 50%, #cbd8d2 50%, #e8eeea 72%); }
 .feuille h3 { font-size: clamp(1.3rem, 1.8vw, 1.9rem); line-height: 1.05; padding-right: 2.5rem; }
 .prix strong { display: block; font: 400 clamp(1.85rem, 2.9vw, 3.3rem)/1.02 var(--affiche); letter-spacing: -.035em; color: var(--bronze); margin-block: .6rem .7rem; text-wrap: balance; }

@@ -19,6 +19,9 @@ type Props = Omit<ComponentProps<typeof Link>, 'href'> & {
   children: ReactNode
 }
 
+// un visiteur qui économise ses données ne télécharge que les pages qu'il ouvre
+const econome = typeof window !== 'undefined' && !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+
 /** Lien interne : on donne une page, pas une URL. Clic simple = passage d'eau ; Ctrl, molette ou clavier gardent leur sens natif. */
 export function Lien({ vers, slug, suite = '', langue, passage = 'eau', trait = 'eau', className = '', onClick, ...p }: Props) {
   const { lang } = useIci()
@@ -32,5 +35,5 @@ export function Lien({ vers, slug, suite = '', langue, passage = 'eau', trait = 
     e.preventDefault()
     aller(url, passage)
   }
-  return <Link href={url} hrefLang={langue} className={`${trait === 'nu' ? '' : s.eau} ${trait === 'nav' ? s.nav : ''} ${className}`} onClick={clic} {...p} />
+  return <Link href={url} hrefLang={langue} className={`${trait === 'nu' ? '' : s.eau} ${trait === 'nav' ? s.nav : ''} ${className}`} onClick={clic} prefetch={econome ? false : null} {...p} />
 }

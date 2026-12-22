@@ -21,6 +21,8 @@ export function Etabli({ vise, lang, dit, choisir, devis }: Commun & { choisir: 
   const [mots, setMots] = useState(''), [reponse, setReponse] = useState<'rien' | 'vide' | 'perdu' | 'trouve'>('rien')
   const prendre = (projet: IdProjet) => { setReponse('rien'); choisir({ projet, cas: projets[projet].cas[0].id }) }
 
+  const essayer = () => { defilerVers('#apercu', { decalage: -90 }); document.getElementById('apercu')!.focus({ preventScroll: true }) }
+
   useImage(boite, (_, dt) => {
     const d = doux.current; d.x = suivre(d.x, pointeur.actif ? pointeur.nx : 0, 4, dt); d.s = borner(scrollY / innerHeight, 0, 1.4)
     boite.current!.style.setProperty('--mx', d.x.toFixed(3)); boite.current!.style.setProperty('--s', d.s.toFixed(3))
@@ -57,22 +59,20 @@ export function Etabli({ vise, lang, dit, choisir, devis }: Commun & { choisir: 
         <Titre niveau={1} className={s.h1}>{page.h1[lang]}</Titre>
         <p className={s.chapo}>{remplir(page.chapo[lang], { prix: euros(devisProjet('portfolio').cuivre[0], lang) })}</p>
       </header>
-      <div className={s.ligne}>
-        <h2 id="question" className={s.question}>{page.question[lang]}</h2>
-        <p className={s.resume}><span aria-live="polite">{remplir(page.resume[lang], { objet: P.objet[lang], prix: fourchette(devis.cuivre, lang), duree: duree(devis.semaines, lang) })}</span>{' '}
-          <Lien vers="particuliers" suite="#apercu" onClick={e => { e.preventDefault(); defilerVers('#apercu', { decalage: -90 }) }}>{page.voir[lang]}</Lien></p>
-      </div>
+      <h2 id="question" className={s.question}>{page.question[lang]}</h2>
       <img className={s.table} src="/img/particuliers/table.avif" alt="" width={2200} height={330} fetchPriority="high" />
       <ul ref={rang} className={s.rang} aria-labelledby="question" onKeyDown={touche} onScroll={glisse} data-curseur={lang === 'fr' ? 'Choisir' : 'Pick'}>
         {ids.map((id, k) => (
           <li key={id} data-choisi={k === i || undefined} style={{ '--x': X[k].toFixed(2), '--loin': k === i ? 1.7 : LOIN[k], '--ecart': Math.abs(k - i) } as React.CSSProperties}>
-            <Lien vers="particuliers" suite={`?projet=${id}`} trait="nu" prefetch={false} draggable={false} aria-current={k === i || undefined} className={s.tour} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); prendre(id) }}>
-              <img src={`/img/particuliers/${id}.avif`} srcSet={`/img/particuliers/${id}-e.avif 460w, /img/particuliers/${id}.avif 860w`} sizes="(max-width: 860px) 80vw, 32vw" width={860} height={920} alt={projets[id].alt[lang]} draggable={false} />
+            <Lien vers="particuliers" suite={`?projet=${id}`} trait="nu" prefetch={false} draggable={false} aria-current={k === i || undefined} className={s.tour} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (id === vise.projet) essayer(); else prendre(id) }}>
+              <img src={`/img/particuliers/${id}.avif`} srcSet={`/img/particuliers/${id}-e.avif 460w, /img/particuliers/${id}.avif 860w`} sizes="(max-width: 860px) 80vw, 32vw" width={860} height={920} alt={projets[id].alt[lang]} loading={Math.abs(k - i) > 1 ? 'lazy' : undefined} fetchPriority={k === i ? undefined : 'low'} draggable={false} />
               <span className={s.carte}>{projets[id].reponse[lang]}</span>
             </Lien>
           </li>
         ))}
       </ul>
+      <p className={s.resume}><span aria-live="polite">{remplir(page.resume[lang], { objet: P.objet[lang], prix: fourchette(devis.cuivre, lang), duree: duree(devis.semaines, lang) })}</span>{' '}
+        <Lien vers="particuliers" suite="#apercu" onClick={e => { e.preventDefault(); essayer() }}>{page.voir[lang]}</Lien></p>
       <form className={s.bande} method="get" onSubmit={chercher} noValidate>
         <label htmlFor="mots">{page.mots[lang]}</label>
         <input id="mots" name="mots" value={mots} onChange={e => { setMots(e.target.value); setReponse('rien') }} placeholder={page.exemple[lang]} maxLength={160} enterKeyHint="search" autoComplete="off" aria-describedby="reponse" aria-invalid={reponse === 'vide' || undefined} />

@@ -7,7 +7,7 @@ import { Titre } from '@/components/Titre'
 import { dossier as T, metiers, type IdMetier } from '@/content/professionnels'
 import { fonctions } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
-import { borner } from '@/lib/mouvement'
+import { borner, observerTaille } from '@/lib/mouvement'
 import { duree, fourchette } from '@/lib/prix'
 import { calculerRoi } from '@/lib/roi'
 import { Devanture, dessins } from './Devantures'
@@ -22,18 +22,19 @@ export function Dossier({ lang }: { lang: Lang }) {
   const planche = useRef<HTMLDivElement>(null), traits = useRef<SVGSVGElement>(null)
   // traits de rappel : une horizontale depuis la note, une verticale jusqu'à la chose dessinée
   useEffect(() => {
-    const P = planche.current!, d = dessins[metier], cibles = [[60, 286], [d.pion, 432], [352, (d.haut + 262) / 2], [330, 440], [352, 564]]
+    const P = planche.current!, d = dessins[metier], cibles = [[60, 286], [d.pion, 432], [352, (d.haut + 262) / 2], [330, 440], [398, 564]]
     const tracer = () => {
       const o = P.getBoundingClientRect(), dessin = P.querySelector('svg[viewBox^="-6"]')!.getBoundingClientRect(), k = dessin.width / 412
       const large = innerWidth > 860
       traits.current!.innerHTML = large ? [...P.querySelectorAll('[data-note]')].map((n, i) => {
         const r = n.getBoundingClientRect(), x = dessin.left - o.left + (cibles[i][0] + 6) * k, y = dessin.top - o.top + (cibles[i][1] - 20) * k
-        // le client entre par le côté : tout droit, le trait rayerait l’enseigne
-        const coude = i === 1 ? `H${(r.right + dessin.left) / 2 - o.left}V${y}H${x}` : `H${x}V${y}`
+        // ce qui est dans la maison se rejoint par le côté : tout droit, le trait rayerait l’enseigne
+        const cote = i === 1 ? (r.right + dessin.left) / 2 : i > 2 ? dessin.right + (r.left - dessin.right) * (i - 2) / 3 : 0
+        const coude = cote ? `H${cote - o.left}V${y}H${x}` : `H${x}V${y}`
         return `<path d="M${i < 2 ? r.right - o.left : r.left - o.left} ${r.top - o.top + 1.5}${coude}"/><rect x="${x - 7}" y="${y - 7}" width="14" height="14"/>`
       }).join('') : ''
     }
-    const ro = new ResizeObserver(tracer); ro.observe(P)
+    const ro = observerTaille(tracer); ro.observe(P)
     return () => ro.disconnect()
   }, [metier, lang])
   const liste = (L: string[]) => <ul>{L.map(x => <li key={x}>{x}</li>)}</ul>
@@ -81,7 +82,7 @@ export function Comptes({ lang, dit }: { lang: Lang; dit: string }) {
         <p className={s.somme}><span>{fourchette(d.cuivre, lang)}</span> {T.prix.une[lang]}</p>
         <p className={s.mois}><span>{fourchette(d.eau, lang)}</span> {T.prix.mois[lang]}</p>
         <p>{T.prix[metier === 'ecommerce' ? 'boutique' : 'compte'][lang].replace('{p}', T.prix.pages[lang][n > 1 ? 1 : 0].replace('{n}', String(n)))}{c.fonctions.map(f => fonctions[f].nom[lang].toLocaleLowerCase(lang).replace(/\bseo\b/, 'SEO')).join(', ')}. {T.prix.duree[lang].replace('{d}', duree(d.semaines, lang))} {T.prix.retirer[lang]}</p>
-        <Bouton vers="configurateur" suite={adresseDe(metier)} grand>{T.prix.bouton[lang]}</Bouton>
+        <Bouton vers="configurateur" suite={adresseDe(metier)} grand>{T.prix.bouton[lang].replace('{m}', metiers[metier].pour[lang])}</Bouton>
         <p className="petit">{dit}</p>
       </div>
     </section>

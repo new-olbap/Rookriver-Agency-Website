@@ -29,7 +29,7 @@ type Corps = { p: V3; route: [V3, number, number][]; t: number; de: V3; attente:
 export function Depot({ lang }: { lang: Lang }) {
   const { lignes, r, refuses, choisi, dernier, tour, choisir } = useDouane(), reduit = useReduit(), fr = lang === 'fr'
   const scene = useRef<HTMLDivElement>(null), els = useRef(new Map<string, HTMLElement>()), corps = useRef(new Map<string, Corps>()), afficheur = useRef<HTMLSpanElement>(null)
-  const casiers = useRef(new Map<string, [Zone, number]>()), deja = useRef(-1), entree = useRef<'attend' | 'faite' | null>(null)
+  const casiers = useRef(new Map<string, [Zone, number]>()), deja = useRef(-1), suivi = useRef(choisi), entree = useRef<'attend' | 'faite' | null>(null)
 
   const buts = useMemo(() => {
     const zones = new Map<string, Zone>([...lignes.map((_, i): [string, Zone] => { const t = r.sorts[i]; return [`L${i}`, estRefuse(t, refuses) || t.route === 'cote' ? 'cote' : t.route === 'inconnu' ? 'inconnu' : 'boutique'] }), ...r.absents.map((sku): [string, Zone] => [`A${sku}`, 'absent'])])
@@ -72,6 +72,12 @@ export function Depot({ lang }: { lang: Lang }) {
     }
     if (reduit && dernier >= 0) suivreCamera(buts.get(`L${dernier}`)!.p, false)
   }, [buts, tour, reduit, dernier, montrer, suivreCamera])
+
+  // au téléphone, la vue suit le carton choisi ou refusé ; une correction a déjà son propre trajet
+  useEffect(() => {
+    if (suivi.current !== choisi || (tour && dernier < 0)) suivreCamera(buts.get(`L${choisi}`)!.p)
+    suivi.current = choisi
+  }, [choisi, tour, dernier, buts, suivreCamera])
 
   // première visite : le camion se vide, les cartons arrivent un par un
   useEffect(() => {

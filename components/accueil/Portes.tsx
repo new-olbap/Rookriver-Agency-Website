@@ -6,13 +6,14 @@ import { borner, lisser, progression, suivre, useImage, useReduit } from '@/lib/
 import { Onde } from '@/lib/onde'
 import { jouer } from '@/lib/son'
 import { Lien } from '../Lien'
+import { defilerVers } from '../Vie'
 import s from './Portes.module.css'
 
 type Goutte = { x: number; y: number; vx: number; vy: number; r: number; vie: number }
 
 /** Une écluse vue d'en bas. En défilant, les vantelles lâchent l'eau, le niveau monte, puis les deux portes s'ouvrent sur les réponses. */
 export function Portes({ lang }: { lang: Lang }) {
-  const bloc = useRef<HTMLElement>(null), toile = useRef<HTMLCanvasElement>(null)
+  const bloc = useRef<HTMLElement>(null), toile = useRef<HTMLCanvasElement>(null), quais = useRef<HTMLDivElement>(null)
   const eau = useRef<{ o: Onde; g: Goutte[]; n: number; ouv: number }>(null)
   const reduit = useReduit()
   useEffect(() => { eau.current = { o: new Onde(160, .24, .984, .004), g: [], n: .07, ouv: 0 } }, [])
@@ -22,7 +23,7 @@ export function Portes({ lang }: { lang: Lang }) {
     if (c.width !== Math.round(l * d) || c.height !== Math.round(h * d)) { c.width = Math.round(l * d); c.height = Math.round(h * d) }
     const p = progression(bloc.current!, 'collant'), but = .07 + .15 * lisser(.02, .28, p) - (l < h ? .16 : .1) * lisser(.4, .75, p) - .14 * lisser(.86, 1, p), o = lisser(.22, .82, p)
     if (e.ouv < .02 && o >= .02) jouer('pierre')
-    e.ouv = o; bloc.current!.style.setProperty('--o', o.toFixed(4))
+    e.ouv = o; bloc.current!.style.setProperty('--o', o.toFixed(4)); quais.current!.style.pointerEvents = o > .3 ? '' : 'none'
     const flux = borner((but - e.n) * 14); e.n = suivre(e.n, but, 1.6, dt)
     const L = h * (1 - e.n), bouche = [.31, .69]
     for (const b of bouche) if (flux > .04) {
@@ -57,11 +58,14 @@ export function Portes({ lang }: { lang: Lang }) {
     g.globalAlpha = 1
   }, !reduit)
 
+  /** au clavier, les portes s'ouvrent devant le lien visé */
+  const ouvrir = (e: React.FocusEvent) => { const b = bloc.current!; if (!reduit && e.target.matches(':focus-visible') && progression(b, 'collant') < .8) defilerVers(b.offsetTop + (b.offsetHeight - innerHeight) * .84) }
+
   return (
-    <section ref={bloc} className={s.portes} data-theme="chaux" aria-labelledby="portes-titre">
+    <section key={String(reduit)} ref={bloc} className={s.portes} data-theme="chaux" aria-labelledby="portes-titre">
       <div className={s.ecluse}>
         <h2 id="portes-titre" className="vh">{T.titre[lang].join(' ').replace(/\n/g, ' ')}</h2>
-        <div className={s.quais}>
+        <div ref={quais} className={s.quais} onFocus={ouvrir}>
           {T.cotes.map(c => (
             <div key={c.route} className={s.quai}>
               <h3><Lien vers={c.route}>{c.titre[lang]}</Lien></h3>

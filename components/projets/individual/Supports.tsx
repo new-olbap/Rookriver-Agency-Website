@@ -66,19 +66,20 @@ function Oreille({ source }: { source: RefObject<HTMLElement | null> }) {
   const main = useRef(false), fixe = usePrefs(p => p.reduit)
   // relevé une fois la phrase posée : l'état des boutons vient de la page, pas d'une copie
   useEffect(() => { const id = setTimeout(() => setSons(annoncer(source.current!.querySelector('p[data-phrase]')!, t.roles)), 60); return () => clearTimeout(id) }, [ouverts, lang, source, t])
-  useEffect(() => () => window.speechSynthesis?.cancel(), [])
+  useEffect(() => { window.speechSynthesis?.getVoices(); return () => window.speechSynthesis?.cancel() }, []) // le premier appel charge les voix : sans lui, le premier clic les croirait absentes
   useImage(bande, () => { const b = bande.current; if (b && !main.current && !parle) b.scrollLeft = progression(b) * innerWidth * 1.6 }, !fixe)
 
   const ecouter = () => {
     const S = window.speechSynthesis
     if (parle) { S.cancel(); setParle(false); setIci(-1); return }
     if (!S || !S.getVoices().length) { setMuet(true); return }
+    setMuet(false)
     const debuts: number[] = []; let texte = ''
     sons.forEach(x => { debuts.push(texte.length); texte += x.texte + (x.role ? `, ${x.role}, ` : '') })
     const u = new SpeechSynthesisUtterance(texte); u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB'
-    const aller = (n: number) => { setIci(n); const e = bande.current!.querySelectorAll<HTMLElement>('[data-son]')[n]; if (e) bande.current!.scrollTo({ left: e.offsetLeft - innerWidth * .3, behavior: 'smooth' }) }
+    const aller = (n: number) => { setIci(n); const e = bande.current!.querySelectorAll<HTMLElement>('[data-son]')[n]; if (e) bande.current!.scrollTo({ left: e.offsetLeft - innerWidth * .3, behavior: fixe ? 'auto' : 'smooth' }) }
     u.onboundary = e => { let n = 0; while (n < debuts.length - 1 && debuts[n + 1] <= e.charIndex) n++; aller(n) }
-    u.onend = () => { setParle(false); setIci(-1) }
+    u.onend = u.onerror = () => { setParle(false); setIci(-1) }
     main.current = true; setParle(true); aller(0); S.cancel(); S.speak(u)
   }
   return (
@@ -86,7 +87,7 @@ function Oreille({ source }: { source: RefObject<HTMLElement | null> }) {
       <div className={s.legende}>
         <h3>{t.oreille[0]}</h3>
         <p>{t.oreille[1]}</p>
-        <button type="button" onClick={ecouter} aria-pressed={parle}>{parle ? t.arreter : t.ecouter}</button>
+        <button type="button" onClick={ecouter}>{parle ? t.arreter : t.ecouter}</button>
         <p role="status" className={s.etat}>{muet ? t.muet : ''}</p>
       </div>
       <div ref={bande} className={s.bande} tabIndex={0} role="region" aria-label={t.bande} data-lenis-prevent-horizontal onPointerDown={() => { main.current = true }} onWheel={e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) main.current = true }} onKeyDown={() => { main.current = true }}>

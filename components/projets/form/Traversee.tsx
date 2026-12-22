@@ -8,7 +8,7 @@ import { borner, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import type { Etat } from './Maquette'
 import { REPERES, T } from './textes'
-import { DUREE, etapeA, HALTES, PAYSAGE, PORTRAIT, vueA } from './vues'
+import { arretA, DUREE, etapeA, HALTES, LIEUX, PAYSAGE, PORTRAIT, vueA } from './vues'
 import s from './Traversee.module.css'
 
 const Toile = dynamic(() => import('./Maquette'), { ssr: false })
@@ -21,7 +21,7 @@ const regle = (e: number, port: boolean, lang: Lang): Regle => [
   { min: -5, max: 5.5, pas: .05, n: 42, un: 4, marques: nombres(-4, -2, 0, 2, 4) },
   port ? { min: 0, max: 38, pas: .1, n: 38, un: 5, marques: nombres(0, 10, 20, 30) } : { min: -14, max: 14, pas: .1, n: 56, un: 4, marques: nombres(-10, -5, 0, 5, 10) },
   { min: 6, max: 21, pas: .25, n: 60, un: 4, marques: [6, 9, 12, 15, 18, 21].map(h => [h, lang === 'fr' ? `${h} h` : `${h}:00`] as [number, string]) },
-  { min: 480, max: DUREE, pas: 2, n: 64, un: 8, marques: T.lieux[lang].map((l, i) => [[545, 625, 708, 778][i], l] as [number, string]) },
+  { min: 480, max: DUREE, pas: 2, n: 64, un: 8, marques: T.lieux[lang].map((l, i) => [LIEUX[i], l] as [number, string]) },
 ][e]
 
 const metres = (v: number, lang: Lang) => { const t = `${v < -.004 ? '−' : v > .004 ? '+' : '±'}\u00a0${Math.abs(v).toFixed(2)}\u00a0m`; return lang === 'fr' ? t.replace('.', ',') : t }
@@ -54,7 +54,7 @@ export function Traversee({ lang }: { lang: Lang }) {
     if (e !== etape) { E.regle[0] = E.regle[1] = null; E.tour = [0, 0]; setEtape(e) }
     b.style.setProperty('--t', t.toFixed(1)); b.toggleAttribute('data-proche', Math.abs(t - HALTES[e]) < 48)
     b.dataset.theme = e > 1 && (E.regle[2] ?? 0) > 18.6 ? 'nuit' : 'chaux'
-    const v = borner(cible(e), R.min, R.max), dit = lire(e, v, port, lang)
+    const v = borner(cible(e), R.min, R.max), dit = lire(e, e > 2 && reduit ? arretA(v) : v, port, lang)
     if (!tenue.current && curseur.current) curseur.current.value = String(v)
     if (sortie.current && sortie.current.textContent !== dit) { sortie.current.textContent = dit; curseur.current?.setAttribute('aria-valuetext', dit) }
   })
@@ -81,8 +81,8 @@ export function Traversee({ lang }: { lang: Lang }) {
         <Toile etat={etat} quandPrete={() => setPrete(true)} />
         <h1 className={s.nom} aria-label="FORM" style={{ viewTransitionName: 'projet' }}><span aria-hidden="true">FO</span><span aria-hidden="true">RM</span></h1>
 
-        <div className={s.prise} tabIndex={0} role="application" aria-label={T.scene[lang]} data-curseur={T.reglette[etape][lang][1]} onKeyDown={clavier}
-          onPointerDown={e => { prise.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId) }} onPointerMove={bouge} onPointerUp={lache} onPointerCancel={lache} />
+        {webgl && <div className={s.prise} tabIndex={0} role="application" aria-label={T.scene[lang]} data-curseur={T.reglette[etape][lang][1]} onKeyDown={clavier}
+          onPointerDown={e => { prise.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId) }} onPointerMove={bouge} onPointerUp={lache} onPointerCancel={lache} />}
         <div className={s.reperes} aria-hidden="true">
           {REPERES.map((r, i) => <span key={i} ref={x => { etat.current.etiquettes[i] = x }} data-la={r.etape === etape ? '' : undefined} data-cote={r.cote ? '' : undefined} data-grand={r.grand ? '' : undefined}><b>{r.l[lang]}</b></span>)}
         </div>
@@ -96,7 +96,7 @@ export function Traversee({ lang }: { lang: Lang }) {
             {T.etapes.map((x, i) => (
               <div key={i} className={s.volet} data-la={etape === i + 1 ? '' : undefined}>
                 <h2>{x[lang][0]}</h2>
-                {x[lang].slice(1).map(p => p && <p key={p}>{p}</p>)}
+                {x[lang].slice(1, webgl || i !== 1 ? 3 : 2).map(p => p && <p key={p}>{p}</p>)}{/* sans 3D, le plateau ne tourne pas */}
               </div>
             ))}
           </div>
@@ -108,7 +108,7 @@ export function Traversee({ lang }: { lang: Lang }) {
               ))}
             </nav>
             <div className={s.regle}>
-              <label htmlFor="form-regle">{T.reglette[etape][lang][0]}</label><output ref={sortie} htmlFor="form-regle" />
+              <label htmlFor="form-regle">{T.reglette[etape][lang][0]}</label><output ref={sortie} htmlFor="form-regle" aria-live="off" />
               <div className={s.echelle}>
                 <svg viewBox={`0 0 ${R.n} 10`} preserveAspectRatio="none" aria-hidden="true"><path d={Array.from({ length: R.n + 1 }, (_, i) => `M${i} 0v${i % R.un ? 5 : 10}`).join('')} vectorEffect="non-scaling-stroke" /></svg>
                 {R.marques.map(([v, l]) => <span key={l} aria-hidden="true" style={{ '--x': (v - R.min) / (R.max - R.min) } as React.CSSProperties}>{l}</span>)}

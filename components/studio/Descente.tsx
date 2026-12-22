@@ -4,7 +4,7 @@ import { Bouton } from '@/components/Bouton'
 import { Titre } from '@/components/Titre'
 import { descente as T } from '@/content/studio-page'
 import type { Lang } from '@/lib/i18n'
-import { borner, useImage, useReduit } from '@/lib/mouvement'
+import { borner, observerTaille, useImage, useReduit } from '@/lib/mouvement'
 import { jouer } from '@/lib/son'
 import { cours } from './cours'
 import s from './Descente.module.css'
@@ -19,11 +19,11 @@ export function Descente({ lang }: { lang: Lang }) {
     const mesurer = () => {
       const r = el.getBoundingClientRect(), P = [...el.querySelectorAll('[data-passage]')].map(e => { const q = e.getBoundingClientRect(); return [Math.round(q.left + q.width / 2 - r.left), Math.round(q.top + q.height / 2 - r.top)] as [number, number] })
       const v = P.length - 2 // la vanne est à l'avant-dernier passage
-      const pli = r.width < 860 ? .84 : .52 // au téléphone, elle traverse d’un coup, entre deux textes
+      const pli = r.width < 860 ? 1 : .52 // au téléphone, elle traverse d’un coup, entre deux textes
       setT({ w: r.width, h: r.height, haut: cours(P.slice(0, v + 1), pli), bas: cours(P.slice(v), pli), vanneY: P[v][1] })
     }
     mesurer()
-    const ro = new ResizeObserver(mesurer); ro.observe(el)
+    const ro = observerTaille(mesurer); ro.observe(el)
     return () => ro.disconnect()
   }, [])
   useImage(tour, () => {
@@ -64,7 +64,7 @@ export function Descente({ lang }: { lang: Lang }) {
               <div className={s.vous}>
                 {objets[i]}
                 <p><strong>{T.voyez[lang]}</strong> {e.vous[lang]}</p>
-                {i === 3 && <div className={s.commande}><Bouton grand onClick={basculer} aria-pressed={ouverte}>{(ouverte ? T.refermer : T.ouvrir)[lang]}</Bouton><p aria-live="polite">{(ouverte ? T.ouverte : T.fermee)[lang]}</p></div>}
+                {i === 3 && <div className={s.commande}><Bouton grand onClick={basculer}>{(ouverte ? T.refermer : T.ouvrir)[lang]}</Bouton><p aria-live="polite">{(ouverte ? T.ouverte : T.fermee)[lang]}</p></div>}
               </div>
               <span className={s.dalle} aria-hidden="true"><i data-passage="" />{i === 3 && <b />}</span>
             </li>

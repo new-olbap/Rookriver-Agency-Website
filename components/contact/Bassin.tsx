@@ -55,13 +55,13 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
     const livre = phase === 'livre', ancre = racine.querySelector(`[data-ancre=${etroit ? 'etroit' : 'large'}]`)?.getBoundingClientRect()
     let bx = e.x, by = e.y, bR = e.R || 1
     if (livre) { bx = w * (etroit ? .36 : .67); by = h * (etroit ? .27 : .38); bR = etroit ? w * .155 : Math.min(w * .092, h * .15) }
-    else if (ancre) { bx = ancre.left + ancre.width / 2 - b.left; by = ancre.top + ancre.height / 2 - b.top; bR = etroit ? Math.min(w * .25, 150) : Math.max(ancre.width / 2 / MARGE_LETTRE, Math.min(Math.hypot(ancre.width, ancre.height) * .49, h * .48, w * .265)) } // le mur grandit avec la lettre
+    else if (ancre) { bx = ancre.left + ancre.width / 2 - b.left; by = ancre.top + ancre.height / 2 - b.top; bR = etroit ? Math.min(w * .195, 117) : Math.max(ancre.width / 2 / MARGE_LETTRE, Math.min(Math.hypot(ancre.width, ancre.height) * .49, h * .48, h * .51 - 72, w * .265)) } // le mur grandit avec la lettre
     if (reduit || !e.R || (!livre && !e.livre)) { e.x = bx; e.y = by; e.R = bR }
     else { e.x = suivre(e.x, bx, 2.6, dt); e.y = suivre(e.y, by, 2.6, dt); e.R = Math.exp(suivre(Math.log(e.R), Math.log(bR), 2.6, dt)) }
     const { x: cx, y: cy, R } = e
 
     // les assises : de l'intérieur du mur vers le bord, rondes d'abord, puis taillées à huit pans
-    const part = borner(faits / Math.max(1, total)), rmin = etroit && !livre ? .5 : INTERIEUR
+    const part = borner(faits / Math.max(1, total)), rmin = etroit && !livre ? .64 : INTERIEUR
     e.octo = reduit ? +(phase !== 'trouble' && part > .5) : suivre(e.octo, phase === 'trouble' ? 0 : borner((part - .45) / .5), 1.4, dt)
     for (let i = 0; i < 8; i++) {
       const oui = +(i < Math.round(part * Math.min(8, total)) && total > 0), k = i * 4, but = melanger(rmin, 1, i / Math.max(1, Math.min(8, total) - 1))

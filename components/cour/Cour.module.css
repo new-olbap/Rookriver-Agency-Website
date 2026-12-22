@@ -4,14 +4,14 @@
 .plateau { position: absolute; right: max(var(--marge), 5vw); top: calc(50% + 1.6rem); translate: 0 -50%; width: min(52vw, 100svh - 8.5rem); aspect-ratio: 1; touch-action: none; cursor: pointer; }
 .texte { position: relative; align-self: center; width: min(35vw, 45rem); margin-left: var(--marge); padding-block: 6.5rem 2.5rem; display: grid; gap: 1.9rem; outline: 0; }
 .tete { display: grid; gap: 1.3rem; }
-.tete h1 { font-size: clamp(2.3rem, 4.2vw, 5.4rem); }
+.tete h1 { font-size: clamp(min(2.3rem, 12vw), 4.2vw, 5.4rem); }
 .tete p { max-width: 38rem; }
 .commandes { display: grid; gap: .8rem; }
 .commandes > div { display: flex; flex-wrap: wrap; gap: .45rem; }
 .commandes button { width: 3.2rem; height: 3.2rem; display: grid; place-items: center; background: var(--encre); color: var(--ecume); clip-path: polygon(.6rem 0, calc(100% - .6rem) 0, 100% .6rem, 100% calc(100% - .6rem), calc(100% - .6rem) 100%, .6rem 100%, 0 calc(100% - .6rem), 0 .6rem); transition: background .3s, color .3s; }
 .commandes .ligne { background: rgb(8 23 20 / .12); color: var(--encre); }
-.commandes button:hover:not(:disabled), .commandes [data-indice]:not(:disabled) { background: #8a3d17; color: #fff; }
-.commandes button:disabled { opacity: .4; cursor: default; }
+.commandes button:hover:not([aria-disabled='true']), .commandes [data-indice]:not([aria-disabled='true']) { background: #8a3d17; color: #fff; }
+.commandes button[aria-disabled='true'] { opacity: .4; cursor: default; }
 .commandes button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .commandes p { font-style: italic; min-height: 1.5em; }
 .fin { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
@@ -19,17 +19,21 @@
 .liens span { flex-basis: 100%; }
 .liens button { text-decoration: underline; text-underline-offset: .3em; }
 .liens :is(a, button) { min-height: 2.75rem; display: inline-flex; align-items: center; }
+/* sans script, il n'y a pas de jeu : le message et les sorties suffisent */
+:global(html:not(.js)) :is(.plateau, .commandes, .jeu, .liens button) { display: none; }
 .doigt { display: none; }
 @media (hover: none) { .doigt { display: inline; } .souris { display: none; } }
 @media (max-width: 860px) {
   .cour { padding: 5.1rem var(--marge) 9rem; gap: .9rem; align-content: start; }
   .texte { display: contents; }
-  /* z-index : avec order, le titre serait peint sous la toile */
-  .tete { position: relative; z-index: 1; gap: .7rem; }
-  .tete h1 { font-size: clamp(2.1rem, 10.4vw, 4.4rem); }
-  .plateau { position: relative; inset: auto; translate: none; width: 100%; max-width: 34rem; margin: .3rem auto; }
-  .tete { order: -1; }
-  .commandes, .fin, .liens { position: relative; }
+  .tete { gap: .7rem; }
+  .tete h1 { font-size: clamp(min(2.1rem, 10.9vw), 10.4vw, 4.4rem); }
+  /* le bassin cède la hauteur qu'il faut pour que les sorties et les flèches tiennent au premier écran */
+  .plateau { position: relative; inset: auto; translate: none; width: min(100%, 34rem, max(17rem, 100svh - 32.6rem)); margin: .3rem auto; }
+  /* z-index : avec order, ils seraient peints sous la toile */
+  .tete, .liens { order: -1; z-index: 1; }
+  .liens :is(span, button) { display: none; }
+  .tete, .commandes, .fin, .liens { position: relative; }
   .commandes > div { justify-content: space-between; }
   .commandes p { text-align: center; }
   .tete p { font-size: 1.05rem; line-height: 1.38; }

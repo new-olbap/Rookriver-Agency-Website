@@ -1,5 +1,5 @@
 .boite { position: relative; }
-.reglage { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 1.2rem; width: min(38rem, 100% - 2 * var(--marge)); margin: 0 var(--marge) 0 auto; }
+.reglage { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 1.2rem; width: max(24rem, (100% - 2 * var(--marge) - clamp(2rem, 7vw, 8rem)) / 2.2); /* la colonne du texte au-dessus */ margin: 0 var(--marge) 0 auto; }
 .reglage output { min-width: 4.4ch; font: 400 clamp(1.8rem, 3vw, 2.8rem)/1 var(--plaster); font-variant-numeric: tabular-nums; }
 .reglage input { width: 100%; height: 2.75rem; margin: 0; appearance: none; cursor: ew-resize; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc((100% - 45px) / 24)) 22px 50% / calc(100% - 44px) .9rem no-repeat; }
 .reglage input::-webkit-slider-thumb { appearance: none; width: 44px; height: 2.75rem; border: 2px solid var(--bleu); background: linear-gradient(90deg, transparent calc(50% - 1px), var(--bleu) 0 calc(50% + 1px), transparent 0); }
@@ -17,13 +17,13 @@
 .bande .moyen { stroke-width: 1.1; opacity: clamp(.25, (var(--k) - 7) / 7, 1); }
 .bande .fin { stroke-width: .7; opacity: clamp(0, (var(--k) - 13) / 12, .8); }
 .bande .gens { fill: var(--encre); stroke: none; }
-.bande button { position: absolute; left: 0; top: calc(100% + 1.1rem); width: max-content; max-width: 15rem; min-height: 5rem; padding-top: .7rem; text-align: left; color: #fff; font-size: 1rem; line-height: 1.3; }
+.bande button { position: absolute; left: 0; top: calc(100% + 1.1rem); width: max-content; max-width: 13rem; min-height: 5rem; padding-top: .7rem; text-align: left; color: #fff; font-size: 1rem; line-height: 1.3; }
 .bande button::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: #fff; transform-origin: 0 0; scale: 0 1; transition: scale .45s var(--tour); }
 .bande button:hover::before, .bande [data-choisi] button::before { scale: 1 1; }
 .bande button b { display: block; font-weight: 600; font-size: 1.15rem; }
 .bande button:focus-visible { outline-color: #fff; }
 @media (max-width: 860px) {
-  .reglage { grid-template-columns: 1fr auto; margin-left: var(--marge); }
+  .reglage { grid-template-columns: 1fr auto; width: auto; margin-left: var(--marge); }
   .reglage input { grid-column: 1 / -1; }
   .bande { height: 30rem; }
 }

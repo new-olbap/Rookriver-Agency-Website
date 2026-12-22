@@ -82,13 +82,14 @@ export function Phrase({ demo = false, defile }: { /** passe d'elle-même en vue
     return () => { io.disconnect(); clearTimeout(id) }
   }, [demo, changer])
 
+  // la phrase s'ouvre parenthèse par parenthèse : au clavier, l'écran suit le point jusqu'au bout
+  useEffect(() => { if (!tire.current && document.activeElement === point.current) point.current!.scrollIntoView({ block: 'nearest' }) }, [ouverts])
   const ordre = useMemo(() => [...ORDRE.filter(x => ouverts.includes(x)), ...ORDRE.filter(x => !ouverts.includes(x))], [ouverts])
   const clavier = (e: KeyboardEvent) => {
     const cran = ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 4, PageDown: -4, Home: -99, End: 99 } as Record<string, number>)[e.key]
     if (!cran) return
     e.preventDefault(); touche.current = true
     changer(ordre.slice(0, borner(ouverts.length + cran, 0, ORDRE.length)))
-    point.current!.scrollIntoView({ block: 'nearest' })
   }
   /** La phrase est une ligne élastique : tirer d'une ligne vers le bas l'allonge d'une largeur de page. */
   const tirer = (e: PointerEvent<HTMLElement>) => {
@@ -132,13 +133,13 @@ export function Phrase({ demo = false, defile }: { /** passe d'elle-même en vue
     for (let f = but.closest<HTMLElement>('[data-frag]'); f; f = f.parentElement!.closest<HTMLElement>('[data-frag]')) chemin.push(f.dataset.frag!)
     if (chemin.some(x => !ouverts.includes(x))) changer([...new Set([...ouverts, ...chemin])])
     const r = but.getBoundingClientRect()
-    if (!defile && (r.top < 90 || r.bottom > innerHeight - 120)) defilerVers(but, { decalage: -innerHeight * .4 })
+    if (!defile && (r.top < 90 || r.bottom > innerHeight - 120)) defilerVers(scrollY + r.top - innerHeight * .4)
     but.focus({ preventScroll: !defile })
   }
   const vues = [['recruteur', RECRUTEUR], ['temps', ORDRE], ['libre', []]] as const
 
   return (
-    <div className={s.cadre}><div ref={boite} className={s.feuille} data-vue={vue} onPointerOver={viser} onPointerOut={viser} onFocus={viser} onBlur={viser}>
+    <div className={s.cadre}><div ref={boite} className={s.feuille} data-vue={vue} onClickCapture={() => { touche.current = true }} onPointerOver={viser} onPointerOut={viser} onFocus={viser} onBlur={viser}>
       <div className={s.corps}>
         <svg className={s.svg} aria-hidden="true"><g ref={encre} className={s.encre} /><g ref={echelle} className={s.echelle} /><path ref={fil} className={s.fil} /></svg>
         <p ref={p} data-phrase="" className={s.phrase}>
@@ -150,7 +151,7 @@ export function Phrase({ demo = false, defile }: { /** passe d'elle-même en vue
         <p className={s.mesure}>{t.valeur(nb, duree)}</p>
         <p className="vh" role="status">{dit}</p>
         <div className={s.vues} role="group" aria-label={t.vues}>
-          {vues.map(([v, o]) => <button key={v} type="button" aria-pressed={v === 'libre' ? !ouverts.length : vue === v} onClick={() => { touche.current = true; changer([...o], v) }}>{t[v][0]}<span>{t[v][1]}</span></button>)}
+          {vues.map(([v, o]) => <button key={v} type="button" aria-pressed={v === 'recruteur' ? vue === v : ouverts.length === o.length} onClick={() => changer([...o], v)}>{t[v][0]}<span>{t[v][1]}</span></button>)}
         </div>
       </div>
     </div></div>

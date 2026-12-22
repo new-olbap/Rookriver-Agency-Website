@@ -8,7 +8,7 @@ export const creations = {
   puits: { fr: 'Dans le puits', en: 'In the well' },
   libre: { fr: 'La dixième', en: 'The tenth' },
   place: { fr: 'Ici, la vôtre.', en: 'Yours goes here.' },
-  placeTexte: { fr: 'Le tracé est à la craie, rien n’est encore coulé. Dites-nous ce qui doit s’y dresser : quelques questions, et vous repartez avec une fourchette de prix et de durée.', en: 'The outline is chalk, nothing is set yet. Tell us what should stand here: a few questions, and you leave with a price and time range.' },
+  placeTexte: { fr: 'Le tracé est à la craie, rien n’est encore coulé. Dites-\u2060nous ce qui doit s’y dresser : quelques questions, et vous repartez avec une fourchette de prix et de durée.', en: 'The outline is chalk, nothing is set yet. Tell us what should stand here: a few questions, and you leave with a price and time range.' },
   monter: { fr: 'Monter ma tour', en: 'Build my tower' },
   description: { fr: 'Deux outils réels et terminés, MajStock et Pénélope, et sept concepts du studio à explorer : parfum, analyse, restaurant, architecture, automobile, atelier, portfolio.', en: 'Two real, finished tools, MajStock and Pénélope, and seven studio concepts to explore: perfume, analytics, restaurant, architecture, car, workshop, portfolio.' },
 }

@@ -137,7 +137,7 @@ export default function Enseigne({ lang }: { lang: Lang }) {
         <div ref={mot} className={s.mot} style={{ viewTransitionName: 'projet' } as CSSProperties}>
           <h1 className="vh">Flow</h1>
           <Mot /><Mot mobile />
-          <button ref={volant} className={s.volant} aria-pressed={ouverte} aria-label={ouverte ? F_.fermer : F_.ouvrir} data-curseur={F_.geste} onPointerDown={tourner} onPointerMove={tourner} onPointerUp={tourner} onPointerCancel={tourner}
+          <button ref={volant} className={s.volant} aria-label={ouverte ? F_.fermer : F_.ouvrir} data-curseur={F_.geste} onPointerDown={tourner} onPointerMove={tourner} onPointerUp={tourner} onPointerCancel={tourner}
             onClick={() => { const v = volant.current!; if (v.dataset.tourne) { v.dataset.tourne = ''; return } e.current.touchee = true; regler(!e.current.ouverte) }}><Volant grave={F_.grave} /></button>
           <div ref={papiers} className={s.papiers} aria-hidden="true">{FEUILLES.map((f, i) => <span key={i} data-genre={i % 3} />)}</div>
         </div>

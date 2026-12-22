@@ -12,7 +12,8 @@
 .qte { grid-area: 1 / 2; }
 .qte[data-long] { grid-column: 1 / -1; align-self: center; font: 750 .102em/1.1 var(--lisible); white-space: nowrap; }
 .qte[data-long] + .barres { display: none; }
-.face[data-bas] .tampon { font-size: .8em; top: .02em; }
+/* petit carton : le tampon se pose à gauche, la quantité reste lisible */
+.face[data-bas] .tampon { font-size: .8em; top: 0; left: .02em; right: auto; }
 .etiquette .barres { grid-area: 1 / 1; align-self: stretch; height: auto; margin-top: .01em; }
 
 .tampon { position: absolute; right: .015em; top: .03em; z-index: 1; padding: .025em .055em .03em; border: .02em solid; rotate: -7deg; color: var(--encre); background: rgb(251 250 247 / .93); text-align: center; white-space: nowrap; -webkit-mask: url(/img/projets/majstock/encre.webp) 20% 60% / 1.5em; mask: url(/img/projets/majstock/encre.webp) 20% 60% / 1.5em; }

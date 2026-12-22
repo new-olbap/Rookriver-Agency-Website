@@ -1,6 +1,6 @@
 .questions { padding-block: clamp(6rem, 11vw, 12rem); }
 .titre { grid-column: 1 / 4; align-self: start; position: sticky; top: 7rem; }
-.questions .titre { font-size: clamp(2rem, 3.55vw, 4.4rem); }
+.questions .titre { font-size: clamp(min(2rem, 10.4vw), 3.55vw, 4.4rem); }
 .liste { grid-column: 4 / -1; interpolate-size: allow-keywords; }
 .liste summary { list-style: none; cursor: pointer; padding-block: .55rem; min-height: 2.75rem; }
 .liste summary::-webkit-details-marker { display: none; }
@@ -8,7 +8,7 @@
 .liste details:nth-child(2n) { margin-left: 9%; } .liste details:nth-child(3n) { margin-left: 18%; }
 .liste details { transition: margin .5s var(--tour); }
 .liste details[open] { margin-left: 0; padding-block: 1.2rem 2.4rem; }
-.liste [open] h3 { font-size: clamp(2.2rem, 5.1vw, 5.6rem); line-height: .95; color: var(--fort); font-variation-settings: 'EROS' 0; }
+.liste [open] h3 { font-size: clamp(min(2.2rem, 11.4vw), 5.1vw, 5.6rem); line-height: .95; color: var(--fort); font-variation-settings: 'EROS' 0; }
 .liste details p { max-width: 31em; padding-top: 1.3rem; }
 .liste details::details-content { height: 0; overflow: clip; transition: height .5s var(--tour), content-visibility .5s allow-discrete; }
 .liste details[open]::details-content { height: auto; }

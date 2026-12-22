@@ -21,10 +21,9 @@
 /* un pan coupé : la section suivante est une facette posée en biais */
 .biais { clip-path: polygon(0 0, 100% 5vw, 100% 100%, 0 100%); margin-top: -5vw; }
 .biaisDroit { clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); margin-top: -5vw; }
-.fendu { animation: lampe linear both; animation-timeline: view(); }
+:global(html:not([data-reduit])) .fendu { animation: lampe linear both; animation-timeline: view(); }
 @property --lum { syntax: '<angle>'; inherits: true; initial-value: 0rad; }
 @keyframes lampe { from { --lum: .7rad; } to { --lum: -.7rad; } }
-:global(html[data-reduit]) .fendu { animation: none; }
 
 /* question : elle remonte pendant que l'appareil s'enfonce encore dans le verre */
 .question { padding: clamp(5rem, 7vw, 8rem) var(--marge) clamp(9rem, 17vw, 17rem); }
@@ -35,7 +34,7 @@
 .question .dit { font-size: clamp(1.25rem, 1.55vw, 1.8rem); line-height: 1.4; }
 .question .dit p:first-child { grid-column: 1 / -1; font-size: clamp(1.7rem, 3vw, 3.4rem); line-height: 1.2; font-weight: 700; }
 
-.lames { position: absolute; inset: 0; pointer-events: none; mask: linear-gradient(transparent, #000 70%, #000c); }
+.lames { position: absolute; inset: 0; pointer-events: none; mask: linear-gradient(transparent, #000 38%, #0005 58%); }
 .lame { position: absolute; background: #e5c274; opacity: .2; }
 
 /* trois plaques */
@@ -60,7 +59,9 @@
 .lettre { display: grid; grid-template-columns: 1fr 22rem; gap: 3rem; align-items: end; }
 .lettre .demo { font-size: clamp(8rem, 25vw, 27rem); line-height: .74; letter-spacing: -.03em; margin-left: -.03em; padding-bottom: .04em; }
 .couleur { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem var(--gouttiere); }
-.couleur > div:last-child { grid-column: 1 / 6; }
+.couleur > div:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.couleur h3 { grid-column: 1 / 5; }
+.couleur h3 + p { grid-column: 5 / 10; margin-top: 0; }
 .coin { grid-column: 1 / -1; position: relative; background: #fbf6e6; padding: 0 0 4rem; margin-right: calc(var(--marge) * -1); }
 .coin > div { display: flex; height: clamp(9rem, 19vw, 20rem); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
 .coin > div > i { flex: 1; margin-right: -1px; }
@@ -94,7 +95,8 @@
   .plaque:nth-child(2) { margin: -3.4rem 0 0 9%; padding: 5.4rem 1.6rem 5rem; }
   .plaque:nth-child(3) { margin: -3.4rem 6% 0 0; padding: 5.4rem 1.6rem 2rem; }
   .lettre .demo { font-size: 38vw; }
-  .couleur > div:last-child { grid-column: 1 / -1; }
+  .couleur > div:last-child { display: block; }
+  .couleur h3 + p { margin-top: 1rem; }
   .coin > div { height: 11rem; }
   .coin { padding-bottom: 6.6rem; }
   .coin li:nth-child(1) { translate: 0; bottom: 4.3rem; border: 0; border-left: 2px solid; padding: 0 0 0 .5rem; text-align: left; } .coin li:nth-child(1) br { display: none; }

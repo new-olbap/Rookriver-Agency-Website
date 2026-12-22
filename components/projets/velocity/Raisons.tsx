@@ -10,8 +10,9 @@ import { Reglette } from './Reglette'
 import { textes } from './textes'
 import s from './velocity.module.css'
 
-export function Raisons({ lang }: { lang: Lang }) {
-  const t = textes[lang], [h, setH] = useState(7.25)
+export function Raisons({ lang, encreClaire }: { lang: Lang; /** la laque choisie demande un texte clair : la barre fixe du téléphone aussi */ encreClaire: boolean }) {
+  const t = textes[lang], [h, setH] = useState(piste.hCible), ciels = useRef<HTMLElement>(null)
+  useImage(ciels, () => setH(piste.hCible)) // l'heure se règle aussi en haut de la page
   return <>
     <section className={s.question} data-theme="chaux" aria-labelledby="v-question">
       <h2 id="v-question"><span>{t.question.titre}</span> <strong>{t.question.reponse}</strong></h2>
@@ -22,15 +23,15 @@ export function Raisons({ lang }: { lang: Lang }) {
       </figure>
       <div className={s.colonnes}>{t.question.texte.map(x => <p key={x}>{x}</p>)}</div>
     </section>
-    <section className={s.lettres} data-theme="cuivre" aria-labelledby="v-lettres">
+    <section className={s.lettres} data-theme={encreClaire ? 'nuit' : 'cuivre'} aria-labelledby="v-lettres">
       <p className={s.mot} aria-hidden="true">{t.lettres.mot}</p>
       <div className={s.propos}><h2 id="v-lettres">{t.lettres.titre}</h2><p>{t.lettres.texte}</p></div>
     </section>
-    <section className={s.ciels} data-theme="chaux" aria-labelledby="v-ciels">
+    <section ref={ciels} className={s.ciels} data-theme="chaux" aria-labelledby="v-ciels">
       <div className={s.propos}><h2 id="v-ciels">{t.ciels.titre}</h2><p>{t.ciels.texte}</p></div>
       <div className={s.colonnesCiel}>{moments.map(m => {
         const a = ambiance(m.h)
-        return <button key={m.h} type="button" aria-pressed={h === m.h} onClick={() => { setH(m.h); piste.hCible = m.h }} style={{ '--zen': a.zen, '--mi': a.mi, '--hor': a.hor, '--sel': a.sel, '--mont': a.mont, '--encre-ciel': a.nuit > .5 ? '#fff4ea' : '#2b0b08' } as CSSProperties}>
+        return <button key={m.h} type="button" aria-pressed={h === m.h} onClick={() => { piste.hCible = m.h }} style={{ '--zen': a.zen, '--mi': a.mi, '--hor': a.hor, '--sel': a.sel, '--mont': a.mont, '--encre-ciel': a.nuit > .5 ? '#fff4ea' : '#1c0503' } as CSSProperties}>
           <span>{m.nom[lang]}</span><span>{heureTexte(m.h, lang)}</span>
         </button>
       })}</div>

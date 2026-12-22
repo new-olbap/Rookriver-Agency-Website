@@ -1,7 +1,7 @@
 .monde { font-family: var(--commissioner), sans-serif; font-weight: 400; font-size: clamp(1.1rem, 1.2vw, 1.4rem); line-height: 1.5; font-feature-settings: 'lnum', 'pnum'; --graisse: 420; --graisse-petit: 440; --graisse-nom: 430; }
 
 /* Deux tons par moment : la maison, et sa pièce d'à côté. Tout le reste s'en déduit. */
-:global(body):has(.monde) :global(:is([data-theme='maison'], [data-theme='maison-b'], [data-theme='maison-vitre'])) { --fort: var(--avant); --creux: color-mix(in srgb, var(--fond), var(--avant) 9%); --ligne: color-mix(in srgb, transparent, var(--avant) 32%); --flamme: #ffb45e; --fil: #48091f; --vitre: #2b1238; transition: background-color 1.2s, color 1.2s; }
+:global(body):has(.monde) :global(:is([data-theme='maison'], [data-theme='maison-b'], [data-theme='maison-vitre'])) { --fort: var(--avant); --creux: color-mix(in srgb, var(--fond), var(--avant) 9%); --ligne: color-mix(in srgb, transparent, var(--avant) 32%); --flamme: #ffb45e; --fil: #48091f; --vitre: #2b1238; --voile: #e6ecf8; transition: background-color 1.2s, color 1.2s; }
 :global(body):has(.monde) :global([data-theme='maison']) { --fond: #f8c1a8; --avant: #3d0c1f; --accent: #84143a; --sur-accent: #ffe3d0; color-scheme: light; }
 :global(body):has(.monde) :global([data-theme='maison-b']) { --fond: #b3c3e2; --avant: #231338; --accent: #7a1236; --sur-accent: #ffe3d0; color-scheme: light; }
 
@@ -20,7 +20,7 @@
 .monde[data-moment='nuit'] { --graisse: 230; --graisse-petit: 320; --graisse-nom: 300; }
 /* sur la fenêtre, l'encre suit la lumière du dehors */
 :global(body):has(.monde) :global([data-theme='maison-vitre']) { --fond: #d3dcee; --avant: #2b1238; --accent: #6b1035; --sur-accent: #ffe3d0; }
-:global(body):has(.monde[data-dehors='noir']) :global([data-theme='maison-vitre']) { --fond: #1b1d45; --avant: #f3e3f2; --accent: #ffb287; --sur-accent: #2a0d26; --vitre: #f3e3f2; }
+:global(body):has(.monde[data-dehors='noir']) :global([data-theme='maison-vitre']) { --fond: #1b1d45; --avant: #f3e3f2; --accent: #ffb287; --sur-accent: #2a0d26; --vitre: #f3e3f2; --voile: #14173c; }
 
 .monde :is(h2, h3) { font-family: var(--kalnia), serif; font-weight: var(--graisse); letter-spacing: -.028em; word-spacing: -.08em; font-variation-settings: normal; transition: font-weight 1.6s var(--riviere); }
 .monde h2 { font-size: clamp(2.3rem, 5.3vw, 5.9rem); line-height: 1.02; }

@@ -93,7 +93,7 @@ export function Ecluses({ lang }: { lang: Lang }) {
     V.o.forEach((o, k) => { const n = k - 1; if (remplit && n === i) for (let z = 0; z < 2; z++) o.toucher(.72 + Math.random() * .28, (Math.random() - .35) * 1.5, .05); else if (n === dans && Math.random() < .2) o.toucher((bx / W) % 1, .4, .1); o.pas() })
     const surface = (x: number, k: number) => { const o = V.o[borner(k + 1, 0, N + 2)]; return -niveau(k) - borner(o.h[Math.round(borner(x / W - k) * (o.n - 1))], -14, 14) / 900 - (Math.sin(x * 26 + t * 1.3) + Math.sin(x * 61 - t * 1.9) * .5) * .0016 }
     const by = surface(bx, dans)
-    const etr = l < h * 1.1, cx = reduit ? N * W * .5 : bx, cy = reduit ? -N * R * .5 - .1 : -niveau(dans) * .55 + by * .45, ox = reduit ? .5 : etr ? .5 : .66, oy = reduit ? .5 : etr ? .7 : .64
+    const etr = l < h * 1.1, cx = reduit ? N * W * .5 : bx, cy = reduit ? -N * R * .5 - .1 : -niveau(dans) * .55 + by * .45, ox = reduit ? .5 : etr ? .5 : .66, oy = reduit ? .5 : etr ? .7 : h < 800 ? .73 : .64
     V.x = Number.isNaN(V.x) || reduit ? cx : suivre(V.x, cx, 5, dt); V.y = Number.isNaN(V.y) || reduit ? cy : suivre(V.y, cy, 4, dt)
 
     const g = c.getContext('2d')!; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, l, h)

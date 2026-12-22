@@ -14,9 +14,9 @@ import { Traces } from './Traces'
 import s from './Pied.module.css'
 
 const colonnes: { t: { fr: string; en: string }; r: Route[] }[] = [
-  { t: { fr: 'Ce que nous faisons', en: 'What we do' }, r: ['sites', 'ia', 'automatisations', 'creations'] },
+  { t: { fr: 'Ce que nous faisons', en: 'What we do' }, r: ['sites', 'ia', 'automatisations', 'identite'] },
   { t: { fr: 'Pour vous', en: 'For you' }, r: ['particuliers', 'professionnels', 'tarifs', 'configurateur'] },
-  { t: { fr: 'La maison', en: 'The house' }, r: ['studio', 'labo', 'identite', 'coulisses'] },
+  { t: { fr: 'La maison', en: 'The house' }, r: ['creations', 'studio', 'labo', 'coulisses'] },
   { t: { fr: 'Utile', en: 'Useful' }, r: ['contact', 'faq', 'mentions', 'confidentialite'] },
 ]
 

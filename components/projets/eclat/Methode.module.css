@@ -1,4 +1,5 @@
-.methode { position: relative; height: 320svh; background: var(--fond); color: var(--avant); }
+/* la section suivante mord de 5vw : le film s'arrête avant */
+.methode { position: relative; height: calc(320svh + 5vw); padding-bottom: 5vw; background: var(--fond); color: var(--avant); }
 .plateau { position: sticky; top: 0; height: 100svh; min-height: 36rem; display: grid; grid-template-rows: auto 1fr auto; padding: 6.6rem var(--marge) 2.4rem; gap: 1.5rem; }
 .titre h2 { font-size: clamp(2.5rem, 5vw, 5.6rem); }
 .toile { width: 100%; height: 100%; min-height: 0; }
@@ -7,7 +8,7 @@
 .pied input::-moz-range-thumb { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0; background: var(--avant); clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); }
 .pied input:focus-visible { outline: 3px solid var(--avant); outline-offset: 4px; }
 .pied ol { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 5vw, 5rem); }
-.pied li { font-weight: 380; opacity: .72; transition: opacity .4s, font-weight .4s; text-wrap: pretty; }
+.pied li { font-weight: 430; opacity: .82; transition: opacity .4s, font-weight .4s; text-wrap: pretty; }
 .pied li[data-actif] { opacity: 1; font-weight: 700; }
 :global(html[data-reduit]) .methode { height: auto; }
 :global(html[data-reduit]) .plateau { position: relative; }

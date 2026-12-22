@@ -4,7 +4,7 @@ import { Bouton } from '@/components/Bouton'
 import { Icone } from '@/components/Icone'
 import { bassins, canal as T, modeles, reglagesDepart, type Demande, type Reglages } from '@/content/automatisations'
 import type { Lang } from '@/lib/i18n'
-import { borner, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, observerTaille, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { euros } from '@/lib/prix'
 import { jouer } from '@/lib/son'
@@ -19,7 +19,7 @@ const VITESSES = [.2, .42, .95]
 export function Canal({ lang }: { lang: Lang }) {
   const [demande, setDemande] = useState<Demande>(modeles[0].demande[lang]), [reglages, setReglages] = useState<Reglages>(reglagesDepart), [res, setRes] = useState<Resultat | null>(null)
   const [etat, setEtat] = useState<'repos' | 'coule' | 'pause' | 'fini'>('repos'), [actif, setActif] = useState(-1), [choisi, setChoisi] = useState<number | null>(null)
-  const [vitesse, setVitesse] = useState(1), [capot, setCapot] = useState(false), [erreur, setErreur] = useState(false), [change, setChange] = useState(false), reduit = useReduit()
+  const [vitesse, setVitesse] = useState(1), [capot, setCapot] = useState(false), [erreur, setErreur] = useState(false), [change, setChange] = useState<'demande' | 'reglage' | null>(null), reduit = useReduit()
   const scene = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), piste = useRef<HTMLDivElement>(null), bande = useRef<HTMLDivElement>(null), message = useRef<HTMLTextAreaElement>(null)
   const k = useRef({ p: 0, cible: null as number | null, t: 0, x: 0, suivi: false, tire: null as { x: number; s: number } | null, c: null as Cotes | null, ondes: [] as Onde[], eclats: [] as Eclat[] })
 
@@ -30,7 +30,7 @@ export function Canal({ lang }: { lang: Lang }) {
       k.current.c = { vw, vh, x0: a.offsetLeft, w: b.offsetLeft - a.offsetLeft, pas: b.offsetTop - a.offsetTop, y0: a.offsetTop, d: a.offsetHeight, mer: m.offsetWidth }
       Object.assign(toile.current!, { width: vw * dpr, height: vh * dpr }); toile.current!.getContext('2d')!.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
-    const ro = new ResizeObserver(mesurer); ro.observe(scene.current!); mesurer()
+    const ro = observerTaille(mesurer); ro.observe(scene.current!); mesurer()
     return () => ro.disconnect()
   }, [])
 
@@ -63,21 +63,23 @@ export function Canal({ lang }: { lang: Lang }) {
 
   const partir = (p: number, cible: number | null = null) => {
     if (!demande.message.trim()) { setErreur(true); jouer('erreur'); setEtat('repos'); setRes(null); k.current.p = 0; k.current.suivi = true; message.current?.focus(); return }
-    setErreur(false); setChange(false); setChoisi(null); message.current?.blur(); setRes(traiter(demande, reglages, lang))
+    setErreur(false); setChange(null); setChoisi(null); message.current?.blur(); setRes(traiter(demande, reglages, lang))
     Object.assign(k.current, { p: reduit ? cible ?? FIN : p, cible: reduit ? null : cible, suivi: true })
     setEtat(reduit ? cible == null ? 'fini' : 'pause' : 'coule')
   }
   const suite = () => {
     const p = k.current.p, but = Math.floor(p + .75) + TRAVAIL
-    if (etat === 'repos' || etat === 'fini' || (change && p <= 0)) return partir(0, TRAVAIL)
+    if (etat === 'repos' || etat === 'fini' || change === 'demande') return partir(0, TRAVAIL)
+    if (change) return partir(p, Math.min(FIN, but))
     setChoisi(null); k.current.suivi = true
     if (reduit) { k.current.p = Math.min(FIN, but); if (but >= FIN) setEtat('fini') } else { k.current.cible = Math.min(FIN, but); setEtat('coule') }
   }
-  const principal = () => { if (etat === 'coule') return setEtat('pause'); if (etat === 'pause') { setChoisi(null); k.current.suivi = true; k.current.cible = null; if (reduit) { k.current.p = FIN; return setEtat('fini') } return setEtat('coule') } partir(0) }
+  // une demande corrigée repart du premier bassin ; un réglage changé vaut dès que l'eau repart
+  const principal = () => { if (etat === 'coule') return setEtat('pause'); if (etat === 'pause' && change) return partir(change === 'demande' ? 0 : k.current.p); if (etat === 'pause') { setChoisi(null); k.current.suivi = true; k.current.cible = null; if (reduit) { k.current.p = FIN; return setEtat('fini') } return setEtat('coule') } partir(0) }
   const choisir = (i: number) => { setChoisi(i); k.current.suivi = true }
   const corriger = () => { if (etat === 'coule') setEtat('pause'); choisir(-1); message.current?.focus({ preventScroll: true }) }
-  const changer = (d: Partial<Demande>) => { setDemande({ ...demande, ...d }); setErreur(false); if (res) setChange(true) }
-  const regler = (c: keyof Reglages, v: string | number) => { setReglages({ ...reglages, [c]: v }); if (res) setChange(true) }
+  const changer = (d: Partial<Demande>) => { setDemande({ ...demande, ...d }); setErreur(false); if (etat === 'coule') setEtat('pause'); if (res) setChange('demande') }
+  const regler = (c: keyof Reglages, v: string | number) => { setReglages({ ...reglages, [c]: v }); if (res && change !== 'demande') setChange('reglage') }
 
   const lacher = () => { k.current.suivi = false }
   const survol = (e: PointerEvent) => {
@@ -89,7 +91,7 @@ export function Canal({ lang }: { lang: Lang }) {
   }
 
   const vu = choisi == null || choisi < 0 ? Math.max(actif, 0) : choisi, b = bassins[vu], arrive = res && k.current.p > 0 && vu <= actif, [entre, sorti] = arrive ? raconter(vu, res, lang, demande.message) : [null, null]
-  const bouton = etat === 'coule' ? T.pause : etat === 'pause' ? T.reprendre : etat === 'fini' ? T.rejouer : T.lancer
+  const bouton = etat === 'coule' ? T.pause : etat === 'pause' ? change === 'demande' ? T.lancer : T.reprendre : etat === 'fini' ? T.rejouer : T.lancer
   return (
     <div className={s.canal}>
       <div ref={scene} className={s.scene}>
@@ -142,7 +144,7 @@ export function Canal({ lang }: { lang: Lang }) {
             {'options' in b.reglage ? b.reglage.options.map(o => <label key={o.v}><input type="radio" name={`reglage-${vu}`} checked={reglages[b.reglage.cle] === o.v} onChange={() => regler(b.reglage.cle, o.v)} /><span>{o.nom[lang]}</span></label>)
               : <label className={s.glissiere}><output>{b.reglage.unite === 'euros' ? euros(reglages.seuil, lang) : `${reglages.main} minutes`}</output><input type="range" aria-label={b.reglage.nom[lang]} min={b.reglage.min} max={b.reglage.max} step={b.reglage.pas} value={reglages[b.reglage.cle] as number} onChange={e => regler(b.reglage.cle, +e.target.value)} /></label>}
           </fieldset>
-          <p className={s.change}>{change && <>{T.change[lang]} <button onClick={() => partir(Math.max(.001, vu))}>{T.dIci[lang]}</button></>}</p>
+          <p className={s.change}>{change === 'reglage' && <>{T.change[lang]} <button onClick={() => partir(Math.max(.001, vu))}>{T.dIci[lang]}</button></>}</p>
         </div>
       </div>
       <p className="vh" role="status">{etat === 'fini' ? T.fini[lang] : etat !== 'repos' && actif >= 0 && res ? `${bassins[actif].nom[lang]}. ${raconter(actif, res, lang, demande.message)[1]}` : ''}</p>

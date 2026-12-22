@@ -51,7 +51,7 @@
 .verdict p { font-size: var(--t-petit); line-height: 1.4; margin-top: .3rem; }
 .essais { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; }
 .essais legend { font-size: var(--t-petit); padding: 0 0 .35rem; }
-.essais button { min-height: 2.75rem; padding: 0 .8rem; background: var(--encre); color: var(--blanc); font-weight: 650; font-size: 1rem; transition: translate .15s var(--tour); }
+.essais button { min-width: 2.75rem; min-height: 2.75rem; padding: 0 .8rem; background: var(--encre); color: var(--blanc); font-weight: 650; font-size: 1rem; transition: translate .15s var(--tour); }
 .essais button:active { translate: 0 3px; }
 .essais .sobre { background: none; color: var(--encre); padding-inline: .2rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
 

@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import type { Lang } from '@/lib/i18n'
-import { borner, pointeur, suivre, useImage } from '@/lib/mouvement'
+import { borner, observerTaille, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { Corde, faufiler, noeud, peindre } from './corde'
@@ -18,7 +18,7 @@ const DUREE = .75, TRACTION = 120
 /** Le métier : une phrase en haut, le devis tissé en bas, et entre les deux un vrai fil par valeur. */
 export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; depart: string; exemples?: string[]; /** texte fourni, non modifiable */ mail?: boolean; entete?: ReactNode }) {
   const fr = lang === 'fr', reduit = usePrefs(p => p.reduit)
-  const [texte, setTexte] = useState(depart), [choix, setChoix] = useState<Record<string, number | string>>({}), [tendu, setTendu] = useState(true), [fini, setFini] = useState(false)
+  const [texte, setTexte] = useState(depart), [choix, setChoix] = useState<Record<string, number | string>>({}), [tendu, setTendu] = useState(true), [fini, setFini] = useState(false), [perime, setPerime] = useState(false)
   const boite = useRef<HTMLDivElement>(null), fils = useRef<HTMLCanvasElement>(null), toile = useRef<HTMLDivElement>(null), tissu = useRef<HTMLCanvasElement>(null), contenu = useRef<HTMLDivElement>(null), poignee = useRef<HTMLButtonElement>(null)
 
   const lecture = useMemo(() => lire(tendu ? texte : '', lang), [texte, lang, tendu])
@@ -88,12 +88,20 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
   const derniers = useRef(liens); useEffect(() => { derniers.current = liens })
   useEffect(() => {
     let l = 0, h = 0
-    const ro = new ResizeObserver(([k]) => { const { width, height } = k.contentRect; if (Math.abs(width - l) + Math.abs(height - h) > 1) { l = width; h = height; placer(derniers.current) } })
+    const ro = observerTaille(([k]) => { const { width, height } = k.contentRect; if (Math.abs(width - l) + Math.abs(height - h) > 1) { l = width; h = height; placer(derniers.current) } })
     ro.observe(boite.current!); document.fonts.ready.then(() => boite.current && placer(derniers.current))
     return () => ro.disconnect()
   }, [placer])
 
-  const confirmer = useCallback(() => { e.current.prise = null; e.current.auto = 0; setFini(true); jouer('reussite') }, [])
+  // la réponse donnée au clavier disparaît avec sa question : on passe à la suivante, puis au fil
+  const auClavier = useRef(false), noter = () => { auClavier.current = !!document.activeElement?.matches(':focus-visible') }
+  useEffect(() => {
+    if (!auClavier.current) return
+    auClavier.current = false
+    if (document.activeElement === document.body) (contenu.current!.querySelector<HTMLElement>('fieldset button, form input') ?? poignee.current ?? toile.current!.querySelector<HTMLElement>(`.${s.defaire}`))?.focus({ preventScroll: true })
+  }, [cle])
+
+  const confirmer = useCallback(() => { noter(); e.current.prise = null; e.current.auto = 0; setFini(true); jouer('reussite') }, [])
   useImage(boite, (t, dt) => {
     const x = e.current; if (!x.carton) return
     const r = boite.current!.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2), avant = x.front
@@ -158,11 +166,13 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
     }
   })
 
-  const ecrire = (v: string) => { setTexte(v); setTendu(true); setFini(false) }
-  const choisir = (c: string, v?: number | string) => { setFini(false); setChoix(o => { const n = { ...o }; if (v === undefined) delete n[c]; else n[c] = v; return n }); jouer('goutte') }
+  const ecrire = (v: string) => { setTexte(v); setTendu(true); setFini(false); setPerime(false) }
+  const choisir = (c: string, v?: number | string) => { noter(); setFini(false); setPerime(false); setChoix(o => { const n = { ...o }; if (v === undefined) delete n[c]; else n[c] = v; return n }); jouer('goutte') }
   const viser = (v: React.PointerEvent) => { const id = (v.target as Element).closest<HTMLElement>('[data-fil]')?.dataset.fil ?? ''; if (id !== e.current.survol) { e.current.survol = id; e.current.eveil = 1 } }
   const saisir = (v: React.PointerEvent) => { const r = boite.current!.getBoundingClientRect(); const x = e.current; x.prise = [v.clientX - r.left - x.ecart[0], v.clientY - r.top - x.ecart[1]] }
   const bouge = useRef(false)
+
+  const manque = devis?.genre === 'devis' && reste > 0 && (fr ? `${reste === 1 ? 'Une réponse manque' : `${reste} réponses manquent`} avant de pouvoir confirmer.` : `${reste === 1 ? 'One answer is' : `${reste} answers are`} needed before you can confirm.`)
 
   const morceaux: ReactNode[] = []; let k = 0
   for (const m of marques) { if (m.e[0] < k) continue; morceaux.push(texte.slice(k, m.e[0]), <span key={m.id} data-mot={m.id} className={m.id === 'refus' ? s.refus : undefined}>{texte.slice(...m.e)}</span>); k = m.e[1] }
@@ -220,19 +230,19 @@ export function Metier({ lang, depart, exemples, mail, entete }: { lang: Lang; d
           </>}
         </div>
         <div className={s.pied}>
-          {complet && !fini && <div className={s.attache}><button ref={poignee} type="button" className={s.poignee} data-curseur={fr ? 'Tirer' : 'Pull'} aria-label={fr ? 'Tirer le dernier fil pour confirmer' : 'Pull the last thread to confirm'}
+          {complet && !fini && !perime && <div className={s.attache}><button ref={poignee} type="button" className={s.poignee} data-curseur={fr ? 'Tirer' : 'Pull'} aria-label={fr ? 'Tirer le dernier fil pour confirmer' : 'Pull the last thread to confirm'}
             onPointerDown={v => { v.currentTarget.setPointerCapture(v.pointerId); const x = e.current, r = boite.current!.getBoundingClientRect(), D = x.dernier; x.ecart = D ? [v.clientX - r.left - D.x[9], v.clientY - r.top - D.y[9]] : [0, 0]; bouge.current = false; saisir(v) }} onPointerMove={v => { if (e.current.prise) { bouge.current ||= Math.abs(v.movementX) + Math.abs(v.movementY) > 1; saisir(v) } }}
             onPointerUp={() => { e.current.prise = null }} onPointerCancel={() => { e.current.prise = null }}
             onClick={v => { if (!v.detail || !bouge.current) { if (reduit) confirmer(); else { e.current.auto = .01; e.current.eveil = 1 } } }}><Image src="/img/projets/penelope/navette-bois.webp" alt="" width={1216} height={456} sizes="150px" draggable={false} /></button></div>}
           <div className={s.actions}>
-            {complet && !fini && <p>{fr ? 'Plus aucun nœud. Tirez le dernier fil pour confirmer.' : 'No knots left. Pull the last thread to confirm.'} <Sablier key={cle} lang={lang} /></p>}
-            {devis?.genre === 'devis' && reste > 0 && <p>{fr ? `${reste === 1 ? 'Une réponse manque' : `${reste} réponses manquent`} avant de pouvoir confirmer.` : `${reste === 1 ? 'One answer is' : `${reste} answers are`} needed before you can confirm.`}</p>}
-            {(devis || !tendu) && <button type="button" className={s.defaire} onClick={() => { setTendu(!tendu); setFini(false); setChoix({}); jouer('pierre') }}>{tendu ? (fr ? 'Défaire' : 'Undo it all') : (fr ? 'Retisser' : 'Weave it again')}</button>}
+            {complet && !fini && <p>{!perime && (fr ? 'Plus aucun nœud. Tirez le dernier fil pour confirmer.' : 'No knots left. Pull the last thread to confirm.')} <Sablier key={cle} lang={lang} fin={() => setPerime(true)} /></p>}
+            {manque && <p>{manque}</p>}
+            {(devis || !tendu) && <button type="button" className={s.defaire} onClick={() => { setTendu(!tendu); setFini(false); setPerime(false); setChoix({}); jouer('pierre') }}>{tendu ? (fr ? 'Défaire' : 'Undo it all') : (fr ? 'Retisser' : 'Weave it again')}</button>}
           </div>
         </div>
       </div>
       <canvas ref={fils} className={s.fils} aria-hidden="true" />
-      <p className="vh" aria-live="polite">{message ? message.join(' ') : fini ? (fr ? 'Démonstration : rien n’a été enregistré.' : 'Demonstration: nothing has been saved.') : complet ? (fr ? `Devis prêt pour ${client(qui!).prenom} ${client(qui!).nom}, ${euros(tot.ttc, lang)} toutes taxes comprises. À confirmer.` : `Quote ready for ${client(qui!).prenom} ${client(qui!).nom}, ${euros(tot.ttc, lang)} including VAT. To be confirmed.`) : ''}</p>
+      <p className="vh" aria-live="polite">{message ? message.join(' ') : fini ? (fr ? 'Démonstration : rien n’a été enregistré.' : 'Demonstration: nothing has been saved.') : complet ? (fr ? `Devis prêt pour ${client(qui!).prenom} ${client(qui!).nom}, ${euros(tot.ttc, lang)} toutes taxes comprises. À confirmer.` : `Quote ready for ${client(qui!).prenom} ${client(qui!).nom}, ${euros(tot.ttc, lang)} including VAT. To be confirmed.`) : manque || ''}</p>
     </div>
   )
 }

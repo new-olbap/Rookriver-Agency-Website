@@ -1,6 +1,5 @@
 'use client'
 import { useState, type CSSProperties } from 'react'
-import { Bouton } from '@/components/Bouton'
 import { Icone } from '@/components/Icone'
 import { Titre } from '@/components/Titre'
 import { couleurs, logos as T } from '@/content/identite'
@@ -25,7 +24,6 @@ export function Logos({ lang }: { lang: Lang }) {
         {T.fichiers.map(f => <li key={f.f} data-bon={f.f.endsWith(v) || undefined}><a href={`/marque/${f.f}.svg`} download={`rook-river-${f.f}.svg`}><span>{f.l[lang]}</span><Icone nom="telecharger" /></a></li>)}
       </ul>
       <ul className={s.regles}>{T.regles.map(r => <li key={r.fr}>{r[lang]}</li>)}</ul>
-      <div className={s.suite}><p className="chapo">{T.demander[lang]}</p><Bouton vers="configurateur" suite="?quoi=identite" grand>{T.bouton[lang]}</Bouton></div>
     </div>
   )
 }

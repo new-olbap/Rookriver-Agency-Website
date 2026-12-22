@@ -13,4 +13,6 @@
 .autres a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.2rem; text-decoration: underline; text-underline-offset: .3em; }
 .fin { display: grid; gap: 2rem; padding-inline: var(--marge); }
 .actions { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; }
-@media (max-width: 860px) { .mains { grid-template-columns: minmax(0, 1fr); } .fin h2 { font-size: 10.2vw; } }
+.secret { max-width: 34em; font-style: italic; }
+@media (max-width: 860px) { .mains { grid-template-columns: minmax(0, 1fr); } .fin h2 { font-size: 10.2vw; } .fin .actions > * { width: 100%; padding-inline: 1rem; font-size: 1.12rem; } }
+:global(html:not(.js)) .actions button { display: none; }

@@ -15,7 +15,7 @@ export function Voix({ lang }: { lang: Lang }) {
       <ul className={s.phrases}>
         {T.phrases.map((p, i) => (
           <li key={i} data-vu={vu[i] || undefined}>
-            <button aria-pressed={vu[i]} onClick={() => { setVu(vu.map((v, k) => k === i ? !v : v)); jouer(vu[i] ? 'goutte' : 'pierre') }}>
+            <button onClick={() => { setVu(vu.map((v, k) => k === i ? !v : v)); jouer(vu[i] ? 'goutte' : 'pierre') }}>
               <s aria-hidden={vu[i] || undefined}>{p.non[lang]}</s><em>{(vu[i] ? T.revenir : T.corriger)[lang]}</em>
             </button>
             <div className={s.oui}><p aria-live="polite">{p.oui[lang]}</p></div>

@@ -4,7 +4,7 @@ import type { L } from '@/lib/i18n'
 /** Textes de la page « Notre identité ». */
 export const page = {
   titre: { fr: 'Notre identité : des droites et une courbe', en: 'Our brand: straight lines and one curve' },
-  description: { fr: 'Le monogramme, la police, les couleurs et le mouvement de Rook & River, à manipuler. Et les logos à télécharger.', en: 'The Rook & River monogram, typeface, colours and motion, all yours to play with. Plus the logos to download.' },
+  description: { fr: 'Le monogramme, la police, les couleurs et le mouvement de Rook & River, à manipuler. Et la vôtre : logo, lettres, couleurs, interface, mouvement et 3D.', en: 'The Rook & River monogram, typeface, colours and motion, all yours to play with. And yours: logo, lettering, colours, interface, motion and 3D.' },
 } satisfies Record<string, L>
 
 export const trait = {
@@ -110,8 +110,31 @@ export const logos = {
     { fr: 'Ne séparez pas la tour de sa rivière, ne les penchez pas, ne changez pas leurs couleurs.', en: 'Do not part the tower from its river, tilt them or change their colours.' },
     { fr: 'Parlez de nous librement. N’utilisez pas le logo pour signer un travail qui n’est pas le nôtre.', en: 'Talk about us freely. Do not use the logo to sign work that is not ours.' },
   ] satisfies L[],
-  demander: { fr: 'Il vous faut une identité à vous ?', en: 'Need an identity of your own?' },
-  bouton: { fr: 'Estimer une identité', en: 'Estimate an identity' },
+}
+
+/** Ce que nous livrons, montré sur le nom du visiteur. Les prix viennent de content/tarifs.ts. */
+export const votre = {
+  titre: { fr: 'Et la vôtre ?', en: 'And yours?' },
+  chapo: { fr: 'Une identité, c’est un poinçon : taillé une fois, il marque tout ce que vous touchez. Écrivez un nom, choisissez un ton, puis frappez chaque objet.', en: 'A brand is a punch: cut once, it marks everything you touch. Type a name, pick a tone, then strike each object.' },
+  nom: { fr: 'Votre nom', en: 'Your name' }, exemple: { fr: 'Garance', en: 'Marlow' },
+  ton: { fr: 'Le ton', en: 'The tone' },
+  tons: { pose: { fr: 'Posé', en: 'Calm' }, franc: { fr: 'Franc', en: 'Blunt' }, joueur: { fr: 'Joueur', en: 'Playful' } },
+  frapper: { fr: 'Frapper', en: 'Strike' },
+  compte: { fr: 'Objets marqués : {n} sur {total}', en: 'Objects marked: {n} of {total}' },
+  objets: {
+    logo: { sur: { fr: 'la carte de visite', en: 'the business card' }, nom: { fr: 'Un logo', en: 'A logo' }, dit: { fr: 'Lisible sur un timbre comme sur une façade. Version claire, version sombre.', en: 'Readable on a stamp and on a shopfront. A light version and a dark one.' } },
+    lettres: { sur: { fr: 'l’affiche', en: 'the poster' }, nom: { fr: 'Des lettres', en: 'Lettering' }, dit: { fr: 'Une police choisie ou dessinée pour vous, et comment s’en servir.', en: 'A typeface chosen or drawn for you, and how to use it.' } },
+    couleurs: { sur: { fr: 'le nuancier', en: 'the swatches' }, nom: { fr: 'Des couleurs', en: 'Colours' }, dit: { fr: 'Peu nombreuses, lisibles partout, avec leurs références.', en: 'Just a few, readable anywhere, with their codes.' } },
+    interface: { sur: { fr: 'le téléphone', en: 'the phone' }, nom: { fr: 'Une interface', en: 'An interface' }, dit: { fr: 'Les écrans et les boutons, essayés avant d’être construits.', en: 'Screens and buttons, tried out before they are built.' } },
+    mouvement: { sur: { fr: 'l’écran', en: 'the screen' }, nom: { fr: 'Un mouvement', en: 'Motion' }, dit: { fr: 'La façon dont votre marque arrive, répond et s’en va.', en: 'The way your brand arrives, answers and leaves.' } },
+    boite: { sur: { fr: 'la boîte', en: 'the box' }, nom: { fr: 'Un objet en 3D', en: 'A 3D object' }, dit: { fr: 'Votre produit qu’on fait tourner, avant même qu’il existe.', en: 'Your product, turning in your hand before it even exists.' } },
+  },
+  compris: { fr: 'Dans toute identité', en: 'In every identity' },
+  site: { fr: 'Dans tout site web', en: 'In every website' },
+  plus: { fr: 'Avec un site, {prix} en plus', en: 'With a website, {prix} more' },
+  appli: { bonjour: { fr: 'Bonjour.', en: 'Hello.' }, bouton: { fr: 'Réserver', en: 'Book' } },
+  fin: { fr: 'Ce croquis a pris une seconde. La vraie prend {duree}, et commence par vous écouter.', en: 'This sketch took a second. The real one takes {duree}, and starts by listening to you.' },
+  bouton: { fr: 'Estimer mon identité', en: 'Estimate my identity' },
 }
 
 /** Ce qu'un lecteur d'écran dit de chaque icône : le nom du fichier n'a ni accent ni anglais. */

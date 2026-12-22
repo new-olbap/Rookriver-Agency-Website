@@ -3,25 +3,22 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { faq as T, type Question } from '@/content/faq'
 import { nomsRoutes } from '@/content/routes'
 import type { Lang } from '@/lib/i18n'
-import { borner, useImage, useReduit } from '@/lib/mouvement'
+import { borner, observerTaille, useImage, useReduit } from '@/lib/mouvement'
 import { Bouton } from '../Bouton'
 import { Section } from '../Eau'
 import { Icone } from '../Icone'
 import { Lien } from '../Lien'
 import { Titre } from '../Titre'
-import { lire } from './lire'
+import { lire, repond } from './lire'
 import { riviere, type Cote } from './riviere'
 import s from './Sonde.module.css'
-
-const nu = (x: string) => x.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 
 export function Sonde({ lang }: { lang: Lang }) {
   const bloc = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), poulie = useRef<SVGGElement>(null), eau = useRef<ReturnType<typeof riviere>>(null)
   const mesures = useRef<{ cotes: Cote[]; lit: number }>(null)
   const [mot, setMot] = useState('')
   const reduit = useReduit()
-  const dit = (q: Question) => nu(q.q[lang] + ' ' + lire(q.r[lang], lang)), cle = nu(mot.trim())
-  const garde = (q: Question) => cle.split(/\s+/).every(m => dit(q).includes(m)), n = T.niveaux.reduce((k, v) => k + v.questions.filter(garde).length, 0)
+  const cle = mot.trim(), garde = (q: Question) => repond(q, mot, lang), n = T.niveaux.reduce((k, v) => k + v.questions.filter(garde).length, 0)
 
   // un lien vers une question l'ouvre
   useEffect(() => {
@@ -33,10 +30,11 @@ export function Sonde({ lang }: { lang: Lang }) {
     eau.current = riviere(getComputedStyle(document.documentElement).getPropertyValue('--police-affiche') || 'sans-serif')
     const b = bloc.current!, c = toile.current!, mesurer = () => {
       const d = Math.min(1.5, devicePixelRatio), S = [...b.querySelectorAll<HTMLElement>('[data-m]')], lit = b.offsetHeight - Math.min(230, innerHeight * .26)
-      c.width = Math.round(c.clientWidth * d); c.height = Math.round(c.clientHeight * d)
+      // redimensionner vide la toile : une question qui s'ouvre ne doit pas éteindre l'eau
+      const w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
       mesures.current = { lit, cotes: [...S.map((e, i) => ({ y: i ? e.parentElement!.offsetTop + 90 : 0, m: Number(e.dataset.m) })), { y: b.offsetHeight + 400, m: 14 }] }
     }
-    const ro = new ResizeObserver(mesurer); ro.observe(b); ro.observe(c)
+    const ro = observerTaille(mesurer); ro.observe(b); ro.observe(c)
     return () => ro.disconnect()
   }, [reduit])
   useImage(bloc, (t, dt) => {
@@ -88,7 +86,7 @@ export function Sonde({ lang }: { lang: Lang }) {
         })}
         <Section theme="nuit" className={s.fond} style={{ '--bouteille': 1 } as CSSProperties}>
           <div className={s.contenu}>
-            {cle && n < 18 && <button className={s.effacer} onClick={() => setMot('')}>{T.effacer[lang]}</button>}
+            {cle && n < 18 && <button className={s.effacer} onClick={() => { setMot(''); document.getElementById('mot')!.focus() }}>{T.effacer[lang]}</button>}
             <Titre taille={2}>{T.fond[lang]}</Titre>
             <p className="chapo">{T.fondTexte[lang]}</p>
             <Bouton vers="contact" suite="?sujet=question" grand>{T.poser[lang]}</Bouton>

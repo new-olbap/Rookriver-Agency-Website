@@ -9,6 +9,7 @@ import { jsonLd, SITE } from '@/lib/seo'
 import { Curseur } from '@/components/Curseur'
 import { Demontage } from '@/components/Demontage'
 import { Entete } from '@/components/Entete'
+import { Fonderie } from '@/components/Fonderie'
 import { Pied } from '@/components/Pied'
 import { Vie } from '@/components/Vie'
 import '../globals.css'
@@ -56,6 +57,7 @@ export default async function MiseEnPage({ children, params }: LayoutProps<'/[la
           <Vie />
           <Curseur />
           <Demontage />
+          <Fonderie />
         </Contexte>
         {/* mesure d'audience sans cookie, éteinte par défaut : Plausible lit data-domain, Umami data-website-id */}
         {MESURE && <script defer src={MESURE} data-domain={process.env.NEXT_PUBLIC_MESURE_SITE} data-website-id={process.env.NEXT_PUBLIC_MESURE_SITE} />}

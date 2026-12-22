@@ -24,5 +24,6 @@ export async function POST(req: Request) {
 
   const reference = 'RR-' + randomBytes(4).toString('hex').toUpperCase()
   const etat = await remettre({ ...v.demande, reference, recu: new Date().toISOString(), fichiers })
+  if (etat === 'livre_sans_fichiers') return rendre({ etat: 'livre', reference, sansFichiers: true }, 200)
   return etat === 'livre' ? rendre({ etat, reference }, 200) : rendre({ etat }, etat === 'non_configure' ? 503 : 502)
 }

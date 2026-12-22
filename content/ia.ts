@@ -21,6 +21,8 @@ export const ouverture = {
   poser: { fr: 'Posez une question à cet atelier de vélos', en: 'Ask this bike workshop a question' }, exemple: { fr: 'Combien coûte une révision ?', en: 'How much is a service?' },
   envoyer: { fr: 'Chercher', en: 'Search' }, cherche: { fr: 'Le meuble tourne…', en: 'The cabinet is turning…' },
   vide: { fr: 'Écrivez d’abord une question.', en: 'Type a question first.' },
+  longue: { fr: 'Deux cents caractères au plus : la suite n’est pas lue.', en: 'Two hundred characters at most: the rest is not read.' },
+  arreter: { fr: 'Arrêter la réponse', en: 'Stop the answer' },
   demo: { fr: 'Démonstration : recherche dans cinq documents d’exemple, sans intelligence artificielle. L’atelier est fictif. Les réponses aux quatre questions prêtes ont été écrites à la main ; pour les vôtres, la phrase trouvée est recopiée telle quelle.', en: 'Demo: a search through five sample documents, with no artificial intelligence. The workshop is fictional. Answers to the four ready-made questions were written by hand; for yours, the sentence found is copied as is.' },
   vraie: { fr: 'Réponse rédigée par une vraie IA, à partir de cinq documents d’exemple. L’atelier est fictif.', en: 'Answer written by a real AI, from five sample documents. The workshop is fictional.' },
   repli: { fr: 'L’IA n’a pas répondu. Voici ce que trouve la recherche simple, sans IA.', en: 'The AI did not answer. Here is what the plain search finds, without AI.' },

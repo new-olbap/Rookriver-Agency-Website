@@ -11,3 +11,4 @@
 .manque { font-size: var(--t-chapo); }
 .prix { font-weight: 650; font-size: 1.2rem; color: var(--fort); }
 @media (max-width: 760px) { .phrase { gap: 1.5rem; font-size: 1.85rem; } .phrase label:nth-child(n) { margin-left: 0; } .phrase label span { display: block; } }
+:global(html:not(.js)) .trouver { display: none; }

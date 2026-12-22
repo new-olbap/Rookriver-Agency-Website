@@ -16,6 +16,6 @@ export function Liste({ lang }: { lang: Lang }) {
       <h3>{T.noms.autos[lang]}</h3><ul>{M.autos[lang].map(x => <li key={x}>{x}</li>)}</ul>
       <h3>{T.noms.ia[lang]}</h3><p>{M.ia[lang]}</p>
       <h3>{T.noms.parcours[lang]}</h3><p>{M.parcours[lang]}</p>
-      <h3>{T.prix.titre[lang]}</h3><p>{fourchette(d.cuivre, lang)} {T.prix.une[lang]}. {fourchette(d.eau, lang)} {T.prix.mois[lang]}. {ui.estimation[lang]} <a href={href(lang, 'configurateur') + '?' + versAdresse(c)}>{T.prix.bouton[lang]}</a></p>
+      <h3>{T.prix.titre[lang]}</h3><p>{fourchette(d.cuivre, lang)} {T.prix.une[lang]}. {fourchette(d.eau, lang)} {T.prix.mois[lang]}. {ui.estimation[lang]} <a href={href(lang, 'configurateur') + '?' + versAdresse(c)}>{T.prix.bouton[lang].replace('{m}', M.pour[lang])}</a></p>
     </article> })}</section>
 }

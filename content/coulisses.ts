@@ -50,6 +50,7 @@ export const coulisses = {
       { cle: 'clavier', q: { fr: 'Et sans souris ?', en: 'What about no mouse?' }, r: { fr: 'Appuyez sur la touche Tab : chaque lien, chaque bouton et chaque jeu s’atteint au clavier.', en: 'Press the Tab key: every link, every button and every game can be reached from the keyboard.' } },
       { cle: 'script', q: { fr: 'Et si le code ne charge pas ?', en: 'What if the code never loads?' }, r: { fr: 'Les textes, les prix et les liens sont déjà dans la page. Il manque les jeux et les calculs, pas l’essentiel. Abaissez le levier : la page des tarifs s’ouvre ici, sans une ligne de JavaScript.', en: 'The words, the prices and the links are already in the page. Games and calculators are missing, not the essentials. Pull the lever: the pricing page opens here, without a single line of JavaScript.' }, b: [{ fr: 'Couper le code', en: 'Switch off the code' }, { fr: 'Refermer l’essai', en: 'Close the test' }] },
     ] as { cle: string; q: L; r: L; b?: [L, L] }[],
+    sans: { fr: 'Votre appareil ne dessine pas en 3D ici. L’image fixe reste, et la page tient.', en: 'Your device cannot draw 3D here. The still image stays, and the page holds.' },
     tab: { fr: 'Tab', en: 'Tab' },
     cadre: { fr: 'La page des tarifs, sans JavaScript', en: 'The pricing page, without JavaScript' },
     bilan: { fr: ['Tout est allumé.', 'Une coupure. La page tient.', 'Deux coupures. La page tient.', 'Trois coupures. La page tient.', 'Tout est coupé. La page tient.'], en: ['Everything is on.', 'One thing off. The page holds.', 'Two things off. The page holds.', 'Three things off. The page holds.', 'Everything is off. The page holds.'] } as L<string[]>,
@@ -73,6 +74,8 @@ export const coulisses = {
   fin: {
     titre: { fr: 'À vous de\nla démonter.', en: 'Your turn to\ntake it apart.' },
     chapo: { fr: 'La page se soulève, étage par étage. Faites-la tourner.', en: 'The page lifts off, floor by floor. Turn it around.' },
+    // indice de la fonderie (components/Fonderie.tsx)
+    secret: { fr: 'Il reste une pièce que nous n’avons pas montrée. Elle s’ouvre au clavier, sur n’importe quelle page : tapez le nom du métal de la tour. Sur téléphone, cherchez-le dans le menu.', en: 'There is one more room we have not shown you. It opens from the keyboard, on any page: type the name of the metal the tower is made of. On a phone, search for it in the menu.' },
     demonter: { fr: 'Démonter cette page', en: 'Take this page apart' },
     contact: { fr: 'Demander la même chose', en: 'Ask for the same' },
   },

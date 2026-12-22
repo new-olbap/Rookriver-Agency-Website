@@ -30,7 +30,7 @@ export default function Vitrine({ lang }: { lang: Lang }) {
           <h3>{M.a[lang]}</h3>
           <ul>{M.l[lang].map(l => <li key={l}>{l}</li>)}</ul>
           <form onSubmit={envoyer} noValidate>
-            <label className={c.champ}>{T.prenom[lang]}<input name="prenom" value={prenom} maxLength={24} onChange={e => { setPrenom(e.target.value); setErr('') }} aria-invalid={err === 'prenom'} aria-describedby="vitrine-err" autoComplete="off" /></label>
+            <label className={c.champ}>{T.prenom[lang]}<input name="prenom" data-suite="" value={prenom} maxLength={24} onChange={e => { setPrenom(e.target.value); setErr('') }} aria-invalid={err === 'prenom'} aria-describedby="vitrine-err" autoComplete="off" /></label>
             <label className={c.champ}>{M.q[lang]}<textarea name="texte" rows={2} value={texte} maxLength={140} onChange={e => { setTexte(e.target.value); setErr('') }} aria-invalid={err === 'texte'} aria-describedby="vitrine-err" /></label>
             <p id="vitrine-err" className={c.erreur} aria-live="assertive">{err && (err === 'prenom' ? T.errPrenom : T.errTexte)[lang]}</p>
             <button className={c.bouton}>{T.envoyer[lang]}</button>

@@ -18,7 +18,7 @@ export function Telephone({ m, lang, etape, r, erreur, repondre, suivre, sauter,
   const S = metiers[m].simu, t = moment(m, etape, r, lang), resto = m === 'restaurant', [f, e, a] = metiers[m].teinte
   const ecran = useRef<HTMLDivElement>(null), dedans = useRef(false)
   // le bouton qu'on vient de presser a disparu : on garde le lecteur d'écran et le clavier dans le téléphone
-  useEffect(() => { if (dedans.current) ecran.current?.querySelector<HTMLElement>('[data-tete]')?.focus({ preventScroll: true }); ecran.current?.scrollTo(0, etape > 3 ? 9999 : 0) }, [etape])
+  useEffect(() => { if (dedans.current && document.activeElement === document.body) ecran.current?.querySelector<HTMLElement>('[data-tete]')?.focus({ preventScroll: true }); ecran.current?.scrollTo(0, etape > 3 ? 9999 : 0) }, [etape])
   useEffect(() => { if (erreur) ecran.current?.querySelector<HTMLElement>(`[data-champ='${erreur}'] :is(input, button:not(:disabled))`)?.focus() }, [erreur])
   const dire = (c: Champ) => erreur === c && <p className={s.erreur} role="alert"><Icone nom="fermer" taille="1em" />{T.erreurs[c][lang]}</p>
   const tete = (x: string) => <h3 tabIndex={-1} data-tete>{x}</h3>
@@ -42,7 +42,7 @@ export function Telephone({ m, lang, etape, r, erreur, repondre, suivre, sauter,
     </>,
     <>
       {tete(resto ? S.bouton[lang] : S.offres[lang][r.offre])}
-      {S.n && <div className={s.nombre}><span id="combien">{S.n.nom[lang]}</span><button aria-label={`${S.n.nom[lang]} : -1`} disabled={r.n < 2} onClick={() => repondre({ n: r.n - 1 })}><Icone nom="moins" /></button><output aria-labelledby="combien">{r.n}</output><button aria-label={`${S.n.nom[lang]} : +1`} disabled={r.n >= S.n.max} onClick={() => repondre({ n: r.n + 1 })}><Icone nom="plus" /></button></div>}
+      {S.n && <div className={s.nombre}><span id="combien">{S.n.nom[lang]}</span><button aria-label={`${S.n.nom[lang]} : -1`} aria-disabled={r.n < 2} onClick={() => repondre({ n: Math.max(1, r.n - 1) })}><Icone nom="moins" /></button><output aria-labelledby="combien">{r.n}</output><button aria-label={`${S.n.nom[lang]} : +1`} aria-disabled={r.n >= S.n.max} onClick={() => repondre({ n: Math.min(S.n!.max, r.n + 1) })}><Icone nom="plus" /></button></div>}
       <fieldset><legend>{T.tel.jour[lang]}</legend><div className={s.jours}>{jours[lang].map((j, i) => <button key={j} aria-pressed={r.jour === i} onClick={() => repondre({ jour: i, ...(r.creneau != null && !resto && pris(i, r.creneau) && { creneau: null }) })}>{j}</button>)}</div></fieldset>
       <fieldset data-champ="creneau"><legend>{S.choisir[lang]}</legend><div className={`${s.heures} ${S.creneaux[lang][0].length > 8 ? s.longs : ''}`}>{S.creneaux[lang].map((c, i) => { const non = !resto && pris(r.jour, i); return <button key={c} disabled={non} aria-pressed={r.creneau === i} onClick={() => repondre({ creneau: i })}>{c}{non && <span className="vh"> {T.tel.prise[lang]}</span>}</button> })}</div>{dire('creneau')}</fieldset>
       {resto && r.creneau != null && <fieldset data-champ="table"><legend>{T.tel.table[lang]}</legend>

@@ -1,13 +1,11 @@
 /* Sans JavaScript ou en mouvement réduit, tout est visible d'emblée. */
-@media (prefers-reduced-motion: no-preference) {
-  /* opacity plutôt que la première image de l'animation : un élément entièrement masqué par clip-path n'est jamais « vu », et visibility le retirerait du clavier */
-  :global(.js:not([data-reduit])) .r:not([data-vu]) { animation: none !important; opacity: 0; }
-  :global(.js:not([data-reduit])) .pose { animation: pose .75s var(--d) var(--tour) both; }
-  :global(.js:not([data-reduit])) .monte { animation: monte 1.3s var(--d) var(--riviere) both; }
-  :global(.js:not([data-reduit])) .bascule { animation: bascule 1.1s var(--d) var(--riviere) both; transform-origin: 50% 100%; }
-  :global(.js:not([data-reduit])) .tire { animation: tire .9s var(--d) var(--tour) both; }
-  :global(.js:not([data-reduit])) .trace { animation: trace .9s var(--d) var(--tour) both; transform-origin: 0 50%; }
-}
+/* opacity plutôt que la première image de l'animation : un élément entièrement masqué par clip-path n'est jamais « vu », et visibility le retirerait du clavier */
+:global(.js:not([data-reduit])) .r:not([data-vu]) { animation: none !important; opacity: 0; }
+:global(.js:not([data-reduit])) .pose { animation: pose .75s var(--d) var(--tour) both; }
+:global(.js:not([data-reduit])) .monte { animation: monte 1.3s var(--d) var(--riviere) both; }
+:global(.js:not([data-reduit])) .bascule { animation: bascule 1.1s var(--d) var(--riviere) both; transform-origin: 50% 100%; }
+:global(.js:not([data-reduit])) .tire { animation: tire .9s var(--d) var(--tour) both; }
+:global(.js:not([data-reduit])) .trace { animation: trace .9s var(--d) var(--tour) both; transform-origin: 0 50%; }
 @keyframes pose { from { translate: calc(-12.5vw * var(--sens, 1)) 0; clip-path: inset(-5% -5% -5% calc(50% + 50% * var(--sens, 1))); } to { translate: 0; clip-path: inset(-5%); } }
 @keyframes monte {
   from { clip-path: polygon(0 100%, 12% 100%, 25% 100%, 37% 100%, 50% 100%, 62% 100%, 75% 100%, 87% 100%, 100% 100%, 100% 101%, 0 101%); translate: 0 1.6rem; }

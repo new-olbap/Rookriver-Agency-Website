@@ -12,6 +12,6 @@ test('un lien partagé rend exactement les mêmes réglages', () => {
 test('une adresse trafiquée ne passe pas', () => {
   const c = { cle: 'h', nom: { fr: '', en: '' }, type: 'curseur', min: 0, max: 10, pas: .5, defaut: 1 } as const
   assert.equal(valide(c, '9999'), 10); assert.equal(valide(c, 'abc'), null); assert.equal(valide(c, ''), null); assert.equal(valide(c, '3.26'), 3.5)
-  const t = { cle: 'm', nom: { fr: '', en: '' }, type: 'texte', max: 5, defaut: '' } as const
+  const t = { cle: 'm', nom: { fr: '', en: '' }, type: 'texte', max: 5, defaut: '', idees: [] } as const
   assert.equal(valide(t, 'abcdefgh'), 'abcde'); assert.equal(valide(t, 'a\u0000b\u202ec'), 'abc')
 })

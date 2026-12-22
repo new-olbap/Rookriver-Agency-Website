@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type Keyboard
 import { ui } from '@/content/interface'
 import { projets } from '@/content/projets'
 import type { Lang } from '@/lib/i18n'
-import { borner, progression, suivre } from '@/lib/mouvement'
+import { borner, observerTaille, progression, suivre } from '@/lib/mouvement'
 import { heureLocale, usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { encre } from './encre'
@@ -77,7 +77,7 @@ export function Banc({ lang }: { lang: Lang }) {
   // le relief de chaque note se calcule l'un après l'autre, le premier d'abord
   useEffect(() => {
     let vivant = true; const e = etat.current; e.titre = titre.current; e.chaqueImage = chaqueImage
-    const ro = new ResizeObserver(() => { mesurer(); chaqueImage(0) }); ro.observe(plateau.current!)
+    const ro = observerTaille(() => { mesurer(); chaqueImage(0) }); ro.observe(plateau.current!)
     ;(async () => {
       mesurer(); await document.fonts.load('900 40px ' + plan.current!.police).catch(() => {}); if (!vivant) return
       mesurer(); chaqueImage(0)
@@ -118,7 +118,7 @@ export function Banc({ lang }: { lang: Lang }) {
     setOccupe(true); setMessage(t.enCours[lang])
     const l = await tailler(encre(mot, plan.current!.police), 128, 72, tailleSelon(i, innerWidth < 860))
     mots.current[i] = mot; etat.current.lentilles[i] = l; etat.current.version++; useMaison.getState().regler({ mot }); setOccupe(false); setLus(x => x.with(i, mot))
-    montrer(); but.current.dit = true; setMessage(t.taille[lang]); jouer('cuivre'); (document.activeElement as HTMLElement)?.blur?.()
+    montrer(); but.current.dit = true; setMessage(t.taille[lang]); jouer('cuivre'); glissiere.current?.focus({ preventScroll: true }) // le clavier du téléphone se ferme, et les flèches déplacent la lampe
   }
 
   const vivante = !pret || webgl

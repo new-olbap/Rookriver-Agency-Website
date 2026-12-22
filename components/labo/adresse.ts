@@ -24,5 +24,5 @@ export function ecrire(x: Experience, v: Valeurs, premiere: boolean) {
   return ''
 }
 export function auHasard(x: Experience, r = Math.random): Valeurs {
-  return Object.fromEntries(x.params.flatMap(p => p.type === 'curseur' ? [[p.cle, valide(p, String(p.min + r() * (p.max - p.min)))!]] : p.type === 'choix' ? [[p.cle, p.options[Math.floor(r() * p.options.length)].v]] : []))
+  return Object.fromEntries(x.params.flatMap(p => p.type === 'curseur' ? [[p.cle, valide(p, String(p.min + r() * (p.max - p.min)))!]] : p.type === 'choix' ? [[p.cle, p.options[Math.floor(r() * p.options.length)].v]] : p.type === 'texte' ? [[p.cle, p.idees[Math.floor(r() * p.idees.length)]]] : []))
 }

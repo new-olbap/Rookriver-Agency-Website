@@ -137,6 +137,8 @@ export const constructeur = {
   garde: { fr: 'Les textes et les dessins sont des exemples. Rien n’est envoyé.', en: 'Text and drawings are examples. Nothing is sent.' },
   choisir: { fr: 'Choisissez un style', en: 'Choose a style' }, reglages: { fr: 'Réglages', en: 'Settings' },
   couleur: { fr: 'Couleur dominante', en: 'Main colour' }, origine: { fr: 'Celle du style', en: 'The style’s own' }, votre: { fr: 'La vôtre', en: 'Your own' },
+  lettres: { fr: 'Lettres des titres', en: 'Heading letters' }, lettresOrigine: { fr: 'Celles du style', en: 'The style’s own' },
+  lettresNoms: { minimaliste: { fr: 'Nettes', en: 'Clean' }, corporate: { fr: 'Solides', en: 'Sturdy' }, editorial: { fr: 'Hautes', en: 'Tall' }, organique: { fr: 'Rondes', en: 'Round' }, creatif: { fr: 'Fondues', en: 'Melting' }, luxe: { fr: 'Fines', en: 'Fine' }, futuriste: { fr: 'En points', en: 'Dotted' }, immersif: { fr: 'Larges', en: 'Wide' } } as Record<Style, L>,
   densite: { fr: 'Espace', en: 'Spacing' }, aere: { fr: 'Aéré', en: 'Airy' }, serre: { fr: 'Serré', en: 'Tight' },
   anim: { fr: 'Animation', en: 'Motion' }, anims: { fr: ['Aucune', 'Discrète', 'Franche'], en: ['None', 'Subtle', 'Bold'] } as L<string[]>,
   format: { fr: 'Écran', en: 'Screen' }, formats: { fr: ['Ordinateur', 'Téléphone'], en: ['Computer', 'Phone'] } as L<string[]>,

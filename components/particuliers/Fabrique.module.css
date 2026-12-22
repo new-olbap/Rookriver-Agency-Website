@@ -17,12 +17,16 @@
 .apercu { grid-column: 4 / -1; margin-right: calc(var(--marge) * -1); display: grid; gap: .8rem; align-content: start; min-width: 0; scroll-margin-top: 6rem; animation: tire .8s .12s var(--tour) both; }
 .essai { font-size: var(--t-4); color: var(--fort); }
 .apercu > :last-child { padding-right: var(--marge); }
+@media (scripting: none) {
+  .apercu, .cas input { display: none; } .dit { position: static; grid-column: 1 / 6; }
+  .cas label, .cas label:has(:checked) { color: var(--fort); cursor: auto; } .cas label::before { display: none; } .cas label:has(:checked) span { translate: none; }
+}
 @keyframes pose { from { translate: -8vw 0; clip-path: inset(-5% 100% -10% 0); } to { translate: 0; clip-path: inset(-5% -5% -10% -5%); } }
 @keyframes tire { from { translate: 14vw 0; } to { translate: 0; } }
 @media (max-width: 1100px) and (min-width: 861px) { .dit { grid-column: 1 / 4; } .texte { min-height: 6em; } }
 @media (max-width: 860px) {
   .fabrique { padding-block: 3.5rem 7rem; }
-  .titre { font-size: clamp(2.3rem, 10.6vw, 4rem); margin-bottom: 1.6rem; }
+  .titre { font-size: clamp(min(2.3rem, 12vw), 10.6vw, 4rem); margin-bottom: 1.6rem; }
   .dit, .apercu { grid-column: 1 / -1; }
   .dit { position: static; gap: 1.6rem; margin-bottom: 2.6rem; }
   .cas label { font-size: 1.35rem; border-bottom: 1px solid var(--ligne); min-height: 3rem; }

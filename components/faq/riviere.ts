@@ -60,6 +60,7 @@ export function riviere(police: string) {
       // la sonde
       const but = borner(haut + h * (etroit ? .5 : .6), 60, lit - 34), y0 = y; y = suivre(y, but, 3.2, dt); const vy = (y - y0) / Math.max(dt, .001)
       vx += (-x * 9 - vx * 1.1 + vy * .05 * Math.sin(t * 2.1) + Math.sin(t * .7) * 5) * dt; x += vx * dt
+      const large = etroit ? 12 : l * .07; if (Math.abs(x) > large) { x = Math.sign(x) * large; vx *= -.3 } // la ligne ne passe jamais sur le texte
       const touche = y > lit - 40; if (touche && !pose) for (let k = 0; k < 26; k++) V.push({ x: rx + x + (r() - .5) * 30, y: lit - 4, vx: (r() - .5) * 90, vy: -10 - r() * 34, r: 8 + r() * 18, vie: 1 }); pose = touche
       bulle -= dt; if (vy > 160 && bulle < 0) { bulle = .09; B.push({ x: rx + x + (r() - .5) * 16, y: y - 20, vx: 0, vy: -50 - r() * 40, r: 1.6 + r() * 3.6, vie: 1 }) }
       g.lineWidth = 1.2; for (const b of B) { b.vie -= dt * .5; b.y += b.vy * dt; g.strokeStyle = `rgb(236 250 243 / ${(b.vie * .7).toFixed(2)})`; g.beginPath(); g.arc(b.x + Math.sin(b.y * .06) * 4, b.y, b.r, 0, 7); g.stroke() }

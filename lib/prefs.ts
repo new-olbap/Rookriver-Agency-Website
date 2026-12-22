@@ -13,7 +13,6 @@ type Prefs = {
   heure: 'auto' | Heure
   mouvement: 'auto' | 'reduit' | 'complet'
   son: boolean
-  creatif: boolean
   visites: number
   /** état déduit, non conservé */
   palier: Palier
@@ -27,11 +26,11 @@ type Prefs = {
 export const usePrefs = create<Prefs>()(
   persist(
     set => ({
-      qualite: 'auto', heure: 'auto', mouvement: 'auto', son: false, creatif: false, visites: 0,
+      qualite: 'auto', heure: 'auto', mouvement: 'auto', son: false, visites: 0,
       palier: 'equilibre', palierAuto: 'equilibre', webgl: true, reduit: false, pret: false,
       regler: p => set(s => { const n = { ...s, ...p }; return { ...p, palier: n.qualite === 'auto' ? n.palierAuto : n.qualite } }),
     }),
-    { name: 'rr-prefs', partialize: ({ qualite, heure, mouvement, son, creatif, visites }) => ({ qualite, heure, mouvement, son, creatif, visites }) },
+    { name: 'rr-prefs', partialize: ({ qualite, heure, mouvement, son, visites }) => ({ qualite, heure, mouvement, son, visites }) },
   ),
 )
 

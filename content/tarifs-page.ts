@@ -15,7 +15,7 @@ export const T = {
   glisser: { fr: 'Glisser', en: 'Drag' }, retirer: { fr: 'Retirer', en: 'Take out' },
   filet: { fr: 'Chaque mois, à part', en: 'Monthly, kept apart' },
   choisir: { fr: 'Prenez vos blocs.', en: 'Pick your blocks.' },
-  choisirAide: { fr: 'Cochez, ou faites glisser jusque dans l’eau. Pour en retirer un, décochez-le ou sortez-le du bassin.', en: 'Tick one, or drag it into the water. To remove it, untick it or pull it out of the tank.' },
+  choisirAide: { fr: 'Cochez, ou faites glisser jusque dans l’eau. Pour en retirer un, décochez-le ou sortez-le du bassin. Au doigt, gardez le bloc appuyé un instant avant de le tirer.', en: 'Tick one, or drag it into the water. To remove it, untick it or pull it out of the tank. On a touch screen, hold the block for a moment before you drag it.' },
   projets: { fr: 'Ce qu’on construit', en: 'What we build' }, options: { fr: 'Ce qu’on ajoute', en: 'What we add' }, reglages: { fr: 'La taille et le style', en: 'Size and style' },
   pages: { fr: 'Nombre de pages', en: 'Number of pages' }, moins: { fr: 'Une page de moins', en: 'One page fewer' }, plus: { fr: 'Une page de plus', en: 'One more page' }, sansPages: { fr: 'Aucun projet posé ne se compte en pages.', en: 'None of your projects is priced by the page.' },
   style: { fr: 'Style', en: 'Style' },
@@ -75,7 +75,7 @@ export const T = {
     tailles: { 1: { fr: 'une seule page', en: 'a single page' }, 3: { fr: 'deux ou trois pages', en: 'two or three pages' }, 6: { fr: 'une demi-douzaine de pages', en: 'half a dozen pages' }, 12: { fr: 'une douzaine de pages', en: 'a dozen pages' } } as Record<number, L>,
     envies: { clair: { fr: 'que ce soit simple et clair', en: 'that it is simple and clear' }, unique: { fr: 'que ça ne ressemble qu’à moi', en: 'that it looks like me and no one else' }, marquant: { fr: 'qu’on en reparle le lendemain', en: 'that people bring it up the next day' } } satisfies Record<keyof typeof envies, L>,
     manque: { fr: 'Complétez la phrase, la réponse s’écrit ici.', en: 'Finish the sentence and the answer appears here.' },
-    offre: { fr: 'Partez de {x}.', en: 'Start from {x}.' }, bloc: { fr: 'Un bloc seul suffit.', en: 'A single block will do.' },
+    offre: { fr: 'Partez de l’offre {x}.', en: 'Start from {x}.' }, bloc: { fr: 'Un bloc seul suffit.', en: 'A single block will do.' },
     raisons: {
       seul: { fr: 'Aucune des quatre offres n’est faite pour ça, et ce n’est pas grave : ce travail se commande tout seul.', en: 'None of the four offers is made for this, and that is fine: this work can be ordered on its own.' },
       application: { fr: 'Parce qu’une application se dessine autour de votre façon de travailler : aucune taille toute faite ne lui va.', en: 'Because an app is drawn around the way you work, and no ready-made size fits.' },
@@ -119,7 +119,7 @@ export const T = {
     acompte: { fr: 'à la commande', en: 'when you order' }, acompteTexte: { fr: 'Cet acompte lance le travail, une fois le devis signé.', en: 'This deposit starts the work, once the quote is signed.' },
     reste: { fr: 'aux dates écrites dans le devis', en: 'on the dates written in the quote' }, resteTexte: { fr: 'Combien de fois, et à quel moment : c’est fixé avant de commencer.', en: 'How many payments, and when: it is settled before we start.' },
     sur: { fr: 'Avec votre bassin actuel, l’acompte irait {x}.', en: 'With your tank as it stands, the deposit would be {x}.' },
-    non: { fr: 'Le paiement en ligne n’est pas activé. Vous ne pouvez rien payer sur ce site, même par erreur.', en: 'Online payment is not switched on. You cannot pay for anything on this site, even by accident.' },
+    non: { fr: 'Vous ne pouvez rien payer depuis cette page, même par erreur. Aucun paiement n’est encaissé sur ce site sans un lien envoyé par le studio.', en: 'You cannot pay for anything from this page, even by accident. No payment is taken on this site without a link sent by the studio.' },
   },
 
   questions: {

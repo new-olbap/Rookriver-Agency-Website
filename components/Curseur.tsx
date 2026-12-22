@@ -5,7 +5,7 @@ import { animer, pointeur, suivre } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import s from './Curseur.module.css'
 
-/** Une goutte suit le pointeur et porte un mot quand il y a un geste à faire : data-curseur="Glisser". Le curseur du système reste visible. */
+/** Une goutte suit le pointeur. Elle porte un mot quand il y a un geste à faire (data-curseur="Glisser"), s'ouvre en onde sur un lien, se dresse sur un champ. Le curseur du système reste visible. */
 export function Curseur() {
   const ref = useRef<HTMLDivElement>(null), mot = useRef<HTMLSpanElement>(null)
   const reduit = usePrefs(p => p.reduit), chemin = usePathname()
@@ -14,9 +14,9 @@ export function Curseur() {
     const el = ref.current!
     let x = -99, y = -99, vx = 0, vy = 0, presse = 0
     const survol = (e: Event) => {
-      const c = (e.target as Element | null)?.closest?.<HTMLElement>('[data-curseur]')
-      if (c?.dataset.curseur) mot.current!.textContent = c.dataset.curseur
-      el.toggleAttribute('data-mot', !!c?.dataset.curseur)
+      const c = e.target as Element, m = c.closest?.<HTMLElement>('[data-curseur]')?.dataset.curseur
+      if (m) mot.current!.textContent = m
+      el.dataset.sur = m ? 'mot' : c.closest?.('textarea, input:is([type=text], [type=email], [type=tel], [type=search], :not([type]))') ? 'champ' : c.closest?.('a, button, select, summary, label, input') ? 'lien' : ''
     }
     const bas = () => { presse = 1 }, haut = () => { presse = 0 }
     addEventListener('pointerover', survol, { passive: true }); addEventListener('pointerdown', bas); addEventListener('pointerup', haut)
@@ -32,6 +32,6 @@ export function Curseur() {
     })
     return () => { stop(); removeEventListener('pointerover', survol); removeEventListener('pointerdown', bas); removeEventListener('pointerup', haut) }
   }, [reduit])
-  useEffect(() => { ref.current?.removeAttribute('data-mot') }, [chemin])
+  useEffect(() => { ref.current?.removeAttribute('data-sur') }, [chemin])
   return <div ref={ref} className={s.curseur} aria-hidden="true"><i /><span ref={mot} /></div>
 }

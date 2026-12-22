@@ -9,6 +9,14 @@ import s from './Scene.module.css'
 /** côté long de la simulation, pas d'années par image, définition au plus */
 const PALIERS: Record<Palier, [number, number, number]> = { performance: [512, 20, 1], equilibre: [768, 32, 1.5], cinema: [1024, 40, 2] }
 
+/** ce qu'on répond au bouton d'inclinaison */
+const DITS = {
+  oui: { fr: 'Inclinez le téléphone : la lumière glisse sur le cuivre.', en: 'Tilt the phone: light slides over the copper.' },
+  fini: { fr: 'La lumière suit de nouveau votre doigt.', en: 'Light follows your finger again.' },
+  refus: { fr: 'Votre téléphone a refusé de donner son inclinaison. Le doigt marche toujours.', en: 'Your phone refused to share its tilt. Your finger still works.' },
+  rien: { fr: 'Cet appareil n’indique pas son inclinaison.', en: 'This device does not report its tilt.' },
+}
+
 /** ce que l'image montre, pour qui ne la voit pas */
 const decrire = (ans: number, en: boolean) => en
   ? `Hammered copper sheet aged ${ans} ${ans === 1 ? 'year' : 'years'}: ${ans < 1 ? 'bare pink metal reflecting a large window' : ans < 9 ? 'reddened metal, browning in the hollows' : ans < 25 ? 'brown metal, first green streaks where the water runs' : ans < 50 ? 'green spreading everywhere, a tower and a river showing through as brown metal' : 'thick green crust, with a tower and a river showing through'}. Below, the wall takes the stains.`
@@ -41,9 +49,8 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     const ro = new ResizeObserver(() => { if (Math.abs(d.clientWidth / Math.max(1, d.clientHeight) / x.ratio - 1) > .03) setVersion(k => k + 1); else if (reduit) fixe(); else m.current.retaille = true })
     ro.observe(d)
     const perdu = (e: Event) => e.preventDefault(), rendu = () => setVersion(k => k + 1)
-    const pencher = (e: DeviceOrientationEvent) => { if (e.gamma !== null && e.beta !== null) m.current.tel = [Math.max(-1, Math.min(1, e.gamma / 28)), Math.max(-1, Math.min(1, (45 - e.beta) / 28))] }
-    c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu); addEventListener('deviceorientation', pencher); document.addEventListener('fullscreenchange', rendu)
-    return () => { ro.disconnect(); document.removeEventListener('fullscreenchange', rendu); c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); removeEventListener('deviceorientation', pencher); moteur.current = null; x.detruire() }
+    c.addEventListener('webglcontextlost', perdu); c.addEventListener('webglcontextrestored', rendu); document.addEventListener('fullscreenchange', rendu)
+    return () => { ro.disconnect(); document.removeEventListener('fullscreenchange', rendu); c.removeEventListener('webglcontextlost', perdu); c.removeEventListener('webglcontextrestored', rendu); moteur.current = null; x.detruire() }
   }, [palier, version, reduit]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useImage(cadre, t => {
@@ -60,6 +67,23 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
     for (let i = 0; i < Math.ceil(dt * 60) && e.auto.length; i++) x.prolonger(e.auto.shift()!)
     x.tourner(dt); x.dessiner()
   }, actif && !reduit && !sans)
+
+  // l'inclinaison : seulement si on la demande, l'iPhone exige un geste et un accord
+  const pencher = useRef((e: DeviceOrientationEvent) => {
+    if (e.gamma === null || e.beta === null) return
+    const a = (screen.orientation?.angle ?? 0) * Math.PI / 180, x = e.gamma * Math.cos(a) + e.beta * Math.sin(a), y = e.beta * Math.cos(a) - e.gamma * Math.sin(a) // téléphone couché : les axes tournent
+    m.current.tel = [Math.max(-1, Math.min(1, x / 28)), Math.max(-1, Math.min(1, (45 - y) / 28))]
+  })
+  const redresser = () => { removeEventListener('deviceorientation', pencher.current); m.current.tel = null }
+  useEffect(() => redresser, [])
+  const incliner = async () => {
+    if (m.current.tel) { redresser(); return DITS.fini }
+    try { if (await (DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> }).requestPermission?.() === 'denied') return DITS.refus } catch { return DITS.refus }
+    addEventListener('deviceorientation', pencher.current)
+    for (let i = 0; i < 12 && !m.current.tel; i++) await new Promise(r => setTimeout(r, 100))
+    if (m.current.tel) return DITS.oui
+    redresser(); return DITS.rien
+  }
 
   const viser = (e: { clientX: number; clientY: number }) => { const r = cadre.current!.getBoundingClientRect(); return moteur.current!.viser(e.clientX - r.left, e.clientY - r.top) }
   const poser = (e: PointerEvent) => {
@@ -79,6 +103,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   useImperativeHandle(ref, () => ({
     image: async () => moteur.current?.image() ?? null,
     action: cle => {
+      if (cle === 'incliner') return incliner()
       const x = moteur.current; if (!x) return
       if (cle === 'neuf') { x.neuve(); if (reduit) fixe() }
       if (cle === 'passer') {

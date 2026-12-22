@@ -3,13 +3,16 @@ import type { L } from '@/lib/i18n'
 /** La page 404 et son jeu. */
 export const cour = {
   sec: { fr: 'Cette page\nest à sec.', en: 'This page\nhas run dry.' },
-  texte: { fr: 'Elle n’existe pas, ou plus. La tour, elle, peut encore ramener l’eau : comme aux échecs, elle file tout droit jusqu’à la première pierre. Menez-la à la source.', en: 'It does not exist, or not any more. The rook can still bring the water back: as in chess, it runs straight ahead until the first stone. Take it to the spring.' },
+  texte: { fr: 'Elle n’existe pas, ou plus.', en: 'It does not exist, or not any more.' },
+  jeu: { fr: 'La tour, elle, peut encore ramener l’eau : comme aux échecs, elle file tout droit jusqu’à la première pierre. Menez-la à la source.', en: 'The rook can still bring the water back: as in chess, it runs straight ahead until the first stone. Take it to the spring.' },
   revenue: { fr: 'L’eau est\nrevenue.', en: 'The water\nis back.' },
   groupe: { fr: 'Déplacer la tour', en: 'Move the rook' },
   sens: [{ fr: 'Vers le haut', en: 'Up' }, { fr: 'Vers la droite', en: 'Right' }, { fr: 'Vers le bas', en: 'Down' }, { fr: 'Vers la gauche', en: 'Left' }],
   annuler: { fr: 'Annuler le coup', en: 'Undo' }, indice: { fr: 'Un indice', en: 'A hint' }, autre: { fr: 'Une autre cour', en: 'Another court' },
   aide: { fr: 'Flèches du clavier, ou clic sur le bassin.', en: 'Arrow keys, or a click on the pool.' },
   doigt: { fr: 'Glissez le doigt, ou touchez une flèche.', en: 'Swipe, or tap an arrow.' },
+  mur: { fr: 'La tour ne peut pas avancer par là.', en: 'The rook cannot move that way.' },
+  source: { fr: 'La source est en', en: 'The spring is on' },
   impasse: { fr: 'D’ici, l’eau ne passera plus. Annulez un coup.', en: 'The water cannot get through from here. Undo a move.' },
   maison: { fr: 'Rentrer à l’accueil', en: 'Back to the home page' },
   sinon: { fr: 'Ou repartez par ici :', en: 'Or start again from here:' }, chercher: { fr: 'Chercher une page', en: 'Search the site' },

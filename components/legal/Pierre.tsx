@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { plein } from '@/lib/gl'
-import { lisser, melanger, pointeur, suivre, useImage } from '@/lib/mouvement'
+import { lisser, melanger, observerTaille, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { Section } from '../Eau'
 import { distances, FRAG } from './gravure'
@@ -31,7 +31,7 @@ export function Pierre({ titre, children }: { titre: string; children: ReactNode
       for (let i = 0; i < D.length; i++) { I.data[i * 4] = Math.min(255, D[i] * creuser); I.data[i * 4 + 3] = 255 }
       x.putImageData(I, 0, 0); tex.current = g.texture(M, tex.current); pret.current = true; m.dataset.grave = ''
     }
-    const ro = new ResizeObserver(graver); document.fonts.ready.then(() => ro.observe(m))
+    const ro = observerTaille(graver); document.fonts.ready.then(() => ro.observe(m))
     return () => { ro.disconnect(); g.detruire(); pret.current = false; tex.current = null; delete m.dataset.grave }
   }, [actif, palier])
 

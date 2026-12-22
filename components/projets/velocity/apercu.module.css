@@ -8,4 +8,5 @@
 .compte { position: absolute; bottom: 5%; left: 6%; font-size: clamp(2.4rem, 11cqmin, 5.5rem); line-height: .85; font-variation-settings: 'wdth' calc(56 + var(--v) * 80), 'wght' 740; }
 .compte small { font-size: 1rem; margin-left: .3em; font-variation-settings: 'wdth' 90, 'wght' 540; }
 .marque { position: absolute; right: 6%; bottom: 6%; font-size: 1rem; font-variation-settings: 'wdth' 104, 'wght' 640; }
-@container (max-aspect-ratio: .85) { .vue .voiture { left: 10%; width: 118%; bottom: 27%; } }
+/* debout, la mention se lit déjà sur l'étiquette posée dessous */
+@container (max-aspect-ratio: .85) { .marque { display: none; } .vue .voiture { left: 10%; width: 118%; bottom: 27%; } }

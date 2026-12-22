@@ -1,12 +1,12 @@
 'use client'
-import { useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { Lang } from '@/lib/i18n'
 import { borner, useImage } from '@/lib/mouvement'
 import { autonomie } from './autonomie'
 import { piste, VMAX } from './monde'
 import { heureTexte, jantes, type Config } from './options'
 import { Profil } from './Profil'
-import { allure, Reglette } from './Reglette'
+import { allure, Reglette, touche } from './Reglette'
 import { textes } from './textes'
 import s from './velocity.module.css'
 
@@ -47,7 +47,8 @@ export function Fiche({ lang, config }: { lang: Lang; config: Config }) {
     pt.current!.setAttribute('transform', `translate(${X(a).toFixed(1)} ${Y(km).toFixed(1)})`); dit.current!.textContent = `${Math.round(km).toLocaleString(lang)} km ${t.a} ${a} km/h`; dit.current!.setAttribute('text-anchor', a > 330 ? 'end' : 'start'); dit.current!.setAttribute('x', a > 330 ? '-4' : '18')
   })
   const L: [string, string][] = [[t.lignes.laque, config.laque.nom[lang]], [t.lignes.jantes, jantes.find(j => j.id === config.jantes)!.nom[lang]], [t.lignes.verre, config.verre.nom[lang]], [t.lignes.feux, config.feux.nom[lang]]]
-  const copier = () => navigator.clipboard.writeText(['VELOCITY', ...L, [t.lignes.heure, heureTexte(piste.h, lang)], [t.lignes.vitesse, `${allure()} km/h`], [t.note]].map(x => typeof x === 'string' ? x : x.join(lang === 'fr' && x.length > 1 ? ' : ' : ': ')).join('\n')).then(() => setEtat('copie'), () => setEtat('echec'))
+  useEffect(() => setEtat(''), [config]) // la fiche a changé : celle qu'on a copiée n'est plus la bonne
+  const copier = async () => { setEtat(''); try { await navigator.clipboard.writeText(['VELOCITY', ...L, [t.lignes.heure, heureTexte(piste.h, lang)], [t.lignes.vitesse, `${allure()} km/h`], [t.note]].map(x => typeof x === 'string' ? x : x.join(lang === 'fr' && x.length > 1 ? ' : ' : ': ')).join('\n')); setEtat('copie') } catch { setEtat('echec') } }
   return (
     <section ref={ref} className={s.fiche} data-theme="cuivre" aria-labelledby="v-fiche">
       <div className={s.volet}>
@@ -70,7 +71,7 @@ export function Fiche({ lang, config }: { lang: Lang; config: Config }) {
 
 export function Poche({ lang, config }: { lang: Lang; config: Config }) {
   const t = textes[lang].poche, tel = useRef<HTMLDivElement>(null), nb = useRef<HTMLSpanElement>(null), prise = useRef<{ y: number; v: number } | null>(null)
-  useImage(tel, () => { nb.current!.textContent = String(allure()) })
+  useImage(tel, () => { const v = Math.round(piste.cible * VMAX); nb.current!.textContent = String(allure()); tel.current!.setAttribute('aria-valuenow', String(v)); tel.current!.setAttribute('aria-valuetext', `${v} km/h`) })
   const tirer = (e: PointerEvent) => { if (prise.current) piste.cible = borner(prise.current.v + (prise.current.y - e.clientY) / tel.current!.clientHeight * 2.1) }
   return (
     <section className={s.poche} data-theme="chaux" aria-labelledby="v-poche">
@@ -79,7 +80,7 @@ export function Poche({ lang, config }: { lang: Lang; config: Config }) {
         <p><span className={s.grand}>{t.texte}</span><span className={s.petit}>{t.texteMobile}</span></p>
         <p className={s.essai}><span className={s.grand}>{t.essai}</span><span className={s.petit}>{t.essaiMobile}</span></p>
       </div>
-      <div ref={tel} className={`${s.tel} ${s.grand} par`} data-lenis-prevent data-curseur={textes[lang].piste.tirer}
+      <div ref={tel} className={`${s.tel} ${s.grand} par`} data-lenis-prevent data-curseur={textes[lang].piste.tirer} role="slider" tabIndex={0} aria-label={t.label} aria-orientation="vertical" aria-valuemin={0} aria-valuemax={VMAX} aria-valuenow={0} onKeyDown={touche}
         onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); prise.current = { y: e.clientY, v: piste.cible } }} onPointerMove={tirer} onPointerUp={() => { prise.current = null }} onPointerCancel={() => { prise.current = null }}>
         <p className={s.nomTel} aria-hidden="true">VELOCITY</p>
         <Profil debout />

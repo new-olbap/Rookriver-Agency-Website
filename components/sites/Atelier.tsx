@@ -5,7 +5,7 @@ import { Icone } from '@/components/Icone'
 import { constructeur as T, couleurs, metiers, styles, type Metier, type Style } from '@/content/sites'
 import { directions, mention, provisoire, valide } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
-import { borner, suivre, useImage } from '@/lib/mouvement'
+import { borner, observerTaille, suivre, useImage } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { usePrefs } from '@/lib/prefs'
 import { chiffrer, choixVide, duree, fourchette, versAdresse } from '@/lib/prix'
@@ -25,25 +25,25 @@ function Choix<V extends string | number>({ nom, legende, valeurs, choisi, quand
 }
 
 export default function Atelier({ lang }: { lang: Lang }) {
-  const E = useEssai(), { nom, metier, a, b, cote, couleur, espace, anim, regler } = E
+  const E = useEssai(), { nom, metier, a, b, cote, couleur, lettres, espace, anim, regler } = E
   const { reduit } = usePrefs(), boite = useRef<HTMLDivElement>(null), cadre = useRef<HTMLDivElement>(null), bande = useRef<HTMLFieldSetElement | null>(null)
-  const [taille, setTaille] = useState({ w: 0, h: 0 }), etroit = taille.w < 600, format = E.format ?? (etroit ? 'telephone' : 'ordinateur')
-  const [vu, setVu] = useState({ a, b, metier, cle: 0 }), voulu = useRef({ a, b, metier }), eau = useRef({ n: -.2, but: -.2, onde: null as Onde | null }), vague = useRef<SVGPathElement>(null)
+  const [taille, setTaille] = useState({ w: 0, h: 0 }), etroit = taille.w < 600, auto = etroit ? 'telephone' : 'ordinateur'
+  const [vu, setVu] = useState({ a, b, metier, ecran: E.format, cle: 0 }), format = vu.ecran ?? auto, voulu = useRef({ a, b, metier, ecran: E.format }), eau = useRef({ n: -.2, but: -.2, onde: null as Onde | null }), vague = useRef<SVGPathElement>(null)
   const actif = cote === 'b' && b ? b : a, animation = reduit ? 0 : anim
 
   useLayoutEffect(() => {
-    const ro = new ResizeObserver(([x]) => setTaille({ w: x.contentRect.width, h: x.contentRect.height })); ro.observe(boite.current!)
+    const ro = observerTaille(([x]) => setTaille({ w: x.contentRect.width, h: x.contentRect.height })); ro.observe(boite.current!)
     return () => ro.disconnect()
   }, [])
 
   // l'eau monte et efface ; en haut, le site change ; elle redescend et les blocs tombent en place. Un nouveau choix la fait repartir d'où elle est.
   useEffect(() => {
     const v = voulu.current
-    if (v.a === a && v.b === b && v.metier === metier) return
-    voulu.current = { a, b, metier }
-    if (reduit) return setVu(x => ({ a, b, metier, cle: x.cle + 1 }))
+    if (v.a === a && v.b === b && v.metier === metier && v.ecran === E.format) return
+    voulu.current = { a, b, metier, ecran: E.format }
+    if (reduit) return setVu(x => ({ ...voulu.current, cle: x.cle + 1 }))
     const k = eau.current; k.onde ??= new Onde(60, .24, .975, .006); k.but = 1.15; k.onde.toucher(Math.random(), 9, .2); jouer('vague')
-  }, [a, b, metier, reduit])
+  }, [a, b, metier, E.format, reduit])
   useImage(boite, (t, dt) => {
     const k = eau.current; if (k.but < 0 && k.n < -.14) return
     k.n = suivre(k.n, k.but, k.but > 0 ? 7 : 4.6, dt)
@@ -71,7 +71,7 @@ export default function Atelier({ lang }: { lang: Lang }) {
   const suivreDefilement = (e: UIEvent) => { const x = e.target as HTMLElement; for (const y of cadre.current!.querySelectorAll<HTMLElement>('[data-lenis-prevent]')) if (y !== x) { const but = x.scrollTop / Math.max(1, x.scrollHeight - x.clientHeight) * (y.scrollHeight - y.clientHeight); if (Math.abs(y.scrollTop - but) > 2) y.scrollTop = but } }
 
   const choix = { ...choixVide, projets: ['site' as const], pages: 3, direction: actif }, devis = chiffrer(choix), nomDir = directions[actif].nom[lang]
-  const commun = { metier: vu.metier, nom, lang, couleur, espace, anim: animation, cle: vu.cle }
+  const commun = { metier: vu.metier, nom, lang, couleur, lettres, espace, anim: animation, cle: vu.cle }
   return (
     <div className={s.atelier}>
       <p className={s.phrase}>
@@ -110,9 +110,10 @@ export default function Atelier({ lang }: { lang: Lang }) {
             {couleurs.map(c => <label key={c.hex} title={c.nom[lang]}><input type="radio" name="couleur" checked={couleur === c.hex} onChange={() => regler({ couleur: c.hex })} /><span style={{ background: c.hex }} /><span className="vh">{c.nom[lang]}</span></label>)}
             <label className={s.libre} title={T.votre[lang]}><input type="color" value={couleur ?? styles[actif].couleur} onChange={e => regler({ couleur: e.target.value })} /><span>{T.votre[lang]}</span></label>
           </div></fieldset>
+          <Choix nom="lettres" legende={T.lettres[lang]} className={s.lettres} valeurs={['', ...noms] as const} choisi={lettres ?? ''} quand={x => regler({ lettres: x || null })} rendu={x => <span style={x ? { font: POLICE[x].replace(/ '/, "/1 '") } : undefined}>{x ? T.lettresNoms[x][lang] : T.lettresOrigine[lang]}</span>} />
           <label className={s.espace}>{T.densite[lang]}<span><i>{T.serre[lang]}</i><input type="range" min={.5} max={1.5} step={.05} value={espace} onChange={e => regler({ espace: +e.target.value })} /><i>{T.aere[lang]}</i></span></label>
           <Choix nom="anim" legende={T.anim[lang]} valeurs={[0, 1, 2] as const} choisi={animation} quand={x => regler({ anim: x })} rendu={x => <span>{T.anims[lang][x]}</span>} />
-          <Choix nom="format" legende={T.format[lang]} valeurs={['ordinateur', 'telephone'] as const} choisi={format} quand={x => regler({ format: x })} rendu={x => <span>{T.formats[lang][x === 'ordinateur' ? 0 : 1]}</span>} />
+          <Choix nom="format" legende={T.format[lang]} valeurs={['ordinateur', 'telephone'] as const} choisi={E.format ?? auto} quand={x => regler({ format: x })} rendu={x => <span>{T.formats[lang][x === 'ordinateur' ? 0 : 1]}</span>} />
         </div>
       </details>
 

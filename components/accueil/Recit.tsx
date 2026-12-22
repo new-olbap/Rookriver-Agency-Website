@@ -29,7 +29,7 @@ const T = {
 /** L'accueil, jusqu'aux services : une seule scène qui reste à l'écran pendant que la page défile devant et derrière elle. */
 export function Recit({ lang }: { lang: Lang }) {
   const recit = useRef<HTMLDivElement>(null), scene = useRef<HTMLDivElement>(null), goutte = useRef<HTMLDivElement>(null), blocs = useRef<(HTMLDivElement | null)[]>([])
-  const debout = useRef<HTMLSpanElement>(null), dansLeau = useRef<HTMLSpanElement>(null), rook = useRef<HTMLParagraphElement>(null), river = useRef<HTMLParagraphElement>(null)
+  const debout = useRef<HTMLSpanElement>(null), dansLeau = useRef<HTMLSpanElement>(null), rook = useRef<HTMLParagraphElement>(null), river = useRef<HTMLParagraphElement>(null), panneau = useRef<HTMLDivElement>(null)
   const horloge = useRef<Horloge>({ t: 0, vitesse: 1, marche: false, s: 0, i: -1, pose: false })
   const [etape, setEtape] = useState<'attente' | 'chute' | 'joue' | 'fini'>('attente'), [actif, setActif] = useState(-1), [charge, setCharge] = useState(false)
   const { webgl, reduit, pret, visites } = usePrefs(), retour = visites > 1
@@ -57,6 +57,12 @@ export function Recit({ lang }: { lang: Lang }) {
   // défiler, c'est vouloir avancer : l'ouverture se termine d'elle-même
   useEffect(() => { if (etape === 'fini') return; const f = () => { if (scrollY > 60) passer() }; addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [etape, passer])
 
+  // en portrait le panneau est de pierre claire : la barre du téléphone doit le savoir
+  useEffect(() => {
+    const q = matchMedia('(max-aspect-ratio: 17/20)'), f = () => { panneau.current!.toggleAttribute('data-theme', q.matches); if (q.matches) panneau.current!.dataset.theme = 'chaux' }
+    f(); q.addEventListener('change', f); return () => q.removeEventListener('change', f)
+  }, [])
+
   const m = useRef({ c: 0 })
   useImage(recit, (t, dt) => {
     const H = scene.current!.clientHeight, S = -recit.current!.getBoundingClientRect().top / H, h = horloge.current, k = m.current
@@ -66,6 +72,7 @@ export function Recit({ lang }: { lang: Lang }) {
     if (goutte.current) { k.c = suivre(k.c, part.current, 5, dt); goutte.current.style.setProperty('--c', k.c.toFixed(3)); goutte.current.setAttribute('aria-valuenow', String(Math.round(k.c * 100))) }
     // l'accroche s'enfonce derrière la ligne d'eau ; au mobile elle est dans le ciel, et part avec la page
     debout.current!.style.transform = S <= 0 ? '' : etroit(innerWidth, H) ? `translateY(${(-S * H).toFixed(1)}px)` : `translateY(${(lisser(0, .72, S) * 118).toFixed(2)}%)`
+    dansLeau.current!.style.opacity = eau3d ? '' : String(1 - lisser(.04, .42, S)) // en 3D, c'est l'eau qui la dissout
     scene.current!.style.setProperty('--brume', lisser(BESOIN - .75, BESOIN - .2, S).toFixed(3))
     // ROOK : ligne droite, arrêt net. RIVER : ne s'arrête jamais, ralentit au passage.
     const x = Math.max(0, 1.12 - S) * 260, arrete = S > 1.12 && S < 1.62
@@ -97,7 +104,7 @@ export function Recit({ lang }: { lang: Lang }) {
 
       <div className={s.voile}>
         {pret && webgl && !retour && !reduit && (etape === 'attente' || etape === 'chute') && <Goutte ref={goutte} lang={lang} />}
-        {!reduit && (etape === 'chute' || etape === 'joue') && <button className={s.passer} onClick={passer}>{T.passer[lang]}</button>}
+        {!reduit && (etape === 'chute' || etape === 'joue') && <button className={s.passer} onClick={() => { passer(); document.getElementById('contenu')?.focus({ preventScroll: true }) }}>{T.passer[lang]}</button>}
         {mots.map((w, j) => <div key={w.mot} ref={el => { blocs.current[j] = el }} className={s.bloc}><h2>{w.titre[lang]}</h2><p className="chapo">{w.texte[lang]}</p></div>)}
       </div>
 
@@ -108,7 +115,7 @@ export function Recit({ lang }: { lang: Lang }) {
         </div>
         <section id="besoin" className={s.besoin} aria-labelledby="besoin-titre">
           <div className={s.colle}>
-            <div className={s.panneau}>
+            <div ref={panneau} className={s.panneau}>
               <span className={s.bord}><LigneEau calme /></span>
               <Titre taille={2} id="besoin-titre" className={s.question}>{besoin.titre[lang]}</Titre>
               <p className={s.aide}>{besoin.aide[lang]}</p>

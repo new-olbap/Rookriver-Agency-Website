@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 import { creations as T } from '@/content/creations'
 import { marque, projets } from '@/content/projets'
 import type { Lang } from '@/lib/i18n'
-import { borner, lisser, melanger, pointeur, progression, suivre, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, melanger, observerTaille, quandPolices, pointeur, progression, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { Bouton } from '../Bouton'
 import { Lien } from '../Lien'
 import { apercus } from '../projets'
@@ -14,7 +14,7 @@ import s from './Survol.module.css'
 import { nommer } from '@/lib/navigation'
 
 /** Arrêts du vol : la vue d'ensemble, les neuf projets, la place libre. */
-const N = projets.length + 1
+const arrets = [...projets.map(p => p.slug), 'libre'], N = arrets.length
 type Arret = { P: Pt; cible: Pt; alt: number }
 type Monde = { C: Carte; l: number; h: number; d: number; m: number; A: Arret[]; dalles: { el: HTMLElement; x: number; y: number }[]; couronnes: HTMLElement[]; noms: HTMLElement[]; g: Pt[]; nx: number; ny: number; etroit: boolean }
 
@@ -32,8 +32,8 @@ export function Survol({ lang }: { lang: Lang }) {
       const C = avant?.etroit === etroit ? avant.C : carte(PLANS[etroit ? 'haut' : 'large']), D = etroit ? Math.min(l * .91, h * .45) : Math.min(h * .86, l * .52), alt = H + FOCALE * m * JUPE * 2 / D
       const cote = (i: number) => etroit ? [.5, .325] : [C.plan.cotes[i] === 'g' ? .705 : .295, .52]
       // la vue d'ensemble cadre toutes les couronnes ; au téléphone, sous le titre
-      const tete = S.querySelector('header')!, haut = tete.offsetTop + tete.offsetHeight + 6, e = etroit ? Math.min(l / 20.5, (h - haut - 95) / 25.8) : Math.min(l / 39.2, h / 23.8)
-      const A: Arret[] = [{ P: etroit ? [0, (h / 2 - haut - 10) / e - 5.1] : [.9, .6], cible: [l / 2, h / 2], alt: H + FOCALE * m / e }, ...C.plan.places.map((P, i): Arret => { const [x, y] = cote(i); return { P, cible: [x * l, y * h], alt } })]
+      const tete = S.querySelector('header')!, haut = tete.offsetTop + tete.offsetHeight + 6, e = etroit ? Math.min(l / 20.5, (h - haut - 95) / 25.8) : Math.min(l / 39.2, (h - 60) / 22.4)
+      const A: Arret[] = [{ P: etroit ? [0, (h / 2 - haut - 10) / e - 5.1] : [.9, h < 760 ? .3 : .6], cible: [l / 2, h / 2], alt: H + FOCALE * m / e }, ...C.plan.places.map((P, i): Arret => { const [x, y] = cote(i); return { P, cible: [x * l, y * h], alt } })]
       S.style.setProperty('--couronne', `${(IMAGE * 2 * FOCALE * m / (alt - H)).toFixed(1)}px`)
       toile.current!.width = Math.round(l * d); toile.current!.height = Math.round(h * d)
       const M: Monde = { C, l, h, d, m, A, etroit, nx: 0, ny: 0, g: [], couronnes: [...S.querySelectorAll<HTMLElement>('[data-couronne]')], noms: [...S.querySelectorAll<HTMLElement>('nav a')],
@@ -43,9 +43,12 @@ export function Survol({ lang }: { lang: Lang }) {
       monde.current = M
     }
     mesurer()
-    const ro = new ResizeObserver(mesurer); ro.observe(scene.current!); document.fonts?.ready.then(mesurer)
+    const ro = observerTaille(mesurer); ro.observe(scene.current!); quandPolices(scene.current!, mesurer)
     return () => ro.disconnect()
   }, [reduit, lang])
+
+  // on arrive par une ancre, depuis un projet : le clavier repart de lui
+  useEffect(() => { const k = arrets.indexOf(location.hash.slice(1)) + 1; if (k) entrer(k) }, [])
 
   useImage(bloc, (t, dt) => {
     const M = monde.current; if (!M || reduit) return
@@ -69,24 +72,28 @@ export function Survol({ lang }: { lang: Lang }) {
     const bas = 1 - lisser(.03, .2, q)
     M.noms.forEach((el, i) => { const [x, y, e] = poser(v, ...M.C.plan.places[i], i < 9 ? H : 0); el.style.transform = `translate3d(${x.toFixed(1)}px,${(y + e * 1.62).toFixed(1)}px,0) translate(-50%,-20%)`; el.style.opacity = bas.toFixed(3); el.style.pointerEvents = bas > .5 ? '' : 'none' })
     const k = Math.round(q), voisins = projets.map((_, i) => i).filter(i => Math.abs(q - i - 1) < .8).join()
-    if (k !== ici) setIci(k); if (voisins !== pres) setPres(voisins)
+    // l'adresse suit le vol : revenir en arrière ou partager ramène au même projet
+    if (k !== ici) { setIci(k); history.replaceState(null, '', location.pathname + location.search + (k ? '#' + arrets[k - 1] : '')) }
+    if (voisins !== pres) setPres(voisins)
   })
 
   const voler = (k: number) => { const b = bloc.current!; defilerVers(b.offsetTop + (b.offsetHeight - innerHeight) * k / N) }
-  const viser = (k: number) => (e: MouseEvent) => { if (reduit || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); voler(k) }
+  const entrer = (k: number) => scene.current!.querySelectorAll<HTMLElement>('article')[k - 1].querySelector('a')!.focus({ preventScroll: true })
+  const viser = (k: number) => (e: MouseEvent) => { if (reduit || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); voler(k); if (!e.detail) entrer(k) } // au clavier, la suite est sur le projet, pas sur le nom suivant
   const garder = (k: number) => (e: React.FocusEvent) => { if (!reduit && e.target.matches(':focus-visible')) voler(k) }
   const montes = new Set(pres ? pres.split(',').map(Number) : [])
 
   return (
     <section ref={bloc} className={s.survol} data-theme="chaux" aria-labelledby="creations-titre" style={{ '--arrets': N } as CSSProperties}>
-      {!reduit && [...projets.map(p => p.slug), 'libre'].map((id, i) => <span key={id} id={id} className={s.ancre} style={{ '--k': i + 1 } as CSSProperties} />)}
-      <div ref={scene} className={s.scene}>
+      {!reduit && arrets.map((id, i) => <span key={id} id={id} className={s.ancre} style={{ '--k': i + 1 } as CSSProperties} />)}
+      {/* key : en passant en mouvement réduit, les positions du vol ne restent pas collées à la liste */}
+      <div key={String(reduit)} ref={scene} className={s.scene}>
         <canvas ref={toile} className={s.toile} aria-hidden="true" />
         <header className={s.tete} data-dalle>
           <Titre niveau={1} taille={2} id="creations-titre">{T.titre[lang]}</Titre>
           <p className="chapo">{T.texte[lang]}</p>
         </header>
-        <nav className={s.noms} aria-label={T.aller[lang]}>
+        <nav className={s.noms} aria-label={T.aller[lang]} onFocus={garder(0)}>
           {projets.map((p, i) => <a key={p.slug} href={`#${p.slug}`} data-reel={p.reel} onClick={viser(i + 1)}>{p.nom}</a>)}
           <a href="#libre" onClick={viser(N)}>{T.libre[lang]}</a>
         </nav>

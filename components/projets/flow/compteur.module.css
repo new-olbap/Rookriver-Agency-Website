@@ -19,7 +19,7 @@
 .bloc h3 { margin: 0 0 .6rem; font-size: 1.5rem; font-weight: 700; }
 .nombre { display: grid; grid-template-columns: 48px 4.4rem 48px minmax(0, 1fr); align-items: center; min-height: 60px; }
 .nombre button { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--minium); color: var(--papier); cursor: pointer; transition: scale .2s; }
-.nombre button:hover { scale: 1.08; } .nombre button:disabled { background: var(--eau-6); cursor: default; scale: 1; }
+.nombre button:hover { scale: 1.08; } .nombre button[aria-disabled='true'] { background: var(--eau-6); cursor: default; scale: 1; }
 .nombre svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 3.4; }
 .nombre input { appearance: textfield; width: 100%; height: 56px; padding: 0; border: 0; background: none; color: var(--papier); font: 800 2.9rem/1 var(--flux), sans-serif; font-variant-numeric: tabular-nums; text-align: center; }
 .nombre input::-webkit-inner-spin-button { appearance: none; }
@@ -27,6 +27,5 @@
 .egal { display: block; margin-top: .8rem; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .egal strong { font-weight: 800; }
 .bilan { margin: 1.4rem 0 0; padding-top: 1.4rem; border-top: 2px solid var(--avant); font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); line-height: 1.18; font-weight: 600; text-wrap: pretty; }
-@media (max-width: 860px) { .compteur { grid-template-columns: minmax(0, 1fr); padding-top: 3.5rem; } .cadran { position: relative; top: 0; width: min(100%, 24rem); } .fenetre { font-size: 4.2rem; } .nombre span { font-size: 1.4rem; } }
-@media (prefers-reduced-motion: reduce) { .filet { animation: none; } }
-:global([data-reduit]) .filet { animation: none; }
+@media (max-width: 860px) { .compteur { grid-template-columns: minmax(0, 1fr); padding-top: 3.5rem; } .calcul { padding-right: .8rem; } /* la conduite passe au bord */ .cadran { position: relative; top: 0; width: min(100%, 24rem); } .fenetre { font-size: 4.2rem; } .nombre span { font-size: 1.4rem; } }
+:global(html[data-reduit]) .filet { animation: none; }

@@ -4,7 +4,7 @@
 .monde { position: absolute; inset: 0; isolation: isolate; }
 /* un voile de ciel derrière l'en-tête : il reste lisible devant le cuivre */
 .monde::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 11rem; background: linear-gradient(var(--ciel-haut) 30%, transparent); opacity: .86; pointer-events: none; }
-.titre { position: absolute; left: calc(var(--marge) - .05em); bottom: calc(clamp(2rem, 6vh, 4rem) - .1em); font-size: clamp(3rem, min(8.7vw, 17.6vh), 13rem); line-height: .85; letter-spacing: -.05em; color: var(--ciel-lettres); pointer-events: none; white-space: nowrap; }
+.titre { position: absolute; left: calc(var(--marge) - .05em); bottom: calc(clamp(2rem, 6vh, 4rem) - .1em); font-size: clamp(min(3rem, 15.6vw), min(8.7vw, 17.6vh), 13rem); line-height: .85; letter-spacing: -.05em; color: var(--ciel-lettres); pointer-events: none; white-space: nowrap; }
 .ligne, .debout { display: block; width: fit-content; }
 /* trois lignes partent tout droit, chacune à sa vitesse ; le dernier mot reste */
 .ligne { translate: calc(var(--p) * (-70vw - var(--i) * 22vw)) 0; }
@@ -16,7 +16,7 @@
 .actions a:last-child { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
 .prix { position: absolute; right: var(--marge); bottom: clamp(2rem, 6vh, 4rem); width: 19rem; padding: .95rem 1.1rem; font-size: var(--t-petit); line-height: 1.45; background: var(--ciel-lettres); color: var(--ciel-horizon); opacity: calc(1 - var(--p) * 3); }
 :global([data-heure='nuit']) .prix { color: var(--nuit); }
-@media (max-width: 1200px) { .prix { width: 17rem; bottom: 1.2rem; } .titre { font-size: clamp(3rem, min(8vw, 17.6vh), 13rem); } }
+@media (max-width: 1200px) { .prix { width: 17rem; bottom: 1.2rem; } .titre { font-size: clamp(min(3rem, 15.6vw), min(8vw, 17.6vh), 13rem); } }
 @media (max-width: 860px), (max-aspect-ratio: 17/20) {
   .ouverture { --horizon: 31.5%; height: 190svh; }
   /* une brume se lève sur le lac : elle porte le texte, puis se retire et découvre la tour */

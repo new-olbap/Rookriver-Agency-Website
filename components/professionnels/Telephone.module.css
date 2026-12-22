@@ -30,7 +30,8 @@
 .ecran [aria-pressed='true']:not(.salle *) { background: var(--e); color: var(--f); }
 .offres [aria-pressed='true'] { background: none !important; color: inherit !important; }
 .ecran button { text-wrap: balance; }
-.ecran button:disabled { opacity: .42; cursor: not-allowed; }
+.ecran button:active:not(:disabled, [aria-disabled='true'], .cta) { translate: 0 2px; }
+.ecran button:is(:disabled, [aria-disabled='true']) { opacity: .42; cursor: not-allowed; }
 .heures button:disabled { text-decoration: line-through; border-style: dashed; }
 .nombre { display: grid; grid-template-columns: 1fr 2.75rem 2.2rem 2.75rem; align-items: center; font-weight: 600; }
 .nombre button { height: 2.75rem; display: grid; place-items: center; border: 1.5px solid var(--e); }

@@ -15,6 +15,8 @@ export default defineConfig({
   projects: [
     { name: 'ordinateur', use: { viewport: { width: 1440, height: 900 } } },
     { name: 'telephone', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+    // les quatre autres tailles ne passent que le contrôle des pages
+    ...[[1920, 1080], [1280, 800], [1024, 768], [375, 812]].map(([width, height]) => ({ name: String(width), testMatch: /pages\.spec/, use: { viewport: { width, height } } })),
   ],
   webServer: process.env.BASE ? undefined : { command: 'npm start', url: base, reuseExistingServer: true },
 })

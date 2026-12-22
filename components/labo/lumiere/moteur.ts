@@ -8,9 +8,10 @@ export const PAS = 1 / 120
 const TAN = .25, PLONGEE = 59 * Math.PI / 180, LACET = -.13
 
 export function cadrer(v: Vue, w: number, h: number) {
-  const etroit = w < h, seul = !v.panneau && !etroit, libre = w - v.panneau, ppm = etroit ? w / 2.72 : Math.min(libre * (seul ? .8 : .95) / 3.95, h * (seul ? .82 : .63) / 2.34), dist = h / (2 * TAN * ppm)
+  // le titre de l'atelier grandit avec la largeur, jusqu'à 2230 px
+  const etroit = w < h, seul = !v.panneau && !etroit, libre = w - v.panneau, ppm = etroit ? w / 2.72 : Math.min(libre * (seul ? .8 : .95) / 3.95, seul ? h * .35 : (h - 325 - .066 * Math.max(0, Math.min(w, 2230) - 1440)) / 2.5), dist = h / (2 * TAN * ppm)
   const cp = Math.cos(PLONGEE), sp = Math.sin(PLONGEE), cl = Math.cos(LACET), sl = Math.sin(LACET), avant = [sl * cp, cl * cp, -sp], droite = [cl, -sl, 0], haut = [sl * sp, cl * sp, cp]
-  return { dist, avant, droite, haut, cam: avant.map(x => -x * dist), decal: [(libre - w) / h, etroit ? -.2 : seul ? .03 : .2] }
+  return { dist, avant, droite, haut, cam: avant.map(x => -x * dist), decal: [(libre - w) / h, etroit ? -.2 : seul ? .03 : 260 / h] }
 }
 /** point de l'eau sous le pointeur */
 export function viserEau(v: Vue, w: number, h: number, px: number, py: number): [number, number] | null {

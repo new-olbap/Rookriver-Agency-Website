@@ -81,12 +81,13 @@ export function Voiture({ config }: { config: Config }) {
     m.verre.color.set(config.verre.teinte); m.verre.opacity = config.verre.opacite; m.feu_av.emissive.set(config.feux.teinte); m.marque.color.set(config.laque.marque)
   }, [m, config])
   const caisse = useMemo(() => Object.values(nodes).filter((n): n is THREE.Mesh => (n as THREE.Mesh).isMesh && !/^(jante|moyeu|gomme)/.test(n.name)), [nodes])
-  // une jante : un secteur modélisé une fois, répété autour de chaque moyeu
-  const jante = useMemo(() => {
+  // une jante : un secteur modélisé une fois, répété autour de chaque moyeu, puis copié sur les quatre roues
+  const jantes = useMemo(() => {
     const [nom, n] = ({ lune: ['jante_lune', 5], turbine: ['jante_turbine', 20], bras: ['jante_bras', 8] } as const)[config.jantes], src = nodes[nom] as THREE.Mesh, im = new THREE.InstancedMesh(src.geometry, m.jante, n), q = new THREE.Matrix4()
     for (let i = 0; i < n; i++) im.setMatrixAt(i, q.makeRotationX(i / n * Math.PI * 2).multiply(src.matrixWorld))
-    im.frustumCulled = false; return im
+    im.frustumCulled = false; return [im, im.clone(), im.clone(), im.clone()]
   }, [config.jantes, nodes, m])
+  useEffect(() => () => jantes.forEach(j => j.dispose()), [jantes])
   useFrame(() => { roues.current!.children.forEach(r => { r.children[0].rotation.x = -(piste.s / .345) % (Math.PI * 2) * Math.sign(r.scale.x) }) })
   return <>
     {caisse.map(n => <mesh key={n.name} geometry={n.geometry} material={m[n.name.replace(/[.\d]+$/, '') as keyof typeof m]} position={n.position} quaternion={n.quaternion} scale={n.scale} renderOrder={n.name === 'verre' ? 3 : 1} />)}
@@ -96,7 +97,7 @@ export function Voiture({ config }: { config: Config }) {
         <group key={i} position={[x, .345, z * .79]} rotation-y={z * -Math.PI / 2}>
           <group>
             {(['gomme', 'moyeu'] as const).map(k => { const n = nodes[k] as THREE.Mesh; return <mesh key={k} geometry={n.geometry} material={k === 'gomme' ? m.gomme : m.jante} position={n.position} scale={n.scale} /> })}
-            <primitive object={i ? jante.clone() : jante} />
+            <primitive object={jantes[i]} />
           </group>
         </group>
       ))}
@@ -158,7 +159,7 @@ void main() {
 }`
 
 export function Sol() {
-  const gl = useThree(t => t.gl), taille = useThree(t => t.size), sol = useRef<THREE.Mesh>(null)
+  const gl = useThree(t => t.gl), taille = useThree(t => t.size), sol = useRef<THREE.Mesh>(null), sobre = usePrefs(p => p.palier === 'performance')
   const o = useMemo(() => {
     const type = THREE.HalfFloatType, tuile = new THREE.WebGLRenderTarget(1024, 1024, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: gl.capabilities.getMaxAnisotropy(), depthBuffer: false })
     const miroir = new THREE.WebGLRenderTarget(16, 16, { type, samples: 0 }), ombre = new THREE.WebGLRenderTarget(512, 512, { depthBuffer: false })
@@ -177,11 +178,11 @@ export function Sol() {
   useFrame(({ scene, camera }) => {
     const c = o.cam, m = sol.current!; m.visible = false
     const biais = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1)
-    // reflet : la même scène vue depuis l'autre côté du sol
+    // reflet : la même scène vue depuis l'autre côté du sol ; sur une machine modeste on s'en passe, le miroir vide laisse voir le ciel HTML
     c.projectionMatrix.copy(camera.projectionMatrix); c.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
     const d = camera.getWorldDirection(new THREE.Vector3()); c.position.copy(camera.position); c.position.y *= -1; c.lookAt(c.position.x + d.x, c.position.y - d.y, c.position.z + d.z); c.updateMatrixWorld()
     o.mat.uniforms.uProj.value.copy(biais).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse)
-    const auto = gl.autoClear; gl.setRenderTarget(o.miroir); gl.clear(); gl.render(scene, c)
+    const auto = gl.autoClear; gl.setRenderTarget(o.miroir); gl.clear(); if (!sobre) gl.render(scene, c)
     // ombre portée : redessinée seulement quand l'astre bouge
     if (o.dir.distanceToSquared(U.uDir.value) > 1e-5) {
       o.dir.copy(U.uDir.value); const dir = o.dir.clone(); dir.y = Math.max(dir.y, .17); dir.normalize()
@@ -245,7 +246,7 @@ const PAYSAGE: Record<string, Vue> = {
 }
 const PORTRAIT: Record<string, Vue> = {
   repos: { pos: [11.5, 2.2, 5.4], vise: [.3, .30, 0], fov: 46 }, lance: { pos: [11.2, 2.6, 3.8], vise: [.2, .22, 0], fov: 46 },
-  laque: { pos: [8.2, 2.4, 5.2], vise: [1.1, -.1, 0], fov: 50 }, jantes: { pos: [3.4, .8, 4.6], vise: [1.55, -.05, .7], fov: 38 }, verre: { pos: [-4.4, 2.8, 5], vise: [-.1, .1, 0], fov: 52 }, feux: { pos: [7.4, 1.1, 2.6], vise: [2.1, -.1, .1], fov: 40 }, heure: { pos: [12, 1.4, 8], vise: [0, .9, 0], fov: 44 },
+  laque: { pos: [8.2, 2.4, 5.2], vise: [1.1, -.1, 0], fov: 50 }, jantes: { pos: [3.4, .8, 4.6], vise: [1.55, -.05, .7], fov: 38 }, verre: { pos: [-4.4, 2.8, 5], vise: [-.1, .1, 0], fov: 52 }, feux: { pos: [7.4, 1.1, 2.6], vise: [2.1, -.1, .1], fov: 40 }, heure: { pos: [12, 1.4, 8], vise: [0, .1, 0], fov: 44 },
 }
 export const VUES = { PAYSAGE, PORTRAIT }
 

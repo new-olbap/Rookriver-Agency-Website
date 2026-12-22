@@ -1,7 +1,7 @@
 'use client'
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
-import { etages, suites, ui } from '@/content/interface'
+import { etages, premierTheme, suites, ui } from '@/content/interface'
 import { nomsRoutes, type Route } from '@/content/routes'
 import { useIci } from '@/lib/contexte'
 import { animer, suivre } from '@/lib/mouvement'
@@ -44,25 +44,25 @@ function Coupe() {
 export function Entete() {
   const { lang, route, slug } = useIci()
   const { son, regler } = usePrefs()
-  const dlg = useRef<HTMLDialogElement>(null), eau = useRef<HTMLDivElement>(null), barre = useRef<HTMLElement>(null)
+  const dlg = useRef<HTMLDialogElement>(null), eau = useRef<HTMLDivElement>(null), barre = useRef<HTMLElement>(null), pouce = useRef<HTMLDivElement>(null)
   const niveau = useRef(.62)
   const [ouvert, setOuvert] = useState(false)
   const [cmd, setCmd] = useState(false)
 
-  // l'en-tête prend les couleurs de la section qui passe dessous
+  // l'en-tête prend les couleurs de la section qui passe dessous ; la barre du téléphone, celles du bas de l'écran
   useEffect(() => {
     let avant = scrollY
     const maj = () => {
-      const S = document.querySelectorAll<HTMLElement>('main [data-theme], footer[data-theme]')
-      let sous: HTMLElement | undefined
-      for (const el of S) { const r = el.getBoundingClientRect(); if (r.top <= 44 && r.bottom > 44) sous = el }
       const b = barre.current; if (!b) return
-      const t = sous?.dataset.theme ?? 'nuit', fond = sous ? getComputedStyle(sous).backgroundColor : ''
-      if (b.dataset.theme !== t) b.dataset.theme = t
-      // un projet a ses propres couleurs : le bandeau prend celle de la section, si elle est pleine
-      b.style.setProperty('--fond', fond.startsWith('rgb(') ? fond : '')
+      const S = [...document.querySelectorAll<HTMLElement>('main [data-theme], footer[data-theme]')].map(el => ({ el, r: el.getBoundingClientRect() }))
+      for (const [e, y] of [[b, 44], [pouce.current!, innerWidth > 860 ? 44 : innerHeight - 40]] as const) {
+        const sous = S.findLast(({ r }) => r.top <= y && r.bottom > y)?.el, t = sous?.dataset.theme ?? 'nuit', fond = sous ? getComputedStyle(sous).backgroundColor : ''
+        if (e.dataset.theme !== t) e.dataset.theme = t
+        // un projet a ses propres couleurs : le bandeau prend celle de la section, si elle est pleine
+        e.style.setProperty('--fond', fond.startsWith('rgb(') ? fond : '')
+      }
       // on descend : l'en-tête s'efface ; on remonte : il revient, sur un fond plein
-      const sy = scrollY; if (Math.abs(sy - avant) > 6) { b.toggleAttribute('data-cache', sy > avant && sy > 160 && !b.contains(document.activeElement)); avant = sy }
+      const sy = scrollY; if (Math.abs(sy - avant) > 6) { b.toggleAttribute('data-cache', sy > avant && sy > 160); avant = sy }
       b.toggleAttribute('data-pose', sy > 60)
     }
     maj()
@@ -72,7 +72,7 @@ export function Entete() {
   }, [route, slug])
 
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setCmd(c => !c) } }
+    const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOuvert(false); setCmd(c => !c) } }
     const c = () => setCmd(true) // la page 404 ouvre aussi la recherche
     addEventListener('keydown', k); addEventListener('rr-chercher', c)
     return () => { removeEventListener('keydown', k); removeEventListener('rr-chercher', c) }
@@ -122,17 +122,19 @@ export function Entete() {
 
   return (
     <>
-      <header ref={barre} className={s.entete} data-theme="nuit">
-        <Lien vers="accueil" trait="nu" className={s.marque} aria-label={lang === 'fr' ? 'Rook & River, accueil' : 'Rook & River, home'}><Monogramme /><Nom />{suites[route!] && <span key={route} className={s.suite} aria-hidden="true">&amp; {suites[route!]![lang]}</span>}</Lien>
+      <header ref={barre} className={s.entete} data-theme={premierTheme(route, slug)}>
+        <Lien vers="accueil" trait="nu" className={s.marque}><Monogramme anime /><Nom /><span className="vh">, {lang === 'fr' ? 'accueil' : 'home'}</span>{suites[route!] && <span key={route} className={s.suite} aria-hidden="true">&amp; {suites[route!]![lang]}</span>}</Lien>
         <nav className={s.liens} aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
           {(['creations', 'sites', 'tarifs', 'studio'] as const).map(r => <Lien key={r} vers={r} trait="nav" aria-current={route === r ? 'page' : undefined}>{nomsRoutes[r][lang]}</Lien>)}
         </nav>
         <div className={s.actions}>
-          <button className={s.rond} onClick={() => regler({ son: !son })} aria-pressed={son} aria-label={son ? ui.sonOff[lang] : ui.sonOn[lang]}><Icone nom={son ? 'son' : 'muet'} /></button>
-          {route ? <Lien vers={route} slug={slug} langue={autre} className={s.rond} trait="nu" lang={autre} aria-label={ui.autreLangue[lang]}>{autre === 'en' ? 'EN' : 'FR'}</Lien>
+          <button className={s.rond} data-son={son || undefined} onClick={() => regler({ son: !son })} aria-label={son ? ui.sonOff[lang] : ui.sonOn[lang]}><Icone nom={son ? 'son' : 'muet'} /></button>
+          {route ? <Lien vers={route} slug={slug} langue={autre} className={s.rond} trait="nu" lang={autre}>{autre.toUpperCase()}<span className="vh">, {ui.autreLangue[lang]}</span></Lien>
             : <Lien vers="accueil" langue={autre} className={s.rond} trait="nu" lang={autre}>{autre.toUpperCase()}</Lien>}
-          {route !== 'configurateur' && route !== 'contact' && <span className={s.cta}><Bouton vers="configurateur">{ui.estimer[lang]}</Bouton></span>}
-          <button className={s.menu} onClick={() => setOuvert(true)} aria-haspopup="dialog" aria-expanded={ouvert}><span>{ui.menu[lang]}</span><Icone nom="menu" /></button>
+          <div ref={pouce} className={s.pouce} data-theme={premierTheme(route, slug)}>
+            {route !== 'configurateur' && route !== 'contact' && <span className={s.cta}><Bouton vers="configurateur">{ui.estimer[lang]}</Bouton></span>}
+            <button className={s.menu} onClick={() => setOuvert(true)} aria-haspopup="dialog" aria-expanded={ouvert}><span>{ui.menu[lang]}</span><Icone nom="menu" /></button>
+          </div>
         </div>
       </header>
 
@@ -142,7 +144,7 @@ export function Entete() {
           <div ref={eau} className={`${s.couche} ${s.sous}`} data-theme="nuit" aria-hidden="true">{liste(true)}</div>
           <div className={s.pied}>
             <Reglages />
-            <button className={s.recherche} onClick={() => { setOuvert(false); setCmd(true) }}><Icone nom="loupe" />{ui.chercher[lang]} <kbd>⌘K</kbd></button>
+            <button className={s.recherche} onClick={() => { setOuvert(false); setCmd(true) }}><Icone nom="loupe" />{ui.chercher[lang]} <kbd>{/Mac|iP/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd></button>
           </div>
           <button className={s.fermer} onClick={() => setOuvert(false)} autoFocus><span>{ui.fermer[lang]}</span><Icone nom="fermer" /></button>
         </>}

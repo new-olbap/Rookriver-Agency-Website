@@ -37,7 +37,7 @@ export const nomsRoutes: Record<Route, L> = {
   configurateur: { fr: 'Configurateur', en: 'Configurator' },
   contact: { fr: 'Contact', en: 'Contact' },
   faq: { fr: 'FAQ', en: 'FAQ' },
-  identite: { fr: 'Notre identité', en: 'Our brand' },
+  identite: { fr: 'Identité', en: 'Brand identity' },
   coulisses: { fr: 'Les coulisses', en: 'Behind the scenes' },
   mentions: { fr: 'Mentions légales', en: 'Legal notice' },
   confidentialite: { fr: 'Confidentialité', en: 'Privacy' },

@@ -24,10 +24,10 @@ export default function Invitation({ lang }: { lang: Lang }) {
       <div className={s.scene}>
         <div className={s.dos} aria-hidden="true" />
         <div className={s.carte} inert={!ouvert}>
-          <h3>{noms || T.nomsVide[lang]}</h3>
+          <h3 tabIndex={-1} data-suite={etat === 'envoye' ? undefined : ''}>{noms || T.nomsVide[lang]}</h3>
           <p>{T.invite[lang]}{jour && <> <time dateTime={date}>{jour.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/ 1 (?=\D)/, lang === 'fr' ? ' 1er ' : ' 1 ')}</time></>}, {T.lieu[lang]}.</p>
           {!jour ? <p className={c.erreur}>{T.sansDate[lang]}</p> : ici > 0 && (reste < 0 ? <p className={c.erreur} role="status">{T.passe[lang]}</p> : <p className={s.compte}>{compte.map(([v, m]) => <span key={m.en[0]}><b>{v}</b> {m[lang][+(v > 1)]}</span>)}</p>)}
-          {etat === 'envoye' ? <div className={s.merci} role="status"><p>{vient ? T.merciOui[lang].replace('{n}', String(n)) : T.merciNon[lang]}</p><button type="button" className={`${c.bouton} ${c.creux}`} onClick={() => setEtat('')}>{T.changer[lang]}</button></div> : (
+          {etat === 'envoye' ? <div className={s.merci} role="status"><p>{vient ? T.merciOui[lang].replace('{n}', String(n)) : T.merciNon[lang]}</p><button type="button" className={`${c.bouton} ${c.creux}`} data-suite="" onClick={() => setEtat('')}>{T.changer[lang]}</button></div> : (
             <form onSubmit={envoyer} className={s.reponse}>
               <fieldset><legend>{T.viens[lang]}</legend>{([true, false] as const).map(v => <label key={String(v)}><input type="radio" name="vient" checked={vient === v} onChange={() => { setVient(v); setEtat('') }} /><span>{v ? T.oui[lang] : T.non[lang]}</span></label>)}</fieldset>
               {vient && <label className={s.nombre}>{T.combien[lang]}<select value={n} onChange={e => setN(+e.target.value)}>{[1, 2, 3, 4, 5].map(x => <option key={x}>{x}</option>)}</select></label>}

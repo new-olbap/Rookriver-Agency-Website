@@ -28,7 +28,7 @@ export function Argent({ vise, lang, dit, choix, avant, devis, leviers: l, regle
         <p className={`chapo ${s.texte}`}>{T.texte[lang]}</p>
       </div>
       <div className={s.somme}>
-        <p className="vh" aria-live="polite">{T.total[lang]} : {fourchette(devis.cuivre, lang)}, {duree(devis.semaines, lang)}</p>
+        <p key={`${vise.projet}/${vise.cas}`} className="vh" aria-live="polite">{T.total[lang]} : {fourchette(devis.cuivre, lang)}, {duree(devis.semaines, lang)}</p>
         <p className={s.geant} aria-hidden="true" style={{ '--n': devis.cuivre.map(x => euros(x, lang)).join('').length } as React.CSSProperties}><span>{euros(devis.cuivre[0], lang)}</span><i /><span>{euros(devis.cuivre[1], lang)}</span></p>
         <div className={s.jauge} style={{ '--part': 50 - part * 42 } as React.CSSProperties}>
           <b aria-hidden="true" />
@@ -44,9 +44,9 @@ export function Argent({ vise, lang, dit, choix, avant, devis, leviers: l, regle
             {feuilles ? <>
               <p>{T.pagesAide[lang]}</p>
               <div className={s.pages}>
-                <button type="button" aria-label={T.moins[lang]} disabled={l.pages <= 1} onClick={() => regler({ pages: l.pages - 1 })}>−</button>
+                <button type="button" aria-label={T.moins[lang]} aria-disabled={l.pages <= 1} onClick={() => regler({ pages: Math.max(1, l.pages - 1) })}>−</button>
                 <input type="range" min={1} max={max} value={l.pages} onChange={e => regler({ pages: +e.target.value })} aria-labelledby="lev-pages" aria-valuetext={`${l.pages} ${un[+(l.pages > 1)]}`} style={{ '--v': (l.pages - 1) / (max - 1) } as React.CSSProperties} />
-                <button type="button" aria-label={T.plus[lang]} disabled={l.pages >= max} onClick={() => regler({ pages: l.pages + 1 })}>+</button>
+                <button type="button" aria-label={T.plus[lang]} aria-disabled={l.pages >= max} onClick={() => regler({ pages: Math.min(max, l.pages + 1) })}>+</button>
                 <output>{l.pages} {un[+(l.pages > 1)]}</output>
               </div>
             </> : <p>{T.pagesSans[lang]}</p>}

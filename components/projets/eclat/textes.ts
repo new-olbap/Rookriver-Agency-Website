@@ -93,19 +93,19 @@ export const capot = {
 /** poids mesurés sur les fichiers, code compressé en gzip */
 export const faits: L<{ t: string; d: string }[]> = {
   fr: [
-    { t: 'Le flacon', d: 'Modélisé en code dans Blender : arêtes chanfreinées, nom gravé dans le pied, bouchon moleté et tranché. 74 ko une fois compressé.' },
+    { t: 'Le flacon', d: 'Modélisé en code dans Blender : arêtes chanfreinées, nom gravé dans le pied, bouchon moleté et tranché. 39 ko une fois compressé.' },
     { t: 'La lumière', d: 'Aucune image de lumière n’est chargée. Le relief de chaque mot se calcule dans votre navigateur, puis la carte graphique suit 18 720 rayons en trois couleurs, à chaque image.' },
     { t: 'Le verre', d: 'Pour chaque point de l’écran, un programme suit le regard à travers le verre, le liquide et le tube, en neuf étapes au plus. Les reflets montrent la vraie page : vous pouvez y retrouver les lettres du titre.' },
-    { t: 'Le poids', d: 'Code du projet 27 ko, police 45 ko, modèle 74 ko, photos du flacon 107 ko. Le moteur 3D, commun au site, s’ajoute une seule fois.' },
+    { t: 'Le poids', d: 'Code du projet 27 ko, police 45 ko, modèle 39 ko, photos du flacon 107 ko. Le moteur 3D, commun au site, s’ajoute une seule fois.' },
     { t: 'Sans carte graphique', d: 'Le banc du haut devient une image fixe. La fiche et le téléphone gardent leur lampe : 37 570 rayons calculés par le processeur, posés autour d’une photo du flacon.' },
     { t: 'Au clavier', d: 'Les flèches déplacent la lampe, et une phrase dit dans quelle direction chercher. Si vous préférez moins de mouvement, le mot est lisible dès le départ.' },
     { t: 'Ce qui reste imparfait', d: 'Un mot de sept lettres se lit moins bien qu’un mot de quatre, car le verre a un nombre fini de facettes. Et la fiche montre le flacon toujours de face.' },
   ],
   en: [
-    { t: 'The bottle', d: 'Modelled in code with Blender: bevelled edges, a name engraved in the base, a knurled cap sliced at an angle. 74 KB once compressed.' },
+    { t: 'The bottle', d: 'Modelled in code with Blender: bevelled edges, a name engraved in the base, a knurled cap sliced at an angle. 39 KB once compressed.' },
     { t: 'The light', d: 'No picture of light is ever loaded. Your browser works out the relief for each word, then the graphics card follows 18,720 rays in three colours, on every frame.' },
     { t: 'The glass', d: 'For each point on screen, a program follows your gaze through glass, liquid and tube, in nine steps at most. Reflections show the actual page: look closely and you will find the letters of the title.' },
-    { t: 'The weight', d: 'Project code 27 KB, typeface 45 KB, model 74 KB, photos of the bottle 107 KB. The 3D engine is shared across the site and loads only once.' },
+    { t: 'The weight', d: 'Project code 27 KB, typeface 45 KB, model 39 KB, photos of the bottle 107 KB. The 3D engine is shared across the site and loads only once.' },
     { t: 'Without a graphics card', d: 'The bench at the top becomes a still image. The product page and the phone keep their lamp: 37,570 rays worked out by the processor, set around a photo of the bottle.' },
     { t: 'By keyboard', d: 'Arrow keys move the lamp, and a sentence tells you which way to look. If you prefer less motion, the word is readable from the start.' },
     { t: 'What is still imperfect', d: 'A seven-letter word reads less clearly than a four-letter one, because the glass has only so many facets. And the product page always shows the bottle from the front.' },

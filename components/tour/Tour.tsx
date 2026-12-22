@@ -1,8 +1,9 @@
 'use client'
-import { useGLTF, useTexture } from '@react-three/drei'
+import { useTexture } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { BackSide, Group, Mesh, MeshBasicMaterial, NoColorSpace, PointLight, type Texture } from 'three'
+import { useModele } from '@/lib/modele'
 import { jouer } from '@/lib/son'
 import { usePrefs } from '@/lib/prefs'
 import type { Etat } from './etat'
@@ -18,7 +19,7 @@ export const PLANCHERS = [2.2, 3.9, 5.6, 7.3] as const
 
 /** La tour de cuivre. Chaque étage est une pièce qui se soulève ; toucher le cuivre le mouille, et l'eau laisse sa trace. */
 export function Tour({ etat, patine, ombres, tactile = true, salles = true, trame, quandTouche }: { etat: Etat; patine: Patine; ombres: boolean; tactile?: boolean; salles?: boolean; /** montre les triangles sous etat.u.uCoupe */ trame?: boolean; quandTouche?: () => void }) {
-  const { scene } = useGLTF(MODELE, false, true)
+  const { scene } = useModele(MODELE)
   const fines = usePrefs(p => p.palier) === 'cinema'
   const [normales, masques] = useTexture(textures(fines), t => { for (const x of t as unknown as Texture[]) { x.colorSpace = NoColorSpace; x.flipY = false; x.anisotropy = 8; x.needsUpdate = true } })
   const { gl } = useThree()

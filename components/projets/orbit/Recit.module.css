@@ -115,4 +115,5 @@
   .capot dl { margin-top: 2rem; }
   .capot dl > div { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
 }
-@media (prefers-reduced-motion: reduce) { .cases { height: auto; } .fige { position: relative; } .avant { display: none; } }
+:global(html[data-reduit]) .cases { height: auto; } :global(html[data-reduit]) .fige { position: relative; } :global(html[data-reduit]) .avant { display: none; }
+@media (prefers-reduced-motion: reduce) { :global(html:not(.js)) .cases { height: auto; } :global(html:not(.js)) .fige { position: relative; } :global(html:not(.js)) .avant { display: none; } }

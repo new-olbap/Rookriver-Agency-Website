@@ -1,24 +1,27 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { Icone } from '@/components/Icone'
 import { Titre } from '@/components/Titre'
 import { metaux, P, questions, R, T } from '@/content/configurateur'
 import { href } from '@/content/routes'
+import { styles } from '@/content/sites'
 import { delais, directions, fonctions, mention, provisoire, valide, type IdFonction } from '@/content/tarifs'
 import type { Lang } from '@/lib/i18n'
-import { chiffrer, duree, fourchette, versAdresse, type Choix } from '@/lib/prix'
-import { brief, hypotheses, mini, nomComplet, nomStyle, resumer, visuel, type Tour } from './calcul'
+import { chiffrer, duree, fourchette, type Choix } from '@/lib/prix'
+import { jouer } from '@/lib/son'
+import { adresseTour, brief, hypotheses, mini, nomComplet, nomStyle, prixLigne, resumer, styleConseille, suggerer, visuel, type Conseil, type Tour } from './calcul'
 import { Demande } from './Demande'
+import { Exemple } from './Questions'
 import s from './Resultat.module.css'
 
 type Props = { lang: Lang; tour: Tour; garde: boolean; aller: (i: number) => void; nommer: (n: string) => void; repondre: (i: number, p: Partial<Choix>, reportes?: IdFonction[]) => void }
 export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) {
-  const { choix } = tour, d = chiffrer(choix), [dit, setDit] = useState(''), [aLaMain, setALaMain] = useState('')
+  const { choix } = tour, d = chiffrer(choix), [dit, setDit] = useState(''), [aLaMain, setALaMain] = useState(''), [ajoute, setAjoute] = useState(''), attente = useRef<HTMLElement>(null), idees = useRef<HTMLElement>(null)
   if (!choix.projets.length) return (
     <div className={s.vide}><Titre niveau={2} taille={1} id="question" sortie={false}>{R.vide[lang]}</Titre><p className="chapo">{R.videTexte[lang]}</p><Bouton grand onClick={() => aller(1)}>{R.videBouton[lang]}</Bouton></div>
   )
-  const lien = () => location.origin + href(lang, 'configurateur') + '?' + versAdresse(choix), mentions = [mention[lang], ...(valide ? [] : [provisoire[lang]])], texte = () => brief(tour, lang, lien(), mentions)
+  const lien = () => location.origin + href(lang, 'configurateur') + '?' + adresseTour(tour), mentions = [mention[lang], ...(valide ? [] : [provisoire[lang]])], texte = () => brief(tour, lang, lien(), mentions)
   const ecrirePresse = async (x: string, ok: string) => { setALaMain(''); try { await navigator.clipboard.writeText(x); setDit(ok) } catch { setDit(R.copieKo[lang]); setALaMain(x) } }
   const pdf = async () => {
     setDit(R.pdfCours[lang])
@@ -35,6 +38,10 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { return await navigator.share({ title: 'Rook & River', url }) } catch (e) { if ((e as Error).name === 'AbortError') return } }
     ecrirePresse(url, R.lienCopie[lang])
   }
+  // le bouton touché change de liste : le foyer le suit
+  const ranger = (f: IdFonction, fonctions: IdFonction[], reportes?: IdFonction[]) => { repondre(3, { fonctions }, reportes); requestAnimationFrame(() => (attente.current?.querySelector<HTMLElement>(`[data-f=${f}]`) ?? attente.current)?.focus()) }
+  const conseils = suggerer(tour), style = tour.fait[2] ? choix.direction : styleConseille(choix), nom = (d: typeof style) => lang === 'fr' ? nomStyle(d, lang) : directions[d].nom.en
+  const ajouter = (c: Conseil) => { repondre(c.etape, c.ajout); jouer('pierre'); setAjoute(R.ajoute[lang].replace('{prix}', fourchette(chiffrer({ ...choix, ...c.ajout }).cuivre, lang))); idees.current?.focus({ preventScroll: true }) }
   const tard = choix.fonctions.filter(f => fonctions[f].rang === 3 && d.lignes.some(l => l.id === f && !l.compris)), prix = (f: IdFonction, c: Choix) => { const l = chiffrer(c).lignes.findLast(x => x.id === f); return l && fourchette(l.cuivre, lang) }
 
   return (
@@ -73,15 +80,32 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
           <tbody>{[...d.lignes].reverse().map((l, i) => <tr key={i}><th scope="row">{l.nom[lang]}</th><td data-l={R.colFois[lang]}>{l.compris ? R.compris[lang] : l.cuivre[1] > 0 ? fourchette(l.cuivre, lang) : ''}</td><td data-l={R.colMois[lang]}>{l.eau[1] > 0 ? fourchette(l.eau, lang) : ''}</td></tr>)}</tbody>
           <tfoot><tr><th scope="row">{R.total[lang]}</th><td data-l={R.colFois[lang]}>{fourchette(d.cuivre, lang)}</td><td data-l={R.colMois[lang]}>{d.eau[1] > 0 ? fourchette(d.eau, lang) : ''}</td></tr></tfoot>
         </table>
-        {visuel(choix) && <p className={s.metal}>{R.style[lang].replace('{s}', lang === 'fr' ? nomStyle(choix.direction, lang) : directions[choix.direction].nom.en).replace('{m}', metaux[choix.direction].nom[lang])}</p>}
       </section>
+
+      {visuel(choix) && <section className={s.allure}>
+        <Exemple lang={lang} style={style} />
+        <div>
+          <Titre niveau={3} taille={3}>{R.allure[lang]}</Titre>
+          <p>{tour.fait[2] ? R.style[lang].replace('{s}', nom(style)).replace('{m}', metaux[style].nom[lang]) : R.allureConseil[lang].replace('{s}', mini(nom(style)))} {style !== 'surmesure' && styles[style].effet[lang]}</p>
+          <p className={s.outils}>{!tour.fait[2] && <button onClick={e => { (e.currentTarget.nextElementSibling as HTMLElement).focus(); repondre(2, { direction: style }); jouer('pierre') }}><Icone nom="coche" />{R.prendre[lang]}</button>}<button onClick={() => aller(2)}><Icone nom="reglages" />{R.autres[lang]}</button></p>
+        </div>
+      </section>}
+
+      {(conseils.length > 0 || choix.budget != null) && <section ref={idees} tabIndex={-1} className={s.conseils} aria-labelledby="conseils">
+        <Titre niveau={3} taille={3} id="conseils">{R.conseils[lang]}</Titre>
+        {conseils.length ? <>
+          <ul>{conseils.map(c => <li key={c.id}><p><strong>{c.ligne.nom[lang]}</strong> {R.raisons[c.raison][lang]}</p><p className={s.combien}>{prixLigne(c.ligne, lang).split(', ').map(x => <span key={x}>{x}</span>)}</p><button onClick={() => ajouter(c)}><Icone nom="plus" />{R.ajouter[lang]}<span className="vh"> {c.ligne.nom[lang]}</span></button></li>)}</ul>
+          <p className="petit">{R.conseilsNote[lang]}</p>
+        </> : <p>{R.conseilsBudget[lang]}</p>}
+        <p role="status" className={s.ajoute}>{ajoute}</p>
+      </section>}
 
       <div className={s.duo}>
         <section><Titre niveau={3} taille={3}>{R.dedans[lang]}</Titre><ul className={s.dedans}>{R.dedansListe[lang].map(x => <li key={x}><Icone nom="coche" taille="1.2em" />{x}</li>)}</ul><p className="petit">{R.dedansNote[lang]}</p></section>
-        <section><Titre niveau={3} taille={3}>{R.plusTard[lang]}</Titre>
+        <section ref={attente} tabIndex={-1}><Titre niveau={3} taille={3}>{R.plusTard[lang]}</Titre>
           {tard.length + tour.reportes.length ? <ul className={s.tard}>
-            {tour.reportes.map(f => <li key={f}><span>{fonctions[f].nom[lang]}<small>{R.misDeCote[lang]}</small></span><button onClick={() => repondre(3, { fonctions: [...choix.fonctions, f] })}>{R.remettre[lang]}<span className="vh"> {fonctions[f].nom[lang]}</span></button></li>)}
-            {tard.map(f => <li key={f}><span>{fonctions[f].nom[lang]}<small>{prix(f, choix)}</small></span><button onClick={() => repondre(3, { fonctions: choix.fonctions.filter(x => x !== f) }, [f])}>{R.repousser[lang]}<span className="vh"> {fonctions[f].nom[lang]}</span></button></li>)}
+            {tour.reportes.map(f => <li key={f}><span>{fonctions[f].nom[lang]}<small>{R.misDeCote[lang]}</small></span><button data-f={f} onClick={() => ranger(f, [...choix.fonctions, f])}>{R.remettre[lang]}<span className="vh"> {fonctions[f].nom[lang]}</span></button></li>)}
+            {tard.map(f => <li key={f}><span>{fonctions[f].nom[lang]}<small>{prix(f, choix)}</small></span><button data-f={f} onClick={() => ranger(f, choix.fonctions.filter(x => x !== f), [f])}>{R.repousser[lang]}<span className="vh"> {fonctions[f].nom[lang]}</span></button></li>)}
           </ul> : <p>{R.plusTardVide[lang]}</p>}
         </section>
       </div>

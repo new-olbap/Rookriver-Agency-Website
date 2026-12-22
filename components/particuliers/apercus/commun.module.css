@@ -5,7 +5,7 @@
 .champ ::placeholder { color: #56665f; opacity: 1; }
 .champ [aria-invalid='true'] { border-bottom-color: #c23c1a; box-shadow: inset 0 -2px #c23c1a; }
 .bouton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .5rem 1.15rem .6rem; background: var(--vif); color: var(--sur-vif, #fff); font: 400 1.02rem/1.1 var(--affiche); letter-spacing: -.01em; cursor: pointer; transition: translate .15s var(--tour), opacity .2s; }
-.bouton:active { translate: 0 3px; } .bouton:disabled { opacity: .4; cursor: not-allowed; }
+.bouton:active { translate: 0 3px; } .bouton:is(:disabled, [aria-disabled='true']) { opacity: .4; cursor: not-allowed; }
 .creux { background: none; color: var(--encre); box-shadow: inset 0 0 0 2px currentColor; }
 .erreur { font-size: 1rem; font-weight: 600; color: var(--erreur, #9c2f12); }
 .cadre :focus-visible { outline-color: var(--encre); }
