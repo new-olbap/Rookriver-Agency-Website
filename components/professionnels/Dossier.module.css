@@ -17,7 +17,7 @@
 .ia { grid-area: 2 / 3; margin-top: 2.2rem; }
 .autos { grid-area: 3 / 3; margin-top: 2.2rem; }
 
-.comptes { display: grid; grid-template-columns: 1.25fr 1fr; }
+.comptes { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .comptes > div { position: relative; padding: clamp(4rem, 8vw, 8rem) var(--marge) clamp(4rem, 7vw, 7rem); }
 .comptes h2 { font-size: clamp(1.7rem, 2.9vw, 3.2rem); }
 .temps { isolation: isolate; overflow: clip; display: flex; flex-direction: column; align-items: flex-start; }
@@ -26,7 +26,8 @@
 .phrase { margin-top: 1.6rem; font: 400 clamp(1.35rem, 2.15vw, 2.35rem)/1.34 var(--affiche); letter-spacing: -.025em; color: var(--fort); max-width: 21em; }
 .phrase input { width: 2.6em; min-height: 2.75rem; padding: 0 .15em; border: 0; border-bottom: 3px solid var(--accent); background: rgb(244 248 246 / .55); color: #5a2711; font: inherit; letter-spacing: inherit; text-align: center; }
 .gros { margin: auto 0 .7rem; padding-top: 2.5rem; font-size: var(--t-3); line-height: 1.1; color: var(--fort); }
-.gros span { display: block; font: 400 clamp(min(4rem, 20.8vw), 11vw, 13rem)/.86 var(--affiche); font-variation-settings: 'EROS' 100; letter-spacing: -.06em; white-space: nowrap; }
+/* --n : nombre de signes. « 38 hr 45 min » est deux fois plus long que « 38 h 45 », et tient sur la même ligne */
+.gros span { display: block; font: 400 min(clamp(min(4rem, 20.8vw), 11vw, 13rem), 78vw / var(--n))/.86 var(--affiche); font-variation-settings: 'EROS' 100; letter-spacing: -.06em; white-space: nowrap; }
 .detail { max-width: 33em; margin-bottom: 1rem; }
 .prix { display: flex; flex-direction: column; align-items: flex-start; gap: 1.4rem; }
 .somme, .mois { font-size: var(--t-4); line-height: 1.3; color: var(--fort); }
@@ -42,7 +43,7 @@
   .maison { margin-inline: -.4rem; }
   .note { margin-top: 1.8rem; }
   .comptes { grid-template-columns: minmax(0, 1fr); }
-  .gros { margin-top: 0; }
+  .gros { margin-top: 0; } .gros span { font-size: min(clamp(4rem, 11vw, 13rem), 145vw / var(--n)); }
   .prix a { padding-inline: 1rem; } .somme span { font-size: min(2.3rem, 11vw); }
 }
 .temps .lien { padding-block: .55rem; }

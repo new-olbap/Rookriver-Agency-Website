@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, type RefObject } from 'react'
-import { usePrefs } from './prefs'
+import { usePrefs } from './prefs.ts'
 
 export const borner = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 export const lisser = (a: number, b: number, x: number) => { const t = borner((x - a) / (b - a)); return t * t * (3 - 2 * t) }
@@ -27,7 +27,7 @@ export function reveiller() {
   calme = 0
   if (!id && ecoute.size) { avant = performance.now(); id = requestAnimationFrame(boucle) }
 }
-if (typeof window !== 'undefined') for (const g of ['pointermove', 'pointerdown', 'pointerup', 'click', 'wheel', 'scroll', 'keydown', 'resize']) addEventListener(g, reveiller, { passive: true, capture: true })
+if (typeof window !== 'undefined') for (const g of ['pointermove', 'pointerdown', 'pointerup', 'click', 'wheel', 'scroll', 'keydown', 'input', 'change', 'resize']) addEventListener(g, reveiller, { passive: true, capture: true })
 export function animer(f: Pas) {
   ecoute.set(f, null); reveiller()
   return () => { ecoute.delete(f) }
@@ -36,7 +36,7 @@ export function animer(f: Pas) {
 /** Appelle f à chaque image tant que l'élément est à l'écran et qu'aucun dialogue ne le couvre. */
 export function useImage(ref: RefObject<Element | null>, f: Pas, actif = true) {
   const derniere = useRef(f)
-  useEffect(() => { derniere.current = f })
+  useEffect(() => { derniere.current = f; reveiller() }) // un nouvel état se dessine, même sans geste
   useEffect(() => {
     if (!actif || !ref.current) return
     let stop: (() => void) | null = null
@@ -50,10 +50,10 @@ export function useImage(ref: RefObject<Element | null>, f: Pas, actif = true) {
 }
 
 /** Un ResizeObserver qui se tait une fois sa page partie : React la retire avant d'arrêter les observateurs, et la mesure lirait alors des éléments absents. */
-export const observerTaille = (f: ResizeObserverCallback) => new ResizeObserver((l, o) => { if (l[0].target.isConnected) f(l, o) })
+export const observerTaille = (f: ResizeObserverCallback) => new ResizeObserver((l, o) => { if (l[0].target.isConnected) { f(l, o); reveiller() } })
 
 /** Rappelle f une fois les polices là, si l'élément est encore dans la page. */
-export const quandPolices = (e: Element, f: () => void) => { void document.fonts.ready.then(() => { if (e.isConnected) f() }) }
+export const quandPolices = (e: Element, f: () => void) => { void document.fonts.ready.then(() => { if (e.isConnected) { f(); reveiller() } }) }
 
 /** Avancement du défilement dans un élément, 0 à 1.
  *  'traverse' : du moment où il entre par le bas à celui où il sort par le haut.

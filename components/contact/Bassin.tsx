@@ -2,7 +2,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { TOUR } from '@/content/marque'
 import { plein } from '@/lib/gl'
-import { borner, melanger, pointeur, reveiller, suivre, useImage } from '@/lib/mouvement'
+import { borner, melanger, pointeur, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { FRAG } from './nuanceur'
@@ -37,7 +37,7 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
     etat.current = { m, ctx, image: null, eau: new Onde2D(4, 4), hauteurs: m && m.gl.createTexture(), silhouette, pas: 5, w: 0, h: 0, assises: new Float32Array(32), zones: new Float32Array(8), x: 0, y: 0, R: 0, octo: 0, leve: 0, chute: null, coups: [], acc: 0, battement: .5, livre: 0, mx: 0, my: 0, px: 0, py: 0 }
     return () => { m?.detruire(); c.remove(); toile.current = null; etat.current = null }
   }, [pret, webgl])
-  useEffect(() => { sale.current = true; reveiller() }, [faits, total, phase, reduit, pret, webgl]) // la réponse du serveur arrive sans geste : la boucle peut dormir
+  useEffect(() => { sale.current = true }, [faits, total, phase, reduit, pret, webgl])
   useEffect(() => { const f = () => { sale.current = true }; addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
 
   useImage(boite, (t, dt) => {

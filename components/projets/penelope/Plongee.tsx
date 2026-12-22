@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, type ReactNode } from 'react'
-import { borner, lisser, observerTaille, quandPolices, progression, reveiller, useImage, useReduit } from '@/lib/mouvement'
+import { borner, lisser, observerTaille, quandPolices, progression, useImage, useReduit } from '@/lib/mouvement'
 import { useIci } from '@/lib/contexte'
 import { usePrefs } from '@/lib/prefs'
 import { carton, percer, TEINTES as T, tisser } from './tissu'
@@ -17,7 +17,7 @@ export function Plongee({ children }: { children: ReactNode }) {
       const w = t.clientWidth, pas = w < 700 ? 3 : 5, L = Math.ceil(w / pas), H = Math.ceil(t.clientHeight / pas), fam = getComputedStyle(t).getPropertyValue('--penelope-titre').split(',')[0], pol = `600 90px ${fam}`
       const m = Math.round(L * .07), h = Math.round(Math.min(H * .19, L * .098)), y = (k: number) => Math.round(H * .13 + k * h * 1.5)
       cible.current = [Math.round(L * .5), y(2) - 4]
-      vu.current = -1; reveiller()
+      vu.current = -1
       c.current = carton(L, H, T.lin, g => {
         percer(g, 'Louis Vidal', pol, m, y(0), 0, h, () => T.client)
         percer(g, '1', pol, m, y(1), 0, h, () => T.quantite); percer(g, fr ? 'ballon 200 L' : 'tank 200 L', pol, m + Math.round(h * .9), y(1), 0, h, () => T.article)

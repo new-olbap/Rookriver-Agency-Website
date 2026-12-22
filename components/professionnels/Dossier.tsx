@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { Bouton } from '@/components/Bouton'
 import { Section } from '@/components/Eau'
 import { Lien } from '@/components/Lien'
@@ -65,7 +65,7 @@ function Temps({ m, lang }: { m: IdMetier; lang: Lang }) {
       <div className={s.niveau} style={{ height: `${borner(8 + r.semaine * 9, 4, 86)}%` }} />
       <h2>{T.temps.titre[lang]}</h2>
       <p className={s.phrase}>{P[0]}{t.geste[lang]}{P[1]}{champ('repetitions', 500, T.temps.fois[lang])}{P[2]}{champ('minutes', 240, T.temps.minutes[lang])}{P[3]}{champ('part', 100, T.temps.part[lang])}{P[4]}</p>
-      <p className={s.gros} aria-live="polite"><span>{dureeHeures(r.semaine, lang)}</span> {T.temps.semaine[lang]}</p>
+      <p className={s.gros} aria-live="polite"><span style={{ '--n': dureeHeures(r.semaine, lang).length } as CSSProperties}>{dureeHeures(r.semaine, lang)}</span> {T.temps.semaine[lang]}</p>
       <p className={s.detail}>{T.temps.an[lang].replace('{h}', String(Math.round(r.an)))} {T.temps.note[lang]}</p>
       <Lien vers="automatisations" suite="#calcul" className={s.lien}>{T.temps.lien[lang]}</Lien>
     </div>
