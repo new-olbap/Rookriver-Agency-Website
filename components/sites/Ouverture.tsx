@@ -12,8 +12,8 @@ import { usePrefs } from '@/lib/prefs'
 import s from './Ouverture.module.css'
 
 const Vue = dynamic(() => import('@/components/tour/Vue'), { ssr: false })
-const LARGE = { part: .56, debut: surEtage(2, { z: 8.4, sx: .5, part: .56, tour: .16 }), fin: { x: 0, h: 1.35, z: 25, fov: 30, sx: .42, sy: horizon(.7), tour: .5, niveau: .35 } }
-const ETROIT = { part: .31, debut: surEtage(2, { z: 12.5, part: .31, tour: .16 }), fin: { ...LARGE.fin, z: 35, sx: .12, sy: horizon(.62) } }
+const LARGE = { part: .56, debut: surEtage(2, { z: 8.8, sx: .6, part: .56, tour: .16 }), fin: { x: 0, h: 1.35, z: 25, fov: 30, sx: .5, sy: horizon(.7), tour: .5, niveau: .35 } }
+const ETROIT = { part: .36, debut: surEtage(2, { z: 13.5, part: .36, tour: .16 }), fin: { ...LARGE.fin, z: 35, sx: .12, sy: horizon(.62) } }
 
 /** L'atelier est ouvert, une page s'y monte. En défilant, la caméra recule, l'étage se referme et la tour tient debout à côté du dernier mot. */
 export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
@@ -35,8 +35,8 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
         <div className={s.dit}>
           <p className={s.chapo}>{T.chapo[lang]}</p>
           <div className={s.actions}><Bouton vers="configurateur" suite="?quoi=site">{T.estimer[lang]}</Bouton><a href="#essai">{T.essayer[lang]}</a></div>
-          <div className={s.prix}>{prix}</div>
         </div>
+        <div className={s.prix}>{prix}</div>
       </div>
     </section>
   )

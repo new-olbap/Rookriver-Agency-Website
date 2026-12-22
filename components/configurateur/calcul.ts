@@ -44,7 +44,7 @@ export const nomStyle = (d: Direction, lang: Lang) => d === 'surmesure' ? (lang 
 
 export function resumer(c: Choix, d: Devis, lang: Lang) {
   const fr = lang === 'fr', P = c.projets.map(p => mini(projets[p].nom[lang]) + ('page' in projets[p] ? ` (${pages(c.pages, lang)})` : ''))
-  const extra = d.lignes.filter(l => l.id in fonctions && !l.compris).map(l => mini(l.nom[lang]))
+  const extra = d.lignes.slice(new Set(c.projets).size).filter(l => l.id in fonctions && !l.compris).map(l => mini(l.nom[lang]))
   const qui = c.profil && c.profil !== 'autre' ? (fr ? `Vous êtes ${mini(profils[c.profil].fr)}. ` : `You are ${mini(profils[c.profil].en)}. `) : ''
   const style = !visuel(c) ? '' : fr ? `, dans un style ${nomStyle(c.direction, lang)}` : c.direction === 'surmesure' ? ', in a style to be found together' : `, in ${/^[aeiou]/.test(nomStyle(c.direction, lang)) ? 'an' : 'a'} ${nomStyle(c.direction, lang)} style`
   return qui + (fr ? `Nous construirions ${liste(P, lang)}${style}.` : `We would build ${liste(P, lang)}${style}.`)

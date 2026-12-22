@@ -51,7 +51,7 @@ export function Vitrine({ mot, note = 0, jour, mur, actif, echelle = 1, marge = 
     st.left = px + d.x * f + 'px'; st.top = py + d.y * f + 'px'; st.width = d.l * f + 'px'; st.height = d.h * f + 'px'
     objets.current!.style.transformOrigin = `${px}px ${py}px`; boite.current!.style.setProperty('--sol', sol + 'px')
     const q = Math.min(1, 400 / w); e.W = Math.round(w * q); e.H = Math.round((h - sol) * q); e.k = k; e.sol = sol; e.sale = true
-    const c = toile.current!; c.width = e.W; c.height = e.H; e.img = new ImageData(e.W, e.H); e.somme = new Float32Array(e.W * e.H * 3)
+    const t = toile.current!; t.width = e.W; t.height = e.H; e.img = new ImageData(e.W, e.H); e.somme = new Float32Array(e.W * e.H * 3)
   }, [taille, marge, mur, jour, note])
 
   useEffect(() => {

@@ -1,0 +1,22 @@
+.tete { display: flex; align-items: end; justify-content: space-between; gap: 2rem; padding-inline: var(--marge); margin-bottom: clamp(2rem, 5vw, 5rem); }
+.tete p { max-width: 15em; }
+.index { interpolate-size: allow-keywords; border-top: 2px solid var(--fort); margin-left: var(--marge); }
+.ligne { border-bottom: 1px solid var(--ligne); }
+.ligne::details-content { block-size: 0; overflow: clip; transition: block-size .7s var(--tour), content-visibility .7s allow-discrete; }
+.ligne[open]::details-content { block-size: auto; }
+.ligne summary { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; padding: .5rem var(--marge) .6rem 0; cursor: pointer; list-style: none; transition: background .3s, padding .5s var(--tour); }
+.ligne summary::-webkit-details-marker { display: none; }
+.ligne h3 { font-size: clamp(1.9rem, 5.4vw, 6rem); line-height: 1.04; letter-spacing: -.045em; font-variation-settings: 'EROS' 0; transition: font-variation-settings .7s var(--riviere); }
+.prix { white-space: nowrap; } .prix b { margin-left: .25em; font: 400 var(--t-3)/1 var(--affiche); letter-spacing: -.02em; color: var(--fort); }
+@media (hover: hover) { .ligne:not([open]) summary:hover { padding-left: 3.5vw; background: var(--creux); } .ligne summary:hover h3 { font-variation-settings: 'EROS' 100; } }
+.ligne[open] summary { color: var(--bronze); } .ligne[open] h3, .ligne[open] b { color: var(--bronze); }
+.dedans { display: grid; grid-template-columns: 2fr 5fr; gap: clamp(1.4rem, 4vw, 5rem); padding: 1.2rem var(--marge) 3.4rem 0; }
+.ligne:nth-child(even) .dedans { grid-template-columns: 5fr 2fr; } .ligne:nth-child(even) .dedans > p { order: 2; }
+.dedans > p { font-size: var(--t-4); line-height: 1.45; max-width: 22em; }
+.mention { padding-inline: var(--marge); margin-top: 1.4rem; font-size: var(--t-petit); }
+@media (max-width: 860px) {
+  .tete { display: block; } .tete p { margin-top: 1.1rem; }
+  .ligne summary { flex-direction: column; gap: .1rem; padding: .85rem var(--marge) .9rem 0; }
+  .prix b { margin-left: .25em; font-size: 1.2rem; }
+  .dedans, .ligne:nth-child(even) .dedans { grid-template-columns: minmax(0, 1fr); padding-bottom: 2.4rem; } .ligne:nth-child(even) .dedans > p { order: 0; }
+}

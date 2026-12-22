@@ -57,7 +57,7 @@ export const questions: Record<'nom' | 'sujet' | 'budget' | 'date' | 'entreprise
   fin: { q: { fr: 'Relisez, puis envoyez.', en: 'Read it over, then send it.' }, aide: { fr: 'Un passage ne va pas ? Touchez-le dans la lettre pour le changer.', en: 'Something off? Tap it in the letter to change it.' } },
 }
 export const descriptions: Record<Sujet, { q: L; aide: L }> = {
-  projet: { q: { fr: 'Racontez-nous votre idée.', en: 'Tell us your idea.' }, aide: { fr: 'Ce que c’est, à qui ça sert. Même en désordre.', en: 'What it is and who it is for. Messy is fine.' } },
+  projet: { q: { fr: 'Quelle est votre idée ?', en: 'Tell us your idea.' }, aide: { fr: 'Ce que c’est, à qui ça sert. Même en désordre.', en: 'What it is and who it is for. Messy is fine.' } },
   devis: { q: { fr: 'Qu’est-ce qu’on doit chiffrer ?', en: 'What should we price?' }, aide: { fr: 'Ce que vous avez déjà, et ce qu’il vous faut.', en: 'What you already have, and what you need.' } },
   question: { q: { fr: 'Quelle est votre question ?', en: 'What is your question?' }, aide: { fr: 'Il n’y en a pas de trop simple.', en: 'None is too simple.' } },
   partenariat: { q: { fr: 'Que pourrait-on faire ensemble ?', en: 'What could we do together?' }, aide: { fr: 'Votre métier, et ce que vous cherchez chez nous.', en: 'What you do, and what you are looking for from us.' } },

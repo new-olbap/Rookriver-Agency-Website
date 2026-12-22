@@ -68,7 +68,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
   // le clavier du téléphone mange le bas de l'écran : le bouton remonte d'autant
   useEffect(() => {
     const vv = visualViewport; if (!vv) return
-    const f = () => scene.current?.style.setProperty('--clavier', `${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px`)
+    const f = () => { const h = Math.max(0, innerHeight - vv.height - vv.offsetTop); scene.current?.style.setProperty('--clavier', `${h}px`); scene.current?.toggleAttribute('data-clavier', h > 120) }
     vv.addEventListener('resize', f); vv.addEventListener('scroll', f)
     return () => { vv.removeEventListener('resize', f); vv.removeEventListener('scroll', f) }
   }, [])
@@ -223,7 +223,7 @@ export function Conversation({ lang, depart, secours }: { lang: Lang; depart: De
               {rang > 0 && <button type="button" className={s.trait} onClick={() => aller(suite[rang - 1])}>{T.revenir[lang]}</button>}
             </div>
           </form>
-          <aside className={s.puits} data-ancre="large" data-zone aria-label={T.lettre[lang]}>{lettre}</aside>
+          <aside className={s.puits} data-ancre="large" aria-label={T.lettre[lang]}><div data-zone>{lettre}</div></aside>
           <div className={s.autres}>
             <button type="button" className={s.trait} onClick={() => { bouge.current = true; setFautes({}); setTout(true) }}>{T.tout[lang]}</button>
             {(v.nom || v.description || restaure) && <button type="button" className={s.trait} onClick={() => { bouge.current = true; zero() }}>{T.effacer[lang]}</button>}

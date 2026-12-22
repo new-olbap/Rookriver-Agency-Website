@@ -35,7 +35,7 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { return await navigator.share({ title: 'Rook & River', url }) } catch (e) { if ((e as Error).name === 'AbortError') return } }
     ecrirePresse(url, R.lienCopie[lang])
   }
-  const tard = choix.fonctions.filter(f => fonctions[f].rang === 3 && d.lignes.some(l => l.id === f && !l.compris)), prix = (f: IdFonction, c: Choix) => { const l = chiffrer(c).lignes.find(x => x.id === f); return l && fourchette(l.cuivre, lang) }
+  const tard = choix.fonctions.filter(f => fonctions[f].rang === 3 && d.lignes.some(l => l.id === f && !l.compris)), prix = (f: IdFonction, c: Choix) => { const l = chiffrer(c).lignes.findLast(x => x.id === f); return l && fourchette(l.cuivre, lang) }
 
   return (
     <div className={s.resultat}>
@@ -70,7 +70,7 @@ export function Resultat({ lang, tour, garde, aller, nommer, repondre }: Props) 
         <Titre niveau={3} taille={3}>{R.detail[lang]}</Titre>
         <table>
           <thead><tr><th scope="col">{R.colService[lang]}</th><th scope="col">{R.colFois[lang]}</th><th scope="col">{R.colMois[lang]}</th></tr></thead>
-          <tbody>{[...d.lignes].reverse().map(l => <tr key={l.id}><th scope="row">{l.nom[lang]}</th><td data-l={R.colFois[lang]}>{l.compris ? R.compris[lang] : l.cuivre[1] > 0 ? fourchette(l.cuivre, lang) : ''}</td><td data-l={R.colMois[lang]}>{l.eau[1] > 0 ? fourchette(l.eau, lang) : ''}</td></tr>)}</tbody>
+          <tbody>{[...d.lignes].reverse().map((l, i) => <tr key={i}><th scope="row">{l.nom[lang]}</th><td data-l={R.colFois[lang]}>{l.compris ? R.compris[lang] : l.cuivre[1] > 0 ? fourchette(l.cuivre, lang) : ''}</td><td data-l={R.colMois[lang]}>{l.eau[1] > 0 ? fourchette(l.eau, lang) : ''}</td></tr>)}</tbody>
           <tfoot><tr><th scope="row">{R.total[lang]}</th><td data-l={R.colFois[lang]}>{fourchette(d.cuivre, lang)}</td><td data-l={R.colMois[lang]}>{d.eau[1] > 0 ? fourchette(d.eau, lang) : ''}</td></tr></tfoot>
         </table>
         {visuel(choix) && <p className={s.metal}>{R.style[lang].replace('{s}', lang === 'fr' ? nomStyle(choix.direction, lang) : directions[choix.direction].nom.en).replace('{m}', metaux[choix.direction].nom[lang])}</p>}

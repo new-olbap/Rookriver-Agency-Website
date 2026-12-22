@@ -34,7 +34,7 @@
 .question[data-recul] > * { --de: 3rem; }
 @keyframes pose { from { translate: var(--de, -3rem) 0; opacity: 0; } }
 .aide { max-width: 34em; }
-.pied { position: sticky; bottom: 0; z-index: 2; margin-top: auto; padding-block: .6rem 1.8rem; display: grid; grid-template-columns: auto minmax(0, 24rem); gap: 1rem 2rem; align-items: center; }
+.pied { position: sticky; bottom: 0; z-index: 2; margin-top: auto; padding-block: .6rem 1.8rem; display: grid; width: 100%; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
 .actions { display: flex; gap: .4rem; order: -1; }
 .mention { opacity: .85; }
 .note { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.4rem; padding: .7rem 1.1rem; margin-bottom: 1.2rem; background: var(--ciel-lettres); color: var(--ciel-haut); max-width: 46rem; }
@@ -57,7 +57,7 @@
 @media (max-width: 700px) {
   .app { --sol: color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 25%); --K: 11.25; --g: 11.15; --cx: 72%; --u: calc(34svh / 11.25); display: flex; flex-direction: column; background: var(--sol); }
   .h1 { order: 1; } .panneau { order: 2; }
-  .scene, .app[data-fin] .scene { height: 34svh; z-index: 4; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), var(--sol)); }
+  .scene, .app[data-fin] .scene { align-self: stretch; flex: none; height: 34svh; z-index: 4; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), var(--sol)); }
   .h1 { padding: 1.4rem var(--marge) 0; }
   .h1 h1 { font-size: 13.6vw; }
   .reperes p, .reperes .bas { left: var(--marge); right: auto; width: calc(var(--cx) - 1.7 * var(--u) - var(--marge)); padding: 0 0 .15rem; font-size: 1.2rem; }
@@ -82,11 +82,11 @@
   .question { gap: .9rem; }
   .pied { bottom: calc(4.6rem + env(safe-area-inset-bottom)); position: static; grid-template-columns: 1fr; width: 100%; padding-bottom: 0; gap: .9rem; }
   /* le bouton reste sous le pouce, au-dessus de la barre du site */
-  .actions { order: 0; position: sticky; bottom: calc(4.7rem + env(safe-area-inset-bottom)); }
+  .actions { order: 0; position: sticky; z-index: 3; bottom: 0; }
   .question, .pied { display: contents; }
-  .panneau:has(form) { display: block; padding-bottom: 6rem; }
+  .panneau:has(.question) { display: block; padding-bottom: 0; }
   .question > *, .pourquoi { margin-bottom: .95rem; }
-  .actions { flex-direction: row-reverse; margin-inline: calc(var(--marge) * -1); padding: .5rem var(--marge); background: linear-gradient(transparent, var(--sol) 45%); }
+  .actions { flex-direction: row-reverse; margin-inline: calc(var(--marge) * -1); padding: 1.2rem var(--marge) calc(4.7rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--sol) 1.4rem); }
   .actions > :first-child { flex: 1; min-height: 3.3rem; }
 }
 :global([data-heure='nuit']) .niveaux [aria-current]::after { background: var(--cuivre); }

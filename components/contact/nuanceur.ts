@@ -38,9 +38,10 @@ void main(){
   vec2 a=px*.012;g+=.011*vec2(cos(a.x*.9+t*.8+sin(a.y*1.3-t*.5)*1.4),cos(a.y*1.1-t*.7+sin(a.x*.8+t*.4)*1.5));
   vec2 w=(q+g*120.)/R;float om;
   vec3 c=surface(w,g,om);
+  float z=0.,texte=0.;for(int i=0;i<2;i++){vec2 d=max(zones[i].xy-px,px-zones[i].zw);float x=max(d.x,d.y);z=max(z,smoothstep(46.,0.,x));texte=max(texte,smoothstep(22.,2.,x));}
   // les assises, incrustées dans le fond comme un filet de cuivre
   float l=length(w),oc=octo(w),lum=dot(w/max(l,1e-3),L2);
-  for(int i=0;i<8;i++){vec4 A=assises[i];if(A.y<.01)continue;
+  for(int i=0;i<8;i++){vec4 A=assises[i];A.y*=1.-.85*texte;if(A.y<.01)continue;
     float d=(mix(l,oc,A.z)-A.x)*R,m=smoothstep(trait+.8,trait-.7,abs(d));
     vec3 cu=mix(vec3(.42,.19,.10),vec3(.95,.63,.46),.5+.5*lum*sign(d));
     c=mix(c,cu*(1.-om*.6),m*A.y);c*=1.-.4*A.y*smoothstep(7.,0.,abs(d-4.))*(1.-m);}
@@ -65,7 +66,6 @@ void main(){
       c=t3*smoothstep(-.02,.22,p.z);}
   }
   // sous un texte, l'eau reste assez sombre pour qu'on le lise
-  float z=0.;for(int i=0;i<2;i++){vec2 d=max(zones[i].xy-px,px-zones[i].zw);z=max(z,smoothstep(46.,0.,max(d.x,d.y)));}
   float y=dot(c,vec3(.2126,.7152,.0722));c*=mix(1.,min(1.,.235/max(y,1e-3)),z);
   // la goutte qui tombe, vue par-dessus
   if(goutte.w>0.){vec2 v=(px-goutte.xy)/goutte.z;float r=length(v);c*=1.-.35*smoothstep(1.7,.6,length((px-goutte.xy)/goutte.z-vec2(.5,.6)));

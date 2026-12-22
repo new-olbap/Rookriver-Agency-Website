@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { bornes, brief, ecrire, hauteurPrix, mini, prixHauteur, relire, resumer, tourVide, type Tour } from '../components/configurateur/calcul.ts'
+import { directions, fonctions, projets, type Direction, type IdFonction, type TypeProjet } from '../content/tarifs.ts'
+import { chiffrer, choixVide, possible, type Choix } from '../lib/prix.ts'
+
+const F = [false, false, false, false, false, false]
+test('chaque réponse resserre les deux repères, sans jamais les écarter', () => {
+  for (const p of Object.keys(projets) as TypeProjet[]) for (const d of Object.keys(directions) as Direction[]) {
+    const c: Choix = { ...choixVide, projets: [p], direction: d, pages: 5, fonctions: (['seo', 'ia', 'troisd'] as IdFonction[]).filter(f => possible(f, [p])) }
+    let av = bornes({ ...c, projets: [] }, F)
+    for (const n of [1, 2, 3, 5]) { const b = bornes(c, F.map((_, i) => i <= n)); assert.ok(b[0] >= av[0] && b[1] <= av[1], `${p} ${d} étape ${n} : ${b} hors de ${av}`); av = b }
+    assert.deepEqual(av, chiffrer(c).cuivre)
+  }
+})
+test('l’échelle des prix se lit dans les deux sens', () => {
+  for (const e of [400, 900, 2400, 12000, 60000]) assert.ok(Math.abs(prixHauteur(hauteurPrix(e)) - e) / e < .06, String(e))
+  assert.ok(hauteurPrix(1) >= .5 && hauteurPrix(1e6) <= 8.9)
+})
+test('la tour sauvegardée se relit telle quelle, une sauvegarde abîmée est ignorée', () => {
+  const t: Tour = { choix: { ...choixVide, profil: 'startup', projets: ['site'], pages: 7, direction: 'luxe', fonctions: ['ia'], budget: 5000 }, fait: [true, true, true, true, true, false], atteint: 5, reportes: ['troisd'], nom: 'Camille' }
+  assert.deepEqual(relire(ecrire(t)), t)
+  const sans: Tour = { ...tourVide, choix: { ...choixVide, profil: 'autre' }, fait: [true, false, false, false, false, false], atteint: 1 }
+  assert.deepEqual(relire(ecrire(sans)), sans)
+  for (const x of [null, '', '{', '{"q":3}', '{"q":"quoi=rien"}', '[]']) assert.equal(relire(x), null)
+})
+test('le résumé se lit comme une phrase, dans les deux langues', () => {
+  const c: Choix = { ...choixVide, profil: 'independant', projets: ['site'], direction: 'editorial', fonctions: ['ia'] }, d = chiffrer(c)
+  assert.equal(resumer(c, d, 'fr'), 'Vous êtes un indépendant. Nous construirions un site web (3 pages), dans un style éditorial. En plus\u00a0: assistant IA.')
+  assert.equal(resumer(c, d, 'en'), 'You are a freelancer. We would build a website (3 pages), in an editorial style. On top of that: AI assistant.')
+  assert.equal(mini('3D en temps réel'), '3D en temps réel')
+})
+test('le brief complet tient dans le champ du formulaire', () => {
+  const t: Tour = { ...tourVide, nom: 'x'.repeat(80), choix: { ...choixVide, projets: Object.keys(projets) as TypeProjet[], fonctions: Object.keys(fonctions) as IdFonction[], budget: 90000 } }
+  for (const l of ['fr', 'en'] as const) assert.ok(brief(t, l, 'https://exemple.fr/' + 'a'.repeat(400), ['mention']).length < 8000)
+})

@@ -40,12 +40,12 @@
 
 .reglages { grid-column: 1 / -1; margin-top: 1.6rem; border-top: 1px solid var(--ligne); }
 .reglages summary { display: none; }
-.reglages > div { display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 1.2rem clamp(1.4rem, 2.6vw, 3rem); align-items: end; padding-top: 1.1rem; }
-.couleurs label { width: 2.75rem; justify-content: center; }
+.reglages > div { display: grid; grid-template-columns: auto minmax(12rem, 1fr) auto auto; gap: 1.2rem clamp(1.4rem, 2.6vw, 3rem); align-items: end; padding-top: 1.1rem; }
+.couleurs label { width: 2.4rem; justify-content: center; }
 .couleurs label > span:not(:global(.vh)) { width: 1.75rem; height: 1.75rem; transition: scale .3s var(--tour); }
 .couleurs [data-origine] { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
 .couleurs label:has(:checked) > span:not(:global(.vh)) { scale: 1.4; }
-.couleurs .libre { width: auto; margin-left: .5rem; gap: .5rem; }
+.couleurs .libre { white-space: nowrap; width: auto; margin-left: .5rem; gap: .5rem; }
 .libre input { width: 2.75rem; height: 2rem; padding: 0; border: 1px solid var(--ligne); background: none; cursor: pointer; }
 .couleurs .libre > span { width: auto; height: auto; }
 .espace { font-size: var(--t-petit); display: block; }
@@ -54,7 +54,7 @@
 .espace input { flex: 1; min-width: 5rem; max-width: 14rem; height: 2.75rem; accent-color: var(--oxyde); }
 .reglages .choix:not(.couleurs) label { padding: 0 .85rem; background: var(--creux); margin-right: 2px; font-size: 1rem; }
 .reglages .choix:not(.couleurs) label:has(:checked) { background: var(--encre); color: var(--ecume); }
-.comparer { min-height: 2.75rem; padding: 0 1.1rem; background: var(--bronze); color: #fff; font: 400 1rem/1.1 var(--affiche); }
+.comparer { align-self: start; margin-top: .6rem; min-height: 3rem; padding: 0 1.1rem; background: var(--bronze); color: #fff; font: 400 1rem/1.1 var(--affiche); }
 .comparer[aria-pressed='true'] { background: none; color: var(--bronze); box-shadow: inset 0 0 0 2px; }
 .comparer:hover { background: var(--encre); color: #fff; }
 
@@ -83,6 +83,7 @@
   .reglages > div { grid-template-columns: 1fr; padding-top: .4rem; }
   .couleurs > div { justify-content: space-between; } .couleurs .libre { margin: .4rem 0 0; width: 100%; justify-content: start; }
   .espace input { max-width: none; }
-  .comparer { min-height: 3.2rem; }
+  .couleurs label { width: 2.75rem; }
+  .comparer { order: 3; align-self: stretch; }
   .fin { order: 5; flex-direction: column; align-items: stretch; gap: 1.3rem; }
 }

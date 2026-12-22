@@ -63,7 +63,7 @@ function Exemple({ lang, style }: { lang: Lang; style: Direction }) {
 
 export function Fonctions({ lang, tour: { choix, fait }, repondre }: Props) {
   const [vue, setVue] = useState<IdFonction | null>(null)
-  const seule = (f: IdFonction) => chiffrer({ ...(choix.projets.length ? choix : choixVide), projets: choix.projets.length ? choix.projets : ['site'], fonctions: [f] }).lignes.find(l => l.id === f)
+  const seule = (f: IdFonction) => chiffrer({ ...(choix.projets.length ? choix : choixVide), projets: choix.projets.length ? choix.projets : ['site'], fonctions: [f] }).lignes.findLast(l => l.id === f)
   const ligne = vue && seule(vue), offertes = cles(fonctions).filter((f: IdFonction) => possible(f, choix.projets))
   return (
     <div className={s.fonctions}>

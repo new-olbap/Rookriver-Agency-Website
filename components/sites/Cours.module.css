@@ -1,0 +1,25 @@
+.cours { --fil: 1; --lit: clamp(9rem, 22vw, 24rem); position: relative; margin-inline: var(--marge); }
+.lit, .eau { position: absolute; left: calc(50% - var(--lit) / 2); top: 0; width: var(--lit); height: 100%; overflow: visible; fill: none; stroke: var(--creux); stroke-width: 64; }
+.lit path, .eau path { vector-effect: non-scaling-stroke; }
+.eau { stroke: var(--oxyde); stroke-width: 58; clip-path: inset(0 -3rem calc(100% - var(--fil) * 100%) -3rem); }
+.eau path + path { stroke: color-mix(in srgb, var(--vert) 62%, var(--oxyde)); stroke-width: 2; stroke-dasharray: 210 60 90 140; stroke-linecap: round; animation: coule linear infinite; }
+.eau path:nth-child(odd) { stroke-dasharray: 120 190 40 150; }
+@keyframes coule { to { stroke-dashoffset: -500; } }
+.rives { position: sticky; z-index: 2; top: 0; display: flex; justify-content: space-between; font: 400 clamp(3rem, 8.4vw, 9.5rem)/.8 var(--affiche); letter-spacing: -.05em; color: var(--fort); pointer-events: none; }
+.rives b { font-weight: 400; width: calc(50% - var(--lit) / 2 - 3rem); padding: 5.6rem 0 1.2rem; background: linear-gradient(var(--fond) 88%, transparent); } .rives b + b { text-align: right; }
+.cours ol { position: relative; }
+.cours li { position: relative; min-height: 27rem; }
+.cours h3 { font-size: var(--t-petit); }
+.cours p, .cours h3 { width: calc(50% - var(--lit) / 2 - 3.6rem); }
+.cours p { position: absolute; font-size: var(--t-3); line-height: 1.24; letter-spacing: -.012em; }
+.cours h3 { position: absolute; top: 1.6rem; font: 400 var(--t-4)/1.1 var(--affiche); letter-spacing: -.01em; }
+.vous { left: 0; top: 3.8rem; } .nous { right: 0; top: 13.4rem; }
+.cours p b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) {
+  .cours { --lit: 3.4rem; }
+  .lit, .eau { left: -.5rem; stroke-width: 26; } .eau { stroke-width: 22; } .eau path + path { stroke-width: 1.4; } .eau path:is(:nth-child(2), :nth-child(5)) { display: none; }
+  .rives { display: none; } .cours ol { padding: 0 0 0 4.4rem; }
+  .cours li { min-height: 0; padding-bottom: 3rem; } .cours h3, .cours p { position: static; translate: none; width: auto; text-align: left; padding: 0; background: none; } .cours h3 { font-size: 1.7rem; letter-spacing: -.03em; }
+  .cours p { letter-spacing: 0; line-height: 1.5; font-size: 1.0625rem; margin-top: .8rem; } .cours p b { position: static; display: block; width: auto; height: auto; clip-path: none; font: 400 1rem var(--affiche); }
+  .cours .nous { padding-left: 1.4rem; border-left: 3px solid var(--oxyde); }
+}

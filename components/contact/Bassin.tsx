@@ -16,7 +16,7 @@ type Etat = { m: ReturnType<typeof plein>; ctx: CanvasRenderingContext2D | null;
 
 /** la loi de la tour : ligne droite, arrêt net */
 const net = (t: number) => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2
-const INTERIEUR = .72, MARGE_LETTRE = .67
+const INTERIEUR = .79, MARGE_LETTRE = .67
 
 /** L'étang. Chaque réponse y tombe comme une goutte et pose une assise ; l'envoi réussi dresse la tour. */
 export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number; total: number; phase: Phase; gouttes: RefObject<Chute[]>; scene: RefObject<HTMLElement | null> }) {
@@ -54,14 +54,14 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
     // où se tient la tour : autour de la lettre sur grand écran, sous le pouce au téléphone, au large une fois la lettre partie
     const livre = phase === 'livre', ancre = racine.querySelector(`[data-ancre=${etroit ? 'etroit' : 'large'}]`)?.getBoundingClientRect()
     let bx = e.x, by = e.y, bR = e.R || 1
-    if (livre) { bx = w * (etroit ? .36 : .62); by = h * (etroit ? .21 : .38); bR = etroit ? w * .16 : Math.min(w * .092, h * .15) }
-    else if (ancre) { bx = ancre.left + ancre.width / 2 - b.left; by = ancre.top + ancre.height / 2 - b.top; bR = etroit ? w * .43 : ancre.width / 2 / MARGE_LETTRE }
+    if (livre) { bx = w * (etroit ? .36 : .62); by = h * (etroit ? .27 : .38); bR = etroit ? w * .155 : Math.min(w * .092, h * .15) }
+    else if (ancre) { bx = ancre.left + ancre.width / 2 - b.left; by = ancre.top + ancre.height / 2 - b.top; bR = etroit ? w * .37 : ancre.width / 2 / MARGE_LETTRE }
     if (reduit || !e.R || (!livre && !e.livre)) { e.x = bx; e.y = by; e.R = bR }
     else { e.x = suivre(e.x, bx, 2.6, dt); e.y = suivre(e.y, by, 2.6, dt); e.R = Math.exp(suivre(Math.log(e.R), Math.log(bR), 2.6, dt)) }
     const { x: cx, y: cy, R } = e
 
     // les assises : de l'intérieur du mur vers le bord, rondes d'abord, puis taillées à huit pans
-    const part = borner(faits / Math.max(1, total)), rmin = etroit && !livre ? .34 : INTERIEUR + .02
+    const part = borner(faits / Math.max(1, total)), rmin = etroit && !livre ? .34 : INTERIEUR
     e.octo = reduit ? +(phase !== 'trouble' && part > .5) : suivre(e.octo, phase === 'trouble' ? 0 : borner((part - .45) / .5), 1.4, dt)
     for (let i = 0; i < 8; i++) {
       const oui = +(i < Math.round(part * Math.min(8, total))), k = i * 4, but = melanger(rmin, 1, i / Math.max(1, Math.min(8, total) - 1))

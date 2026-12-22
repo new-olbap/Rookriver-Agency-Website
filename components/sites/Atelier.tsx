@@ -58,7 +58,7 @@ export default function Atelier({ lang }: { lang: Lang }) {
   // au téléphone, le style choisi reste visible dans la bande
   useEffect(() => { const el = bande.current?.querySelector<HTMLElement>('input:checked')?.parentElement, p = el?.parentElement; if (p && p.scrollWidth > p.clientWidth) p.scrollTo({ left: el!.offsetLeft - p.clientWidth / 2 + el!.offsetWidth / 2, behavior: reduit ? 'auto' : 'smooth' }) }, [actif, reduit])
 
-  const W = LARGEURS[format], z = taille.w ? (format === 'telephone' && !etroit ? taille.h / 780 : taille.w / W) : 1, w = W * z, h = format === 'ordinateur' ? Math.min(taille.h, w * .72) : taille.h
+  const W = LARGEURS[format], H = Math.max(0, taille.h - 38), z = taille.w ? (format === 'telephone' && !etroit ? H / 780 : taille.w / W) : 1, w = W * z, h = format === 'ordinateur' ? (etroit ? w * .72 : Math.min(H, w * .72)) : H
   const couture = (x: number) => { const c = borner(x, .04, .96); cadre.current!.style.setProperty('--c', `${(c * 100).toFixed(2)}%`); cadre.current!.querySelector('[data-couture]')?.setAttribute('aria-valuenow', String(Math.round(c * 100))); return c }
   const position = useRef(.5)
   const tirer = (e: PointerEvent<HTMLDivElement>) => {
@@ -86,6 +86,7 @@ export default function Atelier({ lang }: { lang: Lang }) {
         {b && <div className={s.cotes}>{(['a', 'b'] as const).map(c => <button key={c} type="button" aria-pressed={cote === c} onClick={() => regler({ cote: c })}><span>{c === 'a' ? T.gauche[lang] : T.droite[lang]}</span>{directions[c === 'a' ? a : b].nom[lang]}</button>)}</div>}
         <Choix nom="style" legende={b ? T.aide[lang] : T.choisir[lang]} className={s.styles} valeurs={noms} choisi={actif} quand={choisir} rendu={x => <span style={{ font: POLICE[x].replace(/ '/, "/1 '") }}>{directions[x].nom[lang]}</span>} />
         <p className={s.effet}>{styles[actif].effet[lang]}</p>
+        <button type="button" className={s.comparer} aria-pressed={!!b} onClick={() => { position.current = .5; cadre.current!.style.setProperty('--c', '50%'); regler(b ? { b: null, cote: 'a' } : { b: a === 'luxe' ? 'creatif' : 'luxe', cote: 'b' }) }}>{b ? T.finir[lang] : T.comparer[lang]}</button>
       </div>
 
       <div className={s.boite} ref={boite}>
@@ -112,7 +113,6 @@ export default function Atelier({ lang }: { lang: Lang }) {
           <label className={s.espace}>{T.densite[lang]}<span><i>{T.serre[lang]}</i><input type="range" min={.5} max={1.5} step={.05} value={espace} onChange={e => regler({ espace: +e.target.value })} /><i>{T.aere[lang]}</i></span></label>
           <Choix nom="anim" legende={T.anim[lang]} valeurs={[0, 1, 2] as const} choisi={animation} quand={x => regler({ anim: x })} rendu={x => <span>{T.anims[lang][x]}</span>} />
           <Choix nom="format" legende={T.format[lang]} valeurs={['ordinateur', 'telephone'] as const} choisi={format} quand={x => regler({ format: x })} rendu={x => <span>{T.formats[lang][x === 'ordinateur' ? 0 : 1]}</span>} />
-          <button type="button" className={s.comparer} aria-pressed={!!b} onClick={() => { position.current = .5; cadre.current!.style.setProperty('--c', '50%'); regler(b ? { b: null, cote: 'a' } : { b: a === 'luxe' ? 'creatif' : 'luxe', cote: 'b' }) }}>{b ? T.finir[lang] : T.comparer[lang]}</button>
         </div>
       </details>
 

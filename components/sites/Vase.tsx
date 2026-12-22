@@ -61,10 +61,10 @@ export function Vase({ lang }: { lang: Lang }) {
         <Titre taille={1} className={s.titre}>{T.titre[lang]}</Titre>
         <p className={s.texte}>{T.texte[lang]}</p>
       </div>
-      <p className={`${s.forme} par`} style={{ '--p': -.12 } as React.CSSProperties} aria-hidden="true">{T.formes[lang][forme]}</p>
       <div ref={piece} className={s.piece}>
         <div ref={page} className={s.page}>
           <svg className={s.bord} viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path ref={bord} d="M0 60V40H100V60Z" /></svg>
+          <p className={s.forme} aria-hidden="true">{T.formes[lang][forme]}</p>
           <div ref={poignee} className={s.poignee} role="slider" tabIndex={0} aria-label={T.poignee[lang]} aria-valuemin={300} aria-valuemax={1200} aria-valuenow={1200} data-curseur={T.curseur[lang]} onPointerDown={tirer} onKeyDown={touche}><span /></div>
           <div className={s.contenu}>
             <div className={s.tete}><b>{S.nom[lang]}</b>{S.menu[lang].map((x, i) => i ? <button key={x} type="button" onClick={() => setOuvert(!ouvert)} aria-expanded={ouvert}>{x}</button> : <span key={x}>{x}</span>)}</div>
@@ -84,7 +84,7 @@ export function Vase({ lang }: { lang: Lang }) {
 }
 
 const Pain = () => (
-  <svg className={s.pain} viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg className={s.pain} viewBox="0 0 320 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <path d="M0 0H320V200H0Z" fill="#dd8f67" /><path d="M0 138H320V200H0Z" fill="#7c3c20" /><path d="M210 0H320V138H236Z" fill="#f4c9a6" opacity=".55" />
     <path d="M46 156C40 92 92 58 160 58C230 58 282 94 274 156C272 170 50 170 46 156Z" fill="#f0c08a" /><path d="M46 156C40 92 92 58 160 58C120 74 96 112 104 167C76 166 48 164 46 156Z" fill="#b8693c" />
     <path d="M118 72C134 88 138 112 130 134M158 62C176 82 182 110 174 138M200 66C216 84 224 110 216 136" fill="none" stroke="#7c3c20" strokeWidth="7" strokeLinecap="square" /><path d="M126 74C142 90 146 112 138 132M166 63C184 84 190 110 182 136M208 69C224 88 231 110 224 134" fill="none" stroke="#f9e6cd" strokeWidth="4" />

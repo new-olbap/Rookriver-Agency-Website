@@ -1,0 +1,29 @@
+.boite { position: relative; }
+.reglage { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0 1.2rem; width: min(38rem, 100% - 2 * var(--marge)); margin: 0 var(--marge) 0 auto; }
+.reglage output { min-width: 4.4ch; font: 400 clamp(1.8rem, 3vw, 2.8rem)/1 var(--plaster); font-variant-numeric: tabular-nums; }
+.reglage input { width: 100%; height: 2.75rem; margin: 0; appearance: none; cursor: ew-resize; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc((100% - 45px) / 24)) 22px 50% / calc(100% - 44px) .9rem no-repeat; }
+.reglage input::-webkit-slider-thumb { appearance: none; width: 44px; height: 2.75rem; border: 2px solid var(--bleu); background: linear-gradient(90deg, transparent calc(50% - 1px), var(--bleu) 0 calc(50% + 1px), transparent 0); }
+.reglage input::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 2.75rem; border: 2px solid var(--bleu); border-radius: 0; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--bleu) 0 calc(50% + 1px), transparent 0); }
+
+/* le ciel de papier, et sous la ligne de sol, la terre coupée */
+.bande { --sol: 9.5rem; height: min(78svh, 46rem); overflow: auto hidden; cursor: grab; scrollbar-width: none; background: linear-gradient(0deg, var(--bleu) var(--sol), var(--papier) 0); outline-offset: -6px; user-select: none; }
+.bande:active { cursor: grabbing; }
+.bande::-webkit-scrollbar { display: none; }
+.bande ul { display: flex; align-items: flex-end; gap: max(3.5rem, calc(var(--k) * 5px)); width: max-content; min-width: 100%; height: 100%; padding: 0 var(--marge); }
+.bande li { position: relative; flex: none; width: max(10.5rem, calc(var(--k) * var(--l) * 1px)); height: calc(var(--k) * var(--h) * 1px); margin-bottom: var(--sol); }
+.bande svg { width: calc(var(--k) * var(--l) * 1px); max-width: none; height: 100%; overflow: visible; fill: none; stroke: var(--encre); stroke-linejoin: round; stroke-linecap: round; }
+.bande path { vector-effect: non-scaling-stroke; }
+.bande .fort { stroke-width: 2; }
+.bande .moyen { stroke-width: 1.1; opacity: clamp(.25, (var(--k) - 7) / 7, 1); }
+.bande .fin { stroke-width: .7; opacity: clamp(0, (var(--k) - 13) / 12, .8); }
+.bande .gens { fill: var(--encre); stroke: none; }
+.bande button { position: absolute; left: 0; top: calc(100% + 1.1rem); width: max-content; max-width: 15rem; min-height: 5rem; padding-top: .7rem; text-align: left; color: #fff; font-size: 1rem; line-height: 1.3; }
+.bande button::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: #fff; transform-origin: 0 0; scale: 0 1; transition: scale .45s var(--tour); }
+.bande button:hover::before, .bande [data-choisi] button::before { scale: 1 1; }
+.bande button b { display: block; font-weight: 600; font-size: 1.15rem; }
+.bande button:focus-visible { outline-color: #fff; }
+@media (max-width: 860px) {
+  .reglage { grid-template-columns: 1fr auto; margin-left: var(--marge); }
+  .reglage input { grid-column: 1 / -1; }
+  .bande { height: 30rem; }
+}

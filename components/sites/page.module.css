@@ -2,3 +2,8 @@
 .essai { padding-block: clamp(5rem, 9vw, 9rem); }
 .titreEssai { padding-inline: var(--marge); margin-bottom: clamp(1.4rem, 3vw, 2.8rem); }
 .sansjs { padding-inline: var(--marge); } .sansjs dl { display: grid; gap: 1.4rem; margin-top: 1.4rem; } .sansjs dt { font: 400 var(--t-3) var(--affiche); }
+.services { padding-block: clamp(3rem, 6vw, 6rem) clamp(9rem, 15vw, 16rem); }
+.cours { padding-block: clamp(5rem, 8vw, 9rem) clamp(8rem, 13vw, 14rem); }
+.teteCours { padding-inline: var(--marge); margin-bottom: clamp(3rem, 6vw, 7rem); } .teteCours p { max-width: 25em; margin: 2rem 0 0 auto; }
+.fin { padding-block: clamp(5rem, 8vw, 9rem) clamp(9rem, 14vw, 15rem); }
+.teteFin { padding-inline: var(--marge); max-width: 62rem; margin-bottom: clamp(2.4rem, 4vw, 5rem); } .teteFin p { margin-top: 1.4rem; max-width: 26em; }

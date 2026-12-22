@@ -5,7 +5,7 @@
 /* en cuivre, ce qui se paie une fois ; en eau, ce qui revient */
 .sommes { display: grid; margin-inline: calc(var(--marge) * -1) calc(clamp(1.5rem, 4vw, 5rem) * -1); }
 .sommes > div { display: flex; flex-direction: column-reverse; padding: 1rem clamp(1.5rem, 4vw, 5rem) 1.1rem var(--marge); }
-.sommes dd { font: 400 clamp(1.5rem, 2.5vw, 2.6rem)/1.05 var(--affiche); letter-spacing: -.035em; }
+.sommes dd { font: 400 clamp(1.5rem, 2.5vw, 2.6rem)/1.05 var(--affiche); letter-spacing: -.035em; text-wrap: balance; }
 .sommes .cuivre { background: var(--cuivre); color: #1a0903; padding-block: 1.6rem 1.5rem; }
 .sommes .cuivre dd { font-size: clamp(2.1rem, 4.5vw, 5rem); line-height: .98; }
 .sommes .eau { background: var(--oxyde); color: var(--ecume); margin-right: 16%; }

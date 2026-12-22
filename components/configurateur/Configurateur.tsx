@@ -76,6 +76,13 @@ export function Configurateur({ lang }: { lang: Lang }) {
   // sauvegarde automatique, dès la première vraie réponse
   useEffect(() => { if (tour.fait.some(Boolean)) garder(tour) }, [tour, garder])
 
+  // le bouton « Estimer mon projet » de l'en-tête mène déjà ici : il ramène à la question en cours au lieu de ne rien faire
+  useEffect(() => {
+    const f = (e: MouseEvent) => { const a = (e.target as Element).closest?.('header a'); if (a?.getAttribute('href') === location.pathname && !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopPropagation(); defilerVers(0); panneau.current?.focus({ preventScroll: true }) } }
+    document.addEventListener('click', f, true)
+    return () => document.removeEventListener('click', f, true)
+  }, [])
+
   const repondre = useCallback((i: number, p: Partial<Choix>, reportes: IdFonction[] = []) => changer(t => {
     const choix = { ...t.choix, ...p }, fait = t.fait.map((f, k) => k === i ? (i === 1 ? choix.projets.length > 0 : i === 4 ? !!choix.budget : true) : f)
     return { ...t, choix, fait, reportes: [...new Set([...t.reportes, ...reportes])].filter(f => !choix.fonctions.includes(f)) }
@@ -95,7 +102,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
       <div className={s.scene}>
         <Chantier {...{ racine, lang, etape, choix }} coules={etagesCoules(tour)} quandBudget={b => repondre(4, { budget: b })} />
         <nav className={s.niveaux} aria-label={T.etages[lang]}>
-          <ol>{questions.map((x, i) => <li key={i} style={{ '--y': [1.2, 2.95, 4.65, 6.3, 7.4, 8.3, 9.2][i], '--d': i < 2 ? 0 : i === 2 ? 'var(--o0)' : 'calc(var(--o0) + var(--o1))' } as CSSProperties}>
+          <ol>{questions.map((x, i) => <li key={i} style={{ '--y': [1.2, 2.95, 4.65, 6.3, 7.4, 8.3, 9.2][i], '--d': !i ? 0 : i === 1 ? 'var(--o0)' : 'calc(var(--o0) + var(--o1))' } as CSSProperties}>
             <button type="button" onClick={() => aller(i)} aria-current={i === etape ? 'step' : undefined} data-fait={i < 6 && fait[i] || undefined} aria-label={`${x.nom[lang]}, ${i === 6 ? '' : fait[i] ? T.fait[lang] : T.afaire[lang]}`.replace(/, $/, '')}><span>{x.nom[lang]}</span></button>
           </li>)}</ol>
         </nav>
