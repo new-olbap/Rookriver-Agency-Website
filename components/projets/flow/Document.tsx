@@ -8,8 +8,8 @@ import s from './document.module.css'
 export type Souci = 'roue' | 'freins' | 'pneu'
 export type Fiche = { nom: string; velo: string; souci: Souci; jour: string }
 export const soucis: Record<Souci, { nom: L; travail: L; piece: L; prix: number }> = {
-  roue: { nom: { fr: 'Roue arrière voilée', en: 'Buckled back wheel' }, travail: { fr: 'Dévoiler la roue, changer 3 rayons', en: 'True the wheel, replace 3 spokes' }, piece: { fr: '3 rayons de 292 mm', en: '3 spokes, 292 mm' }, prix: 38 },
-  freins: { nom: { fr: 'Freins qui grincent', en: 'Squealing brakes' }, travail: { fr: 'Changer les 4 patins, régler les freins', en: 'Fit 4 brake pads, adjust the brakes' }, piece: { fr: '4 patins de 70 mm', en: '4 brake pads, 70 mm' }, prix: 32 },
+  roue: { nom: { fr: 'Roue arrière voilée', en: 'Buckled back wheel' }, travail: { fr: 'Dévoiler la roue, changer 3 rayons', en: 'True the wheel, replace 3 spokes' }, piece: { fr: '3 rayons de 292 mm', en: '3 spokes, 292 mm' }, prix: 38 },
+  freins: { nom: { fr: 'Freins qui grincent', en: 'Squealing brakes' }, travail: { fr: 'Changer les 4 patins, régler les freins', en: 'Fit 4 brake pads, adjust the brakes' }, piece: { fr: '4 patins de 70 mm', en: '4 brake pads, 70 mm' }, prix: 32 },
   pneu: { nom: { fr: 'Pneu avant à plat', en: 'Flat front tyre' }, travail: { fr: 'Changer la chambre à air avant', en: 'Replace the front inner tube' }, piece: { fr: '1 chambre à air 700 × 35', en: '1 inner tube, 700 × 35' }, prix: 16 },
 }
 export const exemple: Record<Lang, Fiche> = {
@@ -21,7 +21,7 @@ export const mots = {
   en: { nom: 'Name', velo: 'Bike', souci: 'Problem', jour: 'For', travail: 'To do', prix: 'Price', piece: 'Part', dest: 'For', message: 'Message', paye: 'Paid', tel: 'Call' },
 }
 export const SUITE = ['devis', 'commande', 'rappel', 'facture'] as const
-export const prix = (n: number, lang: Lang) => lang === 'fr' ? `${n} €` : `€${n}`
+export const prix = (n: number, lang: Lang) => lang === 'fr' ? `${n} €` : `€${n}`
 
 /** Les lignes d'un document : [intitulé, valeur]. Un document ne contient que des mots de la fiche, ou ce que la réparation implique. */
 export function lignes(o: Objet, f: Fiche, lang: Lang): [string, string][] {
@@ -38,7 +38,7 @@ export function lignes(o: Objet, f: Fiche, lang: Lang): [string, string][] {
 const barre = (faux: string, vrai: string) => <><s>{faux}</s> {vrai}</>
 const abimes: Partial<Record<Objet, (l: [string, string][], lang: Lang) => [string, ReactNode][]>> = {
   devis: l => [[l[0][0], 'Camille Rousel'], ...l.slice(1)],
-  commande: (l, lang) => [[l[0][0], lang === 'fr' ? <>3 rayons {barre('229', '292')} mm</> : <>3 spokes, {barre('229', '292')} mm</>], [l[1][0], 'C. Rousel']],
+  commande: (l, lang) => [[l[0][0], lang === 'fr' ? <>3 rayons {barre('229', '292')} mm</> : <>3 spokes, {barre('229', '292')} mm</>], [l[1][0], 'C. Rousel']],
   rappel: (_, lang) => [[mots[lang].tel, <>06 39 98 {barre('41', '14')} 27</>], [mots[lang].nom, 'Mme Roussel']],
   facture: l => [[l[0][0], 'Camille Rousset'], ...l.slice(1)],
 }

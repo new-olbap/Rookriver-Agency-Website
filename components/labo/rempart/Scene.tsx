@@ -89,7 +89,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
         : fr ? `Maquette d’un rempart en ${matiere} sur une carte en relief : ${n(mur.l)} mètres de mur, ${n(mur.t)} tours, ${n(mur.n)} pierres, à ${n(reg.heure)} heures.` : `Model of a ${matiere} rampart on a relief map: ${n(mur.l)} metres of wall, ${n(mur.t)} towers, ${n(mur.n)} stones, at ${n(reg.heure)} hours.`} />
     <i className={s.bord} /><i className={s.bord} />
     <div className={s.releve}>
-      <dl><div><dt>{fr ? 'de mur' : 'of wall'}</dt><dd>{n(mur.l)} m</dd></div>
+      <dl><div><dt>{fr ? 'de mur' : 'of wall'}</dt><dd>{n(mur.l)} m</dd></div>
       <div><dt>{fr ? 'pierres posées' : 'stones laid'}</dt><dd>{n(mur.n)}</dd></div></dl>
       <button onClick={() => tourner(Math.PI / 4)} aria-label={fr ? 'Tourner la maquette' : 'Turn the model'}><Icone nom="rejouer" /></button>
     </div>

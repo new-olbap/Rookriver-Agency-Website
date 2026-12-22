@@ -62,7 +62,7 @@ function Registre({ lang }: { lang: Lang }) {
   return <div className={s.registre}>
     <div className={s.tete}>
       <h3>{fr ? 'Le registre' : 'The register'}</h3>
-      <p>{fr ? `${r.changements.length} mises à jour, ${r.inchanges} inchangés, ${r.exclus.length} exclus, ${r.absents.length} absents, ${r.inconnus.length} inconnus. Les mêmes cartons, en lignes : tout s’y corrige aussi.` : `${r.changements.length} updates, ${r.inchanges} unchanged, ${r.exclus.length} excluded, ${r.absents.length} missing, ${r.inconnus.length} unknown. The same boxes, as rows: you can correct everything here too.`}</p>
+      <p>{fr ? `${r.changements.length} mises à jour, ${r.inchanges} inchangés, ${r.exclus.length} exclus, ${r.absents.length} absents, ${r.inconnus.length} inconnus. Les mêmes cartons, en lignes : tout s’y corrige aussi.` : `${r.changements.length} updates, ${r.inchanges} unchanged, ${r.exclus.length} excluded, ${r.absents.length} missing, ${r.inconnus.length} unknown. The same boxes, as rows: you can correct everything here too.`}</p>
       <label className={s.case}><input type="checkbox" checked={e.urgents} onChange={x => e.seulementUrgents(x.target.checked)} /><span>{fr ? `Seulement les ruptures et les retours en stock (${urgents})` : `Only items sold out or back in stock (${urgents})`}</span></label>
     </div>
     <div className={s.tableau} tabIndex={0} role="region" aria-label={fr ? 'Registre des lignes, à faire défiler' : 'Register of rows, scrollable'} data-lenis-prevent="">

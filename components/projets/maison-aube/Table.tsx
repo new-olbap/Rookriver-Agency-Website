@@ -31,7 +31,7 @@ export function Table({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!cadre || !pret || !webgl) return
     let vivant = true
-    const g = plein(toile.current!, nuanceur, { alpha: false }); if (!g) return
+    const g = plein(toile.current!, nuanceur); if (!g) return
     const soleils: (HTMLImageElement | undefined)[] = [], poses = [-1, -1], [fx, fy] = projeter(cadre, 0, .08, .39)
     const vide = document.createElement('canvas'); vide.width = vide.height = 1; vide.getContext('2d')!.fillRect(0, 0, 1, 1)
     const S = [g.texture(vide), g.texture(vide)]

@@ -24,7 +24,7 @@ export const P = {
         en: ['Blue means “cut”', 'A wall the blade goes through is blue. So is the ground, and so is the slider that moves the blade. Nothing else. You have learned the rule before you reach the section.'] },
       { dessin: 'traits', fr: ['Trois épaisseurs de trait', 'Fort pour le bâtiment, moyen pour ce qu’on touche, fin pour les livres et les lames du plancher. C’est la règle des dessins faits à la main, et elle tient à toutes les tailles d’écran.'],
         en: ['Three line weights', 'Heavy for the building, medium for what you touch, light for books and floorboards. It is the rule of hand drawing, and it holds at every screen size.'] },
-      { dessin: 'oeil', fr: ['Une caméra sans coupure', 'Un plan n’a pas de perspective, un regard en a beaucoup. L’objectif passe de 0,6 à 56 degrés d’ouverture sans jamais s’arrêter. Tout suit le défilement : on ralentit, on revient, on recommence.'],
+      { dessin: 'oeil', fr: ['Une caméra sans coupure', 'Un plan n’a pas de perspective, un regard en a beaucoup. L’objectif passe de 0,6 à 56 degrés d’ouverture sans jamais s’arrêter. Tout suit le défilement : on ralentit, on revient, on recommence.'],
         en: ['A camera that never cuts', 'A plan has no perspective; a glance has plenty. The lens opens from 0.6 to 56 degrees without a break. Everything follows your scroll: slow down, go back, start again.'] },
     ] satisfies ({ dessin: string } & L<string[]>)[],
     traits: { fr: ['fort', 'moyen', 'fin'], en: ['heavy', 'medium', 'light'] } satisfies L<string[]>,

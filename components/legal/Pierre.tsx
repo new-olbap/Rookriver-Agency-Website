@@ -15,7 +15,7 @@ export function Pierre({ titre, children }: { titre: string; children: ReactNode
 
   useEffect(() => {
     if (!actif) return
-    const m = mur.current!, c = toile.current!, g = moteur.current = plein(c, FRAG, { alpha: false }); if (!g) return
+    const m = mur.current!, c = toile.current!, g = moteur.current = plein(c, FRAG); if (!g) return
     const graver = () => {
       const l = m.clientWidth, h = m.clientHeight; if (!l) return
       g.tailler(Math.min(1.5, devicePixelRatio) * (l > 1500 || palier === 'performance' ? .7 : 1))

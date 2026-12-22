@@ -16,7 +16,7 @@ const E = 'var(--encre)', W = 'var(--papier)', M = 'var(--minium)'
 const QUI: Qui[] = ['livreur', 'client', 'ines', 'paule', 'sami', 'camille']
 const HEURES = FERME - OUVRE
 const HUB = 811 // axe des roues quand le vélo est au sol
-export const heure = (t: number, lang: Lang) => { const m = Math.round(t * 12) * 5, h = Math.floor(m / 60), r = String(m % 60).padStart(2, '0'); return lang === 'fr' ? `${h} h ${r}` : `${h}:${r}` }
+export const heure = (t: number, lang: Lang) => { const m = Math.round(t * 12) * 5, h = Math.floor(m / 60), r = String(m % 60).padStart(2, '0'); return lang === 'fr' ? `${h} h ${r}` : `${h}:${r}` }
 
 /** Vélo : poussé par Camille, puis par Sami, puis sur son pied, puis retour. */
 function velo(t: number, camille: Place, sami: Place) {
@@ -252,7 +252,7 @@ export default function Atelier({ lang, fond, devant }: { lang: Lang; fond: Reac
             <span data-ici={mode === 'apres' || undefined}>{F.apres}</span>
           </button>
           <div className={s.temps}>
-            <p className={s.recit}><output ref={bulle} className={s.heure} aria-live="off">8 h 00</output><span aria-live="polite">{recit[mode][Math.min(ligne, recit[mode].length - 1)][2][lang]}</span></p>
+            <p className={s.recit}><output ref={bulle} className={s.heure} aria-live="off">8 h 00</output><span aria-live="polite">{recit[mode][Math.min(ligne, recit[mode].length - 1)][2][lang]}</span></p>
             <div className={s.reglette}>
               <button className={s.lire} onClick={() => { if (e.current.but >= 2 * HEURES - .05) aller(0, true); setLecture(!lecture) }} aria-label={lecture ? F.pause : F.lire}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={lecture ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 3l13 9-13 9z'} fill="currentColor" /></svg></button>
               <div className={s.tube}>

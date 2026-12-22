@@ -93,11 +93,11 @@ export const capot = {
 /** poids mesurés sur les fichiers, code compressé en gzip */
 export const faits: L<{ t: string; d: string }[]> = {
   fr: [
-    { t: 'Le flacon', d: 'Modélisé en code dans Blender : arêtes chanfreinées, nom gravé dans le pied, bouchon moleté et tranché. 39 ko une fois compressé.' },
+    { t: 'Le flacon', d: 'Modélisé en code dans Blender : arêtes chanfreinées, nom gravé dans le pied, bouchon moleté et tranché. 39 ko une fois compressé.' },
     { t: 'La lumière', d: 'Aucune image de lumière n’est chargée. Le relief de chaque mot se calcule dans votre navigateur, puis la carte graphique suit 18 720 rayons en trois couleurs, à chaque image.' },
     { t: 'Le verre', d: 'Pour chaque point de l’écran, un programme suit le regard à travers le verre, le liquide et le tube, en neuf étapes au plus. Les reflets montrent la vraie page : vous pouvez y retrouver les lettres du titre.' },
-    { t: 'Le poids', d: 'Code du projet 27 ko, police 45 ko, modèle 39 ko, photos du flacon 107 ko. Le moteur 3D, commun au site, s’ajoute une seule fois.' },
-    { t: 'Sans carte graphique', d: 'Le banc du haut devient une image fixe. La fiche et le téléphone gardent leur lampe : 37 570 rayons calculés par le processeur, posés autour d’une photo du flacon.' },
+    { t: 'Le poids', d: 'Code du projet 27 ko, police 45 ko, modèle 39 ko, photos du flacon 107 ko. Le moteur 3D, commun au site, s’ajoute une seule fois.' },
+    { t: 'Sans carte graphique', d: 'Le banc du haut devient une image fixe. La fiche et le téléphone gardent leur lampe : 37 570 rayons calculés par le processeur, posés autour d’une photo du flacon.' },
     { t: 'Au clavier', d: 'Les flèches déplacent la lampe, et une phrase dit dans quelle direction chercher. Si vous préférez moins de mouvement, le mot est lisible dès le départ.' },
     { t: 'Ce qui reste imparfait', d: 'Un mot de sept lettres se lit moins bien qu’un mot de quatre, car le verre a un nombre fini de facettes. Et la fiche montre le flacon toujours de face.' },
   ],

@@ -80,7 +80,7 @@ export function riviere(police: string) {
       g.lineWidth = 3; g.strokeStyle = '#c99a4e'; g.beginPath(); g.arc(0, -38, 6, 0, 7); g.stroke()
       for (const [a, b, A, C, c] of [[-9, -3, -17, -6, '#5d6b6a'], [-3, 5, -6, 9, '#8b9997'], [5, 9, 9, 17, '#3d4a49']] as const) { g.fillStyle = c; g.beginPath(); g.moveTo(a, -32); g.lineTo(b, -32); g.lineTo(C, 24); g.lineTo(C * .82, 32); g.lineTo(A * .82, 32); g.lineTo(A, 24); g.fill() }
       g.fillStyle = 'rgb(255 255 255 / .28)'; g.fillRect(-1.5, -30, 1.6, 52); g.fillStyle = '#c99a4e'; g.fillRect(-10, -33, 20, 3.4); g.fillStyle = 'rgb(6 24 20 / .35)'; g.fillRect(-13, 6, 26, 1.4); g.fillRect(-14.5, 13, 29, 1.4); g.restore()
-      if (!etroit) { g.fillStyle = nuit > .5 ? '#e8f3ee' : '#0c2520'; g.textAlign = 'left'; g.fillText(`${metre(y).toLocaleString(o.langue, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m`, X + 30, y + 2) }
+      if (!etroit) { g.fillStyle = nuit > .5 ? '#e8f3ee' : '#0c2520'; g.textAlign = 'left'; g.fillText(`${metre(y).toLocaleString(o.langue, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m`, X + 30, y + 2) }
       g.restore()
     },
   }

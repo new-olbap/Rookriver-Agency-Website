@@ -22,7 +22,7 @@ Ce qui est taillé s'use au contact de l'eau : c'est l'axe `EROS` de la police, 
 - Pas de sphères flottantes ni de particules sans fonction. Pas d'emoji. Pas de photo de stock.
 - Aucune phrase creuse. Une phrase dit ce que l'objet fait, avec des mots de tous les jours. Le bouton dit ce qui va se passer.
 - Aucun client, avis, chiffre de résultat ou membre d'équipe inventé. Un projet fictif porte « Concept studio ». Une donnée d'exemple est annoncée comme telle. Un prix est une estimation et vient de `content/tarifs.ts`.
-- Français : apostrophe typographique ’, guillemets « », espace insécable avant : ; ? ! (posée par `npm run typo`). L'anglais est réécrit, pas traduit mot à mot.
+- Français : apostrophe typographique ’, guillemets « », espace insécable avant : ; ? ! et entre un nombre et son unité (45 €, 2 h 48), posée par `npm run typo`. Dans une question, un gluon (`\u2060`) après le trait d'union évite « vais- / je » en fin de ligne. L'anglais est réécrit, pas traduit mot à mot.
 
 ## Organisation
 
@@ -98,3 +98,24 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 - Un modèle 3D se charge avec `useModele` (`lib/modele.ts`) : les fichiers `.glb` sont rangés compressés, `npm test` vérifie qu'ils sont entiers.
 - Avant de livrer, mesurer : `npm run build`, `npm start`, puis `BASE=http://localhost:3000 node scripts/mesurer.mjs 390x844` (poids, affichage, script par image, mémoire de chaque page). `docs/performance.md` garde les dernières valeurs.
 - Un raccourci connu s'écrit `// shortcut: <limite>, <quand passer à mieux>`. Une logique non triviale laisse un petit test dans `tests/*.test.ts` (`npm test`). Un fichier testé par Node importe les autres avec un chemin relatif et l'extension `.ts`, sauf les imports de types.
+
+## Safari, Firefox et téléphones
+
+- **Textures à virgule flottante** : un iPhone ne lisse pas les textures en 32 bits. Une donnée lue avec `LINEAR` se range en `R16F` ou `RGBA16F`, sinon elle s'affiche par marches ou à plat.
+- **Navigateur bridé à 30 images par seconde** (économie d'énergie d'un iPhone, Safari dans un cadre d'un autre site) : `bride()` de `lib/prefs.ts` le reconnaît, et le réglage automatique ne baisse pas la qualité pour rien. Une nouvelle scène passe par `Scene.tsx` ou par `alleger` (`components/labo/rendu.ts`), qui en tiennent compte.
+- **Relief en CSS** : pas de `filter: drop-shadow` autour d'une scène `preserve-3d` ni sur une grande carte, Safari y perce des trous ; une `box-shadow` ou un dégradé radial fait l'ombre. Pas de `preserve-3d` quand les enfants tournent à plat dans le même plan : Safari les cache les uns par les autres.
+- **Nombres calculés** écrits dans le HTML du serveur : les arrondir, `+(x).toFixed(4)`. Les moteurs ne donnent pas tous le même dernier chiffre, et React signale l'écart.
+- **Menus déroulants** : `appearance: none; background: var(--fleche)`, sinon Safari garde l'habillage du système.
+- **Toiles WebGL plein cadre** : `plein()` les laisse transparentes jusqu'au premier dessin. Une toile opaque est noire en attendant.
+- **Ombres douces en 2D** : jamais quelques traits translucides empilés, on voit des anneaux de près. Un dégradé radial, ou une image calculée point par point (`ombreTour` dans `components/creations/carte.ts`).
+- **L'heure change les couleurs** : le climat `ciel` écrit en sombre à l'aube, le jour et le soir, en clair la nuit. Une couleur posée sur ce fond se vérifie aux quatre heures (réglage « Lumière » du menu).
+
+## La version publiée sur GitHub Pages
+
+`npm run pages` fabrique une copie sans serveur du même site (voir `docs/deploiement.md`). Pour qu'une modification marche dans les deux versions :
+
+- un lien interne s'écrit avec `<Lien>` ou `href()`, qui ajoutent le dossier et la barre finale ; un lien complet à copier vaut `location.origin + BASE + href(…)` (`BASE` vient de `lib/statique.ts`) ;
+- « suis-je déjà sur cette page ? » se demande à `dejaLa(url)` (`lib/navigation.tsx`), jamais à `location.pathname` ;
+- un appel à `/api/…` se garde par `statique`, et l'écran dit franchement ce qui ne peut pas être envoyé ;
+- une page qui lit ses paramètres d'adresse sur le serveur (`searchParams`) a son double qui les lit dans le navigateur, avec `useSearchParams()` dans un `<Suspense>` (`AtelierLu`, `ConversationLue`, `ParticuliersLus`) ;
+- les tests ouvrent des adresses relatives (`page.goto('./faq')`) ou passent par `adresse(lang, route, slug)` : la même série juge les deux versions.

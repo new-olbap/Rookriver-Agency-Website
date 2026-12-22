@@ -16,7 +16,7 @@ export function Bord({ lang }: { lang: Lang }) {
   useImage(ref, () => {
     const v = allure(), a = autonomie(v), long = .28 + piste.v * .7
     nb.current!.textContent = String(v); km.current!.textContent = Math.round(a.km).toLocaleString(lang); h.current!.textContent = heureTexte(piste.h, lang)
-    const m = Math.round(a.heures * 60); min.current!.textContent = v < 5 ? '' : m > 90 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}${lang === 'en' ? ' min' : ''}` : `${m} min`
+    const m = Math.round(a.heures * 60); min.current!.textContent = v < 5 ? '' : m > 90 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}${lang === 'en' ? ' min' : ''}` : `${m} min`
     // un trait à la distance z tombe à y = 1/z
     const e = (z: number) => 1 / Math.max(z, .55); [...g.current!.children].forEach((el, i) => {
       const k = i % 10, c = i < 10 ? -1 : 1, z = (k + 1 - piste.s * .12 % 1) * .8, y1 = e(z), y2 = e(z + .8 * long), w = 7
@@ -42,12 +42,12 @@ const COURBE = Array.from({ length: 46 }, (_, i) => 50 + i * 10).map((v, i) => `
 export function Fiche({ lang, config }: { lang: Lang; config: Config }) {
   const t = textes[lang].fiche, ref = useRef<HTMLElement>(null), pt = useRef<SVGGElement>(null), vit = useRef<HTMLSpanElement>(null), heu = useRef<HTMLSpanElement>(null), dit = useRef<SVGTextElement>(null), [etat, setEtat] = useState<'' | 'copie' | 'echec'>('')
   useImage(ref, () => {
-    const v = allure(), a = Math.max(50, v), km = autonomie(a).km; vit.current!.textContent = `${v} km/h`; heu.current!.textContent = heureTexte(piste.h, lang)
-    pt.current!.setAttribute('transform', `translate(${X(a).toFixed(1)} ${Y(km).toFixed(1)})`); dit.current!.textContent = `${Math.round(km).toLocaleString(lang)} km ${t.a} ${a} km/h`; dit.current!.setAttribute('text-anchor', a > 330 ? 'end' : 'start'); dit.current!.setAttribute('x', a > 330 ? '-4' : '18')
+    const v = allure(), a = Math.max(50, v), km = autonomie(a).km; vit.current!.textContent = `${v} km/h`; heu.current!.textContent = heureTexte(piste.h, lang)
+    pt.current!.setAttribute('transform', `translate(${X(a).toFixed(1)} ${Y(km).toFixed(1)})`); dit.current!.textContent = `${Math.round(km).toLocaleString(lang)} km ${t.a} ${a} km/h`; dit.current!.setAttribute('text-anchor', a > 330 ? 'end' : 'start'); dit.current!.setAttribute('x', a > 330 ? '-4' : '18')
   })
   const L: [string, string][] = [[t.lignes.laque, config.laque.nom[lang]], [t.lignes.jantes, jantes.find(j => j.id === config.jantes)!.nom[lang]], [t.lignes.verre, config.verre.nom[lang]], [t.lignes.feux, config.feux.nom[lang]]]
   useEffect(() => setEtat(''), [config]) // la fiche a changé : celle qu'on a copiée n'est plus la bonne
-  const copier = async () => { setEtat(''); try { await navigator.clipboard.writeText(['VELOCITY', ...L, [t.lignes.heure, heureTexte(piste.h, lang)], [t.lignes.vitesse, `${allure()} km/h`], [t.note]].map(x => typeof x === 'string' ? x : x.join(lang === 'fr' && x.length > 1 ? ' : ' : ': ')).join('\n')); setEtat('copie') } catch { setEtat('echec') } }
+  const copier = async () => { setEtat(''); try { await navigator.clipboard.writeText(['VELOCITY', ...L, [t.lignes.heure, heureTexte(piste.h, lang)], [t.lignes.vitesse, `${allure()} km/h`], [t.note]].map(x => typeof x === 'string' ? x : x.join(lang === 'fr' && x.length > 1 ? ' : ' : ': ')).join('\n')); setEtat('copie') } catch { setEtat('echec') } }
   return (
     <section ref={ref} className={s.fiche} data-theme="cuivre" aria-labelledby="v-fiche">
       <div className={s.volet}>
@@ -70,7 +70,7 @@ export function Fiche({ lang, config }: { lang: Lang; config: Config }) {
 
 export function Poche({ lang, config }: { lang: Lang; config: Config }) {
   const t = textes[lang].poche, tel = useRef<HTMLDivElement>(null), nb = useRef<HTMLSpanElement>(null), prise = useRef<{ y: number; v: number } | null>(null)
-  useImage(tel, () => { const v = Math.round(piste.cible * VMAX); nb.current!.textContent = String(allure()); tel.current!.setAttribute('aria-valuenow', String(v)); tel.current!.setAttribute('aria-valuetext', `${v} km/h`) })
+  useImage(tel, () => { const v = Math.round(piste.cible * VMAX); nb.current!.textContent = String(allure()); tel.current!.setAttribute('aria-valuenow', String(v)); tel.current!.setAttribute('aria-valuetext', `${v} km/h`) })
   const tirer = (e: PointerEvent) => { if (prise.current) piste.cible = borner(prise.current.v + (prise.current.y - e.clientY) / tel.current!.clientHeight * 2.1) }
   return (
     <section className={s.poche} data-theme="chaux" aria-labelledby="v-poche">

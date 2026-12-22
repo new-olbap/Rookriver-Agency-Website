@@ -122,6 +122,10 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ![Menu, fenêtre basse, avant puis après](captures/avant-apres/menu-fenetre-basse.jpg)
 
+**Créations** (passe 03) : l’ombre des tours montrait des anneaux de près (en bas à gauche et à droite) ; elle est continue.
+
+![Créations, avant puis après](captures/avant-apres/creations-ombres.jpg)
+
 ## Passe 01, direction artistique
 
 128 corrections.
@@ -423,7 +427,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-105 corrections.
+131 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -435,6 +439,11 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | / | Les noms des quatre portes ne répondaient qu’au milieu du trajet, puis plus à la fin. | Les portes s’ouvrent dès le premier tiers et leurs liens répondent jusqu’au bout. |
 | / | En défilant d’un bout à l’autre, des blocs changeaient de place pendant la lecture (décalage cumulé mesuré : 0,46 au téléphone, 0,31 à l’ordinateur). | Ces mouvements ne déplacent plus la mise en page : 0,00 et 0,005 sur le même parcours. |
 | / | Les modèles 3D de l’accueil pesaient 1 325 ko. | Compressés, ils pèsent 680 ko, sans différence visible à l’écran. |
+| / | Avec le réglage « moins de mouvement », les titres des quatre étapes se chevauchaient. | Chaque titre tient dans sa colonne, avec de l’air sous le dessin. |
+| / | Quatre phrases claires sur le ciel manquaient de contraste. | Elles atteignent le contraste demandé par les règles d’accessibilité. |
+| / | En descendant pendant l’ouverture, le bouton « Passer l’ouverture » restait posé sur le texte. | Il disparaît dès qu’un chapitre s’affiche. |
+| /, /configurateur, sur iPhone | Les puces graphiques des iPhone ne lissent pas certaines textures : les rides du lac s’y seraient affichées à plat. | Le format est changé pour un autre, que tous les téléphones lissent. Vérifié par la règle, pas sur un vrai iPhone. |
+| Accueil, Sites web, Intelligence artificielle, Automatisations, Configurateur, Coulisses | Avec le réglage « moins de mouvement », les oiseaux volaient, l’eau coulait, la grande roue tournait et la vue suivait la souris. | Tout est posé et ne bouge plus. Seuls le défilement et vos gestes changent l’image. |
 | Accueil sans JavaScript (Recit.module.css, Flotte.module.css) | La section « Montez à bord » remontait d'un écran : elle cachait la liste des métiers sur téléphone et une partie des services et prix sur ordinateur. Sur téléphone, les cinq services se superposaient | Les cinq services, leurs prix et la mention d'estimation se lisent à la suite à 390 et 1440 px. |
 | Recherche du site (components/Commandes.tsx) | Ne proposait que des pages. | Propose aussi jusqu'à 4 questions de la FAQ, après les pages, et ouvre la bonne réponse. |
 | Pied de page de toutes les pages (components/LitRiviere.tsx) | Contexte WebGL, nuanceur et texture du nom créés dès le chargement. | Créés seulement quand le pied de page approche : un contexte WebGL de moins au chargement. |
@@ -444,6 +453,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /automatisations | « Mise en place … payée une fois ». | « Pour une tâche, comptez … », et « sans refaire leur site » dans l'introduction. |
 | /automatisations, /particuliers, /professionnels | La mention « barème provisoire » revenait en entier sous chaque prix. | Elle est écrite en entier une fois par page, puis en une courte phrase. |
 | /automatisations, /intelligence-artificielle, /sites-web, /coulisses | L’image fixe et la 3D n’avaient pas le même cadrage : la tour changeait de place quand la 3D arrivait. | Trente-deux images refaites avec la même caméra, en paysage et en portrait, pour les quatre lumières. |
+| /confidentialite | La nuit, le texte était sombre sur un ciel sombre : illisible. | Il s’éclaircit avec le ciel. Les quatre heures sont vérifiées. |
 | /configurateur : repères de prix | « au plus » et « au moins » se recouvraient au téléphone. Un portfolio affichait « au plus 26 050 € », toutes options comprises. | Les deux repères ont la même butée et ne se touchent plus. Le haut suppose la taille et le style de l'offre Signature, plus les fonctions que nous conseillerions : 3 100 € pour un portfolio. Il s'appelle « en général jusqu'à » tant qu'il reste des questions, puis « au plus » à la fin. Il n'apparaît qu'une fois le projet choisi. |
 | /configurateur : budget | « Versez votre budget », « Verser plus ou moins » faisaient croire à un paiement. Un petit budget recevait un minimum faux, calculé sur trois pages. | « Quel est votre budget ? Rien à payer ici. » Le moteur réduit d'abord les options, les tâches, les pages, l'urgence, puis le style. Avec 500 € pour un portfolio : « on peut commencer plus petit : 1 page, sans les options. Comptez de 450 € à 750 € », avec le bouton « Prendre cette version ». Le minimum annoncé en cas de refus est le vrai minimum. |
 | /configurateur : questions et résultat | La question du style était posée même sans rien de visuel. Un service déjà pris était reproposé. « Ce qui peut attendre » ne parlait que d'options. | Le style est sauté quand rien n'est visuel. Les services déjà compris tiennent sur une ligne au lieu d'être proposés. « Ce qui peut attendre » propose « Une page de moins » et donne le prix avec une seule page. Si l'estimation dépasse le budget, les options seulement utiles y figurent aussi. |
@@ -455,16 +465,25 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /contact | Au sol du premier écran, les cases et les joints du damier ne tombaient pas en face. Le numéro de téléphone n’apparaissait que dans les mentions légales. | Le damier est aligné. Dès qu’un numéro sera renseigné, il s’affichera à côté de l’adresse, au contact et au pied de page. |
 | /contact, /page-perdue | En mouvement réduit, soixante images par seconde étaient calculées pour une page immobile. | Plus aucune : la page dort jusqu’au prochain geste. |
 | /contact | Sans JavaScript, une date déjà passée renvoyait un message d’erreur qui ne parlait pas de la date. | Le message dit que la date est passée. |
+| /contact, version sans serveur | On apprenait à la fin seulement que l’envoi n’était pas relié. | La page le dit dès la première question, et propose d’emporter la lettre. |
 | /coulisses | Dans une fenêtre basse, « Le studio » et l’icône du son se perdaient sur le cuivre de la tour. | Un voile de ciel passe derrière l’en-tête, comme sur les autres pages. |
+| /coulisses | Le ciel était plat et s’arrêtait net à l’horizon. | Il se fond dans l’eau, comme sur les autres pages. |
 | Orbit et son aperçu sur /creations (components/projets/orbit/textes.ts) | Un formateur de nombres neuf à chaque chiffre affiché. | Un formateur gardé par langue et par format. |
 | /creations, téléphone tenu à l’horizontale | Les étiquettes du plan passaient sur le texte, et le lien de chaque projet restait sous l’écran. | Le plan se décale, le texte raccourcit, le lien « Entrer » est visible à chaque étape. |
+| /creations | Un lien cliqué était perdu si l’on continuait à défiler pendant le chargement, et le filet d’attente restait affiché pour toujours. | Le clic aboutit, même sur un réseau lent. Un test automatique le vérifie, et le retour ramène au projet qu’on regardait. |
+| /creations | De près, l’ombre des tours montrait des anneaux. | Elle est continue, calculée point par point. |
 | /creations/eclat | Sur téléphone, deux flacons se superposaient pendant le chargement de la 3D. Le défaut n’existait que sur le site construit : deux feuilles de style s’y rangeaient dans un autre ordre. | Un seul flacon. La règle commune de la scène a un poids nul : la page a toujours le dernier mot. |
 | /creations/eclat, /creations/orbit | Si la police du projet ne se chargeait pas, les flacons n’éclairaient plus le mur et l’anneau de chiffres restait vide. | Le dessin se fait avec la police de secours. |
 | /creations/flow | Téléphone couché : le mot était coupé en deux et le texte restait sous l’écran. | Le mot tient sur une ligne, avec le texte de part et d’autre du tuyau. |
 | /creations/form | Téléphone couché : le plan n’avait plus que 94 pixels de haut. | La place de l’ancienne barre du bas revient au dessin, qui s’affiche en entier. |
 | /creations/individual, et prix des autres projets | « Au budget d'une étudiante », sans chiffre. | « Pour 4 pages de ce soin, comptez de 740 à 1 300 € », calculé. Lien « Des photos ? Voyez les tirages. » vers l'aperçu des particuliers. Sous le prix de chaque projet, le nombre de pages est indiqué dès qu'il dépasse une. |
+| /creations/individual | Avec le réglage « moins de mouvement », la feuille imprimée prenait une hauteur fausse, avec un grand vide dessous. | La feuille se mesure une fois posée, et garde ses proportions. |
+| /creations/individual | Avec le réglage « moins de mouvement », la ligne lue par un lecteur d’écran commençait au milieu de l’écran, coupée. | Elle part du bord, et se fait glisser du doigt. |
 | /creations/majstock | Public visé absent. En anglais, rien ne disait que l'extrait est en français. | « Pour les boutiques Shopify dont le fournisseur envoie son stock par fichier. » La légende anglaise prévient et traduit « sur commande ». |
 | /creations/majstock | Téléphone couché : un titre minuscule au milieu d’un carton vide. | La composition du grand écran, en petit : le nom, le tapis, la fiche du projet. |
+| /creations/orbit, /creations/flow | Avec le réglage « moins de mouvement », les anneaux de chiffres tournaient et le personnage de l’atelier respirait. | Les deux sont immobiles. |
+| /creations/orbit, /creations/majstock | Le nom lu par un lecteur d’écran ne contenait pas le texte visible du bouton, et deux régions portaient le même nom. | Le nom commence par ce qu’on voit, et chaque région a le sien. |
+| /creations/orbit | Dans le moteur de Safari, un seul anneau de chiffres sur dix apparaissait sur le bateau. | Les dix sont là. |
 | /creations/penelope | « Agent interne d'une entreprise de chauffage ». Le prix ne disait pas ce qu'il laisse de côté. | « Faite pour une société de chauffage, que nous ne nommons pas sans son accord. » Sous le prix : relier un logiciel de gestion ou ajouter la voix se chiffre dans le devis. |
 | /creations/penelope | Téléphone couché : le texte passait sur le tissu. Sur tablette, il touchait les galons. | Le texte se lit sous les franges, à côté de la navette. |
 | /creations/velocity | Téléphone couché : la vitesse s’affichait sur la voiture, illisible. | Elle se lit sous la voiture, au-dessus de la règle. |
@@ -473,7 +492,9 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /faq : recherche (components/faq/lire.ts, Sonde.tsx, tests/faq.test.ts) | Chaque mot tapé devait figurer tel quel. « changer mes photos », « étudiante », « langues », « languages », « who will I talk to », « hosting country » ne trouvaient rien. « accessibilité » menait à la question sur le téléphone, « sécurité » à celle sur l'IA. | Les mots courts ou vides sont ignorés, le pluriel et le féminin sont acceptés, et les questions qui contiennent le plus de mots tapés sont gardées. Toutes ces recherches trouvent la bonne question. Test complété avec 14 recherches de visiteurs. |
 | /faq : prix | Hébergement et maintenance affichés sans l'arrondi des autres pages (8 à 25 €, 49 à 129 €). | Même arrondi que partout (5 à 25 €, 45 à 130 €). Les prix des options « modifier soi-même » et « plusieurs langues » viennent aussi du barème. |
 | /faq : questions | 18 questions. Rien sur l'interlocuteur, les langues, l'accessibilité ou les données d'un site ordinaire. Réponses évasives sur la propriété, la panne du dimanche et les vrais clients. | Toujours 18 questions. Ajoutées : « À qui vais-je parler ? », « plusieurs langues ? », accessibilité (remplace « téléphone »), « Où sont les données de mon site, et qui y a accès ? ». Fusionnées : idée et ce qu'il faut fournir, prix et engagement, erreurs de l'IA et des automatisations. Propriété, panne et vrais clients disent ce qui se décide, pourquoi, et où c'est écrit. |
+| /faq | La corde de la sonde était coupée de 40 pixels à la surface de l’eau, les rayons de lumière commençaient par un bord net, et la nuit la corde se perdait dans le ciel. | La corde traverse la surface, les rayons entrent en fondu, et la corde s’éclaircit la nuit. |
 | Accueil, projets, labo : perte du contexte WebGL (lib/gl.ts, components/scene/Scene.tsx) | Pendant la perte : page blanche avec une icône d'image cassée. Au retour : tour sombre sur l'accueil, sol sans texture sur Velocity. La rivière du pied de page ne revenait jamais. | L'image ou le fond de secours s'affiche pendant la perte. Au retour, la scène est recréée en entier, avec sa lumière et ses textures. |
+| /identite | Dans le moteur de Safari, un carré de la page devenait transparent au-dessus du logo, et une face de la boîte manquait. | La page et la boîte sont entières. |
 | /intelligence-artificielle | Cinq questions sur les données, sans montrer où elles vont. | Trajet en quatre étapes avant ces questions : votre site, vos documents, un fournisseur d'IA (en cuivre, car des données sortent), votre site. Aucun fournisseur nommé, aucun pays promis. Deux textes voisins raccourcis. |
 | /intelligence-artificielle, /automatisations, /professionnels, /particuliers, /coulisses | Au chargement, l’en-tête s’affichait une fraction de seconde en clair sur fond clair, puis prenait la bonne couleur. | Il arrive tout de suite dans la couleur de la première section. Le test des pages le vérifie. |
 | /intelligence-artificielle, /professionnels, /sites-web, /particuliers | Couper les animations en cours de route laissait des morceaux de page à mi-chemin : une section vide, une rue trop grande, un titre caché derrière une tour. | Chaque section revient à sa place de repos dès que le réglage change. |
@@ -503,18 +524,25 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | Son, toutes les pages (lib/son.ts) | Le moteur audio continuait dans un onglet caché. | Il est suspendu quand l'onglet est caché et reprend si le son est activé. |
 | /studio | « Vous avez déjà les clés » contredisait la FAQ. Le souhait d'un interlocuteur unique inquiétait. | « Vous avez déjà la liste des accès. » Souhait retiré. Au premier écran : « Les noms, l'adresse et le numéro d'entreprise seront affichés avant la mise en ligne. » La phrase disparaît seule quand la raison sociale est remplie. |
 | /studio | « Compter les cookies » échouait dans un navigateur qui bloque le stockage. | Le compte s’affiche, avec zéro réglage gardé sur l’appareil. |
+| /studio | Sur téléphone, le pied de la tour cachait la fin de la question « Et chez vous, qu’est-ce qui manque ? ». Sur tablette, « Du solide » était rogné. | Le pied s’arrête avant la question, et les deux mots tiennent dans leur bande. |
+| Le démontage de la page, /studio et les pages sombres | Les couches sombres disparaissaient sur le fond sombre, et la première couche du studio était noire. | Un liseré les détache, et chaque couche garde ses couleurs. |
 | /tarifs : ouverture | La page s'ouvrait sur un site de luxe de 2 600 à 5 400 €, sans prix d'entrée visible. | Elle s'ouvre sur Essentiel, de 910 à 1 500 €. Les prix d'entrée sont dans le premier écran, téléphone et bureau : portfolio dès 450 €, automatisation dès 650 €, site dès 690 €, assistant dès 1 400 €. |
 | /tarifs : longueur | Page de 19 453 px au téléphone et 20 235 px au bureau. | « Trouver la bonne offre » est fusionné avec les quatre bassins : la réponse montre l'offre juste en dessous. Retirés : le barème des options (il reste dans le bassin), l'explication sous chaque option du tableau comparatif, la liste « pas compris » de chaque offre, une question et une phrase de fin. Comparaison interactive, options, part mensuelle, bonne offre et devis restent. |
 | Mention des prix sur /tarifs, /contact et /configurateur | « Barème provisoire, en cours de validation » huit fois sur /tarifs, deux fois sur /contact. | Deux fois sur /tarifs (près du premier prix et en bas), une fois sur /contact. Ailleurs sur ces pages : « Estimation, à confirmer par un devis. » Ce texte court est ajouté dans content/tarifs.ts ; aucun nombre n'y a changé. |
 | /tarifs (components/tarifs/matiere.ts) | La texture de cuivre calculait une racine carrée pour chaque cellule voisine de chaque pixel. | Les distances sont comparées au carré. Le résultat est le même à l'arrondi près. |
 | /tarifs | Dans le bassin, le trait entre deux dalles passait au milieu de « 2 pages de plus » : on croyait l’option annulée. | Le trait ne marque plus que les bords de la dalle. |
+| /tarifs, /faq, /coulisses, /intelligence-artificielle, /particuliers et cinq autres, sur téléphone | Avant de défiler, du texte passait entre les deux boutons du bas. | La bande du bas est pleine dès l’arrivée sur la page. Elle reste transparente seulement là où une image occupe tout l’écran. |
+| /tarifs, sur téléphone | Dans le comparateur, « Référencement » était coupé en deux. | La première colonne est plus large : aucun mot n’est coupé jusqu’à 360 pixels de large. |
 | API contact, piège à robots | rr_duree=abc passait le contrôle des trois secondes. | Toute durée illisible, négative ou trop courte est refusée (422). |
 | Configurateur (Demande.tsx, Resultat.tsx, Configurateur.tsx) | En cas de panne, « Copier » et le lien e-mail n'emportaient ni le message tapé ni l'adresse e-mail. Après « Effacer mes traces », l'adresse de la page gardait les choix. | Le texte copié et le lien e-mail contiennent l'e-mail et le message. L'effacement nettoie aussi l'adresse de la page. |
 | Contact (Conversation.tsx, Secours.tsx) | À la lecture du code : si le navigateur interdit le stockage, l'écran serait resté sur « Votre lettre part… » après un envoi réussi. Une réponse 200 inattendue n'affichait aucune panne. Sans JavaScript, rien ne disait que les fichiers n'étaient pas partis. | Les trois cas sont traités. Seul le 200 inattendu a été rejoué dans un navigateur. |
+| Le pied de toutes les pages | Le grand nom au fond de l’eau commençait par une bande noire, le temps que la carte graphique se prépare. | La bande a la couleur du fond en attendant. |
 | Menu, téléphone tenu à l’horizontale | Une seule colonne de petits liens, coupée par la recherche. | Trois colonnes, des liens à la taille du doigt, la recherche dessous. |
+| Menus déroulants de toutes les pages | Dans Safari, cinq d’entre eux gardaient l’habillage gris du système. | La même flèche dessinée partout. |
 | PDF et brief | Titre « Élévation de votre tour », page 2 vide en bas, lien sans explication dans le brief. | Titre « Estimation de votre projet ». La page 2 dit ce que fait chaque service, ce qui est dedans, ce qui n'est pas compris, comment on paie, ce qui est supposé et la suite. L'adresse du configurateur est écrite en toutes lettres. Le texte rétrécit s'il y a beaucoup de services, et le PDF reste à deux pages. Le brief écrit « Rouvrir cette estimation en ligne : » devant son lien. |
 | Premiers paragraphes : accueil, sites web, IA, automatisations, particuliers, professionnels, tarifs | Mots recherchés absents ou vagues (« Chaque chose a son prix », « des assistants qui ont lu vos documents ») | Site internet, assistant IA, automatisation, étudiant, artisan, restaurant et PME nommés dès la première phrase, en français et en anglais. Sur l'accueil, seul « Sites web » est devenu « Sites internet », en français. Les grands titres h1 n'ont pas changé |
 | Projet Flow (Poche.tsx, poche.module.css) | Saut de h2 à h4 (« Le devis ») | h3, même style |
+| Textes de toutes les pages | Un nombre pouvait se séparer de son unité en fin de ligne : « 12 / h 00 », « 6 / pages ». | Ils restent ensemble, et l’outil de typographie du projet y veille. |
 | Tout le site | Plusieurs scènes redessinaient la même image soixante fois par seconde sur une page immobile, ce qui use la batterie. | Une règle commune : une scène dit ce qu’elle vient de dessiner, et si rien n’a changé, l’animation dort jusqu’au prochain geste. |
 | Toutes les pages | Au téléphone, la bande de l’en-tête empêchait de toucher ce qui passait dessous. | Elle laisse passer le doigt, sauf sur ses propres boutons. |
 | Toutes les pages | Dans une fenêtre basse, « Professionnels » passait sur les réglages du menu. | La taille des liens vient de la hauteur qui reste. Douze fenêtres essayées, aucun lien couvert. |
@@ -527,7 +555,9 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | Toutes les pages | Pendant « Démonter la page », le bouton Retour du navigateur laissait l’écran bloqué. | La page se remonte avant de partir. |
 | Toutes les pages, menu ouvert | En choisissant « moins d’animations » dans le menu, la page défilait derrière lui. | Elle reste immobile jusqu’à la fermeture du menu. |
 | Toutes les pages, recherche | Choisir la page où l’on est déjà ne faisait rien. | La page remonte en haut. |
+| Toutes les scènes 3D, iPhone en économie d’énergie | Le navigateur y plafonne à 30 images par seconde. Le réglage automatique y voyait une machine lente et floutait l’image pour rien. | Il reconnaît ce plafond et garde la netteté. |
 | /en/businesses, /en/automation, /en/pricing | Restes de français dans les nombres anglais : « 1 h 35 », « 1 months », « 0 € ». | « 1 hr 35 min », « 1 month », « €0 ». |
+| /en/businesses | Les durées anglaises, plus longues, sortaient de la page sur un petit écran. | Elles passent à la ligne. |
 | /en/work | Partagées en anglais, quatre études de cas montraient une image avec des mots français. | Chacune a son image de partage en anglais. |
 | /en/work/orbit, /en/work/majstock | Le fichier téléchargé et une ligne du contrôle restaient en français. | « week », « orbit-example.csv », « row 8 ». |
 | Pièces jointes (lib/envoi.ts) | Le type annoncé par le navigateur était transmis tel quel à n8n. | Le type vient de l'extension, dont le contenu est déjà vérifié. |

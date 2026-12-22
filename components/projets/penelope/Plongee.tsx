@@ -20,8 +20,8 @@ export function Plongee({ children }: { children: ReactNode }) {
       vu.current = -1
       c.current = carton(L, H, T.lin, g => {
         percer(g, 'Louis Vidal', pol, m, y(0), 0, h, () => T.client)
-        percer(g, '1', pol, m, y(1), 0, h, () => T.quantite); percer(g, fr ? 'ballon 200 L' : 'tank 200 L', pol, m + Math.round(h * .9), y(1), 0, h, () => T.article)
-        percer(g, fr ? '459,00 €' : '€459.00', pol, L - m - Math.round(h * 4.1), y(2) + 6, h * 4.1, h * .92, () => T.prix)
+        percer(g, '1', pol, m, y(1), 0, h, () => T.quantite); percer(g, fr ? 'ballon 200 L' : 'tank 200 L', pol, m + Math.round(h * .9), y(1), 0, h, () => T.article)
+        percer(g, fr ? '459,00 €' : '€459.00', pol, L - m - Math.round(h * 4.1), y(2) + 6, h * 4.1, h * .92, () => T.prix)
         for (let j = -3; j < 5; j++) { g.fillStyle = RANGS[(j + 8) % 4]; g.fillRect(0, y(2) - 4 + j, L, 1) }
       }, c.current ?? undefined)
     }

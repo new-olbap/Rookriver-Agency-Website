@@ -8,6 +8,7 @@ import s from '@/components/legal/Traces.module.css'
 import { Titre } from '@/components/Titre'
 import { confidentialite as T, manques, miseAJour } from '@/content/legal'
 import { nomsRoutes } from '@/content/routes'
+import { studio } from '@/content/studio'
 import { branches } from '@/lib/envoi'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
@@ -50,11 +51,11 @@ export default async function Page({ params }: PageProps<'/[lang]/confidentialit
         <Titre id="envoi">{T.envoi[lang]}</Titre>
         <table className={s.registre}>
           <thead><tr><td />{Object.values(T.entetes).map(e => <th key={e.fr} scope="col">{e[lang]}</th>)}</tr></thead>
-          <tbody>{T.traitements.map(x => <tr key={x.id}><th scope="row">{x.nom[lang]}</th>{(['donnees', 'base', 'duree'] as const).map(k => <td key={k}><span>{T.entetes[k][lang]}</span>{x[k][lang]}</td>)}</tr>)}</tbody>
+          <tbody>{T.traitements.filter(x => !statique || x.id !== 'abus').map(x => <tr key={x.id}><th scope="row">{x.nom[lang]}</th>{(['donnees', 'base', 'duree'] as const).map(k => <td key={k}><span>{T.entetes[k][lang]}</span>{x[k][lang]}</td>)}</tr>)}</tbody>
         </table>
       </section>
       <div className={s.paires}>
-        <section aria-labelledby="recoit"><h2 id="recoit">{T.recoit[lang]}</h2><p>{recoivent.length ? T.recoitTexte[lang].replace('{liste}', liste) : T.recoitPersonne[lang]}</p></section>
+        <section aria-labelledby="recoit"><h2 id="recoit">{T.recoit[lang]}</h2><p>{recoivent.length ? T.recoitTexte[lang].replace('{liste}', liste) : (statique && studio.courriel ? T.recoitMessagerie : T.recoitPersonne)[lang]}</p></section>
         <section aria-labelledby="ia"><h2 id="ia">{T.ia[lang]}</h2><p>{(ia ? T.iaActif : T.iaInactif)[lang]}</p></section>
         {acompte && <section aria-labelledby="acompte"><h2 id="acompte">{T.acompte[lang]}</h2><p>{T.acompteTexte[lang]}</p></section>}
         {mesure && <section aria-labelledby="mesure"><h2 id="mesure">{T.mesure[lang]}</h2><p>{T.mesureTexte[lang]}</p></section>}

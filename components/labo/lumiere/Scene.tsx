@@ -138,8 +138,8 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const haut = () => { e.current.appui = false; e.current.doigt = null }
 
   const fr = lang === 'fr', n = (x: number) => x.toLocaleString(lang), lisible = Math.abs(profondeur - REGLAGE.profondeur) < .22 && Math.abs(soleil - REGLAGE.soleil) < 9 && vent < .42
-  const etiquette = (fr ? `Bassin de pierre en plein soleil, fond ${SOLS[fond][0]}, ${n(profondeur)} m d’eau, une feuille qui flotte. ` : `Stone pool in full sun, ${SOLS[fond][1]} floor, ${n(profondeur)} m of water, a floating leaf. `)
-    + (!mot ? (fr ? 'La lumière dessine un filet mouvant au fond.' : 'Light draws a shifting net on the floor.') : lisible ? (fr ? `Au fond, la lumière écrit « ${mot} ».` : `On the floor, light writes “${mot}”.`) : (fr ? `La lumière du mot « ${mot} » est défaite : l’eau est calculée pour 1 m de profondeur, un soleil à 72° et peu de vent.` : `The light of the word “${mot}” has come apart: the water is worked out for a depth of 1 m, a sun at 72° and little wind.`))
+  const etiquette = (fr ? `Bassin de pierre en plein soleil, fond ${SOLS[fond][0]}, ${n(profondeur)} m d’eau, une feuille qui flotte. ` : `Stone pool in full sun, ${SOLS[fond][1]} floor, ${n(profondeur)} m of water, a floating leaf. `)
+    + (!mot ? (fr ? 'La lumière dessine un filet mouvant au fond.' : 'Light draws a shifting net on the floor.') : lisible ? (fr ? `Au fond, la lumière écrit « ${mot} ».` : `On the floor, light writes “${mot}”.`) : (fr ? `La lumière du mot « ${mot} » est défaite : l’eau est calculée pour 1 m de profondeur, un soleil à 72° et peu de vent.` : `The light of the word “${mot}” has come apart: the water is worked out for a depth of 1 m, a sun at 72° and little wind.`))
   if (plat) return <div ref={cadre} className={`${s.scene} ${s.repli}`}>
     <canvas key="plat" ref={toile} role="img" aria-label={etiquette} />
     <p>{fr ? 'Sans carte graphique, voici le bassin vu d’aplomb et à l’arrêt. Les rayons, eux, sont bien calculés.' : 'Without a graphics card, here is the pool from above, standing still. The rays are still computed.'}</p>

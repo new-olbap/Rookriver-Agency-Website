@@ -8,13 +8,13 @@ export type Piece = { code: string; client: number; date: string; titre: T; ht: 
 // Données fictives.
 export const clients: Client[] = [
   { id: 101, prenom: 'Alice', nom: 'Martin', adresse: '8 rue des Tilleuls, 37000 Tours' },
-  { id: 102, prenom: 'Louis', nom: 'Vidal', adresse: '6 rue du Parc, 37000 Tours' },
-  { id: 103, prenom: 'Jeanne', nom: 'Vidal', adresse: '4 rue des Prés, 37100 Tours' },
+  { id: 102, prenom: 'Louis', nom: 'Vidal', adresse: '6 rue du Parc, 37000 Tours' },
+  { id: 103, prenom: 'Jeanne', nom: 'Vidal', adresse: '4 rue des Prés, 37100 Tours' },
   { id: 104, prenom: 'Éva', nom: 'Petit', adresse: '3 rue Haute, 37300 Joué-lès-Tours' },
 ]
 export const articles: Article[] = [
-  { code: 'BAL150', nom: { fr: 'Ballon eau chaude électrique 150 L', en: 'Electric hot water tank, 150 L' }, prix: 38900, tva: 100 },
-  { code: 'BAL200', nom: { fr: 'Ballon eau chaude électrique 200 L', en: 'Electric hot water tank, 200 L' }, prix: 45900, tva: 100 },
+  { code: 'BAL150', nom: { fr: 'Ballon eau chaude électrique 150 L', en: 'Electric hot water tank, 150 L' }, prix: 38900, tva: 100 },
+  { code: 'BAL200', nom: { fr: 'Ballon eau chaude électrique 200 L', en: 'Electric hot water tank, 200 L' }, prix: 45900, tva: 100 },
   { code: 'RAD1000', nom: { fr: 'Radiateur acier 1000 W', en: 'Steel radiator, 1000 W' }, prix: 21250, tva: 100 },
   { code: 'THERMO', nom: { fr: 'Thermostat d’ambiance programmable', en: 'Programmable room thermostat' }, prix: 9600, tva: 55 },
   { code: 'CIRC25', nom: { fr: 'Circulateur chauffage 25-60', en: 'Heating circulator 25-60' }, prix: 24800, tva: 100 },

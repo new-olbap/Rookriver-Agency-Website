@@ -20,7 +20,7 @@ const nombres = (...v: number[]) => v.map(x => [x, String(x).replace('-', '−')
 const regle = (e: number, port: boolean, lang: Lang): Regle => [
   { min: -5, max: 5.5, pas: .05, n: 42, un: 4, marques: nombres(-4, -2, 0, 2, 4) },
   port ? { min: 0, max: 38, pas: .1, n: 38, un: 5, marques: nombres(0, 10, 20, 30) } : { min: -14, max: 14, pas: .1, n: 56, un: 4, marques: nombres(-10, -5, 0, 5, 10) },
-  { min: 6, max: 21, pas: .25, n: 60, un: 4, marques: [6, 9, 12, 15, 18, 21].map(h => [h, lang === 'fr' ? `${h} h` : `${h}:00`] as [number, string]) },
+  { min: 6, max: 21, pas: .25, n: 60, un: 4, marques: [6, 9, 12, 15, 18, 21].map(h => [h, lang === 'fr' ? `${h} h` : `${h}:00`] as [number, string]) },
   { min: 480, max: DUREE, pas: 2, n: 64, un: 8, marques: T.lieux[lang].map((l, i) => [LIEUX[i], l] as [number, string]) },
 ][e]
 

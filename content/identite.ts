@@ -105,7 +105,7 @@ export const logos = {
   ] satisfies { f: string; l: L }[],
   regles: [
     { fr: 'Laissez autour du logo un vide au moins aussi large qu’un créneau de la tour.', en: 'Leave a gap around the logo at least as wide as one battlement of the tower.' },
-    { fr: 'Le monogramme ne descend pas sous 16 pixels de haut, le nom complet sous 20.', en: 'Never go below 16 pixels high for the monogram, or 20 for the full name.' },
+    { fr: 'Le monogramme ne descend pas sous 16 pixels de haut, le nom complet sous 20.', en: 'Never go below 16 pixels high for the monogram, or 20 for the full name.' },
     { fr: 'Ne séparez pas la tour de sa rivière, ne les penchez pas, ne changez pas leurs couleurs.', en: 'Do not part the tower from its river, tilt them or change their colours.' },
     { fr: 'Parlez de nous librement. N’utilisez pas le logo pour signer un travail qui n’est pas le nôtre.', en: 'Talk about us freely. Do not use the logo to sign work that is not ours.' },
   ] satisfies L[],

@@ -45,8 +45,8 @@ test('la tour sauvegardée se relit telle quelle, une sauvegarde abîmée est ig
 })
 test('le résumé se lit comme une phrase, dans les deux langues', () => {
   const c: Choix = { ...choixVide, profil: 'independant', projets: ['site'], direction: 'editorial', fonctions: ['ia'] }, d = chiffrer(c)
-  assert.equal(resumer(c, d, 'fr'), 'Vous êtes un indépendant. Nous construirions un site web (3 pages), dans un style éditorial. En plus\u00a0: assistant IA.')
-  assert.equal(resumer(c, d, 'en'), 'You are a freelancer. We would build a website (3 pages), in an editorial style. On top of that: AI assistant.')
+  assert.equal(resumer(c, d, 'fr'), 'Vous êtes un indépendant. Nous construirions un site web (3\u00a0pages), dans un style éditorial. En plus\u00a0: assistant IA.')
+  assert.equal(resumer(c, d, 'en'), 'You are a freelancer. We would build a website (3\u00a0pages), in an editorial style. On top of that: AI assistant.')
   assert.equal(mini('3D en temps réel'), '3D en temps réel')
 })
 test('le brief complet tient dans le champ du formulaire', () => {

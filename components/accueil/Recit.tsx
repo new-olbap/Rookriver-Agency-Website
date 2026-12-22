@@ -111,7 +111,7 @@ export function Recit({ lang }: { lang: Lang }) {
 
       <div className={s.voile}>
         {pret && webgl && !retour && !reduit && (etape === 'attente' || etape === 'chute') && <Goutte ref={goutte} lang={lang} />}
-        {!reduit && (etape === 'chute' || etape === 'joue') && <button className={s.passer} onClick={() => { passer(); document.getElementById('contenu')?.focus({ preventScroll: true }) }}>{T.passer[lang]}</button>}
+        {!reduit && actif < 0 && (etape === 'chute' || etape === 'joue') && <button className={s.passer} onClick={() => { passer(); document.getElementById('contenu')?.focus({ preventScroll: true }) }}>{T.passer[lang]}</button>}
         {mots.map((w, j) => <div key={w.mot} ref={el => { blocs.current[j] = el }} className={s.bloc}><h2>{w.titre[lang]}</h2><p className="chapo">{w.texte[lang]}</p></div>)}
       </div>
 

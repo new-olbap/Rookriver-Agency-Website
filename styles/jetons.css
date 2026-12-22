@@ -23,6 +23,9 @@
   --t-corps: clamp(1.0625rem, 1.05vw, 1.2rem);
   --t-petit: .9375rem;
 
+  /* flèche des menus déroulants, à la couleur du texte ; va avec « appearance: none », sinon Safari garde l'habillage du système */
+  --fleche: linear-gradient(45deg, transparent 50%, currentColor 0) calc(100% - .77em) 54% / .3em .3em no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 0) calc(100% - .5em) 54% / .3em .3em no-repeat;
+
   /* grille : huit colonnes, comme les huit colonnes d'un échiquier */
   --marge: clamp(1.15rem, 3.6vw, 4.5rem);
   --gouttiere: clamp(.8rem, 1.5vw, 1.75rem);

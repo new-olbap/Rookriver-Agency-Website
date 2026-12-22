@@ -112,7 +112,7 @@ function Capot({ lang }: { lang: Lang }) {
     ['Le mercure', 'Un seul programme graphique WebGL2 écrit pour cette page, sans bibliothèque 3D. Sans lui, les gouttes sont dessinées en CSS et l’outil reste entier.'],
     ['Les données', 'Douze indicateurs, 70 semaines, une boutique de vélos qui n’existe pas. Tout se télécharge en CSV depuis le tableau.'],
     ['Le clavier', 'Tab passe d’une goutte à l’autre, Entrée la met au centre, les flèches changent de mois. Le tableau donne chaque valeur. En mouvement réduit, tout se pose sans trajet.'],
-    ['Le poids', 'Propre à cette page, une fois compressé\u00a0: 22 ko de code, 6 ko de styles, 61 ko de police et 111 ko d’images. Le socle commun du site vient en plus.'],
+    ['Le poids', 'Propre à cette page, une fois compressé\u00a0: 22 ko de code, 6 ko de styles, 61 ko de police et 111 ko d’images. Le socle commun du site vient en plus.'],
   ] : [
     ['The maths', 'A Pearson correlation over nine weeks: the middle of the month, four before, four after. Below 0.67, a link that strong turns up by chance more than one time in twenty. That is the dashed circle.'],
     ['Its limits', 'Nine points, eleven measures compared at once: false leads get through. In July, temperature beats stock-outs, the real cause. A real product would need more history and a stricter threshold.'],

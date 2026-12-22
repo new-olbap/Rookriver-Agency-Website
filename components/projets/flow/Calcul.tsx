@@ -49,9 +49,9 @@ export default function Calcul({ lang }: { lang: Lang }) {
         <h2>{F.titre}</h2>
         <p className={s.note}>{F.note}</p>
         <div className={s.bloc}><h3>{F.aujourdhui}</h3><Nombre cle="velos" lang={lang} /><Nombre cle="copies" lang={lang} /><Nombre cle="minutes" lang={lang} />
-          <output className={s.egal} aria-live="polite">{c.velos} × {c.copies} × {c.minutes} min = {av} min, <strong>{duree(av, lang)}</strong></output></div>
+          <output className={s.egal} aria-live="polite">{c.velos} × {c.copies} × {c.minutes} min = {av} min, <strong>{duree(av, lang)}</strong></output></div>
         <div className={s.bloc}><h3>{F.apres}</h3><Nombre cle="vannes" lang={lang} /><Nombre cle="relire" lang={lang} />
-          <output className={s.egal} aria-live="polite">{c.velos} × {c.vannes} × {c.relire} min = {ap} min, <strong>{duree(ap, lang)}</strong></output></div>
+          <output className={s.egal} aria-live="polite">{c.velos} × {c.vannes} × {c.relire} min = {ap} min, <strong>{duree(ap, lang)}</strong></output></div>
         <p className={s.bilan}>{gain > 0 ? F.reste(duree(ap, lang), duree(gain * 5, lang)) : F.pire(duree(ap, lang))}</p>
       </div>
     </div>

@@ -32,4 +32,4 @@ export const moments: { h: number; nom: L }[] = [
 ]
 export type Config = { laque: Laque; jantes: Jante; verre: (typeof verres)[number]; feux: (typeof feux)[number] }
 export const depart: Config = { laque: laques[0], jantes: 'turbine', verre: verres[0], feux: feux[0] }
-export const heureTexte = (h: number, lang: 'fr' | 'en') => { const m = Math.round(h * 12) * 5, a = Math.floor(m / 60), b = String(m % 60).padStart(2, '0'); return lang === 'fr' ? `${a} h ${b}` : `${a}:${b}` }
+export const heureTexte = (h: number, lang: 'fr' | 'en') => { const m = Math.round(h * 12) * 5, a = Math.floor(m / 60), b = String(m % 60).padStart(2, '0'); return lang === 'fr' ? `${a} h ${b}` : `${a}:${b}` }

@@ -52,7 +52,7 @@ const erreurs: Record<string, L> = {
   passe: { fr: 'Cette date est déjà passée.', en: 'This date has already passed.' },
   telephone: { fr: 'Pour vous rappeler, il nous faut un numéro.', en: 'We need a number to call you back.' },
   long: { fr: 'C’est un peu long pour ce champ.', en: 'That is a bit long for this field.' },
-  fichiers: { fr: 'Trois fichiers au plus, 4 Mo en tout : PDF, image, DOCX ou TXT.', en: 'Up to three files, 4 MB in total: PDF, image, DOCX or TXT.' },
+  fichiers: { fr: 'Trois fichiers au plus, 4 Mo en tout : PDF, image, DOCX ou TXT.', en: 'Up to three files, 4 MB in total: PDF, image, DOCX or TXT.' },
 }
 export const erreur = (code: string, lang: Lang) => (erreurs[code] ?? { fr: 'Ce champ est à revoir.', en: 'Please check this field.' })[lang]
 

@@ -375,6 +375,6 @@ export const equipe = {
     { nom: { fr: 'un service juridique', en: 'a legal team' }, avec: { fr: 'Contrat, données personnelles, propriété du code : ils relisent tôt, pas la veille de l’ouverture.', en: 'Contract, personal data, code ownership: they read it early, not the night before launch.' }, sans: { fr: 'Sans lui, le devis dit simplement qui possède quoi. Pour un cas délicat, faites-le relire par un avocat.', en: 'Without one, the quote says plainly who owns what. For anything delicate, have a lawyer read it.' } },
   ],
   fin: { fr: 'Ouvrez la porte.', en: 'Open the door.' },
-  geste: { fr: 'L’estimation pour {m} est prête, et tout s’y change. Votre maison est plus grande ? Racontez-nous plutôt qui y travaille.', en: 'The estimate for {m} is ready, and you can change any of it. Is your organisation bigger? Tell us who works there instead.' },
+  geste: { fr: 'L’estimation pour {m} est prête, et tout s’y change. Votre maison est plus grande ? Racontez-⁠nous plutôt qui y travaille.', en: 'The estimate for {m} is ready, and you can change any of it. Is your organisation bigger? Tell us who works there instead.' },
   bouton: { fr: 'Ouvrir l’estimation', en: 'Open the estimate' }, ecrire: { fr: 'Parler de mon équipe', en: 'Talk about my team' },
 }

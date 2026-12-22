@@ -8,7 +8,7 @@ export const labo = {
   liste: { fr: 'Expériences', en: 'Experiments' },
   scene: { fr: 'Scène de l’expérience', en: 'Experiment stage' },
   reglages: { fr: 'Réglages', en: 'Settings' },
-  hasard: { fr: 'Surprenez-moi', en: 'Surprise me' },
+  hasard: { fr: 'Surprenez-⁠moi', en: 'Surprise me' },
   initial: { fr: 'Recommencer', en: 'Reset' },
   plein: { fr: 'Plein écran', en: 'Full screen' }, sortir: { fr: 'Quitter le plein écran', en: 'Leave full screen' },
   image: { fr: 'Garder l’image', en: 'Keep the picture' }, calcul: { fr: 'Préparation…', en: 'Preparing…' }, parti: { fr: 'Téléchargement lancé', en: 'Download started' },

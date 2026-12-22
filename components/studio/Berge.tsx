@@ -31,7 +31,7 @@ export function Berge({ lang }: { lang: Lang }) {
   useEffect(() => {
     const c = colle.current!, etat = k.current
     etat.onde ??= new Onde(N, .3, .965, .008)
-    const m = pret && webgl ? plein(toile.current!, FRAG, { alpha: false }) : null, mot = document.createElement('canvas')
+    const m = pret && webgl ? plein(toile.current!, FRAG) : null, mot = document.createElement('canvas')
     const mesurer = () => {
       const r = c.getBoundingClientRect()
       etat.L = [...c.querySelectorAll<HTMLElement>('h1 i')].map(el => { const q = el.getBoundingClientRect(); return { el, x: q.left - r.left, y: q.top - r.top, w: q.width, h: q.height, c: el.textContent!, q: -1 } })

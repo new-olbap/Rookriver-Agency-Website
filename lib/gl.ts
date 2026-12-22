@@ -11,9 +11,10 @@ export function surveiller(canvas: HTMLCanvasElement) {
 
 /** nombre, vecteur ou tableau de nombres, tableau de vec4 (Float32Array) ou texture */
 export type Uniforme = number | number[] | Float32Array | WebGLTexture
-/** Petit moteur plein cadre pour les effets 2D : un triangle, un fragment shader WebGL2, des uniformes. Sans three.js. */
-export function plein(canvas: HTMLCanvasElement, frag: string, o: { alpha?: boolean; garder?: boolean } = {}) {
-  const gl = canvas.getContext('webgl2', { alpha: o.alpha ?? true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: o.garder ?? false, powerPreference: 'high-performance' })
+/** Petit moteur plein cadre pour les effets 2D : un triangle, un fragment shader WebGL2, des uniformes. Sans three.js.
+ *  La toile reste transparente jusqu'au premier dessin : opaque, elle serait noire le temps que la carte graphique se prépare. */
+export function plein(canvas: HTMLCanvasElement, frag: string, o: { garder?: boolean } = {}) {
+  const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: o.garder ?? false, powerPreference: 'high-performance' })
   if (!gl) return null
   surveiller(canvas)
   const p = gl.createProgram()!, loc = new Map<string, WebGLUniformLocation | null>()

@@ -1,4 +1,5 @@
 import { hasard } from '@/lib/hasard'
+import { borner } from '@/lib/mouvement'
 
 /** Le quartier vu du ciel. Une unité vaut l'épaisseur d'une margelle, le sol est à z = 0, les couronnes à z = H. */
 export type Pt = [number, number]
@@ -47,6 +48,16 @@ export function arbre(graine: number, [a, b, c]: string[]) {
 }
 /** L'ombre d'un feuillage : pleine au centre, sans bord. */
 export function ombre() { const [k, g] = toile(128), o = g.createRadialGradient(64, 64, 26, 64, 64, 64); o.addColorStop(0, 'rgb(14 44 37 / .3)'); o.addColorStop(1, 'rgb(14 44 37 / 0)'); g.fillStyle = o; g.fillRect(0, 0, 128, 128); return k }
+/** L'ombre d'une tour, du pied au sommet. Calculée point par point : des traits empilés laissaient voir des anneaux de près. */
+const BORD = 2.1, COTE = BORD * 2 + H * .36
+function ombreTour() {
+  const [k, g] = toile(128), I = g.createImageData(128, 128)
+  for (let i = 0; i < 16384; i++) {
+    const x = (i % 128 + .5) / 128 * COTE - BORD, y = (Math.floor(i / 128) + .5) / 128 * COTE - BORD, u = borner((x * .36 + y * .29) / (.36 ** 2 + .29 ** 2), 0, H)
+    I.data.set([14, 44, 37, 61 * borner((BORD - Math.hypot(x - u * .36, y - u * .29)) / .85)], i * 4)
+  }
+  g.putImageData(I, 0, 0); return k
+}
 /** Courbe lissée qui passe par tous les points, avec sa normale et sa longueur cumulée. */
 function courbe(P: Pt[]) {
   const S: { x: number; y: number; nx: number; ny: number; l: number }[] = []
@@ -69,7 +80,7 @@ export function carte(plan: Plan) {
     if (S.some(p => Math.hypot(p.x - x, p.y - y) < 1.9 + t * .5) || plan.places.some(p => Math.hypot(p[0] - x, p[1] - y) < 2.7) || arbres.some(p => Math.hypot(p.x - x, p.y - y) < (p.t + t) * .8)) continue
     arbres.push({ x, y, t, k: Math.floor(r() * 3), h: 1.4 + r() * 1.2 })
   }
-  return { plan, S, lit: ligne(0), filets: [-1.15, -.8, -.42, -.1, .3, .66, 1.05].map(ligne), arbres, sol: dallage(), ombre: ombre(), feuillages: [arbre(1, ['#1d4a3f', '#3a7a68', '#7fb5a3']), arbre(2, ['#28453a', '#4d7f66', '#a4c9a2']), arbre(3, ['#173c33', '#2f6656', '#69a592'])] }
+  return { plan, S, lit: ligne(0), filets: [-1.15, -.8, -.42, -.1, .3, .66, 1.05].map(ligne), arbres, sol: dallage(), ombre: ombre(), ombreTour: ombreTour(), feuillages: [arbre(1, ['#1d4a3f', '#3a7a68', '#7fb5a3']), arbre(2, ['#28453a', '#4d7f66', '#a4c9a2']), arbre(3, ['#173c33', '#2f6656', '#69a592'])] }
 }
 
 const sommet = (X: number, Y: number, k: number, a = BASE): Pt => [X + Math.cos((k + .5) * O) * a / Math.cos(O / 2), Y + Math.sin((k + .5) * O) * a / Math.cos(O / 2)]
@@ -80,7 +91,7 @@ export function peindre(g: CanvasRenderingContext2D, C: Carte, v: Vue, t: number
   const p = g.createPattern(C.sol, 'repeat')!; p.setTransform(new DOMMatrix().scale(1 / 128)); g.fillStyle = p
   const R = Math.hypot(l, h) / s * .75; g.fillRect(v.x - R * 1.4, v.y - R * 1.4, R * 2.8, R * 2.8)
   // le fleuve : quai, ombre du quai, eau, courant
-  g.lineJoin = 'round'; for (const [w, k] of [[4.5, 'rgb(20 54 45 / .16)'], [4.1, '#b9c9c2'], [4.02, '#f3f7f5'], [3.44, '#7f978d'], [3.3, '#16423a']] as const) { g.lineWidth = w; g.strokeStyle = k; g.stroke(C.lit) }
+  g.lineJoin = g.lineCap = 'round'; for (const [w, k] of [[4.5, 'rgb(20 54 45 / .16)'], [4.1, '#b9c9c2'], [4.02, '#f3f7f5'], [3.44, '#7f978d'], [3.3, '#16423a']] as const) { g.lineWidth = w; g.strokeStyle = k; g.stroke(C.lit) }
   g.save(); g.translate(.13, .1); g.lineWidth = 2.96; g.strokeStyle = '#3d8471'; g.stroke(C.lit); g.translate(.06, .05); g.lineWidth = 2.1; g.strokeStyle = '#4b9680'; g.stroke(C.lit); g.restore()
   C.filets.forEach((f, i) => { g.lineWidth = .035 + (i % 3) * .016; g.strokeStyle = `rgb(228 246 238 / ${.3 + (i % 2) * .2})`; g.setLineDash([.9 + i % 3 * .7, 1.3 + i % 4 * .6, .3, 1.7]); g.lineDashOffset = -t * (.75 + (i % 3) * .22) - i * 2; g.stroke(f) }); g.setLineDash([])
   // trois péniches descendent le courant
@@ -92,7 +103,7 @@ export function peindre(g: CanvasRenderingContext2D, C: Carte, v: Vue, t: number
     g.beginPath(); g.moveTo(-.9, -.27); g.lineTo(.5, -.27); g.quadraticCurveTo(.9, -.2, 1.04, 0); g.quadraticCurveTo(.9, .2, .5, .27); g.lineTo(-.9, .27); g.fillStyle = ['#0e2b26', '#7c3c20', '#1f6355'][b]; g.fill(); g.fillStyle = ['#dd8f67', '#e2eae6', '#e6c98e'][b]; g.fillRect(-.42, -.18, .82, .36); g.fillStyle = '#f4f8f6'; g.fillRect(-.82, -.17, .3, .34); g.restore()
   }
   // ombres au sol : le soleil est en haut à gauche
-  g.lineCap = 'round'; for (let w = 2.5; w < 4.1; w += .2) { g.lineWidth = w; g.strokeStyle = 'rgb(14 44 37 / .034)'; g.beginPath(); C.plan.places.forEach(([x, y], i) => { if (i < 9) { g.moveTo(x, y); g.lineTo(x + H * .36, y + H * .29) } }); g.stroke() }
+  C.plan.places.forEach(([x, y], i) => { if (i < 9) g.drawImage(C.ombreTour, x - BORD, y - BORD, COTE, COTE) })
   for (const a of C.arbres) g.drawImage(C.ombre, a.x + a.h * .36 - a.t * 1.3, a.y + a.h * .29 - a.t * 1.3, a.t * 2.6, a.t * 2.6)
   g.setTransform(d, 0, 0, d, 0, 0)
   for (const a of C.arbres) { const [x, y, k] = poser(v, a.x, a.y, a.h), w = a.t * 1.2 * k; if (x > -w && x < l + w && y > -w && y < h + w) g.drawImage(C.feuillages[a.k], x - w, y - w, w * 2, w * 2) }

@@ -48,7 +48,7 @@ export const liste = (x: string[], lang: Lang) => new Intl.ListFormat(lang === '
 /** « Un site » devient « un site » au milieu d'une phrase ; « AI » et « 3D » ne bougent pas. */
 export const mini = (s: string) => /^\p{Lu}(\p{Ll}|\s|$)/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s
 export const visuel = (c: Choix) => !c.projets.length || c.projets.some(p => projets[p].visuel)
-export const pages = (n: number, lang: Lang) => `${n} ${T.page[lang][n > 1 ? 1 : 0]}`
+export const pages = (n: number, lang: Lang) => `${n} ${T.page[lang][n > 1 ? 1 : 0]}`
 export const nomComplet = (nom: string) => ['Rook & River', nom.trim()].filter(Boolean).join(' & ')
 export const nomStyle = (d: Direction, lang: Lang) => d === 'surmesure' ? (lang === 'fr' ? 'à trouver ensemble' : 'to be found together') : mini(directions[d].nom[lang])
 

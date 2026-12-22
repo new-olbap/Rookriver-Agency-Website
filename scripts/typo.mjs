@@ -1,10 +1,11 @@
-// Pose les espaces insécables de la typographie française ( « : ; ? ! » ) dans les textes français du site.
+// Pose les espaces insécables de la typographie française ( « : ; ? ! », 45 €, 2 h 48 ) dans les textes français du site.
 // Usage : npm run typo            corrige      npm run typo -- --verifie   signale seulement (code 1 s'il en manque)
 import { globSync, readFileSync, writeFileSync } from 'node:fs'
 import ts from 'typescript'
 
 const NB = '\u00a0', verifie = process.argv.includes('--verifie')
 export const corriger = t => t.replace(/(?<=^|[^\s:;?!«]) (?=[:;?!»](?:[\s)»…,.\u00a0]|$|\\n))/g, NB).replace(/« (?=\S)/g, '«' + NB)
+  .replace(/(?<=\d) (?=(?:€|%|°C|h|min|s|km\/h|km|m[²³]?|cm|mm|kg|g|L|[KkM]o|octets)(?![\wÀ-ÿ²³’/]))/g, NB).replace(/(?<=\d\u00a0h) (?=\d)/g, NB)
 /** Un texte est français s'il est rangé sous « fr », ou choisi par « fr ? … » ou « lang === 'fr' ? … ». */
 const francais = n => {
   for (let e = n, p = n.parent; p; e = p, p = p.parent) {

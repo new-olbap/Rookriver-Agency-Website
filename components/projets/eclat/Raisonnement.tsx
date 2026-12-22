@@ -49,7 +49,7 @@ export function Raisons({ lang }: { lang: Lang }) {
       <div className={`${s.raison} ${s.couleur}`}>
         <div className={s.coin}>
           <div aria-hidden="true">{Array.from({ length: N }, (_, i) => <i key={i} className={s.ambre} style={css({ '--d': ep((i + .5) / N).toFixed(2) })} />)}</div>
-          <ul>{r.couleur.reperes.map(p => <li key={p.d} style={css({ '--x': (((p.d - .4) / (FIN - .4)) ** (1 / 1.5)).toFixed(3) })}>{p[lang]} <br />{p.d.toLocaleString(lang)} cm</li>)}</ul>
+          <ul>{r.couleur.reperes.map(p => <li key={p.d} style={css({ '--x': (((p.d - .4) / (FIN - .4)) ** (1 / 1.5)).toFixed(3) })}>{p[lang]} <br />{p.d.toLocaleString(lang)} cm</li>)}</ul>
         </div>
         <div><h3>{r.couleur.titre[lang]}</h3><p>{r.couleur.texte[lang]}</p></div>
       </div>

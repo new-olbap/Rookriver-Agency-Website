@@ -70,7 +70,7 @@ export function Comparer({ lang }: { lang: Lang }) {
           {simple('projet', C.projet[lang], o => depart(o).projets.map(p => projets[p].nom[lang]).join(', '))}
           {simple('pages', C.pages[lang], o => String(depart(o).pages))}
           {simple('style', C.style[lang], o => directions[depart(o).direction].nom[lang])}
-          {simple('duree', C.duree[lang], o => duree(devis[o].semaines, lang), C.prixDevis[lang])}
+          {simple('duree', C.duree[lang], o => duree(devis[o].semaines, lang).replace(/\u00a0(?=\D+$)/, ' '), C.prixDevis[lang])}
         </>, false)}
         {groupes.map(g => <Fragment key={g.nom.fr}>{titre(g.nom[lang], g.f.map(f => ligne(f, fonctions[f].nom[lang], PRIX.map(o => etat(o, f)), o => {
           const e = etat(o, f)

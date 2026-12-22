@@ -55,7 +55,7 @@ export function Prenom({ lang }: { lang: Lang }) {
       <p ref={scene} className={s.scene} aria-hidden="true" onClick={() => champ.current!.focus()}>
         {L.map((l, i) => (
           <span key={l.id} className={s.lettre} style={us[i] ? { fontVariationSettings: axes(us[i].u), fontSize: dim!.F, marginLeft: i ? 0 : -blanc(premiere, us[i].u) + 'em' } : undefined}>
-            {l.c.toLocaleUpperCase(lang)}{us[i] && us[i].l * dim!.F > 52 && <small style={{ left: blanc(l.c.toLocaleUpperCase(lang).normalize('NFD')[0], us[i].u) * dim!.F }}>{l.t.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s</small>}
+            {l.c.toLocaleUpperCase(lang)}{us[i] && us[i].l * dim!.F > 52 && <small style={{ left: blanc(l.c.toLocaleUpperCase(lang).normalize('NFD')[0], us[i].u) * dim!.F }}>{l.t.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s</small>}
           </span>
         ))}
         <i className={s.point} style={{ fontSize: dim?.F }} />

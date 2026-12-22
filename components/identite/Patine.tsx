@@ -50,7 +50,7 @@ export function Patine({ lang }: { lang: Lang }) {
   useEffect(() => { but.current = t }, [t])
   useEffect(() => {
     if (!pret || !webgl) return
-    const m = plein(toile.current!, FRAG, { alpha: false }); if (!m) return
+    const m = plein(toile.current!, FRAG); if (!m) return
     const c = document.createElement('canvas'); c.width = 512; c.height = 288
     const eau = c.getContext('2d')!; eau.fillRect(0, 0, 512, 288)
     moteur.current = { m, tex: m.texture(c), eau, sale: false, age: 0, lx: .3, ly: .7, vu: '' }

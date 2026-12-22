@@ -46,7 +46,7 @@ export const contact = {
   enCours: { fr: 'Votre lettre part…', en: 'Your letter is on its way…' },
   montant: { fr: 'Ou votre montant', en: 'Or your own figure' },
   joindre: { fr: 'Joindre un fichier', en: 'Attach a file' },
-  joindreAide: { fr: 'Trois au plus, 4 Mo en tout : PDF, image, DOCX ou TXT.', en: 'Up to three, 4 MB in total: PDF, image, DOCX or TXT.' },
+  joindreAide: { fr: 'Trois au plus, 4 Mo en tout : PDF, image, DOCX ou TXT.', en: 'Up to three, 4 MB in total: PDF, image, DOCX or TXT.' },
   retirer: { fr: 'Retirer', en: 'Remove' },
   copier: { fr: 'Copier ma lettre', en: 'Copy my letter' },
   copie: { fr: 'Lettre copiée', en: 'Letter copied' },

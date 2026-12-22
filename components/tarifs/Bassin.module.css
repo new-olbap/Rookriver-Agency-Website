@@ -66,7 +66,7 @@
 .compteur button { width: 2.9rem; height: 2.9rem; font: 400 1.5rem/1 var(--affiche); background: linear-gradient(#eeb393, #c9784f); color: #240c04; clip-path: polygon(.4rem 0, 100% 0, 100% calc(100% - .4rem), calc(100% - .4rem) 100%, 0 100%, 0 .4rem); }
 .compteur button[aria-disabled=true] { background: var(--creux); opacity: .6; cursor: not-allowed; }
 .compteur output { min-width: 2.6rem; text-align: center; font: 400 1.4rem/1 var(--affiche); }
-.style select { min-height: 2.9rem; max-width: 62%; padding: 0 .4rem; background: transparent; border: 0; border-bottom: 2px solid var(--fort); font-weight: 600; cursor: pointer; }
+.style select { appearance: none; min-height: 2.9rem; max-width: 62%; padding: 0 1.4em 0 .4rem; background: var(--fleche); border: 0; border-bottom: 2px solid var(--fort); border-radius: 0; font-weight: 600; cursor: pointer; }
 
 .compte { margin-top: clamp(4rem, 12svh, 8rem); }
 .compte dl { border-top: 3px solid var(--bronze); }

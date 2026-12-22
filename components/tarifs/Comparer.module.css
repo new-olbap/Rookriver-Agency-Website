@@ -34,17 +34,17 @@
 @media (max-width: 860px) {
   .haut { display: block; }
   .paire { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
-  .paire select { min-height: 2.9rem; padding: 0 .6rem; border: 2px solid var(--fort); border-radius: 0; background: var(--fond); font-weight: 600; min-width: 0; }
+  .paire select { appearance: none; min-height: 2.9rem; padding: 0 1.4em 0 .6rem; border: 2px solid var(--fort); border-radius: 0; background: var(--fleche), var(--fond); font-weight: 600; min-width: 0; }
   .paire p { grid-column: 1 / -1; }
   .table :is(th, td)[class], .table thead th:not(:first-child):not([data-place]), .table td:not([data-place]):not(:only-child) { display: none; }
   .table tfoot td:first-child:not([data-place]):not(:only-child) { display: table-cell; }
   .table col { width: 0; }
-  .table col:first-child { width: 33%; }
-  .table col:nth-child(2), .table col:nth-child(3) { width: 33.5%; }
+  .table col:first-child { width: 36%; }
+  .table col:nth-child(2), .table col:nth-child(3) { width: 32%; }
   .table thead th { top: 3.8rem; padding-right: .5rem; }
-  .table td { padding-right: .4rem; font-size: 1rem; }
+  .table td { padding-right: .4rem; font-size: clamp(.875rem, 4vw, 1rem); }
   .table tr > :nth-child(n + 2) { padding-left: .5rem; }
-  .table th[scope='row'] { font-size: 1rem; padding-right: .5rem; overflow-wrap: anywhere; hyphens: auto; }
+  .table th[scope='row'] { font-size: clamp(.875rem, 4vw, 1rem); padding-right: .2rem; overflow-wrap: anywhere; hyphens: auto; }
   .table thead button { font-size: min(1.08rem, 4.3vw); }
   .prix { font-size: .95rem; }
   .ajout { padding: 0 .7rem; font-size: .98rem; }

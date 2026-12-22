@@ -21,7 +21,7 @@ export function Poche({ lang }: { lang: Lang }) {
       <div className={s.plan}>
         {['site', 'mobilier', 'structure'].map(n => <img key={n} src={`/img/projets/form/plan-${n}.svg`} alt="" width={12000} height={9000} loading="lazy" />)}
         {P.poche.lieux.map(([v, l]) => <span key={v} style={{ '--x': v } as React.CSSProperties}>{l[lang]}</span>)}
-        <input type="range" min={.4} max={LONG} step={.1} value={x} onChange={e => poser(+e.target.value)} aria-label={P.poche.lame[lang]} aria-valuetext={`${m(sous)} m ${P.poche.plafond[lang]}`} />
+        <input type="range" min={.4} max={LONG} step={.1} value={x} onChange={e => poser(+e.target.value)} aria-label={P.poche.lame[lang]} aria-valuetext={`${m(sous)} m ${P.poche.plafond[lang]}`} />
       </div>
       <div className={s.coupe}>
         <p aria-hidden="true"><b>{m(sous)}</b> m {P.poche.plafond[lang]}</p>

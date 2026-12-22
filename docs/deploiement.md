@@ -12,6 +12,7 @@ Aucun paiement, aucun envoi et aucun service payant n'est actif.
 Adresse : <https://new-olbap.github.io/Rookriver-Agency-Website/>
 
 **Une seule fois**, dans le dépôt : Settings, puis Pages, puis « Build and deployment », Source : **GitHub Actions**. GitHub réserve ce réglage au propriétaire du dépôt.
+Avant ce réglage, chaque envoi est contrôlé en entier, mais le dernier travail, « Publier », échoue. Une fois le réglage fait, relancer la publication : onglet Actions, « Publier le site », « Run workflow ».
 
 Ensuite, à chaque envoi sur `main`, `.github/workflows/deploy.yml` :
 
@@ -166,7 +167,7 @@ Le montant est signé : le client ne peut pas le modifier. Aucun bouton du site 
 
 - Ouvrir `/robots.txt` et `/sitemap.xml` : les adresses doivent être celles du vrai domaine. Déclarer le plan du site dans la Search Console de Google.
 - Partager l'adresse dans une messagerie pour voir l'image et le titre.
-- Ouvrir le site sur un vrai téléphone, un ordinateur modeste, Safari et Firefox : le rendu 3D n'a été vu ici que dans Chromium, sans carte graphique.
+- Ouvrir le site sur un vrai téléphone, un ordinateur modeste, un vrai Safari et un vrai Firefox. Ici, il a été vu dans Chromium, Firefox 162 et WebKitGTK 2.52 (le moteur de Safari) sous Linux, toujours sans carte graphique.
 - Mesurer la vitesse réelle (PageSpeed Insights), voir `docs/performance.md` pour les chiffres relevés pendant le développement.
 
 ## 7. Revenir en arrière

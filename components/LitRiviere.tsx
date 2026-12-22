@@ -42,7 +42,7 @@ export function LitRiviere() {
   }, [])
   useEffect(() => {
     if (!pret || !webgl || !proche) return
-    const m = plein(ref.current!, FRAG, { alpha: false })
+    const m = plein(ref.current!, FRAG)
     if (!m) return
     const mot = document.createElement('canvas')
     const ecrire = () => {

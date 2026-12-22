@@ -14,6 +14,6 @@ export const avantApres = (c: Record<Cle, number>) => [c.velos * c.copies * c.mi
 /** 168 : « 2 h 48 » ou « 2 h 48 min » ; sous une heure : « 24 min » */
 export const duree = (min: number, lang: Lang) => {
   const m = Math.round(min), h = Math.floor(m / 60), r = m % 60
-  if (!h) return `${r} min`
-  return lang === 'fr' ? `${h} h ${String(r).padStart(2, '0')}` : `${h} h ${r} min`
+  if (!h) return `${r} min`
+  return lang === 'fr' ? `${h} h ${String(r).padStart(2, '0')}` : `${h} h ${r} min`
 }

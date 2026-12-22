@@ -27,7 +27,7 @@ export function Bassin({ faits, total, phase, gouttes, scene }: { faits: number;
     if (!pret) return
     // une toile neuve à chaque montage : un contexte rendu par `detruire` ne se rouvre pas
     const c = document.createElement('canvas'); c.className = s.toile; toile.current = c; boite.current!.replaceChildren(c)
-    const m = webgl ? plein(c, FRAG, { alpha: false }) : null, ctx = m ? null : c.getContext('2d')
+    const m = webgl ? plein(c, FRAG) : null, ctx = m ? null : c.getContext('2d')
     if (!m && !ctx) return
     let silhouette = null
     if (m) {

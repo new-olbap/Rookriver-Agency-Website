@@ -133,7 +133,7 @@ function Refonte({ lang }: P) {
     <div className={s.refonte} style={{ '--x': `${x}%` } as React.CSSProperties}>
       <div className={s.neuf}><Dessin metier="hotel" /><b>{M.exemple[lang]}</b><p>{M.accroche[lang]}</p></div>
       <div className={s.vieux}><b>{T.ancien[lang][0]}</b><u>{T.ancien[lang][1]}</u><p>{M.exemple[lang]}, {M.accroche[lang]}</p><small>{T.ancien[lang][2]}</small></div>
-      <label><span className="vh">{T.refonte[lang]}</span><input type="range" min={0} max={100} value={x} aria-valuetext={`${T.avant[lang]} ${x} %, ${T.apres[lang]} ${100 - x} %`} onChange={e => setX(+e.target.value)} /></label>
+      <label><span className="vh">{T.refonte[lang]}</span><input type="range" min={0} max={100} value={x} aria-valuetext={`${T.avant[lang]} ${x} %, ${T.apres[lang]} ${100 - x} %`} onChange={e => setX(+e.target.value)} /></label>
     </div>
   )
 }

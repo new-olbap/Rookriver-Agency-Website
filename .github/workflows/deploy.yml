@@ -25,8 +25,8 @@ jobs:
     timeout-minutes: 10
     permissions: { contents: read, pages: read }
     outputs:
-      base: ${{ steps.pages.outputs.base_path }}
-      adresse: ${{ steps.pages.outputs.base_url }}
+      base: ${{ steps.adresse.outputs.base }}
+      adresse: ${{ steps.adresse.outputs.site }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,13 +35,28 @@ jobs:
       - run: npm run typecheck
       - run: npm run typo -- --verifie
       - run: npm test
-      # échoue tant que Pages n'est pas activé : Settings > Pages > Source > GitHub Actions
       - id: pages
         uses: actions/configure-pages@v6
+        continue-on-error: true
+      # Pages pas encore activé : tout est contrôlé à l'adresse prévue, seul le travail « Publier » échoue
+      - id: adresse
+        run: |
+          nom=${GITHUB_REPOSITORY#*/}
+          if [ "$PAGES" != success ]; then
+            [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)" = false ] || { echo "::error::GitHub Pages ne donne pas l'adresse du site"; exit 1; }
+            echo "::warning::GitHub Pages n'est pas activé : Settings > Pages > Source > GitHub Actions. Tout est contrôlé, rien ne sera publié."
+            BASE=/$nom SITE=https://$GITHUB_REPOSITORY_OWNER.github.io/$nom
+          fi
+          printf 'base=%s\nsite=%s\n' "$BASE" "$SITE" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES: ${{ steps.pages.outcome }}
+          BASE: ${{ steps.pages.outputs.base_path }}
+          SITE: ${{ steps.pages.outputs.base_url }}
       - run: npm run pages
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          BASE_PATH: ${{ steps.adresse.outputs.base }}
+          SITE_URL: ${{ steps.adresse.outputs.site }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           NEXT_PUBLIC_CONTACT_PHONE: ${{ vars.CONTACT_PHONE }}
       - uses: actions/upload-pages-artifact@v5

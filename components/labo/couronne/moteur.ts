@@ -26,9 +26,9 @@ export function viser(v: Vue, w: number, h: number, px: number, py: number) {
 export const depart = (v: Vue, w: number, h: number) => -(cadrer(v, w, h).demi * .95) / 100 / v.regime.U
 
 export function creerMoteur(toile: HTMLCanvasElement) {
-  const scene = plein(toile, SCENE, { alpha: true })
+  const scene = plein(toile, SCENE)
   if (!scene) return null
-  const fini = plein(toile, FINITION, { alpha: true })!, { gl } = scene
+  const fini = plein(toile, FINITION)!, { gl } = scene
   const tex = (filtre: number) => { const t = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, t); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, filtre], [gl.TEXTURE_MAG_FILTER, filtre === gl.LINEAR_MIPMAP_LINEAR ? gl.LINEAR : filtre], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return t }
   const ondes = tex(gl.LINEAR), doigts = tex(gl.NEAREST), image = tex(gl.LINEAR_MIPMAP_LINEAR)
   const aO = new Float32Array(POINTS_ONDE * 12), aD = new Float32Array(MAX_POINTES * 48), u = new Float32Array(72)
