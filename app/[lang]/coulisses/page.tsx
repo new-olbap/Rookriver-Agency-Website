@@ -15,6 +15,7 @@ import { coulisses as T } from '@/content/coulisses'
 import { href } from '@/content/routes'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
+import { BASE } from '@/lib/statique'
 import s from './page.module.css'
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/coulisses'>) {
@@ -39,7 +40,7 @@ export default async function Page({ params }: PageProps<'/[lang]/coulisses'>) {
       <Maree lang={lang} chiffres={[n(m.triangles), n(m.ko), n(m.videos)]} />
       <Section theme="nuit" eau className={s.vague}><Vague lang={lang} code={m.onde} /></Section>
       <Section theme="chaux" eau><Pesee lang={lang} /></Section>
-      <Section theme="cuivre" eau><Essais lang={lang} tarifs={href(lang, 'tarifs')} /></Section>
+      <Section theme="cuivre" eau><Essais lang={lang} tarifs={BASE + href(lang, 'tarifs')} /></Section>
       <Section theme="vert" eau>
         <div className={s.mains}>
           <Titre taille={1}>{M.titre[lang]}</Titre>

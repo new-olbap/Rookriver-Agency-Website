@@ -7,6 +7,7 @@ import { observerTaille } from '@/lib/mouvement'
 import type { L, Lang } from '@/lib/i18n'
 import { inonder } from '@/lib/navigation'
 import { jouer } from '@/lib/son'
+import { statique } from '@/lib/statique'
 import { Bouton } from '../Bouton'
 import { Section } from '../Eau'
 import { Icone, type NomIcone } from '../Icone'
@@ -115,7 +116,7 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
       <div className={s.rang}>
         <p>{T.nom[lang]}</p>
         <div role="tablist" aria-label={T.liste[lang]} onKeyDown={onglets}>{experiences.map(e => <button key={e.slug} id={'exp-' + e.slug} role="tab" aria-selected={e === x} aria-controls="reglages" tabIndex={e === x ? 0 : -1} onClick={() => passer(e.slug)}>{e.nom[lang]}</button>)}</div>
-        <noscript><style>{`.${s.rang}>div,.${s.panneau}{display:none!important}`}</style><nav aria-label={T.liste[lang]}>{experiences.map(e => <Lien key={e.slug} vers="labo" suite={`?experience=${e.slug}`} trait="nu" aria-current={e === x ? 'page' : undefined}>{e.nom[lang]}</Lien>)}</nav></noscript>
+        <noscript><style>{`.${s.rang}>div,.${s.panneau}{display:none!important}`}</style>{!statique && <nav aria-label={T.liste[lang]}>{experiences.map(e => <Lien key={e.slug} vers="labo" suite={`?experience=${e.slug}`} trait="nu" aria-current={e === x ? 'page' : undefined}>{e.nom[lang]}</Lien>)}</nav>}</noscript>
       </div>
       <noscript className={s.sans}><p>{T.sansjs[lang]}</p></noscript>
       <div id="reglages" role="tabpanel" aria-labelledby={'exp-' + slug} className={s.panneau} data-ferme={!ouvert || undefined}>

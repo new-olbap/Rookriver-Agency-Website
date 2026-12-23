@@ -4,3 +4,5 @@
 .heure { top: 9cqh; font: 420 min(11cqw, 15cqh)/1 var(--kalnia); letter-spacing: -.035em; word-spacing: -.16em; }
 .nom { bottom: 9cqh; font: 440 min(8.4cqw, 18cqh)/1 var(--kalnia); letter-spacing: -.03em; word-spacing: -.12em; color: #560d26; mix-blend-mode: hard-light; }
 .apercu[data-nuit] .heure { color: #f1e2f4; }
+/* dans un puits de Créations : l'octogone coupe les coins, et le haut est dans son ombre ; l'heure se pose dans la tache de lumière */
+@container (min-aspect-ratio: .95) and (max-aspect-ratio: 1.05) { .heure { top: 16cqh; translate: 1.5cqw; } .nom { bottom: 10.5cqh; font-size: 7.4cqw; } }

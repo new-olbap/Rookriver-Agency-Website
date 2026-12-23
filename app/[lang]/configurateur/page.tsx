@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/configurat
   const { lang } = await params
   if (!estLangue(lang)) return {}
   return meta(lang, 'configurateur', { fr: 'Estimer le prix de mon site ou de mon projet', en: 'Estimate the price of my website or project' },
-    { fr: 'Six questions pour estimer votre site, votre assistant IA, votre automatisation ou votre identité. Un prix, une durée, et un plan à emporter en PDF.', en: 'Six questions to estimate your website, AI assistant, automation or identity. A price range, a timescale, and a drawing to take away as a PDF.' })
+    { fr: 'Six questions pour estimer votre site, votre assistant IA, votre automatisation ou votre identité. Un ordre de prix, une durée, et un plan à emporter en PDF.', en: 'Six questions to estimate your website, AI assistant, automation or identity. A price range, a timescale, and a drawing to take away as a PDF.' })
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/configurateur'>) {

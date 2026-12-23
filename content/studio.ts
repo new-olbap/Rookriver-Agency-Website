@@ -1,4 +1,5 @@
 import type { L } from '@/lib/i18n'
+import { statique } from '../lib/statique.ts'
 
 /**
  * Identité et équipe du studio. À compléter par vos soins.
@@ -26,6 +27,9 @@ export const studio = {
   /** Réseaux : n'ajoutez que des comptes qui existent. */
   reseaux: [] as { nom: string; url: string }[],
 }
+
+/** Sans serveur et sans adresse publique, personne ne peut nous écrire depuis le site : aucune page ne doit promettre une réponse. */
+export const muet = statique && !studio.courriel
 
 /** Lien d'appel : le numéro s'y écrit sans espaces. */
 export const appel = `tel:${studio.telephone.replace(/\s/g, '')}`

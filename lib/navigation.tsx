@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useLayoutEffect } from 'react'
+import { useCallback, useEffect, useLayoutEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { reduit } from './prefs'
 import { BASE } from './statique'
@@ -69,9 +69,13 @@ export function inonder(cadre: HTMLElement, changer: () => void) {
   })
 }
 
+const arriver = () => { clearTimeout(patience); delete document.documentElement.dataset.attente; liberer?.(); liberer = null }
+
 /** Monté une fois dans la mise en page : débloque la transition dès que la nouvelle page est en place. */
 export function ArriveePage() {
   const p = usePathname()
-  useLayoutEffect(() => { clearTimeout(patience); delete document.documentElement.dataset.attente; liberer?.(); liberer = null }, [p])
+  useLayoutEffect(arriver, [p])
+  // le bouton Retour peut rendre une page telle qu'on l'a quittée, attente comprise
+  useEffect(() => { const f = (e: PageTransitionEvent) => { if (e.persisted) arriver() }; addEventListener('pageshow', f); return () => removeEventListener('pageshow', f) }, [])
   return null
 }

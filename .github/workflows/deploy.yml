@@ -1,5 +1,5 @@
 # Met le site en ligne sur GitHub Pages à chaque envoi sur main : contrôles, construction, essais dans un navigateur, publication.
-# Si une étape échoue, rien n'est publié et la version en ligne reste celle d'avant.
+# Si une étape échoue avant « Publier », rien n'est publié et la version en ligne reste celle d'avant.
 name: Publier le site
 
 on:
@@ -12,7 +12,7 @@ permissions:
 
 # un envoi plus récent annule la publication en cours
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -33,7 +33,7 @@ jobs:
         with: { node-version-file: package.json, cache: npm }
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run typo -- --verifie
+      - run: npm run typo # un texte changé dans GitHub n'a pas ses espaces insécables : elles sont posées ici
       - run: npm test
       - id: pages
         uses: actions/configure-pages@v6
@@ -84,6 +84,7 @@ jobs:
         env:
           NEXT_PUBLIC_STATIQUE: oui
           NEXT_PUBLIC_BASE: ${{ needs.construire.outputs.base }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }} # les textes attendus en dépendent
       - if: failure()
         uses: actions/upload-artifact@v7
         with: { name: 'traces ${{ matrix.taille }}', path: test-results, retention-days: 7 }
@@ -110,6 +111,7 @@ jobs:
 
   publier:
     name: Publier
+    if: github.ref == 'refs/heads/main'
     needs: [construire, essayer, serveur]
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -126,6 +128,6 @@ jobs:
             [ "$(curl -fsSL "$ADRESSE/version.txt?$i" || true)" = "$GITHUB_SHA" ] && echo "En ligne : $ADRESSE/" && exit 0
             sleep 15
           done
-          echo "::error::$ADRESSE ne montre pas encore la version $GITHUB_SHA"; exit 1
+          echo "::error::La version $GITHUB_SHA est publiée, mais $ADRESSE ne la montre pas encore"; exit 1
         env:
           ADRESSE: ${{ needs.construire.outputs.adresse }}

@@ -70,9 +70,9 @@ void main(){
   vec2 s=gl_FragCoord.xy/uRes;
   vec2 pu=s+vec2(N.x*.085,N.z*.15)*(.35+(1.-s.y)*.6)*uTremble;
   float l=texture2D(uPhrase,pu).r;
-  // reflet d'un mot debout sur l'horizon, allongé et brisé par les rides ; la tour passe devant
+  // reflet d'un mot debout sur l'horizon, allongé et brisé par les rides ; la tour passe devant. Il pâlit vers nous, là où se pose le petit texte
   vec2 pm=vec2(s.x,uHorizonY+(uHorizonY-s.y)*.86)+vec2(N.x*.05,N.z*.1)*(.3+(uHorizonY-s.y)*2.2);
-  float mo=texture2D(uPhrase,pm).g*uMot*(1.-clamp(rf.a*uReel,0.,1.));
+  float mo=texture2D(uPhrase,pm).g*uMot*(1.-clamp(rf.a*uReel,0.,1.))*mix(1.,.5,smoothstep(0.,.16,uHorizonY-s.y));
   col=mix(col,uLettres,mo*F*.62);
   col+=sol*uFeu;
   float brume=1.-exp(-dist*dist*.00016);

@@ -1,5 +1,6 @@
 import type { L } from '../lib/i18n.ts'
 import type { Choix } from '../lib/prix.ts'
+import { muet } from './studio.ts'
 
 /** Tout ce que dit la page « Particuliers ». Les aperçus sont des exemples : aucune personne, aucune commande réelle. */
 export const ids = ['travail', 'emploi', 'evenement', 'activite', 'vente', 'temps', 'idee'] as const
@@ -131,7 +132,7 @@ export const projets: Record<IdProjet, Projet> = {
       { id: 'jamais', nom: { fr: 'quelque chose de jamais vu', en: 'something never seen before' }, texte: { fr: 'De la 3D, un jeu, un lieu où l’on se promène. C’est le plus long et le plus cher de cette page, autant le savoir.', en: 'Real 3D, a game, a place to wander. It is the longest and most expensive item on this page, so better to know now.' }, choix: { projets: ['experience'], pages: 1 }, mots: 'jeu game 3d immersi musee museum genealog family arbre tree appli app' },
     ],
     essai: { fr: 'Dessinez. Le trait n’a pas besoin d’être beau.', en: 'Draw. It does not have to be pretty.' },
-    fonctions: { fr: ['Une première version qu’on peut toucher, avant de tout construire', 'Des mots simples pour dire ce qui est difficile et ce qui ne l’est pas', 'Une réponse franche si l’idée existe déjà ailleurs', 'Votre croquis joint à la demande, si vous l’enregistrez'], en: ['A first version you can touch, before building it all', 'Plain words about what is hard and what is not', 'A straight answer if the idea already exists elsewhere', 'Your sketch attached to the request, if you save it'] },
+    fonctions: { fr: ['Une première version qu’on peut toucher, avant de tout construire', 'Des mots simples pour dire ce qui est difficile et ce qui ne l’est pas', 'Une réponse franche si l’idée existe déjà ailleurs', ...(muet ? [] : ['Votre croquis joint à la demande, si vous l’enregistrez'])], en: ['A first version you can touch, before building it all', 'Plain words about what is hard and what is not', 'A straight answer if the idea already exists elsewhere', ...(muet ? [] : ['Your sketch attached to the request, if you save it'])] },
     preparer: { fr: ['Un croquis, une photo ou trois phrases', 'Pour qui c’est', 'Ce que cette personne doit ressentir ou réussir', 'La date, s’il y en a une'], en: ['A sketch, a photo or three sentences', 'Who it is for', 'What that person should feel or manage to do', 'The date, if there is one'] },
     mots: 'idee idea autre other different bizarre weird',
   },
@@ -275,6 +276,6 @@ export const essais = {
   dessin: {
     feuille: { fr: 'Feuille de dessin. Utilisez la souris ou le doigt ; au clavier, écrivez votre idée dans le champ dessous, elle s’inscrit sur la feuille.', en: 'Drawing sheet. Use a mouse or finger; with a keyboard, type your idea in the field below and it appears on the sheet.' }, invite: { fr: 'Une maison, un jeu, une flèche…', en: 'A house, a game, an arrow…' },
     couleurs: { fr: ['Encre', 'Cuivre', 'Vert'], en: ['Ink', 'Copper', 'Green'] }, annuler: { fr: 'Annuler le dernier trait', en: 'Undo last stroke' }, effacer: { fr: 'Feuille blanche', en: 'Clean sheet' }, garder: { fr: 'Garder mon dessin', en: 'Keep my drawing' }, mot: { fr: 'Quelques mots sous le dessin', en: 'A few words under the drawing' }, motVide: { fr: 'un musée pour mes timbres', en: 'a museum for my stamps' },
-    vide: { fr: 'La feuille est encore blanche.', en: 'The sheet is still blank.' }, garde: { fr: 'L’image est dans vos téléchargements. Vous pourrez la joindre à votre demande.', en: 'The picture is in your downloads. You can attach it to your request.' }, fichier: { fr: 'mon-idee', en: 'my-idea' },
+    vide: { fr: 'La feuille est encore blanche.', en: 'The sheet is still blank.' }, garde: { fr: 'L’image est dans vos téléchargements.' + (muet ? '' : ' Vous pourrez la joindre à votre demande.'), en: 'The picture is in your downloads.' + (muet ? '' : ' You can attach it to your request.') }, fichier: { fr: 'mon-idee', en: 'my-idea' },
   },
 }

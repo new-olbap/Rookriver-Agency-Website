@@ -1,6 +1,6 @@
 import type { L } from '@/lib/i18n'
 import { statique } from '../lib/statique.ts'
-import { studio } from './studio.ts'
+import { muet, studio } from './studio.ts'
 
 /** Pages légales. Les informations de l'entreprise viennent de content/studio.ts : un champ vide s'affiche « reste à graver ». */
 const l = studio.legal
@@ -52,13 +52,13 @@ export const mentions = {
       { fr: 'Les montants affichés sur ce site, y compris ceux du configurateur, sont des estimations. Ils ne sont pas une offre. Seul un devis signé fixe le prix, le délai et le contenu.', en: 'The amounts shown on this site, including those from the configurator, are estimates. They are not an offer. Only a signed quote sets the price, the schedule and the content.' },
       { fr: 'Aucun paiement n’est encaissé depuis ce site sans un lien envoyé par le studio.', en: 'No payment is taken on this site without a link sent by the studio.' }] },
     { id: 'contenus', nom: { fr: 'Ce qui est à qui', en: 'What belongs to whom' }, p: [
-      { fr: 'Les textes, les images, les modèles 3D, les sons et le code de ce site ont été faits pour Rook & River. Pour en reprendre un morceau, demandez-nous : on dit souvent oui.', en: 'The words, images, 3D models, sounds and code of this site were made for Rook & River. To reuse a piece of it, ask us: we often say yes.' },
+      { fr: 'Les textes, les images, les modèles 3D, les sons et le code de ce site ont été faits pour Rook & River.' + (muet ? '' : ' Pour en reprendre un morceau, demandez-nous : on dit souvent oui.'), en: 'The words, images, 3D models, sounds and code of this site were made for Rook & River.' + (muet ? '' : ' To reuse a piece of it, ask us: we often say yes.') },
       { fr: 'Les projets marqués « Concept studio » sont inventés. Les marques, les personnes et les chiffres qu’on y voit n’existent pas. Les projets marqués « Projet réel » existent, et leurs données de démonstration sont fictives.', en: 'Projects marked “Studio concept” are made up. The brands, people and figures in them do not exist. Projects marked “Real project” do exist, and their demo data is fictitious.' }] },
     { id: 'credits', nom: { fr: 'Merci à', en: 'Thanks to' }, p: [
       { fr: 'Nos titres sont composés en Berge, une police que nous avons tirée de Sporting Grotesque, de Lucas Le Bihan (Velvetyne). Son esperluette vient d’Anybody, d’Etcetera Type Co. Les textes sont en Literata, de TypeTogether. Toutes sont sous licence libre SIL Open Font License 1.1.', en: 'Our headings are set in Berge, a typeface we derived from Sporting Grotesque by Lucas Le Bihan (Velvetyne). Its ampersand comes from Anybody by Etcetera Type Co. The text is set in Literata by TypeTogether. All are under the free SIL Open Font License 1.1.' },
       { fr: 'La tour, les couronnes et les scènes ont été modélisées ici, dans Blender. Les sons sont calculés par votre navigateur. Aucune photo de banque d’images.', en: 'The tower, the crowns and the scenes were modelled here, in Blender. The sounds are computed by your browser. No stock photography.' }] },
     { id: 'acces', nom: { fr: 'Un obstacle ?', en: 'Something in the way?' }, p: [
-      { fr: 'Ce site se parcourt au clavier, sans animation et sans 3D si vous le préférez. Si quelque chose vous arrête quand même, écrivez-nous : nous le corrigerons et nous vous enverrons l’information autrement.', en: 'You can browse this site with a keyboard, without motion and without 3D if you prefer. If something still stops you, write to us: we will fix it and send you the information another way.' }] },
+      { fr: 'Ce site se parcourt au clavier, sans animation et sans 3D si vous le préférez.' + (muet ? '' : ' Si quelque chose vous arrête quand même, écrivez-nous : nous le corrigerons et nous vous enverrons l’information autrement.'), en: 'You can browse this site with a keyboard, without motion and without 3D if you prefer.' + (muet ? '' : ' If something still stops you, write to us: we will fix it and send you the information another way.') }] },
   ],
 }
 
@@ -78,7 +78,7 @@ export const confidentialite = {
     notes: [
       { cle: 'rr-prefs', nom: { fr: 'Vos réglages', en: 'Your settings' }, quoi: { fr: 'Qualité d’image, lumière, mouvement, son, et le nombre de vos visites, pour raccourcir l’ouverture quand vous revenez.', en: 'Picture quality, light, motion, sound, and how many times you came, to shorten the opening when you return.' } },
       { cle: 'rr-tour', nom: { fr: 'Votre estimation', en: 'Your estimate' }, quoi: { fr: 'Vos réponses au configurateur et le nom que vous y écrivez, pour les reprendre plus tard.', en: 'Your answers in the configurator and the name you type there, so you can pick up later.' } },
-      { cle: 'rr-contact', nom: { fr: 'Votre brouillon', en: 'Your draft' }, quoi: { fr: 'Le message que vous n’avez pas encore envoyé, sans les pièces jointes. Il disparaît une fois le message parti.', en: 'The message you have not sent yet, without attachments. It disappears once the message is gone.' } },
+      { cle: 'rr-contact', nom: { fr: 'Votre brouillon', en: 'Your draft' }, quoi: statique ? { fr: 'Le message que vous écrivez, sans les pièces jointes. Il reste ici jusqu’à ce que vous l’effaciez.', en: 'The message you are writing, without attachments. It stays here until you erase it.' } : { fr: 'Le message que vous n’avez pas encore envoyé, sans les pièces jointes. Il disparaît une fois le message parti.', en: 'The message you have not sent yet, without attachments. It disappears once the message is gone.' } },
     ],
     rien: { fr: 'Rien pour le moment', en: 'Nothing for now' }, garde: { fr: 'Présente, {n} octets', en: 'Present, {n} bytes' }, voir: { fr: 'Lire la note', en: 'Read the note' },
   },
@@ -105,7 +105,7 @@ export const confidentialite = {
   /** version GitHub Pages */
   hebergementGithub: { fr: 'Ces pages sont livrées par GitHub Pages, aux États-Unis. GitHub garde l’adresse IP de chaque visiteur pour sa sécurité, selon sa propre politique :', en: 'These pages are delivered by GitHub Pages, in the United States. GitHub keeps each visitor’s IP address for its own security, under its own policy:' } satisfies L,
   droits: { fr: 'Vos droits', en: 'Your rights' } satisfies L,
-  droitsTexte: { fr: 'Vous pouvez demander à voir vos données, à les corriger, à les effacer, à en limiter l’usage, à les récupérer, ou vous opposer à leur traitement. Écrivez-nous : nous répondons en un mois au plus. Aucune décision n’est prise automatiquement à votre sujet.', en: 'You can ask to see your data, correct it, erase it, limit its use, take it with you, or object to its processing. Write to us: we answer within one month at most. No decision about you is ever automatic.' } satisfies L,
+  droitsTexte: { fr: 'Vous pouvez demander à voir vos données, à les corriger, à les effacer, à en limiter l’usage, à les récupérer, ou vous opposer à leur traitement. ' + (muet ? 'Ce site ne nous a transmis aucune donnée sur vous. Ce qui est sur votre appareil s’efface avec « Effacer mes traces ».' : 'Écrivez-nous : nous répondons en un mois au plus.') + ' Aucune décision n’est prise automatiquement à votre sujet.', en: 'You can ask to see your data, correct it, erase it, limit its use, take it with you, or object to its processing. ' + (muet ? 'This site has sent us no data about you. What is on your device can be erased with “Erase my traces”.' : 'Write to us: we answer within one month at most.') + ' No decision about you is ever automatic.' } satisfies L,
   cnil: { fr: 'Pas satisfait de notre réponse ? Vous pouvez saisir la CNIL.', en: 'Not happy with our answer? You can turn to the CNIL, the French data protection authority.' } satisfies L,
   ecrire: { fr: 'Demander mes données', en: 'Ask for my data' } satisfies L,
   relire: { fr: 'Les durées et les destinataires décrits ici sont des propositions tant que l’entreprise n’est pas identifiée.', en: 'The durations and recipients described here are proposals until the company is identified.' } satisfies L,

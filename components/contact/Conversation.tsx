@@ -8,7 +8,7 @@ import { Lien } from '@/components/Lien'
 import { Nom } from '@/components/Marque'
 import { Titre } from '@/components/Titre'
 import { contact as T, descriptions, livre as L, pannes, questions, sansBudget } from '@/content/contact'
-import { appel, studio } from '@/content/studio'
+import { appel, muet, studio } from '@/content/studio'
 import { courte, offres } from '@/content/tarifs'
 import { erreur, FICHIERS, reponses, sujets, type Retour, type Sujet } from '@/lib/contact'
 import { deux, type Lang } from '@/lib/i18n'
@@ -186,7 +186,7 @@ export function Conversation({ lang, depart, secours }: Props & { depart: Depart
       <div className={s.plan}>
         <div className={s.titre}>
           <Titre niveau={1} className={etat === 'livre' ? 'vh' : s.h1} sortie={false}>{T.titre[lang]}</Titre>
-          {etat !== 'livre' && (tout || rang === 0 || depart.acompte || statique) && <p className={s.intro} role={depart.acompte ? 'status' : undefined}>{[depart.acompte ? T.acompte[depart.acompte][lang] : (tout || rang === 0) && T.intro[lang], statique && T.sansServeur.debut[lang]].filter(Boolean).join(' ')}</p>}
+          {etat !== 'livre' && (tout || rang === 0 || depart.acompte || statique) && <p className={s.intro} data-avis={statique || undefined} role={depart.acompte ? 'status' : undefined}>{[depart.acompte ? T.acompte[depart.acompte][lang] : (tout || rang === 0) && T.intro[lang], statique && T.sansServeur.debut[lang]].filter(Boolean).join(' ')}</p>}
         </div>
         <noscript className={s.sans}>{secours}</noscript>
 
@@ -205,7 +205,7 @@ export function Conversation({ lang, depart, secours }: Props & { depart: Depart
             <div ref={poste} className={s.entete}><h2 tabIndex={-1} data-champ>{T.lettre[lang]}</h2><button type="button" className={s.trait} onClick={() => aller(suivante(v, faits))}>{T.parPas[lang]}</button></div>
             {Object.keys(fautes).length > 0 && <p className="vh" role="alert">{Object.values(fautes).map(c => erreur(c, lang)).join(' ')}</p>}
             <div className={s.champs}><Champs {...{ v, lang, fautes, poser }} /></div>
-            {pieces}{choix && <Estimation {...{ choix, lang }} retirer={() => setChoix(null)} />}{depot}
+            {!muet && pieces}{choix && <Estimation {...{ choix, lang }} retirer={() => setChoix(null)} />}{depot}
           </form>
         ) : <>
           <form className={s.question} noValidate id="lettre-question" aria-busy={etat === 'envoi'} onSubmit={e => { e.preventDefault(); if (ici === 'fin') envoyer(); else valider(ici, v, (e.nativeEvent as SubmitEvent).submitter) }}>
@@ -226,7 +226,7 @@ export function Conversation({ lang, depart, secours }: Props & { depart: Depart
                 : ici !== 'fin' && !enListe && <input {...champ} key={ici} className={`${s.saisie} ${ici === 'nom' ? s.grand : ''}`} enterKeyHint="next" value={v[ici]} onChange={e => poser(ici, e.target.value)}
                   {...{ nom: { type: 'text', autoComplete: 'name' }, courriel: { type: 'email', autoComplete: 'email', inputMode: 'email' as const, spellCheck: false }, entreprise: { type: 'text', autoComplete: 'organization' }, date: { type: 'date' }, budget: { type: 'text', placeholder: T.montant[lang] } }[ici]} />}
               {(f || fautes.telephone) && <p id="pas-faute" className={s.faute} role="alert">{erreur((f || fautes.telephone)!, lang)}</p>}
-              {ici === 'description' && pieces}
+              {ici === 'description' && !muet && pieces}
               {ici === 'fin' && depot}
             </div>
             <div className={s.gestes} data-ancre="etroit">

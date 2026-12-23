@@ -1,4 +1,5 @@
 import type { L } from '@/lib/i18n'
+import { muet } from './studio.ts'
 
 export const page = {
   titre: { fr: 'Assistant IA sur mesure qui cite sa source', en: 'Custom AI assistants that cite their source' },
@@ -197,6 +198,6 @@ export const cout = {
   borne: { fr: 'Un plafond de dépense peut être posé dès le départ. Son montant est écrit dans le devis.', en: 'A spending cap can be set from the start. The amount is written into the quote.' } as L,
   arrondi: { fr: 'Le total mensuel est arrondi.', en: 'The monthly total is rounded.' } as L,
   usage: { fr: 'Usage du modèle', en: 'Model usage' } as L,
-  fin: { fr: 'Notez la question qu’on vous pose le plus souvent.', en: 'Write down the question you get asked most.' } as L, finTexte: { fr: 'Ce sera le premier essai de votre assistant. Envoyez-la-nous avec le document qui y répond, s’il existe.', en: 'It will be your assistant’s first test. Send it to us with the document that answers it, if there is one.' } as L,
-  ecrire: { fr: 'Envoyer ma question', en: 'Send my question' } as L, estimer: { fr: 'Régler mon estimation', en: 'Adjust my estimate' } as L,
+  fin: { fr: 'Notez la question qu’on vous pose le plus souvent.', en: 'Write down the question you get asked most.' } as L, finTexte: { fr: `Ce sera le premier essai de votre assistant. ${muet ? 'Gardez-la' : 'Envoyez-la-nous'} avec le document qui y répond, s’il existe.`, en: `It will be your assistant’s first test. ${muet ? 'Keep it' : 'Send it to us'} with the document that answers it, if there is one.` } as L,
+  ecrire: muet ? { fr: 'Préparer ma lettre', en: 'Prepare my letter' } : { fr: 'Envoyer ma question', en: 'Send my question' } as L, estimer: { fr: 'Régler mon estimation', en: 'Adjust my estimate' } as L,
 }

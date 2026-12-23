@@ -49,7 +49,7 @@ export function Flotte({ lang }: { lang: Lang }) {
     const ro = observerTaille(mesurer); ro.observe(scene.current!); large.addEventListener('change', mesurer)
     quandPolices(scene.current!, mesurer)
     return () => { ro.disconnect(); large.removeEventListener('change', mesurer) }
-  }, [reduit])
+  }, [reduit, colle]) // `colle` change la largeur du quai : on remesure une fois la nouvelle mise en page posée
 
   useImage(bloc, (temps, dt) => {
     const m = monde.current, D = m?.decor

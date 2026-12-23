@@ -7,7 +7,7 @@ Tout ce qui se lit sur le site est dans le dossier `content/`. Chaque texte exis
 Trois règles évitent les surprises :
 
 - une apostrophe s'écrit `’` et non `'` à l'intérieur d'un texte, sinon la phrase se coupe ;
-- après une modification, `npm run typo` pose les espaces insécables du français, puis `npm run typecheck` et `npm test` disent si quelque chose manque ;
+- après une modification, `npm run typo` pose les espaces insécables du français, puis `npm run typecheck` et `npm test` disent si quelque chose manque (pour un texte changé dans GitHub, la publication fait tout cela elle-même) ;
 - les deux langues se modifient ensemble.
 
 ## Où se trouve quoi

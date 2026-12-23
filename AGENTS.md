@@ -21,7 +21,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 `main` est la version en ligne : <https://new-olbap.github.io/Rookriver-Agency-Website/>. Toute modification du site, même petite, suit ces étapes. Ne demandez jamais à l'équipe de publier à la main.
 
 1. Vérifier : `npm run typecheck`, `npm run typo -- --verifie`, `npm test`, puis regarder la page modifiée dans un navigateur, sur ordinateur et sur téléphone, en français et en anglais.
-2. Si la modification touche une adresse, une image, une police, le formulaire ou un appel au serveur : `npm run pages`, puis regarder aussi cette version (`npm run pages -- servir`). C'est elle qui est en ligne.
+2. Si la modification touche une adresse, une image, une police, le formulaire ou un appel au serveur : `BASE_PATH=/Rookriver-Agency-Website npm run pages`, puis regarder aussi cette version (`BASE_PATH=/Rookriver-Agency-Website npm run pages -- servir`). C'est elle qui est en ligne.
 3. Valider avec un message qui dit ce qui change pour le visiteur.
 4. Envoyer sur `main`, sans `--force`. Jamais de clé, de secret ni de fichier `.env`.
 5. Suivre « Publier le site » dans GitHub Actions jusqu'au bout. En cas d'échec : lire le journal, corriger, renvoyer. La version d'avant reste en ligne pendant ce temps.

@@ -1,4 +1,5 @@
 import type { L } from '@/lib/i18n'
+import { muet } from './studio.ts'
 
 /** Textes de l'atelier. Ceux de chaque expérience sont dans components/labo/<nom>/fiche.ts. */
 export const labo = {
@@ -18,6 +19,6 @@ export const labo = {
   dessous: { fr: 'Ce qui se passe vraiment', en: 'What is really going on' },
   usage: { fr: 'À quoi ça pourrait servir', en: 'What it could be used for' },
   appel: { fr: 'Et si nous créions quelque chose comme ça pour vous ?', en: 'What if we made something like this for you?' },
-  appelTexte: { fr: 'Une expérience comme celles-ci peut ouvrir un site, expliquer un métier ou faire vivre un stand. On vous dira si cela vaut le coup, et ce que cela coûte.', en: 'An experiment like these can open a website, explain a trade or bring a stand to life. We will tell you if it is worth it, and what it costs.' },
+  appelTexte: { fr: 'Une expérience comme celles-ci peut ouvrir un site, expliquer un métier ou faire vivre un stand.' + (muet ? '' : ' On vous dira si cela vaut le coup, et ce que cela coûte.'), en: 'An experiment like these can open a website, explain a trade or bring a stand to life.' + (muet ? '' : ' We will tell you if it is worth it, and what it costs.') },
   parler: { fr: 'En parler', en: 'Let’s talk' },
 } satisfies Record<string, L>

@@ -1,5 +1,6 @@
 import type { L } from '@/lib/i18n'
 import type { Route } from './routes'
+import { muet } from './studio.ts'
 
 /**
  * Questions, de la surface au fond. `{site}` donne le prix d'un projet, `{site.duree}` sa durée, `{hebergement}` et `{acompte}` les réglages, `{cms}` une option :
@@ -14,12 +15,12 @@ export const faq = {
   chercher: { fr: 'Un mot suffit', en: 'One word is enough' },
   exemple: { fr: 'prix, photos, données…', en: 'price, photos, data…' },
   compte: { fr: '{n} réponses', en: '{n} answers' }, une: { fr: 'Une réponse', en: 'One answer' },
-  aucune: { fr: 'Rien sur ce mot. Posez-nous la question, elle finira peut-être ici.', en: 'Nothing on that word. Ask us: your question may end up here.' },
+  aucune: muet ? { fr: 'Rien sur ce mot.', en: 'Nothing on that word.' } : { fr: 'Rien sur ce mot. Posez-nous la question, elle finira peut-être ici.', en: 'Nothing on that word. Ask us: your question may end up here.' },
   effacer: { fr: 'Tout revoir', en: 'Show everything' },
   suite: { fr: 'En savoir plus :', en: 'More on this:' },
   metres: { fr: 'm', en: 'm' },
   fond: { fr: 'Il manque la vôtre ?', en: 'Is yours missing?' },
-  fondTexte: { fr: 'La sonde a touché le fond. Mettez votre question dans la bouteille, on la repêche.', en: 'The lead has touched the bottom. Put your question in the bottle, we will fish it out.' },
+  fondTexte: muet ? { fr: 'La sonde a touché le fond. Vous pouvez déjà préparer votre question : l’envoi n’est pas encore branché.', en: 'The lead has touched the bottom. You can prepare your question now: messaging isn’t connected yet.' } : { fr: 'La sonde a touché le fond. Mettez votre question dans la bouteille, on la repêche.', en: 'The lead has touched the bottom. Put your question in the bottle, we will fish it out.' },
   poser: { fr: 'Poser ma question', en: 'Ask my question' },
   niveaux: [
     {

@@ -1,6 +1,6 @@
 import type { L } from '../lib/i18n'
 import type { Choix } from '../lib/prix'
-import { studio } from './studio.ts'
+import { muet, studio } from './studio.ts'
 import type { Direction, IdFonction } from './tarifs'
 
 /** Textes du configurateur. Les montants, les noms de projets et de fonctions viennent de content/tarifs.ts. */
@@ -121,7 +121,7 @@ export const T = {
   revoir: { fr: 'Revoir les projets', en: 'Rethink the projects' },
   // rythme
   semaines: { fr: 'environ {d}', en: 'about {d}' }, moins: { fr: '{n} % de moins', en: '{n}% less' }, plus: { fr: '{n} % de plus', en: '{n}% more' }, pareil: { fr: 'prix habituel', en: 'usual price' },
-  noscript: { fr: 'Le configurateur a besoin de JavaScript. Sans lui, les prix de départ sont juste en dessous, et vous pouvez nous écrire.', en: 'The configurator needs JavaScript. Without it, starting prices are right below, and you can write to us.' },
+  noscript: { fr: 'Le configurateur a besoin de JavaScript. Sans lui, les prix de départ sont juste en dessous' + (muet ? '.' : ', et vous pouvez nous écrire.'), en: 'The configurator needs JavaScript. Without it, starting prices are right below' + (muet ? '.' : ', and you can write to us.') },
 }
 
 export const R = {
@@ -174,8 +174,8 @@ export const R = {
   },
   suite: { fr: 'La suite, si vous voulez', en: 'What happens next, if you like' },
   suiteListe: {
-    fr: ['Vous nous envoyez cette estimation, avec un mot si vous en avez envie.', 'Nous la lisons et nous vous posons les questions qui manquent.', 'Vous recevez un devis avec un prix, un calendrier et les conditions. C’est lui qui compte.', 'On commence quand vous dites oui.'],
-    en: ['You send us this estimate, with a note if you feel like it.', 'We read it and ask whatever questions are missing.', 'You get a quote with a price, a schedule and the terms. That is the one that counts.', 'We start when you say yes.'],
+    fr: [muet ? 'Gardez cette estimation. Vous pourrez nous l’envoyer quand l’envoi sera branché sur ce site.' : 'Vous nous envoyez cette estimation, avec un mot si vous en avez envie.', 'Nous la lisons et nous vous posons les questions qui manquent.', 'Vous recevez un devis avec un prix, un calendrier et les conditions. C’est lui qui compte.', 'On commence quand vous dites oui.'],
+    en: [muet ? 'Keep this estimate. You can send it to us once messaging is connected on this site.' : 'You send us this estimate, with a note if you feel like it.', 'We read it and ask whatever questions are missing.', 'You get a quote with a price, a schedule and the terms. That is the one that counts.', 'We start when you say yes.'],
   },
   emporter: { fr: 'Emportez-la.', en: 'Take it with you.' },
   garde: { fr: 'Elle est déjà gardée dans ce navigateur. Vous pouvez fermer la page.', en: 'It is already saved in this browser. You can close the page.' },

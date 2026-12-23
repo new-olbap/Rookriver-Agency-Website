@@ -10,6 +10,7 @@ import { experiences } from '@/components/labo'
 import { Titre } from '@/components/Titre'
 import { apres, contact, refus } from '@/content/contact'
 import { projets } from '@/content/projets'
+import { muet } from '@/content/studio'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
 import { statique } from '@/lib/statique'
@@ -26,14 +27,14 @@ export default async function PageContact({ params, searchParams }: PageProps<'/
   if (!estLangue(lang)) notFound()
   const pages = Object.fromEntries([...projets.map(p => [p.slug, p.nom]), ...experiences.map(e => [e.slug, e.nom[lang]])])
   const depart = lireDepart(new URLSearchParams(Object.entries(q).flatMap(([k, x]) => typeof x === 'string' ? [[k, x]] : [])), pages)
-  const p = { lang, secours: statique ? <p className="chapo">{contact.sansServeur.debut[lang]}</p> : <Secours lang={lang} ouvert={await maintenant()} sujet={depart.sujet} estimation={depart.choix ? resumer(depart.choix, lang) : ''} /> }
+  const p = { lang, secours: statique ? <p className="chapo">{contact.sansJs[lang]}</p> : <Secours lang={lang} ouvert={await maintenant()} sujet={depart.sujet} estimation={depart.choix ? resumer(depart.choix, lang) : ''} /> }
   const lettre = <Conversation {...p} depart={depart} />
   return <>
     {statique ? <Suspense fallback={lettre}><ConversationLue {...p} pages={pages} /></Suspense> : lettre}
     <Section theme="chaux" eau className={s.apres}>
       <div className={`grille ${s.annonce}`}>
         <Titre taille="geant" className={`par ${s.geant}`}>{apres.titre[lang]}</Titre>
-        <p className={`chapo par ${s.qui}`}>{apres.qui[lang]}</p>
+        {!muet && <p className={`chapo par ${s.qui}`}>{apres.qui[lang]}</p>}
         <p className={s.exemple}>{apres.exemple[lang]}</p>
       </div>
       <Reponse lang={lang} />

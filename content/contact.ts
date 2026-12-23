@@ -1,7 +1,7 @@
 import type { Sujet } from '@/lib/contact'
 import type { L } from '@/lib/i18n'
 import { statique } from '../lib/statique.ts'
-import { studio } from './studio.ts'
+import { muet, studio } from './studio.ts'
 
 /**
  * Textes de la page Contact. À relire par l'équipe : ce qui est écrit ici engage le studio
@@ -26,6 +26,8 @@ export const contact = {
     t: { fr: 'Votre lettre est prête.', en: 'Your letter is ready.' },
     p: { fr: 'Ce formulaire n’est pas encore relié à notre boîte : rien ne part d’ici. Emportez-la.', en: 'This form is not connected to our inbox yet, so nothing leaves from here. Take it with you.' },
   },
+  /** la même version, sans JavaScript */
+  sansJs: { fr: 'Cette lettre s’écrit avec JavaScript. Sans lui, elle ne peut être ni remplie ni copiée.', en: 'This letter needs JavaScript. Without it, it can be neither filled in nor copied.' },
   /** une messagerie peut couper un long message ouvert depuis un lien */
   longue: { fr: 'Elle est longue, votre messagerie peut la couper. Ouvrir la messagerie copie aussi la lettre entière : vous n’aurez qu’à la coller.', en: 'It is a long one, so your email app may cut it short. Opening the app also copies the whole letter: just paste it in.' },
   tout: { fr: 'Tout voir d’un coup', en: 'Show me everything at once' },
@@ -39,8 +41,8 @@ export const contact = {
   modifier: { fr: 'modifier', en: 'edit' },
   lettre: { fr: 'Votre lettre', en: 'Your letter' },
   donnees: {
-    fr: ['Vos réponses nous servent à vous répondre. Le détail est sur la page ', 'Confidentialité', '.'],
-    en: ['We use your answers to reply to you. The details are on the ', 'Privacy', ' page.'],
+    fr: [muet ? 'Vos réponses restent sur cet appareil. Le détail est sur la page ' : 'Vos réponses nous servent à vous répondre. Le détail est sur la page ', 'Confidentialité', '.'],
+    en: [muet ? 'Your answers stay on this device. The details are on the ' : 'We use your answers to reply to you. The details are on the ', 'Privacy', ' page.'],
   } as L<string[]>,
   envoyer: { fr: 'Envoyer ma lettre', en: 'Send my letter' },
   enCours: { fr: 'Votre lettre part…', en: 'Your letter is on its way…' },
@@ -72,7 +74,7 @@ export const questions: Record<'nom' | 'sujet' | 'budget' | 'date' | 'entreprise
   date: { q: { fr: 'Y a-t-il une date à tenir ?', en: 'Is there a date to meet?' }, aide: { fr: 'Facultatif. Une ouverture, un mariage, un salon.', en: 'Optional. An opening, a wedding, a trade show.' } },
   entreprise: { q: { fr: 'Pour qui travaillez-vous ?', en: 'Who do you work for?' }, aide: { fr: 'Facultatif. Votre entreprise, votre association, votre école.', en: 'Optional. Your company, your charity, your school.' } },
   reponse: { q: { fr: 'Comment voulez-vous qu’on vous réponde ?', en: 'How should we get back to you?' }, aide: { fr: 'On s’en tient à votre choix.', en: 'We will stick to what you choose.' } },
-  courriel: { q: { fr: 'À quelle adresse vous écrire ?', en: 'What is your email address?' }, aide: { fr: 'Relisez-la bien : c’est là que partira notre réponse.', en: 'Do check it: this is where our reply will go.' } },
+  courriel: { q: { fr: 'À quelle adresse vous écrire ?', en: 'What is your email address?' }, aide: muet ? { fr: 'Elle figurera dans votre lettre.', en: 'It will appear in your letter.' } : { fr: 'Relisez-la bien : c’est là que partira notre réponse.', en: 'Do check it: this is where our reply will go.' } },
   fin: { q: statique ? { fr: 'Relisez votre lettre.', en: 'Read your letter over.' } : { fr: 'Relisez, puis envoyez.', en: 'Read it over, then send it.' }, aide: { fr: 'Un passage ne va pas ? Touchez-le dans la lettre pour le changer.', en: 'Something off? Tap it in the letter to change it.' } },
 }
 export const descriptions: Record<Sujet, { q: L; aide: L }> = {

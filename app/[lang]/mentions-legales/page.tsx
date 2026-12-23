@@ -5,6 +5,7 @@ import { Pierre } from '@/components/legal/Pierre'
 import s from '@/components/legal/Legal.module.css'
 import { editeur, hebergeur, manques, mediation, mentions as T, miseAJour, confidentialite } from '@/content/legal'
 import { nomsRoutes } from '@/content/routes'
+import { muet } from '@/content/studio'
 import { estLangue, type Lang } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
 
@@ -37,7 +38,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mentions-legal
           <h2 id={b.id}>{b.nom[lang]}</h2>
           {b.p.map(p => <p key={p.fr}>{p[lang]}</p>)}
           {b.id === 'mediation' && <Champs de={mediation} lang={lang} />}
-          {(b.id === 'acces' || b.id === 'contenus') && <p><Lien vers="contact" suite="?sujet=question">{nomsRoutes.contact[lang]}</Lien></p>}
+          {!muet && (b.id === 'acces' || b.id === 'contenus') && <p><Lien vers="contact" suite="?sujet=question">{nomsRoutes.contact[lang]}</Lien></p>}
         </section>
       ))}
       <p className={s.date}>{confidentialite.jour[lang]} <time dateTime={miseAJour}>{new Date(miseAJour).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>

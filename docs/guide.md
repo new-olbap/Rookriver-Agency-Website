@@ -114,8 +114,9 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 
 `npm run pages` fabrique une copie sans serveur du même site (voir `docs/deploiement.md`). Pour qu'une modification marche dans les deux versions :
 
-- un lien interne s'écrit avec `<Lien>` ou `href()`, qui ajoutent le dossier et la barre finale ; un lien complet à copier vaut `location.origin + BASE + href(…)` (`BASE` vient de `lib/statique.ts`) ;
+- un lien interne s'écrit avec `<Lien>`, qui ajoute le dossier et la barre finale. `href()` n'ajoute que la barre : dans une balise écrite à la main (`<a>`, `<iframe>`), écrire `BASE + href(…)`. Un lien complet à copier vaut `location.origin + BASE + href(…)` (`BASE` vient de `lib/statique.ts`) ;
 - « suis-je déjà sur cette page ? » se demande à `dejaLa(url)` (`lib/navigation.tsx`), jamais à `location.pathname` ;
+- une phrase qui invite à nous écrire ou promet une réponse se garde par `muet` (`content/studio.ts`), vrai tant que cette version n'a pas d'adresse e-mail ;
 - un appel à `/api/…` se garde par `statique`, et l'écran dit franchement ce qui ne peut pas être envoyé ;
 - une page qui lit ses paramètres d'adresse sur le serveur (`searchParams`) a son double qui les lit dans le navigateur, avec `useSearchParams()` dans un `<Suspense>` (`AtelierLu`, `ConversationLue`, `ParticuliersLus`) ;
 - les tests ouvrent des adresses relatives (`page.goto('./faq')`) ou passent par `adresse(lang, route, slug)` : la même série juge les deux versions.

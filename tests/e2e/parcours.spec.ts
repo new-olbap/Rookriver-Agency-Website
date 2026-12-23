@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { P, questions, R, T as C } from '@/content/configurateur'
 import { experiences } from '@/components/labo'
 import { contact as K, descriptions, livre, pannes, questions as Q } from '@/content/contact'
+import { coulisses } from '@/content/coulisses'
 import { ui } from '@/content/interface'
 import { projets as creations } from '@/content/projets'
 import { href, nomsRoutes, routes, type Route } from '@/content/routes'
@@ -24,6 +25,12 @@ test('le menu mène aux pages et se ferme avec Échap', async ({ page }) => {
   await page.getByRole('dialog').getByRole('link', { name: nomsRoutes.faq.fr, exact: true }).click()
   await expect(page).toHaveURL(/\/faq\/?$/); await expect(page.getByRole('dialog')).toBeHidden()
   await page.goBack(); await expect(page).toHaveURL(/\/$/)
+})
+
+test('dans les coulisses, couper le code montre une page qui existe', async ({ page }) => {
+  await page.goto('./coulisses')
+  await bouton(page, coulisses.essais.cas.find(c => c.cle === 'script')!.b![0].fr).click()
+  expect((await page.request.get((await page.locator('iframe[sandbox]').getAttribute('src'))!)).status()).toBe(200)
 })
 
 test('la recherche trouve une page avec les mots des gens', async ({ page }) => {

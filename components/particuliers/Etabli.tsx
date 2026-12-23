@@ -7,6 +7,7 @@ import { Titre } from '@/components/Titre'
 import { defilerVers } from '@/components/Vie'
 import { borner, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { devisProjet, duree, euros, fourchette, type Devis } from '@/lib/prix'
+import { statique } from '@/lib/statique'
 import { choixDe, leCas, pagesDe, places, retrouver, type Vise } from './calcul'
 import type { Commun } from './Particuliers'
 import s from './Etabli.module.css'
@@ -74,6 +75,7 @@ export function Etabli({ vise, lang, dit, choisir, devis }: Commun & { choisir: 
       <p className={s.resume}><span aria-live="polite">{remplir(page.resume[lang], { objet: P.objet[lang], pages: pagesDe(choixDe(vise), lang), prix: fourchette(devis.cuivre, lang), duree: duree(devis.semaines, lang) })}</span>{' '}
         <Lien vers="particuliers" suite="#apercu" onClick={e => { e.preventDefault(); essayer() }}>{page.voir[lang]}</Lien></p>
       <form className={s.bande} method="get" onSubmit={chercher} noValidate>
+        {statique && <noscript><style>{`.${s.bande}>:not(p){display:none}`}</style></noscript>}
         <label htmlFor="mots">{page.mots[lang]}</label>
         <input id="mots" name="mots" value={mots} onChange={e => { setMots(e.target.value); setReponse('rien') }} placeholder={page.exemple[lang]} maxLength={160} enterKeyHint="search" autoComplete="off" aria-describedby="reponse" aria-invalid={reponse === 'vide' || undefined} />
         <Bouton type="submit" genre="ligne">{page.trouver[lang]}</Bouton>

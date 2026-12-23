@@ -14,7 +14,7 @@ import { createRequire } from 'node:module'
 import { dirname, extname, join } from 'node:path'
 import { routes } from '../content/routes.ts'
 
-const BASE = process.env.BASE_PATH ?? '', C = '.next-pages', S = 'out'
+const BASE = process.env.BASE_PATH ?? '', SITE = process.env.SITE_URL || `http://localhost:4000${BASE}`, C = '.next-pages', S = 'out'
 const PUBLIC = '(?:img|fonts|models|marque)'
 
 if (process.argv[2] === 'servir') {
@@ -52,9 +52,9 @@ function construire() {
   }
 
   const { status } = spawnSync(process.execPath, [createRequire(import.meta.url).resolve('next/dist/bin/next'), 'build'], {
-    cwd: C, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_STATIQUE: 'oui', NEXT_PUBLIC_BASE: BASE, NEXT_PUBLIC_SITE_URL: process.env.SITE_URL || `http://localhost:4000${BASE}`, NEXT_TELEMETRY_DISABLED: '1' },
+    cwd: C, stdio: 'inherit', env: { ...process.env, NEXT_PUBLIC_STATIQUE: 'oui', NEXT_PUBLIC_BASE: BASE, NEXT_PUBLIC_SITE_URL: SITE, NEXT_TELEMETRY_DISABLED: '1' },
   })
-  if (status) process.exit(status)
+  if (status !== 0) process.exit(status ?? 1) // null : la construction a été tuée
   rmSync(S, { recursive: true, force: true }); renameSync(join(C, 'out'), S)
   // une seule page 404 pour tout le site : une adresse anglaise inconnue va vers la version anglaise
   writeFileSync(join(S, '404.html'), readFileSync(join(S, 'introuvable/index.html'), 'utf8').replace('<head>', `<head><script>location.pathname.startsWith('${BASE}/en/')&&location.replace('${BASE}/en/introuvable/')</script>`))
@@ -62,12 +62,13 @@ function construire() {
   verifier()
 }
 
-/** Chaque fichier et chaque page cités existent, et aucun chemin n'a perdu son dossier. */
+/** Chaque fichier et chaque page cités existent, et aucun chemin n'a perdu son dossier. Une adresse composée dans le code, ou rangée dans les données d'une page, n'est pas vue. */
 function verifier() {
-  const fautes = new Set(), pages = globSync(`${S}/**/*.html`), cite = new RegExp(`["'\`(\\s=]${BASE}(/(?:${PUBLIC}|_next)/[\\w./@~%-]+\\.\\w+)`, 'g'), nu = new RegExp(`["'\`(\\s]/${PUBLIC}/[\\w./-]*`, 'g'), lien = new RegExp(`href="${BASE}(/[^"?#]*)`, 'g')
+  const fautes = new Set(), pages = globSync(`${S}/**/*.html`), cite = new RegExp(`["'\`(\\s=](?:${SITE}|${BASE})(/(?:${PUBLIC}|_next)/[\\w./@~%-]+\\.\\w+)`, 'g'), nu = new RegExp(`["'\`(\\s]/${PUBLIC}/[\\w./-]*`, 'g'), lien = new RegExp(`href="${BASE}(/[^"?#]*)`, 'g'), sorti = new RegExp(`(?:href|src|action)="/(?!/|${BASE.slice(1)}/)[^"]*`, 'g')
   for (const f of globSync(`${S}/**/*.{html,js,css,txt}`)) {
     const t = readFileSync(f, 'utf8')
     if (BASE) for (const [m] of t.matchAll(nu)) fautes.add(`${f} : chemin sans son dossier ${m}`)
+    if (BASE && f.endsWith('.html')) for (const [m] of t.matchAll(sorti)) fautes.add(`${f} : lien sans son dossier ${m}`)
     for (const [, u] of t.matchAll(cite)) if (!existsSync(S + decodeURIComponent(u))) fautes.add(`${f} : fichier absent ${u}`)
     if (f.endsWith('.html')) for (const [, u] of t.matchAll(lien)) if (!existsSync(u.endsWith('/') ? `${S}${u}index.html` : S + u)) fautes.add(`${f} : page absente ${u}`)
   }

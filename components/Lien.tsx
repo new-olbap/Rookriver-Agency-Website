@@ -5,6 +5,7 @@ import { href, type Route } from '@/content/routes'
 import type { Lang } from '@/lib/i18n'
 import { useIci } from '@/lib/contexte'
 import { dejaLa, useAller, type Passage } from '@/lib/navigation'
+import { statique } from '@/lib/statique'
 import s from './Lien.module.css'
 
 type Props = Omit<ComponentProps<typeof Link>, 'href'> & {
@@ -30,6 +31,7 @@ export function Lien({ vers, slug, suite = '', langue, passage = 'eau', trait = 
   const clic = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e)
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return
+    if (statique && vers === 'labo' && !suite && dejaLa(url) && location.search) { e.preventDefault(); return location.assign(e.currentTarget.href) } // sans serveur, rien ne dit à la page que son adresse a changé : on la recharge
     if (dejaLa(url)) return // ancre ou paramètre dans la page : comportement natif
     e.preventDefault()
     aller(url, passage)

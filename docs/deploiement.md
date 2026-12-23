@@ -16,12 +16,12 @@ Avant ce réglage, chaque envoi est contrôlé en entier, mais le dernier travai
 
 Ensuite, à chaque envoi sur `main`, `.github/workflows/deploy.yml` :
 
-1. installe les dépendances, contrôle le code, la typographie et les calculs (`npm run typecheck`, `npm run typo -- --verifie`, `npm test`) ;
-2. fabrique la version sans serveur (`npm run pages`), qui s'arrête si un fichier, une image ou une page citée manque ;
+1. installe les dépendances, contrôle le code et les calculs (`npm run typecheck`, `npm test`), et pose les espaces insécables qui manqueraient (`npm run typo`) ;
+2. fabrique la version sans serveur (`npm run pages`), qui s'arrête si un fichier, une image ou une page citée manque (sauf les chemins composés dans le code, que seuls les essais peuvent voir) ;
 3. essaie ces fichiers dans un navigateur, aux six tailles d'écran, ainsi que la version avec serveur ;
 4. les publie, puis attend que `version.txt` montre en ligne le commit envoyé.
 
-Un envoi plus récent annule la publication en cours. Si une étape échoue, rien n'est publié et la version d'avant reste en ligne. Le journal est dans l'onglet Actions ; les captures et les traces d'un essai raté s'y téléchargent pendant 7 jours. Pour relancer sans rien changer : Actions, « Publier le site », « Run workflow ».
+Un envoi plus récent annule la publication en cours : s'il échoue, on le corrige et on renvoie, car l'annulée ne reprend pas toute seule. Si une étape échoue, rien n'est publié et la version d'avant reste en ligne, sauf pour la toute dernière, qui attend seulement que la version se voie : elle est alors déjà publiée. Le journal est dans l'onglet Actions ; les captures et les traces d'un essai raté s'y téléchargent pendant 7 jours. Pour relancer sans rien changer : Actions, « Publier le site », « Run workflow ». « Re-run jobs », sur un ancien passage, republie la version de ce passage-là, pas la dernière.
 
 **Voir cette version chez soi :**
 
@@ -48,7 +48,7 @@ Elle répond sur <http://localhost:4000/Rookriver-Agency-Website/>, avec les mê
 
 **Donner l'adresse e-mail publique :** dans le dépôt, Settings, « Secrets and variables », Actions, onglet Variables, créer `CONTACT_EMAIL` (et `CONTACT_PHONE` si besoin), puis relancer la publication. Ce sont des informations publiques, pas des secrets.
 
-**Un nom de domaine à vous :** Settings, Pages, « Custom domain ». Les chemins et les adresses de partage suivent à la publication suivante.
+**Un nom de domaine à vous :** Settings, Pages, « Custom domain ». Relancez la publication aussitôt après (Actions, « Publier le site », « Run workflow ») : d'ici là, le site s'affiche sans style ni images, et ses liens ne répondent pas.
 
 **Moteurs de recherche :** tant que les mentions légales sont incomplètes, chaque page demande à ne pas être indexée. Cette demande disparaît seule quand elles sont remplies.
 

@@ -8,7 +8,7 @@ import s from '@/components/legal/Traces.module.css'
 import { Titre } from '@/components/Titre'
 import { confidentialite as T, manques, miseAJour } from '@/content/legal'
 import { nomsRoutes } from '@/content/routes'
-import { studio } from '@/content/studio'
+import { muet, studio } from '@/content/studio'
 import { branches } from '@/lib/envoi'
 import { estLangue } from '@/lib/i18n'
 import { meta } from '@/lib/seo'
@@ -61,7 +61,7 @@ export default async function Page({ params }: PageProps<'/[lang]/confidentialit
         {mesure && <section aria-labelledby="mesure"><h2 id="mesure">{T.mesure[lang]}</h2><p>{T.mesureTexte[lang]}</p></section>}
         <section aria-labelledby="droits"><h2 id="droits">{T.droits[lang]}</h2><p>{T.droitsTexte[lang]}</p>
           <p>{T.cnil[lang]} <a href="https://www.cnil.fr/fr/plaintes" rel="noreferrer">cnil.fr</a></p>
-          <p className={s.gestes}><Bouton vers="contact" suite="?sujet=question">{T.ecrire[lang]}</Bouton></p></section>
+          {!muet && <p className={s.gestes}><Bouton vers="contact" suite="?sujet=question">{T.ecrire[lang]}</Bouton></p>}</section>
         <section aria-labelledby="heberge"><h2 id="heberge">{T.hebergement[lang]}</h2><p>{T.hebergementTexte[lang]}</p>{statique && <p>{T.hebergementGithub[lang]} <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">docs.github.com</a></p>}<p><Lien vers="mentions">{nomsRoutes.mentions[lang]}</Lien></p></section>
       </div>
       {manques.length > 0 && <p className={s.note}>{T.relire[lang]}</p>}

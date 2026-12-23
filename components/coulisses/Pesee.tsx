@@ -30,9 +30,9 @@ export function Pesee({ lang }: { lang: Lang }) {
           <tbody>{m.lots.map((l, i) => (
             <tr key={l.cle} style={{ '--l': l.ko / max, '--i': i } as CSSProperties}>
               <th scope="row">{T.lots[l.cle][lang]} <small>{l.n}</small></th>
-              <td><i aria-hidden="true" /><b>{n(l.ko)}{'\u00a0'}{lang === 'fr' ? 'Ko' : 'KB'}</b></td>
+              <td><i aria-hidden="true" /><b>{n(l.ko)}{'\u00a0'}{lang === 'fr' ? 'ko' : 'KB'}</b></td>
             </tr>))}</tbody>
-          <tfoot><tr><th scope="row">{T.total[lang]}</th><td><b>{n(m.total)}{'\u00a0'}{lang === 'fr' ? 'Ko' : 'KB'}</b>{m.garde > 0 && <p>{T.cache[lang][0]} {n(m.garde)}{'\u00a0'}{lang === 'fr' ? 'Ko' : 'KB'} {T.cache[lang][1]}</p>}</td></tr></tfoot>
+          <tfoot><tr><th scope="row">{T.total[lang]}</th><td><b>{n(m.total)}{'\u00a0'}{lang === 'fr' ? 'ko' : 'KB'}</b>{m.garde > 0 && <p>{T.cache[lang][0]} {n(m.garde)}{'\u00a0'}{lang === 'fr' ? 'ko' : 'KB'} {T.cache[lang][1]}</p>}</td></tr></tfoot>
         </table>
         <dl className={s.faits}>
           <div><dt>{T.faits.ailleurs[lang]}</dt><dd>{m.ailleurs}</dd></div>

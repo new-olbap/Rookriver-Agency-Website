@@ -16,7 +16,7 @@ import { borner, lisser, observerTaille, suivre, useImage } from '@/lib/mouvemen
 import { usePrefs } from '@/lib/prefs'
 import { choixVide, devisProjet, euros, fourchette, versAdresse } from '@/lib/prix'
 import { jouer } from '@/lib/son'
-import { BESOIN, etroit, FIN, MOTS, PAS, PHRASES, SORTIE, type Horloge } from './plans'
+import { BESOIN, etroit, FIN, MOTS, paraitre, PAS, PHRASES, SORTIE, type Horloge } from './plans'
 import s from './Recit.module.css'
 
 const Monde = dynamic(() => import('./Monde'), { ssr: false })
@@ -81,13 +81,18 @@ export function Recit({ lang }: { lang: Lang }) {
     dansLeau.current!.style.opacity = String(1 - (eau3d ? lisser(4.2, 5, h.t) : lisser(.04, .42, S))) // en 3D, elle reste imprimée le temps de l'ouverture, puis l'eau la reprend et la dissout
     scene.current!.style.setProperty('--brume', lisser(BESOIN - .75, BESOIN - .2, S).toFixed(3))
     // ROOK : ligne droite, arrêt net. RIVER : ne s'arrête jamais, ralentit au passage.
-    const x = Math.max(0, 1.12 - S) * 260, arrete = S > 1.12 && S < 1.62
-    rook.current!.style.transform = `translate(${x.toFixed(2)}vw,${(lisser(1.62, 1.95, S) * 125).toFixed(2)}%)`
+    const x = Math.max(0, 1.12 - S) * 260, arrete = reduit ? S > 1 && S < 1.64 : S > 1.12 && S < 1.62
+    rook.current!.style.transform = reduit ? 'none' : `translate(${x.toFixed(2)}vw,${(lisser(1.62, 1.95, S) * 125).toFixed(2)}%)`
     if (arrete !== h.pose) { h.pose = arrete; if (arrete) jouer('pierre') }
     const p = borner((S - 1.72) / 1.2), q = p + .1 * Math.sin(p * Math.PI * 2)
-    river.current!.style.transform = `translateX(calc(${(104 * (1 - q)).toFixed(2)}vw - ${(104 * q).toFixed(2)}%))`
+    river.current!.style.transform = reduit ? 'none' : `translateX(calc(${(104 * (1 - q)).toFixed(2)}vw - ${(104 * q).toFixed(2)}%))`
     if (p > 0 && p < 1 && !reduit) for (let j = 0; j < 5; j++) (river.current!.children[j] as HTMLElement).style.transform = `translateY(${(Math.sin(t * 1.7 - j * .9) * .035).toFixed(4)}em) rotate(${(Math.cos(t * 1.7 - j * .9) * 1.1).toFixed(2)}deg)`
-    blocs.current.forEach((b, j) => { const o = j ? lisser(1.98, 2.12, S) * (1 - lisser(2.46, 2.6, S)) : lisser(1, 1.12, S) * (1 - lisser(1.5, 1.64, S)); b!.style.opacity = o.toFixed(3); b!.style.transform = `translateY(${((1 - o) * (S > (j ? 2.3 : 1.35) ? -1 : 1) * 2.2).toFixed(2)}rem)` })
+    blocs.current.forEach((b, j) => {
+      const o = paraitre(j, S)
+      b!.style.opacity = o.toFixed(3)
+      b!.style.transform = reduit ? '' : `translateY(${((1 - o) * (S > (j ? 2.3 : 1.35) ? -1 : 1) * 2.2).toFixed(2)}rem)`
+      ;(j ? river : rook).current!.style.opacity = reduit ? o.toFixed(3) : ''
+    })
   })
 
   const viser = (i: number) => defilerVers(recit.current!.offsetTop + (BESOIN + (i + .3) * PAS) * scene.current!.clientHeight)
@@ -138,7 +143,7 @@ export function Recit({ lang }: { lang: Lang }) {
                       <div id={`besoin-${i}`} className={s.detail}><div>
                         <p className={s.reponse}>{p.titre[lang]}</p>
                         <ul className={s.choses}>{p.choses.map(c => <li key={c.fr}>{c[lang]}</li>)}</ul>
-                        {devis && <p className={s.prix}>{T.prix[lang]} {fourchette(devis.cuivre, lang)}{p.projet === 'automatisation' || p.projet === 'assistant' ? `, ${T.puis[lang]} ${fourchette(devis.eau, lang)} ${T.mois[lang]}` : ''}</p>}
+                        {devis && <p className={s.prix}>{T.prix[lang]} {fourchette(devis.cuivre, lang)}{devis.eau[1] > 0 ? `, ${T.puis[lang]} ${fourchette(devis.eau, lang)} ${T.mois[lang]}` : ''}</p>}
                         <div className={s.liens}>
                           <Bouton vers={p.vers.route}>{p.vers.nom[lang]}</Bouton>
                           {p.projet && <Lien vers="configurateur" suite={'?' + versAdresse({ ...choixVide, projets: [p.projet] })}>{T.estimer[lang]}</Lien>}

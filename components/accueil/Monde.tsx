@@ -15,7 +15,7 @@ import { borner, lisser, melanger, observerTaille, pointeur, suivre } from '@/li
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { Freux } from './Freux'
-import { BESOIN, ETROIT, etroit, FIN, LARGE, MOYEN, planDe, type Horloge } from './plans'
+import { BESOIN, ETROIT, etroit, FIN, LARGE, MOYEN, paraitre, planDe, type Horloge } from './plans'
 
 type Textes = Record<'debout' | 'dansLeau' | 'rook' | 'river', RefObject<HTMLElement | null>>
 type Props = { horloge: RefObject<Horloge>; cadre: RefObject<HTMLElement | null>; textes: Textes; fini: () => void }
@@ -65,7 +65,7 @@ function Realisateur({ horloge, cadre, textes, fini, etat, rides }: Props & { et
     const mot = h.pose ? 1 : s < 1.3 ? 0 : 2
     if (mot !== k.mot) { k.mot = mot; k.force = 0; tracer(mot) }
     u.uPhraseForce.value = mot ? 0 : lisser(3.9, 5.2, T) * (1 - lisser(.04, .42, s)); u.uTremble.value = 1 + 7 * (1 - lisser(3.9, 5.6, T)) + s * 16
-    k.force = suivre(k.force, mot === 1 ? lisser(1.05, 1.2, s) * (1 - lisser(1.62, 1.75, s)) : 0, 6, dt); u.uMot.value = k.force * (V === ETROIT ? .4 : .55); u.uHorizonY.value = (1 + p.sy) / 2
+    k.force = suivre(k.force, net ? mot && paraitre(mot - 1, s) : mot === 1 ? lisser(1.05, 1.2, s) * (1 - lisser(1.62, 1.75, s)) : 0, 6, dt); u.uMot.value = k.force * (V === ETROIT ? .4 : .55); u.uHorizonY.value = (1 + p.sy) / 2
     if (Math.abs(p.sy - k.sy) > .001) { k.sy = p.sy; cadre.current?.style.setProperty('--horizon', `${((1 - p.sy) * 50).toFixed(2)}svh`) } // le ciel et les mots restent posés sur la ligne d'eau
     if (k.son < 1 && T > 0) { k.son = 1; jouer('goutte'); rides.toucher(0, 0, .5, 3) }
     if (k.son < 2 && T > 1.7) { k.son = 2; jouer('cuivre') }

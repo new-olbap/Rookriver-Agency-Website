@@ -25,6 +25,9 @@ const large = (recul: number, sx: number) => vues(.66, 30, { goutte: { z: 9.6, s
 export const LARGE = large(1, .42), MOYEN = large(1.24, .56)
 export const ETROIT = vues(.645, 34, { goutte: { z: 15, sx: .22 }, heros: { h: 1.4, z: 39, sx: .42 }, mots: { h: 3, z: 33, sy: horizon(.48) }, etage: i => ({ h: 2.35 + i * 1.7, z: 16.5, sy: horizon(.36) }), entiere: { h: 2.4, z: 44, sy: horizon(.38) } })
 
+/** Présence, de 0 à 1, du texte de chaque mot (0 : ROOK, 1 : RIVER) et, en mouvement réduit, du mot lui-même : il paraît en place au lieu de traverser l'écran. */
+export const paraitre = (mot: number, s: number) => mot ? lisser(1.98, 2.12, s) * (1 - lisser(2.46, 2.6, s)) : lisser(1, 1.12, s) * (1 - lisser(1.5, 1.64, s))
+
 export const etroit = (l: number, h: number) => l / h < .85
 
 /** Où se tient la caméra à cet endroit du récit. */
