@@ -12,6 +12,7 @@ import { jouer } from '@/lib/son'
 import { mini } from '@/components/configurateur/calcul'
 import { Cuve } from './cuve'
 import { largeurMin, useBassin } from './etat'
+import { preparer } from './matiere'
 import { AIR, basculer, COLS, depart, echelle, gabarit, option, pose, refus, REPOS, tailler, type Id, type Pose } from './pile'
 import s from './Bassin.module.css'
 
@@ -33,8 +34,10 @@ export function Bassin({ lang }: { lang: Lang }) {
     if (largeurMin() > 2) useBassin.getState().retasser()
     const { pile, devis, vague } = useBassin.getState()
     c.ranger(pile, devis, vague)
-    const ro = observerTaille(mesurer); ro.observe(scene.current!); quandPolices(scene.current!, mesurer)
-    return () => ro.disconnect()
+    // rien n'est peint avant la première mesure : elle attend que les matières soient prêtes
+    const ro = observerTaille(mesurer); let ici = true
+    preparer().then(() => { if (ici) { ro.observe(scene.current!); quandPolices(scene.current!, mesurer) } })
+    return () => { ici = false; ro.disconnect() }
   }, [lang, palier])
   useEffect(() => { cuve.current!.ranger(pile, devis, vague); if (reduit) cuve.current!.image(0, 0, true) }, [pile, devis, vague, reduit])
   useImage(scene, (t, dt) => {

@@ -3,7 +3,7 @@ import { borner, suivre } from '@/lib/mouvement'
 import { Onde } from '@/lib/onde'
 import { euros, type F } from '@/lib/prix'
 import { jouer } from '@/lib/son'
-import { lumiere, mur, sculpter, toile } from './matiere'
+import { matiere, mur, sculpter, toile } from './matiere'
 import { AIR, COLS, echelle, REPOS, retomber, type Id, type Pose } from './pile'
 
 /** Un bloc à l'écran : il rejoint sa place par la gravité, l'eau le freine. `y` en euros comme la pile, les vitesses en pixels. */
@@ -194,7 +194,7 @@ export class Cuve {
     // l'eau devant : assez claire pour lire les noms gravés
     const d = x.createLinearGradient(0, s, 0, fond); d.addColorStop(0, 'rgb(120 186 165 / .06)'); d.addColorStop(1, 'rgb(12 62 51 / .27)'); this.bord(x, 3, 1.6, t, true); x.fillStyle = d; x.fill()
     x.save(); this.bord(x, 3, 1.6, t, true); x.clip(); x.globalCompositeOperation = 'soft-light'
-    for (const [e, vx, vy, o] of [[1, 9, 5, .62], [1.6, -7, 4, .5]]) { x.save(); x.globalAlpha = o; const m = 320 * e; x.translate((t * vx) % m - m, s + (t * vy) % m - m); x.scale(e, e); x.fillStyle = x.createPattern(lumiere(), 'repeat')!; x.fillRect(0, 0, (W + x0 + m * 2) / e, (fond - s + m * 2) / e); x.restore() }
+    for (const [e, vx, vy, o] of [[1, 9, 5, .62], [1.6, -7, 4, .5]]) { x.save(); x.globalAlpha = o; const m = 320 * e; x.translate((t * vx) % m - m, s + (t * vy) % m - m); x.scale(e, e); x.fillStyle = x.createPattern(matiere('lumiere'), 'repeat')!; x.fillRect(0, 0, (W + x0 + m * 2) / e, (fond - s + m * 2) / e); x.restore() }
     x.restore()
     // la surface, vue un peu d'en haut : bord du fond, bord de la vitre
     this.bord(x, -7, 1.2, t, false); for (let i = 109; i >= 0; i--) { const u = i / 109; x.lineTo(x0 + u * W, Math.max(s + 3 - this.onde.h[i] * 1.6 - Math.sin(u * 8 + t * .9 + 3) * 1.1 - Math.sin(u * 19 - t * 1.3) * .7, haut - 26)) }

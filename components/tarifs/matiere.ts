@@ -8,12 +8,12 @@ const cache = new Map<string, HTMLCanvasElement>()
 export const toile = (l: number, h: number) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(l)); c.height = Math.max(1, Math.round(h)); return c }
 const hasard = (g: number) => () => (g = g * 16807 % 2147483647) / 2147483647
 
-function peindre(nom: string, n: number, pixel: (x: number, y: number) => [number, number, number, number]) {
-  const deja = cache.get(nom); if (deja) return deja
+type Recette = [n: number, pixel: (x: number, y: number) => [number, number, number, number]]
+/** Une matière, ligne par ligne : `preparer` souffle entre deux. */
+function* lignes(nom: string, [n, pixel]: Recette) {
   const c = toile(n, n), x = c.getContext('2d')!, d = x.createImageData(n, n)
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) d.data.set(pixel(i, j), (j * n + i) * 4)
+  for (let j = 0; j < n; j++, yield) for (let i = 0; i < n; i++) d.data.set(pixel(i, j), (j * n + i) * 4)
   x.putImageData(d, 0, 0); cache.set(nom, c)
-  return c
 }
 /** Cellules irrégulières qui se raccordent aux bords : coups de marteau, ou mailles de lumière. */
 function cellules(n: number, k: number, g: number) {
@@ -29,30 +29,39 @@ function cellules(n: number, k: number, g: number) {
 }
 const RAMPE = [[70, 27, 14], [138, 68, 40], [196, 112, 76], [226, 152, 114], [250, 206, 178], [255, 238, 222]]
 const ton = (t: number) => { const u = Math.min(.999, Math.max(0, t)) * (RAMPE.length - 1), i = Math.floor(u), f = u - i; return RAMPE[i].map((c, k) => c + (RAMPE[i + 1][k] - c) * f) }
-export function cuivre() {
+function cuivre(): Recette {
   const n = 512, f = cellules(n, 30, 7), g = cellules(n, 5, 31), rr = hasard(3), w = Math.PI * 2 / n
-  return peindre('cuivre', n, (x, y) => {
+  return [n, (x, y) => {
     const c = f(x, y), v = g(x + Math.sin(y * w * 3) * 22, y + Math.sin(x * w * 2) * 26), bol = lisser(.75, .1, c.a), lum = (-c.dx * .35 - c.dy * .8) * bol, crete = lisser(.22, 0, c.b - c.a) * .5
     const [r, ve, b] = ton(.57 + lum * .56 + (v.b - v.a - .3) * .22 + Math.sin(x * w * 2 + Math.sin(y * w) * 2) * .035 + (rr() - .5) * .05 + lisser(.2, .34, lum) * .16)
     const vert = lisser(.5, .95, v.a) * (.26 + crete * .3) // le vert-de-gris se loge entre les coups
     return [r + (128 - r) * vert, ve + (172 - ve) * vert, b + (152 - b) * vert, 255]
-  })
+  }]
 }
-const pierre = () => { const n = 256, f = cellules(n, 40, 5), g = cellules(n, 5, 19), r = hasard(11); return peindre('pierre', n, (x, y) => { const c = f(x, y), v = g(x, y), t = (r() - .5) * 22 + (c.a < .16 ? -26 : 0) + (v.a - .4) * 18; return [198 + t, 211 + t, 204 + t, 255] }) }
-export const lumiere = () => {
+const pierre = (): Recette => { const n = 256, f = cellules(n, 40, 5), g = cellules(n, 5, 19), r = hasard(11); return [n, (x, y) => { const c = f(x, y), v = g(x, y), t = (r() - .5) * 22 + (c.a < .16 ? -26 : 0) + (v.a - .4) * 18; return [198 + t, 211 + t, 204 + t, 255] }] }
+const lumiere = (): Recette => {
   const n = 320, f = cellules(n, 6, 23), g = cellules(n, 9, 41), w = Math.PI * 2 / n
-  return peindre('lumiere', n, (x, y) => {
+  return [n, (x, y) => {
     const u = x + Math.sin(y * w * 2) * 13 + Math.sin(y * w * 5 + 1) * 5, v = y + Math.sin(x * w * 3) * 11 + Math.sin(x * w * 6 + 2) * 4 // sans cette torsion, la lumière ferait un carrelage
     const a = f(u, v), b = g(v, u), t = lisser(.34, 0, a.b - a.a) ** 3 * (.12 + a.a * .85) + lisser(.3, 0, b.b - b.a) ** 3 * .16
     return [222, 250, 238, 255 * Math.min(1, t)]
-  })
+  }]
 }
+const recettes = { cuivre, pierre, lumiere }
+/** La matière déjà prête, sinon calculée sur-le-champ. */
+export const matiere = (nom: keyof typeof recettes) => { if (!cache.has(nom)) for (const _ of lignes(nom, recettes[nom]())); return cache.get(nom)! }
+let pret: Promise<void> | undefined
+/** Tout préparer par tranches de 20 ms : d'un bloc, la page se figerait une demi-seconde sur un téléphone lent. */
+export const preparer = () => pret ??= (async () => {
+  let t = performance.now()
+  for (const [nom, r] of Object.entries(recettes)) if (!cache.has(nom)) for (const _ of lignes(nom, r())) if (performance.now() - t > 20) { await new Promise(r => setTimeout(r)); t = performance.now() }
+})()
 
 /** Un mur en pierres de taille, vu en coupe. */
 export function mur(x: CanvasRenderingContext2D, x0: number, y0: number, l: number, h: number, assise: number, dec = 0) {
   if (l <= 0 || h <= 0) return
   x.save(); x.beginPath(); x.rect(x0, y0, l, h); x.clip()
-  x.fillStyle = x.createPattern(pierre(), 'repeat')!; x.fillRect(x0, y0, l, h)
+  x.fillStyle = x.createPattern(matiere('pierre'), 'repeat')!; x.fillRect(x0, y0, l, h)
   const r = hasard(Math.round(l * 13 + h) + 1)
   for (let j = 0, y = y0; y < y0 + h; y += assise, j++) for (let i = -1, a = x0 - (j % 2 ? assise * 1.1 : 0) + dec; a < x0 + l; i++, a += assise * 2.2) {
     x.fillStyle = `rgb(${r() > .5 ? '255 255 255' : '20 60 50'} / ${.03 + r() * .07})`; x.fillRect(a, y, assise * 2.2, assise)
@@ -69,7 +78,7 @@ export function sculpter(b: Bloc, l: number, h: number, dpr: number, lang: Lang,
   const c = toile(l * dpr, h * dpr), x = c.getContext('2d')!, coin = Math.min(8, h * .16), g = [...b.id].reduce((s, k) => s * 31 + k.charCodeAt(0) | 0, 7), r = hasard(Math.abs(g) + 1)
   x.scale(dpr, dpr); chemin(x, l, h, coin); x.save(); x.clip()
   const dx = r() * 512, dy = r() * 512, k = .62
-  x.save(); x.scale(k, k); x.translate(-dx, -dy); x.fillStyle = x.createPattern(cuivre(), 'repeat')!; x.fillRect(dx, dy, l / k, h / k); x.restore()
+  x.save(); x.scale(k, k); x.translate(-dx, -dy); x.fillStyle = x.createPattern(matiere('cuivre'), 'repeat')!; x.fillRect(dx, dy, l / k, h / k); x.restore()
   // le style est un placage bruni, les options sont plus sombres que les projets
   const voile = b.id === 'style' ? 'rgb(120 78 24 / .34)' : b.id[0] === 'f' ? 'rgb(140 66 34 / .24)' : null
   if (voile) { x.fillStyle = voile; x.fillRect(0, 0, l, h) }

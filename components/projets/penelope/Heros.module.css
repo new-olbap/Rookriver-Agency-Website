@@ -22,6 +22,11 @@
 }
 /* le même seuil que le tissage, dans Heros.tsx */
 @media (max-width: 699px) and (orientation: portrait) { .nom span { text-wrap: wrap; word-break: break-all; width: 2.65em; font-size: 35vw; inset-block-start: 12svh; } .idee { max-width: 11.7em; } }
+/* barres du navigateur dépliées : le tissu est moins haut, et le texte commence sous ses franges */
+@media (max-width: 699px) and (max-height: 760px) and (orientation: portrait) {
+  .nom span { font-size: min(35vw, 18.4svh); }
+  .bas { margin-top: 61svh; margin-bottom: 5rem; gap: .6rem; } .idee { font-size: 1.3rem; } .reel { font-size: 1rem; line-height: 1.28; }
+}
 /* téléphone couché : le texte passe sous les franges, à côté de la navette */
 @media (max-height: 480px) and (orientation: landscape) {
   .bas { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 1.4rem; margin: 77svh 24vw .8rem var(--marge); padding-right: 0; }

@@ -6,7 +6,7 @@ import type { Lang } from '@/lib/i18n'
 import { borner, lisser, melanger, observerTaille, pointeur, progression, suivre, useImage } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
-import { annee, centres, IDS, lien, mesurer, MOIS, SEUIL, type Id } from './calcul'
+import { annee, centres, IDS, lien, mesurer, MOIS, SEUIL, type Id, type Mesure } from './calcul'
 import { Enseigne } from './Enseigne'
 import { ANNEAUX, GOUTTES, mercure, perles, type Mercure } from './liquide'
 import { JEU, placer, type Boite, type Place } from './placer'
@@ -28,10 +28,12 @@ const moisDe = (semaine: number) => Math.max(0, MOIS.findLastIndex(([debut]) => 
 const lundi = (semaine: number, lang: Lang) => new Date(Date.UTC(2024, 11, 30 + 7 * semaine)).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 /** une étiquette tient sur deux lignes, ou sur une pour les liens faibles d'un petit écran */
 const hauteur = (etroit: boolean, r: number) => etroit ? (Math.abs(r) < SEUIL ? 20 : 41) : 46
+/** largeur d'une étiquette ce mois-là : son nom, mesuré, ou son chiffre, estimé d'après sa longueur et sa chasse */
+const largeur = (G: Geo, m: Mesure, lang: Lang) => Math.max(64, G.noms[m.id], G.etroit && Math.abs(m.r) < SEUIL ? 0 : ecart(m, lang).length * (G.etroit ? 15 : 17.3) * (.64 + .36 * borner(m.ampleur / 3)))
 const polaire = (x: number, y: number, r: number, a: number) => `${(x + r * Math.cos(a)).toFixed(1)} ${(y + r * Math.sin(a)).toFixed(1)}`
 
 type Rect = { x: number; y: number; l: number; h: number }
-type Geo = { W: number; H: number; etroit: boolean; zone: Rect; bande: Rect; cx: number; cy: number; Rs: number; R0: number; R1: number; e: number; largeurs: Record<Id, number> }
+type Geo = { W: number; H: number; etroit: boolean; zone: Rect; bande: Rect; cx: number; cy: number; Rs: number; R0: number; R1: number; e: number; noms: Record<Id, number> }
 type Corps = { a: number; ro: number; va: number; vro: number; r: number; rouge: number; lx: number; ly: number; o: number; x: number; y: number }
 
 /** « a-t-il » ne se coupe pas en fin de ligne */
@@ -76,7 +78,8 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
       if (!scene.current?.clientWidth) return
       const W = scene.current.clientWidth, H = scene.current.clientHeight, etroit = W < 900, z = boiteDe(zone.current!)
       const Rs = etroit ? borner(z.h * .18, 70, 80) : borner(z.h * .165, 88, 116), cx = z.x + z.l / 2, cy = etroit ? z.y + z.h - Rs - 4 : z.y + z.h / 2
-      setG({ W, H, etroit, zone: z, bande: boiteDe(bande.current!), cx, cy, Rs, R0: Rs + (etroit ? 22 : 40), R1: Math.max(Rs + 90, etroit ? cy - z.y - 24 : Math.min(z.l / 2 - 40, z.h / 2 - 18)), e: etroit ? .62 : 1, largeurs: parId(id => (boutons.current[id]!.lastElementChild as HTMLElement).offsetWidth) })
+      const pinceau = document.createElement('canvas').getContext('2d')!, police = getComputedStyle(boutons.current.ventes!); pinceau.font = `${police.fontSize} ${police.fontFamily}`
+      setG({ W, H, etroit, zone: z, bande: boiteDe(bande.current!), cx, cy, Rs, R0: Rs + (etroit ? 26 : 40), R1: Math.max(Rs + 90, etroit ? cy - z.y - 24 : Math.min(z.l / 2 - 40, z.h / 2 - 18)), e: etroit ? .62 : 1, noms: parId(id => pinceau.measureText(nomDe(id)).width) })
     }
     const ro = observerTaille(mesure); for (const el of [scene, zone, bande]) ro.observe(el.current!)
     document.fonts.ready.then(mesure)
@@ -88,12 +91,12 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
   /** pour chaque mois, l'angle et le côté de chaque étiquette */
   const plans = useMemo(() => {
     if (!G) return null
-    const { cx, cy, zone: z, etroit, e, largeurs, Rs, R0, R1 } = G
+    const { cx, cy, zone: z, etroit, e, Rs, R0, R1 } = G
     const cadre = { x: z.x - 8, y: z.y, l: z.l + (etroit ? 16 : 32), h: etroit ? cy - z.y + 30 : z.h, cx, cy, soleil: Rs, cotes: etroit ? [1, -1, 2, -2] : [1, -1], textes: textes!.map(([t, r]): Boite => { const d = t.length * 3.7 / r, l = r * Math.sin(d); return [cx - l, cy + r * Math.cos(d), cx + l, cy + r + 18] }) }
     const A = parId((_, i) => etroit ? -Math.PI * (i + .5) / 12 : i * UNMOIS)
     return MOIS.map((_, m) => {
       const L = mesurer(sujet, m).slice(1), P = {} as Record<Id, Place>
-      placer(L.map(x => ({ ro: R0 + (1 - Math.abs(x.r)) * (R1 - R0), r: TAILLES[m][x.id] * e, l: largeurs[x.id], h: hauteur(etroit, x.r), a: A[x.id] + (etroit ? 0 : UNMOIS) })), cadre).forEach((p, i) => { P[L[i].id] = p; A[L[i].id] = p.a })
+      placer(L.map(x => ({ ro: R0 + (1 - Math.abs(x.r)) * (R1 - R0), r: TAILLES[m][x.id] * e, l: largeur(G, x, lang), h: hauteur(etroit, x.r), a: A[x.id] + (etroit ? 0 : UNMOIS) })), cadre).forEach((p, i) => { P[L[i].id] = p; A[L[i].id] = p.a })
       return P
     })
   }, [sujet, G]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -150,8 +153,8 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
         else for (let n = 0; n < 3; n++) { const h = dt / 3; c.va += ((but.a - c.a) * 60 - c.va * 13) * h; c.a += c.va * h; c.vro += ((but.ro - c.ro) * 70 - c.vro * 13) * h; c.ro += c.vro * h }
       }
       const v = neuf || reduit ? 1e3 : 7
-      c.r = suivre(c.r, but.r, v, dt); c.rouge = suivre(c.rouge, +centre, v * .8, dt); const k = Math.sign(but.cote), dessus = Math.abs(but.cote) > 1, l = G.largeurs[id]
-      c.lx = suivre(c.lx, dessus ? -l / 2 : k > 0 ? c.r + JEU : -c.r - JEU - l, v * 1.6, dt); c.ly = suivre(c.ly, dessus ? -k * (c.r + 3 + hauteur(etroit, id === sujet ? 1 : M.find(x => x.id === id)!.r) / 2) : 0, v * 1.6, dt)
+      c.r = suivre(c.r, but.r, v, dt); c.rouge = suivre(c.rouge, +centre, v * .8, dt); const k = Math.sign(but.cote), dessus = Math.abs(but.cote) > 1, m = M.find(x => x.id === id)!, l = largeur(G, m, lang)
+      c.lx = suivre(c.lx, dessus ? -l / 2 : k > 0 ? c.r + JEU : -c.r - JEU - l, v * 1.6, dt); c.ly = suivre(c.ly, dessus ? -k * (c.r + 3 + hauteur(etroit, m.r) / 2) : 0, v * 1.6, dt)
       c.o = suivre(c.o, (but.muet && choisi !== id) || vise === id ? 0 : 1, v, dt)
       vite = Math.max(vite, Math.abs(c.va) * c.ro, Math.abs(c.vro), Math.abs(c.r - but.r) * 9, Math.abs(c.rouge - +centre) * 200)
       let a = c.a, ro = c.ro, r = c.r

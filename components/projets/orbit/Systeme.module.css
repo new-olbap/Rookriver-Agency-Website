@@ -126,6 +126,7 @@
   .bande { height: 3.6rem; }
   .mois span { display: none; }
   .mois [data-ici] span { display: block; width: max-content; }
+  .mois li:nth-child(n + 11) { display: grid; justify-content: end; } /* novembre et décembre s'écrivent vers la gauche, sinon le bord les coupe */
   .large { display: none; }
 }
 @media (max-height: 740px) and (max-width: 899px) { .racine:not(.mini) .legende { display: none; } }

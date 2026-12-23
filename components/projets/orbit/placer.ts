@@ -4,7 +4,7 @@ export type Place = { a: number; cote: number; muet: boolean }
 export type Cadre = { x: number; y: number; l: number; h: number; cx: number; cy: number; soleil: number; textes: Boite[]; cotes: number[] }
 export type Boite = [x0: number, y0: number, x1: number, y1: number]
 export const JEU = 8
-const PAS = Math.PI / 24, MARGE = 5
+const TOUR = 2 * Math.PI, PAS = TOUR / 48, MARGE = 5
 
 /** boîte d'une goutte et de son étiquette, posée à droite (1), à gauche (-1), au-dessus (2) ou en dessous (-2) */
 export const boite = (g: Goutte, { a, cote, muet }: Place, f: Cadre): Boite => {
@@ -28,17 +28,31 @@ const gene = (b: Boite, f: Cadre, autres: Boite[]) => {
 /** G est rangé du lien le plus fort au plus faible : les plus forts choisissent d'abord, et gardent leur étiquette s'il n'y a pas la place pour tous. */
 export function placer(G: Goutte[], f: Cadre): Place[] {
   const P: Place[] = [], B: Boite[] = []
-  for (let tour = 0; tour < 4; tour++) G.forEach((g, i) => {
-    const autres = B.filter((_, j) => j !== i); let mieux = Infinity
-    const serre = (a: number) => P.reduce((c, q, j) => j === i ? c : c + Math.max(0, .5 - Math.abs(Math.atan2(Math.sin(a - q.a), Math.cos(a - q.a)))), 0) // on préfère répartir autour du centre
-    for (let k = 0; k <= 24; k++) for (const sens of k ? [k, -k] : [0]) for (const cote of f.cotes) {
-      const p = { a: g.a + sens * PAS, cote, muet: false }, cout = k * .02 + (Math.abs(cote) < 2 && cote * Math.cos(p.a) < -.15 ? .3 : 0)
-      if (cout >= mieux) continue
-      const b = boite(g, p, f), c = cout + serre(p.a) * .6 + 10 * gene(b, f, autres)
-      if (c < mieux) { mieux = c; P[i] = p; B[i] = b }
+  for (let tour = 0, avant = ''; tour < 4; tour++) {
+    G.forEach((g, i) => {
+      const autres = B.filter((_, j) => j !== i); let mieux = Infinity
+      const serre = (a: number) => P.reduce((c, q, j) => j === i ? c : c + Math.max(0, .5 - Math.abs(a - q.a - TOUR * Math.round((a - q.a) / TOUR))), 0) // on préfère répartir autour du centre
+      for (let k = 0; k <= 24; k++) for (const sens of k ? [k, -k] : [0]) for (const cote of f.cotes) {
+        const p = { a: g.a + sens * PAS, cote, muet: false }, cout = k * .02 + (Math.abs(cote) < 2 && cote * Math.cos(p.a) < -.15 ? .3 : 0) + serre(p.a) * .6
+        if (cout >= mieux) continue
+        const b = boite(g, p, f), c = cout + 10 * gene(b, f, autres)
+        if (c < mieux) { mieux = c; P[i] = p; B[i] = b }
+      }
+    })
+    const etat = P.map(p => `${p.a} ${p.cote}`).join(); if (etat === avant) break // plus rien ne bouge : le tour suivant referait le même calcul
+    avant = etat
+  }
+  // le plus fort est servi le premier : si sa place est prise, il va au plus près où son nom tient ; sinon la goutte reste seule, là où elle ne couvre le nom de personne
+  const gardees: Boite[] = [], noms: Boite[] = []
+  G.forEach((g, i) => {
+    if (gene(B[i], f, gardees)) {
+      const { a, cote } = P[i], angles = Array.from({ length: 49 }, (_, k) => a + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * PAS)
+      const seule = (p: Place) => { const b = boite(g, p, f); return 10 * gene(b, f, noms) + gene(b, f, B.slice(i + 1)) }
+      P[i] = angles.flatMap(a => f.cotes.map(cote => ({ a, cote, muet: false }))).find(p => !gene(boite(g, p, f), f, gardees))
+        ?? angles.map(a => ({ a, cote, muet: true })).reduce((x, y) => seule(y) < seule(x) ? y : x)
+      B[i] = boite(g, P[i], f)
     }
+    gardees.push(B[i]); if (!P[i].muet) noms.push(B[i])
   })
-  const gardees: Boite[] = []
-  G.forEach((g, i) => { if (gene(B[i], f, gardees)) { P[i].muet = true; B[i] = boite(g, P[i], f) } gardees.push(B[i]) })
   return P
 }

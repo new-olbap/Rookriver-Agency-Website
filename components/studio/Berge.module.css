@@ -79,7 +79,7 @@
   .berge:lang(en) .ensemble { font-size: min(6.4vw, 4.2svh); }
   .ensemble { bottom: calc(5.6rem + 13.5svh + env(safe-area-inset-bottom)); font-size: min(6.9vw, 4.2svh); line-height: .98; }
   .ensemble .ligne { display: block; }
-  .chapo, .berge:lang(en) .chapo { top: calc(3.6rem + 3.2svh + min(33.6vw, 17.9svh) + 1.2svh); width: auto; right: calc(var(--marge) + 5.6rem); font-size: 1.05rem; line-height: 1.38; }
+  .chapo, .berge:lang(en) .chapo { top: calc(3.6rem + 3.2svh + min(33.6vw, 17.9svh) + 1.2svh); width: auto; right: var(--marge); max-width: 36rem; font-size: 1.05rem; line-height: 1.38; }
   .long { display: none; }
   .court { display: block; }
   .pierre { width: auto; right: var(--marge); top: calc(3.6rem + 1.6svh); }
@@ -96,8 +96,19 @@
   .barre p { font-size: 1rem; background: none; padding: 0; margin: 0 0 .5rem; }
   .berge:not([data-etape='0']) .barre p { display: none; }
   .barre div { width: 100%; }
-  .barre button { flex: auto; padding-inline: .2rem; font-size: .84rem; white-space: nowrap; }
+  .barre button { flex: auto; padding-inline: .2rem; font-size: min(.84rem, 3.55vw); white-space: nowrap; }
 }
+/* téléphone court, ou barres du navigateur dépliées : la consigne et le commentaire laissent la place aux titres */
+@media (max-aspect-ratio: 17/20) and (max-height: 760px) {
+  .chapo, .berge:lang(en) .chapo { font-size: 1rem; line-height: 1.34; }
+  .chapo a { margin-top: 0; }
+  .berge .geste, .berge .barre p { display: none; }
+  .ensemble { bottom: calc(8.8rem + env(safe-area-inset-bottom)); }
+  .eau { top: calc(var(--by) + 1.9rem); } .pierre { top: calc(3.6rem + .4svh); }
+  .paire h2 { font-size: min(calc(var(--k) * 23vw), 14vw, calc(var(--k) * 10svh)); } .paire p { margin-top: .5rem; font-size: min(.96rem, 4vw); line-height: 1.34; }
+}
+/* encore plus court : cette précision reste écrite plus bas, dans l'équipe */
+@media (max-aspect-ratio: 17/20) and (max-height: 660px) { .manque { display: none; } }
 /* sans JavaScript, chaque paire se lit à la suite */
 :global(html:not(.js)) .berge, :global(html:not(.js)) .colle { height: auto; position: static; }
 :global(html:not(.js)) .heros { position: relative; height: 100svh; }

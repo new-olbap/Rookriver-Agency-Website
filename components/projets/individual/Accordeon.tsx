@@ -45,7 +45,7 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
     const b = boite.current!, e = m.current
     const tailler = () => {
       if (!b.isConnected) return
-      const W = b.clientWidth, H = b.clientHeight, debout = W / H < 1.15, mot = parseFloat(getComputedStyle(b).getPropertyValue('--mot')) * 16
+      const W = b.clientWidth, H = b.clientHeight, debout = W / H < 1.15 || W < 560, mot = parseFloat(getComputedStyle(b).getPropertyValue('--mot')) * 16
       const T = mesurer(NOM, b); (debout ? COUPES : [0, 10]).forEach(c => { if (c < 10) T[c] = rogner(T[c], NOM[c]); if (c && c < 10) T[c - 1] = rogner(T[c - 1], NOM[c - 1], true) })
       Object.assign(e, { W, debout, F: debout ? Math.min((H / 3 - mot) / MAJ, W / 1.1) : Math.min((H - mot) / MAJ, W / 1.15), T, vu: [] })
       b.toggleAttribute('data-debout', debout); b.style.fontSize = e.F + 'px'
