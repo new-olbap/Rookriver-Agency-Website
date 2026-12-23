@@ -1,4 +1,5 @@
 # Une fois par heure : si la dernière version a passé tous les essais et que seule sa publication a échoué, « Publier » est relancé.
+# Un échec ailleurs (réseau, machine en panne) est relancé une seule fois : s'il se répète, c'est le code qu'il faut corriger.
 # C'est aussi ce qui met le site en ligne la première fois, dans l'heure qui suit l'activation de GitHub Pages.
 name: Reprendre la publication
 
@@ -21,8 +22,8 @@ jobs:
           fi
           read -r id etat essai <<< "$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0] | "\(.id) \(.conclusion) \(.run_attempt)"')"
           ratees=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[] | select(.conclusion == "failure") | .name] | join(", ")')
-          # cinq reprises au plus : au-delà, la cause n'est pas passagère
-          if [ "$etat, $ratees" = "failure, Publier" ] && [ "$essai" -le 5 ]; then
+          [ "$ratees" = Publier ] && plafond=5 || plafond=1 # au-delà, la cause n'est pas passagère
+          if [ "$etat" = failure ] && [ "$essai" -le $plafond ]; then
             gh run rerun "$id" --failed && echo "::notice::Publication relancée"
           else
             echo "Rien à reprendre : $etat, ${ratees:-aucun échec}, essai $essai"

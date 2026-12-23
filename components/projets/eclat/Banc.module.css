@@ -34,6 +34,9 @@
 /* ---- commandes : posées sur la table, elles s'en vont avec le défilement */
 .commandes { position: absolute; inset: 0 0 auto; height: 100svh; min-height: 34rem; padding: 0 var(--marge) 2.2rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; pointer-events: none; opacity: calc(1 - var(--q, 0) * 5); }
 .commandes > * { pointer-events: auto; }
+/* elles sont déjà à l'écran : les atteindre ne fait pas défiler la page, et le champ reste visible tant qu'on y écrit */
+.commandes :is(input, button) { scroll-margin-block: 0; }
+.commandes:has(.mot input:focus) { opacity: 1; }
 /* le visiteur promène la lumière partout, même sous ces textes : une ombre de la couleur du bois les garde lisibles */
 :global(html:is([data-heure='soir'], [data-heure='nuit'])) .commandes { text-shadow: 0 0 2px #260d06, 0 0 5px #260d06, 0 0 10px #260d06, 0 0 10px #260d06, 0 0 18px #260d06; }
 .legende { width: 21rem; }
@@ -114,4 +117,19 @@
   .repli { position: absolute; inset: 0; background: linear-gradient(transparent 60%, #37190a 0); }
   .repli[data-h='jour'] { background: linear-gradient(transparent 60%, #a9997f 0); }
   .repli img { --e: calc((100svh - 246px) * 1.0647); height: var(--e); width: auto; bottom: calc(246px - var(--e) * .0872); mask: linear-gradient(#000 calc(100% - 3rem), transparent); }
+}
+/* téléphone couché : tout tient dans l'écran, les mots à gauche du flacon et les réglages à droite (optique.ts) */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) and (max-width: 1179px) {
+  .plateau, .commandes, :global(html[data-reduit]) .banc { min-height: 0; }
+  .plateau { --sol: calc(53.4svh - 4px); }
+  .commandes { flex-direction: row; justify-content: space-between; align-items: flex-end; padding-bottom: .7rem; }
+  .legende, .reglages { display: block; width: min(13rem, 24vw); }
+  .marque { position: static; width: auto; font-size: 1rem; line-height: 1.3; white-space: normal; }
+  .marque strong { display: block; }
+  .consigne { margin: .5rem 0 .2rem; min-height: 5em; font-size: 1rem; align-content: end; }
+  .lien { position: static; display: block; margin: 0; font-size: 1rem; }
+  .notes { display: block; }
+  .notes label { min-height: 2.75rem; font-size: 1.2rem; }
+  .mot:focus-within { position: relative; background: none; }
+  .mot button { padding-left: .5rem; font-size: 1rem; }
 }

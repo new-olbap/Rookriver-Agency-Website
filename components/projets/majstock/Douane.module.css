@@ -3,7 +3,7 @@
 .titre p { font-size: var(--t-chapo); line-height: 1.35; }
 .titre small { display: block; margin-top: .8rem; font-size: var(--t-petit); line-height: 1.45; }
 
-.douane { --u: min(6.4vw, 10.3svh); position: relative; isolation: isolate; overflow: clip; height: calc(var(--u) * 9.5); }
+.douane { --u: min(6.4vw, 10.3svh); position: relative; isolation: isolate; overflow: clip; height: max(var(--u) * 9.5, var(--u) * 5.45 - 8.2vw + 29rem); } /* fenêtre basse : la fiche garde sa place sous le tapis, qui monte vers la droite */
 .camera { position: absolute; inset: 0; }
 .scene { position: relative; height: 100%; font-size: var(--u); outline-offset: -4px; }
 .origine { position: absolute; left: 50%; top: 5.1em; width: 0; height: 0; }

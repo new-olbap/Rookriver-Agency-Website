@@ -1,5 +1,5 @@
-.canal { --w: clamp(19rem, 27.5vw, 27rem); --l: clamp(23rem, 32vw, 31rem); --mer: clamp(26rem, 38vw, 40rem); --pas: 2.6rem; --y0: 5.6rem; --d: clamp(16.6rem, 30svh, 21rem); position: relative; }
-.scene { position: relative; height: clamp(31rem, 57svh, 38rem); overflow: clip; border-bottom: 3px solid var(--encre); }
+.canal { --w: clamp(19rem, 27.5vw, 27rem); --l: clamp(25.5rem, 32vw, 31rem); --mer: clamp(26rem, 38vw, 40rem); --pas: 2.6rem; --y0: 5.6rem; --d: clamp(16.6rem, 30svh, 21rem); position: relative; }
+.scene { position: relative; height: clamp(33rem, 57svh, 38rem); overflow: clip; border-bottom: 3px solid var(--encre); }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .piste { position: absolute; inset: 0; overflow: auto hidden; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
 .piste:active { cursor: grabbing; }
@@ -45,13 +45,17 @@ p.marque { margin-top: .7rem; }
 .mer .gros { font-size: clamp(1.9rem, 2.8vw, 2.8rem); }
 .mer :is(a, button) { margin-right: 1.2rem; display: inline-flex; align-items: center; min-height: 2.75rem; pointer-events: auto; text-decoration: underline; text-underline-offset: .3em; }
 
-.lettre { position: absolute; z-index: 1; left: var(--marge); top: 1rem; width: calc(var(--l) - var(--marge) - 3.4rem); display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .9rem; align-content: start; padding: 1rem 1.2rem 1rem; background: var(--ecume); color: var(--encre); font-size: var(--t-petit); cursor: auto; clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 0 100%); }
+.lettre { position: absolute; z-index: 1; left: var(--marge); top: 1rem; width: calc(var(--l) - var(--marge) - 3.4rem); max-height: calc(100% - 2rem); display: grid; grid-template: auto auto auto minmax(4.2rem, 1fr) / 1fr 1fr; gap: .55rem .9rem; align-content: start; padding: 1rem 1.2rem 1rem; background: var(--ecume); color: var(--encre); font-size: var(--t-petit); cursor: auto; clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 0 100%); }
 .lettre h3 { grid-column: 1 / -1; font-size: 1.6rem; }
 .lettre > p, .nom, .message { grid-column: 1 / -1; }
 .lettre > p { line-height: 1.35; }
+/* en erreur, l'introduction laisse sa rangée au message d'alerte */
+.lettre:has([role='alert']) { grid-template-rows: auto auto minmax(4.2rem, 1fr); > h3 + p { display: none; } }
 .lettre label { display: grid; gap: .1rem; }
 .lettre input, .lettre textarea { width: 100%; min-height: 2.75rem; padding: .3rem .6rem; border: 0; border-bottom: 2px solid var(--encre); border-radius: 0; background: #e2eae6; font-size: 1rem; line-height: 1.4; }
-.lettre textarea { height: 7.6rem; resize: none; }
+/* le message cède la hauteur qui manque : la carte tient toujours dans son cadre */
+.lettre .message { display: flex; flex-direction: column; min-height: 0; }
+.lettre textarea { flex: 0 1 7.6rem; resize: none; }
 .lettre :focus-visible { outline-offset: -1px; }
 .lettre [aria-invalid='true'] { border-bottom: 4px solid #8a2f12; }
 .erreur { color: #7a260d; font-weight: 600; }
@@ -106,8 +110,7 @@ p.marque { margin-top: .7rem; }
 @media (max-width: 860px) {
   .canal { --w: 84vw; --l: 100vw; --mer: 96vw; --pas: 1.8rem; --d: 20.5rem; --y0: 6.6rem; }
   .scene { height: 33rem; }
-  .lettre { width: calc(100vw - var(--marge) * 2 - 1.2rem); top: .6rem; }
-  .lettre textarea { height: 7.4rem; }
+  .lettre { width: calc(100vw - var(--marge) * 2 - 1.2rem); top: .6rem; max-height: calc(100% - 1.2rem); }
   .bassin h3 { font-size: 1.25rem; }
   /* avec la scène, tout sauf le capot tient au-dessus de la barre fixe */
   .barre { gap: .6rem; padding-block: .6rem .4rem; }

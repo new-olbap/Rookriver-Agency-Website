@@ -203,7 +203,7 @@
   .colonnesCiel { flex-direction: column; height: auto; } .colonnesCiel button { flex: none; height: 4.6rem; flex-direction: row; align-items: start; padding-block: .6rem; transition: height .8s var(--riviere); } .colonnesCiel button[aria-pressed='true'] { height: 11rem; }
   .ecran { aspect-ratio: 10 / 8; border-radius: 24% 24% 40% 40% / 16% 16% 30% 30%; } .heureBord { left: 10%; top: 9%; } .reste { top: 9%; } .allure { font-size: 27vw; bottom: 11%; } .ecran svg { top: 34%; height: 66%; }
   .courbe text { font-size: 28px; } .courbe .dit { font-size: 34px; }
-  .nuit { height: 200svh; } .nuit p { font-size: 15vw; } .passage { width: 150vw; }
+  .nuit { height: 200svh; } .nuit p { font-size: min(15vw, 24svh); } .passage { width: 150vw; }
   .grand { display: none; } .petit { display: block; }
   .large { position: relative; display: grid; gap: .8rem; padding-top: 4.5rem; } .large .nomTel { position: relative; inset: auto; font-size: 11vw; margin-bottom: -1.2rem; font-variation-settings: 'wdth' calc(60 + var(--v) * 90), 'wght' 800; transform-origin: 50% 100%; }
   .capot dl div { grid-template-columns: minmax(0, 1fr); }

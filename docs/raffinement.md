@@ -451,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-206 corrections.
+219 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -659,5 +659,18 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | Accueil, téléphone couché | Les textes de Rook et de River, la dernière question et les étapes étaient coupés en bas ; le lien vers les créations était caché sous l’eau. | Tout se lit, jusqu’au plus petit téléphone. |
 | /creations/maison-aube, téléphone couché | Les deux téléphones de la page faisaient 640 px de large. | Ils gardent une taille de téléphone, et les deux se voient ensemble. |
 | /creations/eclat, téléphone couché | Le mot dessiné par la lumière débordait, et sa légende était coupée. | Le mot, le réglage et la légende tiennent dans l’écran. |
+| /creations/eclat, ouverture, téléphone couché | Le choix des notes et le champ « Votre mot » restaient sous l’écran, et le mot de lumière était coupé. | Les mots sont à gauche du flacon, les réglages à droite, et le mot de lumière se lit en entier. |
+| /creations/orbit, téléphone couché | Le haut de l’orbite et la réponse sortaient de l’écran, sans jamais y revenir. | L’orbite occupe la droite sur toute la hauteur ; la réponse, les boutons et la courbe sont à gauche. |
+| /intelligence-artificielle, la nuit, téléphone couché | Les façades et les noms des commerces restaient sous l’écran, et les messages, presque aussi larges que lui, n’y tenaient jamais en entier. | Chaque façade est à côté de son message : toute la rue se voit. |
+| /creations/orbit, « Douze chiffres, douze cases », téléphone couché | La dernière rangée de cases passait sous l’écran. | Les mots à gauche, les douze chiffres à droite. |
+| /tarifs, téléphone couché | Le bassin couvrait presque tout l’écran : il restait une fente de 45 pixels pour cocher les blocs. | Le bassin est à gauche, les blocs et le total à droite : on voit l’eau monter en cochant. |
+| /, les deux portes, téléphone couché | La liste des métiers s’arrêtait à « Consultant » : les sept suivants étaient coupés, et introuvables. | Quatre rangées au plus : les dix-neuf choix se voient d’un coup. |
+| /, les deux portes, téléphone debout | Barres du navigateur dépliées, « Startup » et « Indépendant » restaient sous la rangée de boutons. | Les rangées se resserrent : les douze métiers se voient ensemble. |
+| /automatisations, la demande, sur ordinateur portable | La carte dépassait de son cadre : « une urgence, un message flou » était coupé en deux. | La zone du message cède la hauteur qui manque : la carte reste entière, même quand une erreur s’affiche. |
+| /automatisations, l’ouverture, au téléphone | Au premier coup de pouce, « Tournez la vanne » passait sur la phrase d’à côté. | La phrase descend avec la roue : elles ne se croisent plus. |
+| /automatisations, les neuf tâches, téléphone couché | Des lettres de 9 pixels, pour que tout tienne. | Une rangée par tâche, en lettres de 15 pixels. |
+| /creations/majstock, sur ordinateur portable | Sous 730 pixels de haut, le tapis roulant passait devant le titre de la fiche et ses deux flèches. | La fiche garde sa place sous le tapis, quelle que soit la fenêtre. |
+| /creations/velocity, la nuit, téléphone couché | La dernière ligne de la phrase passait sous l’écran. | Les lettres se règlent aussi sur la hauteur. |
+| /, les écluses, téléphone couché | La fin de « Vous suivez le chantier… » passait sous l’écran. | Le texte prend toute sa colonne et tient en deux lignes. |
 | Toutes les pages, mode « contraste élevé » de Windows | On ne voyait plus quel choix était sélectionné. | Un contour l’entoure. |
 | Toutes les pages, à l’impression | L’en-tête et la barre du bas se répétaient par-dessus chaque feuille. | Ils ne s’impriment plus. |

@@ -84,7 +84,7 @@
 .capot dt { font-weight: 700; font-stretch: 118%; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.025em; color: var(--fort); }
 .capot dd { max-width: 40em; font-size: 1.12rem; line-height: 1.5; }
 
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) {
   .fige { padding-block: 1.6rem 6.6rem; gap: 1.4rem; min-height: 34rem; }
   .avant, .apres, .annee header, .caractere .mots, .poche, .deux { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; align-items: start; }
   .fige > div > p:last-child { font-size: 1rem; line-height: 1.4; }
@@ -114,6 +114,13 @@
   .petit { display: block; }
   .capot dl { margin-top: 2rem; }
   .capot dl > div { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+}
+/* téléphone couché : les mots à gauche, les douze chiffres à droite, pour que la dernière rangée reste à l'écran */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .fige { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem; min-height: 0; padding-block: 1rem 2.6rem; }
+  .avant, .apres { align-self: center; }
+  .fige :is(h2, .titre) { font-size: 1.7rem; }
+  .fige > div > p:last-child { font-size: .95rem; }
 }
 :global(html[data-reduit]) .cases { height: auto; } :global(html[data-reduit]) .fige { position: relative; } :global(html[data-reduit]) .avant { display: none; }
 @media (prefers-reduced-motion: reduce) { :global(html:not(.js)) .cases { height: auto; } :global(html:not(.js)) .fige { position: relative; } :global(html:not(.js)) .avant { display: none; } }

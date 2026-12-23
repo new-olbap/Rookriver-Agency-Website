@@ -247,7 +247,7 @@ export function Systeme({ lang, famille, children, mini = false }: { lang: Lang;
         {!mini && <div className={s.enseigne}><Enseigne lang={lang} actif={pret && !vivant} /></div>}
         <svg className={s.traits} aria-hidden="true">
           {G && B && <>
-            <clipPath id={`${uid}c`}><rect width={G.W} height={G.zone.y + G.zone.h} /></clipPath>
+            <clipPath id={`${uid}c`}><rect x={2 * G.cx - G.W} width={2 * (G.W - G.cx)} height={G.zone.y + G.zone.h} /></clipPath>
             <g className={s.echelle} clipPath={G.etroit ? `url(#${uid}c)` : undefined}>
               <circle cx={G.cx} cy={G.cy} r={G.R1} /><circle className={s.seuil} cx={G.cx} cy={G.cy} r={rho(SEUIL)} />
               {textes!.map(([t, r], i) => <g key={i}>

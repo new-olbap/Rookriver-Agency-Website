@@ -84,7 +84,7 @@
 @media (max-width: 1100px) and (min-width: 861px) { :global(html:lang(en)) .bassin { --corps: min(6.2vw, 16.5svh); } }
 
 /* Au téléphone : le titre au-dessus, le bassin collé en haut, le quai défile dessous et les blocs se tirent vers le haut. */
-@media (max-width: 860px) {
+@media (max-width: 860px) and (min-height: 481px), (max-width: 860px) and (max-aspect-ratio: 1/1) {
   .bassin { display: block; padding-top: 5rem; }
   .titre { position: static; padding-inline: var(--marge); font-size: min(14.6vw, 7rem); line-height: .86; }
   .titre > span > span:last-child { margin: 0; }
@@ -111,7 +111,21 @@
   .barre { display: none; }
 }
 @media (min-width: 600px) and (max-width: 860px) { .titre { font-size: 10.2vw; } }
-@media (max-width: 599px) { :global(html:lang(en)) .titre { font-size: 13.4vw; } }
+@media (max-width: 599px) and (min-height: 481px) { :global(html:lang(en)) .titre { font-size: 13.4vw; } }
+/* Téléphone couché : comme sur ordinateur, le bassin à gauche et les blocs à droite ; le titre passe au-dessus, sur une ligne, et laisse toute la hauteur à l'eau. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .bassin { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); padding-top: 5rem; }
+  .titre { position: static; grid-column: 1 / -1; padding-inline: var(--marge); font-size: min(6vw, 14svh); }
+  .titre > span { display: flex; gap: .3em; }
+  .titre > span > span:last-child { margin: 0; }
+  .scene { min-height: 0; margin-top: 1rem; }
+  .cavite { --mur: 12; left: 5.4rem; right: 5.3rem; top: 1.4rem; bottom: 1.5rem; }
+  .filet { left: calc(100% + .9rem); width: 4rem; bottom: calc(44% + 2.4rem); font-size: .95rem; line-height: 1.2; text-wrap: initial; }
+  .vide { font-size: 1.05rem; inset-inline: 4%; }
+  .quai { padding: 1.4rem var(--marge) 4rem 1rem; }
+  .tete { min-height: 0; }
+  .fois strong { font-size: 1.6rem; white-space: normal; }
+}
 /* sans JavaScript, rien ne se verse : il reste une liste de prix */
 :global(html:not(.js)) :is(.scene, .offres, .annonce, .reglages, .atelier > p, .lingot input) { display: none; }
 :global(html:not(.js)) .lingot label { grid-template-columns: 1fr; cursor: auto; }

@@ -89,6 +89,35 @@ test('sur un petit téléphone, chaque question du configurateur montre ses rép
   }
 })
 
+test('dans une fenêtre basse, rien n’est coupé : portes de l’accueil, tarifs, Éclat, la demande', async ({ page }, { project }) => {
+  test.skip(project.name !== 'telephone', 'téléphone')
+  // un panneau collé, ou un cadre plus haut que l'écran, cache des réglages sans qu'aucune capture ne le montre
+  const caches = (quoi: string, amener = false) => page.locator(quoi).evaluateAll((E, amener) => E.map(e => e.closest('label') ?? e).filter(e => {
+    if (amener) e.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const r = e.getBoundingClientRect()
+    return !e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+  }).length, amener)
+  for (const [width, height] of [[390, 664], [844, 390]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('./')
+    const portes = page.locator('[aria-labelledby=portes-titre]')
+    await expect(portes.locator('li a')).toHaveCount(19)
+    await portes.evaluate((e: HTMLElement) => scrollTo({ top: e.offsetTop + (e.offsetHeight - innerHeight) * .7, behavior: 'instant' }))
+    await expect.poll(() => caches('[aria-labelledby=portes-titre] li a')).toBe(0)
+  }
+  await page.goto('./tarifs')
+  await page.addStyleTag({ content: 'main * { pointer-events: auto !important }' }) // le bassin laisse passer le doigt, pas le regard
+  expect(await page.locator('main li input[type=checkbox]').count()).toBeGreaterThan(10)
+  await expect.poll(() => caches('main li input[type=checkbox]', true)).toBe(0)
+  await page.goto('./creations/eclat')
+  await expect(page.locator('input[name=note]')).toHaveCount(3)
+  await expect.poll(() => caches('input[name=note], fieldset:has(input[name=note]) ~ form input')).toBe(0)
+  // un portable de 1366 × 768, barres du navigateur ôtées
+  await page.setViewportSize({ width: 1366, height: 620 })
+  await page.goto('./automatisations')
+  await expect.poll(() => page.locator('#demande').evaluate(e => Math.max(e.getBoundingClientRect().bottom - e.closest('[role=region]')!.getBoundingClientRect().bottom, e.scrollHeight - e.clientHeight - 1))).toBeLessThanOrEqual(0)
+})
+
 test('la demande de devis dit la vérité quand rien n’est branché', async ({ page }) => {
   test.skip(statique, 'sans serveur, la demande s’emporte : essai suivant')
   await page.goto('./configurateur?etape=projets')

@@ -61,6 +61,13 @@
   .quarts li p { margin-top: .7rem; }
   .quarts li:nth-child(even) { margin-left: 0; }
 }
+/* téléphone couché : une rangée par tâche, comme sur ordinateur, sans descendre sous une taille lisible */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .cadre { padding-top: 3.2rem; --h: calc(100svh - 3.2rem); }
+  .eau { inset: 3.2rem 0 0; }
+  .cadre li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
+  .cadre strong { font-size: .9375rem; line-height: 1.05; }
+}
 /* mouvement réduit ou sans script : les deux textes côte à côte, rien à faire défiler */
 @media (scripting: none) { .souvent, .cadre, .cadre ul { height: auto; } .cadre { position: static; } .eau { display: none; } .cadre li { grid-template-columns: 1.4fr 5fr 4fr; padding-block: .8rem; } .sec em { position: static; width: auto; height: auto; clip-path: none; font-style: normal; } .garder { --l: 1; } }
 :global([data-reduit]) :is(.souvent, .cadre, .cadre ul) { height: auto; }

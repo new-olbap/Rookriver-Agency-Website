@@ -68,7 +68,8 @@
   .commande { left: var(--marge); bottom: calc(5.4rem + 1svh + env(safe-area-inset-bottom)); }
   .conduite { width: 100vw; opacity: 0; }
   .etat { left: calc(100% + 1.1rem); top: 0; bottom: auto; translate: none; max-width: calc(100vw - var(--r) - var(--marge) * 2 - 1.1rem); font-size: 1rem; text-align: left; }
-  .dit { left: calc(var(--marge) + var(--r) + 1.1rem); right: var(--marge); width: auto; bottom: calc(5.4rem + 1svh + env(safe-area-inset-bottom)); }
+  /* le texte descend avec la roue, sinon la consigne lui passe dessus */
+  .dit { left: calc(var(--marge) + var(--r) + 1.1rem); right: var(--marge); width: auto; bottom: calc(5.4rem + 1svh + env(safe-area-inset-bottom)); translate: 0 calc(var(--p) * 30svh); }
   .long, .actions { display: none; }
   .court { display: block; font-size: 1rem; line-height: 1.36; }
   .prix { display: none; }

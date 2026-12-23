@@ -131,6 +131,36 @@
 }
 @media (max-height: 740px) and (max-width: 899px) { .racine:not(.mini) .legende { display: none; } }
 @media (max-height: 780px) and (min-width: 900px) { .legende { display: none; } .bande { height: 4.4rem; } .lecture { min-height: 12rem; } }
+/* téléphone couché : l'orbite à droite sur toute la hauteur, les mots et la courbe à gauche, dans la partie du cadre qui reste à l'écran */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .racine:not(.mini) {
+    .outil { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 1.5rem; padding: calc(35rem - 100svh + 1rem) var(--marge) .6rem; }
+    .zone { grid-area: 1 / 2 / span 2; }
+    .texte { align-self: start; gap: .5rem; }
+    .consigne { font-size: 1.4rem; }
+    .lecture { min-height: 0; padding: 0; border: 0; font-size: 1rem; line-height: 1.35; }
+    :is(.sujet, .r, .exemple) { display: none; }
+    .actions { position: static; justify-content: start; gap: 0 1rem; }
+    .actions button { font-size: .94rem; }
+    .plein { padding-inline: 1rem; }
+    .pied { grid-column: 1; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: 0; }
+    .bande { height: 3.4rem; justify-self: stretch; }
+    .cle { gap: .4rem; font-size: .94rem; white-space: nowrap; }
+    .cle i { flex: none; width: 1rem; }
+    .cle i:not(:first-child) { margin-left: .3rem; }
+    .pied button { font-size: .94rem; }
+    .mois { justify-self: stretch; }
+    .mois span { display: none; }
+    .mois [data-ici] span { display: block; width: max-content; }
+    .mois li:nth-child(n + 11) { display: grid; justify-content: end; }
+    .scene[data-tableau] .outil { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+    .scene[data-tableau] .actions { flex-wrap: wrap; }
+    .scene[data-tableau] .pied { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    .tableau { font-size: .9rem; }
+    .tableau :is(td, th) { height: 1.75rem; }
+    .tableau .large { display: none; }
+  }
+}
 .mini { height: 100%; --marge: 22px; }
 .mini .outil { padding-bottom: 5.4rem; padding-top: 2.4rem; }
 .mini .actions { bottom: 1.5rem; }

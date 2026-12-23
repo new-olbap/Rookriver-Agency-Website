@@ -8,7 +8,8 @@ export const SERRE = 1180
 export type Cadre = { w: number; h: number; f: number; cx: number; cy: number; y: number; z: number }
 /** `plonge` (0 à 1) avance l'appareil jusqu'au contact du verre. */
 export function cadrer(w: number, h: number, cx = 0, plonge = 0): Cadre {
-  const debout = w < 860 && h > w, [avant, marge] = debout ? [10.8, 246] : w < SERRE ? [12.6, 96] : [13.5, 0]
+  const debout = w < 860 && h > w, couche = h <= 480 && w < SERRE // téléphone couché : les commandes sont de chaque côté du flacon
+  const [avant, marge] = debout ? [10.8, 246] : couche ? [12.6, 4] : w < SERRE ? [12.6, 96] : [13.5, 0]
   const f = Math.min(1.47 * h, 2.4 * w, debout ? 1.565 * (h - marge) : Infinity) // au téléphone, le flacon tient entre l'en-tête et les commandes, même barres du navigateur dépliées
   const q = plonge * plonge * (3 - 2 * plonge)
   return { w, h, f: f * (1 + q * .25), cx: cx * (1 - q), cy: (marge - h / 2 + f * Y0 / (Z0 - avant)) * (1 - q), y: Y0 + (4.4 - Y0) * q, z: Z0 + (9 - Z0) * q }
