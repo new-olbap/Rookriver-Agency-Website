@@ -56,7 +56,9 @@
 :global(html.js:not([data-reduit])) {
   & .potence { display: block; }
   & .toile { display: block; position: sticky; top: 0; width: 100%; height: 100svh; margin-bottom: -100svh; }
-  & .niveau, & .fond { position: relative; background: none; }
+  /* chaque étage garde son fond, sous la toile : le texte se lit déjà quand le code tarde à arriver */
+  & .niveau { position: static; }
+  & .fond { background: none; }
   & .niveau:first-of-type { padding-top: 12vh; }
   /* le bout de ligne qui traverse la surface, par-dessus la vague */
   & .eau::before { content: ''; position: absolute; z-index: 2; left: calc(80% - 1.2px); top: -8rem; width: 2.4px; height: 12rem; background: #4a3a20; }

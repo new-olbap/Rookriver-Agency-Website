@@ -48,7 +48,7 @@ export function Exemple({ lang, style }: { lang: Lang; style: Direction }) {
   const [ouvert, setOuvert] = useState(false), ref = useRef<HTMLDivElement>(null)
   return (
     <figure className={s.exemple}>
-      <div ref={ref} className={s.page} data-style={style} data-ouvert={ouvert || undefined} style={{ '--x': .5, '--y': .5 } as CSSProperties}
+      <div ref={ref} className={s.page} data-style={style} data-ouvert={ouvert || undefined} style={{ '--x': style === 'minimaliste' ? .8 : .5, '--y': .5 } as CSSProperties}
         onPointerMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--x', ((e.clientX - r.left) / r.width).toFixed(3)); e.currentTarget.style.setProperty('--y', ((e.clientY - r.top) / r.height).toFixed(3)) }}>
         <i className={s.fondA} /><i className={s.fondB} />
         <p className={s.enseigne}>{exemple.enseigne[lang]}</p>

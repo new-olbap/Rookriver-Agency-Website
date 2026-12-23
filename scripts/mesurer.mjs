@@ -1,5 +1,6 @@
 // Mesure chaque page et écrit un tableau Markdown (celui de docs/performance.md) : poids, affichage, travail par image, mémoire.
 // Usage, après « npm run build » et « npm start » : node scripts/mesurer.mjs [largeurxhauteur] [adresses…]   ex. node scripts/mesurer.mjs 390x844 / /tarifs
+// CLS : la pire série de sauts, cinq secondes au plus et moins d'une seconde entre deux, comme Google le compte.
 // BASE=adresse du site · QUALITE=cinema, equilibre ou performance · LENT=4 ralentit le processeur, comme un téléphone moyen
 import { execSync } from 'node:child_process'
 import { chromium } from 'playwright'
@@ -14,7 +15,7 @@ for (const page of pages) {
   try {
     const c = await b.newContext({ viewport: { width, height }, isMobile: tel, hasTouch: tel, deviceScaleFactor: tel ? 3 : 1 }), p = await c.newPage(), cdp = await c.newCDPSession(p), r = {}
     let phase = 0
-    await p.addInitScript(() => { const m = window.mesure = { lcp: 0, cls: 0, n: 0 }; new PerformanceObserver(l => { for (const e of l.getEntries()) m.lcp = e.startTime }).observe({ type: 'largest-contentful-paint', buffered: true }); new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) m.cls += e.value }).observe({ type: 'layout-shift', buffered: true }) })
+    await p.addInitScript(() => { const m = window.mesure = { lcp: 0, cls: 0, n: 0, debut: -1e9, fin: -1e9, somme: 0 }; new PerformanceObserver(l => { for (const e of l.getEntries()) m.lcp = e.startTime }).observe({ type: 'largest-contentful-paint', buffered: true }); new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { const t = e.startTime; if (t - m.fin > 1000 || t - m.debut > 5000) { m.debut = t; m.somme = 0 } m.fin = t; m.somme += e.value; m.cls = Math.max(m.cls, m.somme) } }).observe({ type: 'layout-shift', buffered: true }) })
     await cdp.send('Network.enable'); await cdp.send('Performance.enable', { timeDomain: 'threadTicks' })
     cdp.on('Network.requestWillBeSent', e => { r[e.requestId] = { u: e.request.url, phase, o: 0 } })
     cdp.on('Network.loadingFinished', e => { if (r[e.requestId]) r[e.requestId].o = e.encodedDataLength })

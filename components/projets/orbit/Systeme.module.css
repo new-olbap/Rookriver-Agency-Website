@@ -38,7 +38,9 @@
 .scene[data-tableau] .corps { visibility: hidden; }
 /* sans WebGL, la goutte est dessinée ici */
 .scene[data-repli] .corps button { opacity: 1; }
+/* mêmes places que dans le calcul de Systeme.tsx : l'enseigne ne saute pas quand le code arrive */
 .scene { --hq: min(66svh, 44vw); }
+@media (max-width: 899px) { .scene { --hq: min(100svh - 410px, 95vw); --sx: 55%; --sy: calc(50% + 110px + var(--hq) * .405); } }
 .enseigne { position: absolute; inset: 0; pointer-events: none; opacity: calc(1 - var(--p, 0) * 4); visibility: hidden; }
 .enseigne > * { left: var(--sx, 78%); top: var(--sy, 76.5%); }
 .scene[data-repli] .enseigne, :global(html:not(.js)) .enseigne { visibility: visible; }

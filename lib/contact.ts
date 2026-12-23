@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import type { L, Lang } from './i18n'
 
+// la politique de sécurité du site interdit le code fabriqué à la volée, que zod essaie sans cela
+z.config({ jitless: true })
+
 export const sujets = {
   question: { fr: 'Juste laisser un message', en: 'Just leave a message' },
   projet: { fr: 'J’ai un projet', en: 'I have a project' },

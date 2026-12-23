@@ -48,7 +48,8 @@
   & .dalle[data-ici] h2 { font-variation-settings: 'EROS' 0; }
   & .couronne { position: absolute; left: 0; top: 0; width: var(--couronne); visibility: hidden; will-change: transform; }
   & .noms { position: absolute; z-index: 1; inset: 0; margin: 0; display: block; pointer-events: none; }
-  & .noms a { position: absolute; left: 0; top: 0; pointer-events: auto; box-shadow: 0 .1rem .5rem rgb(14 44 37 / .22); }
+  /* invisibles tant que la boucle ne les a pas posées sur leur puits */
+  & .noms a { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: auto; box-shadow: 0 .1rem .5rem rgb(14 44 37 / .22); }
   /* le liquide du projet s'écarte en rond quand on arrive au-dessus */
   & .puits i { display: block; position: absolute; inset: 0; --b: calc(var(--ouvert, 0) * 80%); background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / .34), transparent 34%), var(--fond-p);
     -webkit-mask: radial-gradient(circle, transparent calc(var(--b) - 1%), #000 var(--b), rgb(0 0 0 / .45) calc(var(--b) + 5%), #000 calc(var(--b) + 11%)); mask: radial-gradient(circle, transparent calc(var(--b) - 1%), #000 var(--b), rgb(0 0 0 / .45) calc(var(--b) + 5%), #000 calc(var(--b) + 11%)); pointer-events: none; }

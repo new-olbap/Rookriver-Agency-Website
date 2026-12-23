@@ -2,7 +2,7 @@
 .dit { position: relative; max-width: 46rem; }
 .titre { white-space: nowrap; }
 .texte { margin-top: 1.6rem; max-width: 27rem; }
-.forme { position: absolute; left: .04em; z-index: 1; top: 0; translate: 0 calc(-100% - 42px); font: 400 clamp(2.4rem, 7.4cqi, 6.4rem)/.8 var(--affiche); letter-spacing: -.05em; color: var(--bronze); }
+.forme { position: absolute; left: .04em; z-index: 1; top: 0; translate: 0 calc(-100% - 42px + .3em); font: 400 clamp(2.4rem, 7.4cqi, 6.4rem)/1.4 var(--affiche); letter-spacing: -.05em; color: var(--bronze); }
 .piece { container-type: inline-size; position: absolute; inset: auto var(--marge) 0; height: 100%; pointer-events: none; }
 /* l'empreinte de la page à pleine largeur : la place perdue en largeur est regagnée en hauteur */
 .piece::before { content: ''; position: absolute; inset: auto 0 0; height: var(--h0, 0); background: repeating-linear-gradient(-45deg, var(--creux) 0 10px, transparent 10px 20px); }
@@ -20,7 +20,8 @@
 .tete b { margin-right: auto; font: 400 1.15rem/1.1 var(--affiche); }
 .tete span { display: none; }
 .tete button:hover { text-decoration: underline; text-underline-offset: .3em; }
-.gros { font: 400 1.9rem/.98 var(--affiche); letter-spacing: -.035em; text-wrap: balance; }
+/* la lettre dépasse sa ligne de .21em : sans ce rattrapage, changer de corps déplacerait le texte, et chaque image compterait comme un saut */
+.gros { padding-top: .21em; margin-bottom: -.21em; translate: 0 -.21em; font: 400 1.9rem/.98 var(--affiche); letter-spacing: -.035em; text-wrap: balance; }
 .pain { width: 100%; aspect-ratio: 8 / 5; align-self: end; }
 .action { padding: 0 1.1rem; margin-top: .9rem; background: var(--ecume); color: var(--encre); font: 400 1rem/1.1 var(--affiche); }
 .horaires { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--riviere); }

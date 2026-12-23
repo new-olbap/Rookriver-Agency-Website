@@ -29,7 +29,7 @@
 .accroche span { display: inline-block; white-space: pre; transition: translate .35s var(--riviere), rotate .35s var(--riviere); }
 .horaires { min-height: 1.7rem; font-size: .9375rem; margin-bottom: .4rem; }
 .fondA, .fondB { position: absolute; z-index: -1; pointer-events: none; }
-/* minimaliste : un seul trait, qui suit la main */
+/* minimaliste : un seul trait, qui suit la main ; au repos il se tient à droite du texte */
 .page[data-style='minimaliste'] .accroche { font-size: clamp(1.2rem, 1.6vw, 1.6rem); }
 .page[data-style='minimaliste'] .fondA { top: 0; bottom: 0; width: 1px; left: calc(var(--x) * 100%); background: #111; }
 .page[data-style='minimaliste'] button { border-width: 0 0 1px; padding-inline: 0; }

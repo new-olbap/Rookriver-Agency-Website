@@ -25,13 +25,11 @@
   .dit { width: 100%; padding-block: 1.8rem .6rem; }
   .dit h2 { font-size: 11.6vw; }
   .dit p { font-size: 1.05rem; }
-  .temps label { grid-template-columns: 1fr auto; }
+  .temps label { grid-template-columns: 1fr; }
   .temps strong { min-width: 0; font-size: 1.1rem; }
-  .temps input { grid-column: 1 / 3; }
   .couleurs { display: block; height: auto; }
   .couleurs li { box-shadow: inset 0 1px rgb(143 195 177 / .3); }
-  .couleurs button { flex-direction: row; align-items: center; gap: .8rem; min-height: 2.9rem; padding: .3rem var(--marge); }
-  .couleurs li[data-la] button { min-height: 3.6rem; }
+  .couleurs button { flex-direction: row; align-items: center; gap: .8rem; min-height: 3.6rem; padding: .3rem var(--marge); }
   .couleurs b { font-size: 1.15rem; }
   .couleurs button:disabled span { writing-mode: horizontal-tb; margin: 0; }
   .hex { margin: 0 0 0 auto; }

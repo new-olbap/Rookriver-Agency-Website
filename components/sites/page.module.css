@@ -7,6 +7,8 @@
 .teteCours { padding-inline: var(--marge); margin-bottom: clamp(3rem, 6vw, 7rem); } .teteCours p { max-width: 25em; margin: 2rem 0 0 auto; }
 .fin { overflow-x: clip; padding-block: clamp(5rem, 8vw, 9rem) clamp(9rem, 14vw, 15rem); }
 .teteFin { padding-inline: var(--marge); max-width: 62rem; margin-bottom: clamp(2.4rem, 4vw, 5rem); } .teteFin p { margin-top: 1.4rem; max-width: 26em; }
-.attente { min-height: 68rem; padding: 14rem var(--marge) 0; } .attente i { display: block; margin-left: auto; width: 74%; height: 44rem; background: linear-gradient(var(--encre) 38px, var(--creux) 0); }
-@media (max-width: 860px) { .attente { padding-inline: 0; } .attente i { width: 100%; height: 36rem; } }
+/* la hauteur de l'atelier, mesurée : quand il arrive, la suite de la page ne bouge pas */
+.attente { min-height: calc(min(76svh, 47rem) + 43rem); padding: 14rem var(--marge) 0; } .attente i { display: block; margin-left: auto; width: 74%; height: 44rem; background: linear-gradient(var(--encre) 38px, var(--creux) 0); }
+@media (max-width: 860px) { .attente { min-height: 109rem; padding-inline: 0; } .attente i { width: 100%; height: 36rem; } }
+@media (max-width: 599px) { .attente { min-height: 84rem; } }
 @media (scripting: none) { .attente { display: none; } }
