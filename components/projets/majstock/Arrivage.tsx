@@ -18,13 +18,13 @@ export function Arrivage({ lang }: { lang: Lang }) {
       <div className={s.onglets} role="group" aria-label={fr ? 'Onglets du classeur' : 'Workbook sheets'}>{['Infos', 'Stock'].map((o, i) => <button key={o} type="button" aria-pressed={onglet === i} onClick={() => setOnglet(i)}>{o}</button>)}</div>
       {onglet ? <table>
         <tbody>
-          <tr className={s.perdu}><td>1</td><td colSpan={3}>Stock disponible au 08/12/2026</td></tr>
-          <tr className={s.perdu}><td>2</td><td colSpan={3} /></tr>
-          <tr><td>3</td><th scope="col">Code article</th><th scope="col">Désignation</th><th scope="col">Stock dispo</th></tr>
+          <tr className={s.perdu}><th scope="row">1</th><td colSpan={3}>Stock disponible au 08/12/2026</td></tr>
+          <tr className={s.perdu}><th scope="row">2</th><td colSpan={3} /></tr>
+          <tr><th scope="row">3</th><th scope="col">Code article</th><th scope="col">Désignation</th><th scope="col">Stock dispo</th></tr>
           {LIGNES.map(i => { const l = fournisseur[i]
-            return <tr key={i} data-note={i in NOTES || undefined}><td>{i + 4}</td><td>{l.ref}</td><td>{l.nom}</td><td><span className={s.cel}>{l.qte}{NOTES[i] && <span className={s.note}>{NOTES[i][lang]}</span>}</span></td></tr> })}
+            return <tr key={i} data-note={i in NOTES || undefined}><th scope="row">{i + 4}</th><td>{l.ref}</td><td>{l.nom}</td><td><span className={s.cel}>{l.qte}{NOTES[i] && <span className={s.note}>{NOTES[i][lang]}</span>}</span></td></tr> })}
         </tbody>
-      </table> : <table><tbody>{['Maison Nordique, espace professionnel', 'Fichier de stock envoyé chaque lundi.', '', 'Les quantités sont données à titre indicatif.'].map((t, i) => <tr key={i} className={s.perdu}><td>{i + 1}</td><td>{t}</td></tr>)}</tbody></table>}
+      </table> : <table><tbody>{['Maison Nordique, espace professionnel', 'Fichier de stock envoyé chaque lundi.', '', 'Les quantités sont données à titre indicatif.'].map((t, i) => <tr key={i} className={s.perdu}><th scope="row">{i + 1}</th><td>{t}</td></tr>)}</tbody></table>}
       <figcaption>{fr ? 'Extrait du classeur de démonstration, fournisseur imaginaire. L’outil saute les lignes de titre et choisit l’onglet Stock.' : 'Extract from the demo workbook, imaginary supplier. It is in French, like the real tool: “sur commande” means “on order”.'}</figcaption>
     </figure>
     <div className={s.lire}>

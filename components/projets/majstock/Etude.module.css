@@ -27,9 +27,9 @@
 .classeur table { width: 100%; border-collapse: collapse; border: 2px solid var(--encre); font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.3; white-space: pre; }
 .classeur :is(td, th) { border: 1px solid rgb(26 18 10 / .22); padding: .62rem .9rem; text-align: left; font-weight: 400; }
 .classeur th { font-weight: 750; background: #efe9dd; }
-.classeur td:first-child { width: 3rem; text-align: center; background: #efe9dd; color: #6b5c49; padding-inline: .3rem; }
+.classeur th[scope='row'] { width: 3rem; text-align: center; font-weight: 400; color: #6b5c49; padding-inline: .3rem; }
 .classeur tr[data-note] td:last-child { font-weight: 700; position: relative; }
-.classeur tr[data-note] td:not(:first-child) { background: #fff3cf; }
+.classeur tr[data-note] td { background: #fff3cf; }
 .perdu { color: #6b5c49; } .perdu td { height: 2.9rem; }
 .cel { display: flex; justify-content: space-between; gap: 1.2rem; }
 .note { font-weight: 500; white-space: normal; text-align: right; text-wrap: balance; }
@@ -101,7 +101,7 @@
 }
 @media (max-width: 860px) {
   .duo, .arrivage, .absents, .capot { grid-template-columns: minmax(0, 1fr); }
-  .classeur table { white-space: normal; } .classeur :is(td, th) { padding: .5rem .5rem; } .classeur td:first-child { width: 2rem; } .classeur td:nth-child(2) { white-space: pre; } .classeur tr:not(.perdu) > :nth-child(3) { display: none; }
+  .classeur table { white-space: normal; } .classeur :is(td, th) { padding: .5rem .5rem; } .classeur th[scope='row'] { width: 2rem; } .classeur td:nth-child(2) { white-space: pre; } .classeur tr:not(.perdu) > :nth-child(3) { display: none; }
   .cel { display: block; } .note { display: block; text-align: left; }
   .rayon { font-size: min(26vw, 9rem); height: 3.3em; } .origineRayon { left: .55em; }
   .bureau { display: none; } .mobile { height: 42rem; }

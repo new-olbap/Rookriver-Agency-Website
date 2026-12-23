@@ -443,7 +443,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-158 corrections.
+160 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -511,6 +511,8 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /creations/individual | Le nom géant poussait toute sa ligne en s’ouvrant : 1,15 de décalage mesuré. | Chaque lettre se déplace seule. 0,05 sur ordinateur, 0,001 au téléphone. |
 | /creations/majstock | Public visé absent. En anglais, rien ne disait que l'extrait est en français. | « Pour les boutiques Shopify dont le fournisseur envoie son stock par fichier. » La légende anglaise prévient et traduit « sur commande ». |
 | /creations/majstock | Téléphone couché : un titre minuscule au milieu d’un carton vide. | La composition du grand écran, en petit : le nom, le tapis, la fiche du projet. |
+| /creations/majstock, au téléphone | Sur un réseau lent, la plus grande image arrivait après les autres : 3,3 secondes. | Elle est demandée en premier : 2,5 secondes. |
+| /creations/majstock | Dans la feuille du fournisseur, un lecteur d’écran lisait les numéros de ligne comme des données. | Ils sont annoncés comme des titres de ligne. |
 | /creations/orbit, /creations/flow | Avec le réglage « moins de mouvement », les anneaux de chiffres tournaient et le personnage de l’atelier respirait. | Les deux sont immobiles. |
 | /creations/orbit, /creations/majstock | Le nom lu par un lecteur d’écran ne contenait pas le texte visible du bouton, et deux régions portaient le même nom. | Le nom commence par ce qu’on voit, et chaque région a le sien. |
 | /creations/orbit | Dans le moteur de Safari, un seul anneau de chiffres sur dix apparaissait sur le bateau. | Les dix sont là. |

@@ -9,7 +9,7 @@ import s from './Carton.module.css'
 export function Piece({ nom, en, z }: { nom: Objet; en?: V3; z?: number }) {
   const [g, d, b, h] = CADRES[nom], l = d - g, H = h - b
   // eslint-disable-next-line @next/next/no-img-element -- images déjà en WebP, tailles exprimées en unités du dépôt
-  return <img className={s.piece} src={`/img/projets/majstock/${nom}.webp`} alt="" draggable={false} width={Math.round(l * 100)} height={Math.round(H * 100)}
+  return <img className={s.piece} src={`/img/projets/majstock/${nom}.webp`} alt="" draggable={false} fetchPriority={nom === 'portique-fond' ? 'high' : undefined} width={Math.round(l * 100)} height={Math.round(H * 100)}
     style={{ left: `${g}em`, top: `${-h}em`, width: `${l + (nom === 'tapis' || nom === 'rouleaux' ? .012 : 0)}em`, height: `${H}em`, transform: en && poser(en), zIndex: z }} />
 }
 /** Ce qui est peint sur une face verticale (coin haut gauche en `en`) ou au sol. */
