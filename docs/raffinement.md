@@ -142,6 +142,10 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ![Accueil, au téléphone, avant puis après](captures/avant-apres/accueil-reflet-telephone.jpg)
 
+**Écrans courts, au téléphone** (passe 03) : quatre pages dans Safari, barres dépliées : en haut, les textes se touchaient ; en bas, chacun a sa place.
+
+![Écrans courts, au téléphone, avant puis après](captures/avant-apres/ecrans-courts.jpg)
+
 ## Passe 01, direction artistique
 
 128 corrections.
@@ -443,7 +447,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-160 corrections.
+171 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -465,6 +469,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /, au téléphone | Le texte des deux chapitres passait sur le reflet de la tour : de l’aube au soir, 16 à 37 % de sa surface manquait de contraste. | Une brume posée dessous l’en détache : plus rien ne manque de contraste, aux quatre heures. |
 | / | Le prix mensuel manquait sous l’offre de site, alors que les autres l’affichaient. | Il est écrit partout. |
 | / | Dans « En cuivre, ce qui se paie une fois », le reflet du métal pâlissait tant que des lettres s’effaçaient sur le fond clair. | Un cuivre plus sombre : la teinte la plus claire garde 3 pour 1 de contraste, et le reflet suit toujours le pointeur. |
+| /, au téléphone | À cette même hauteur, le bouton de chaque réponse disparaissait derrière la barre du bas. | Les cinq réponses tiennent en entier, bouton compris. |
 | Accueil, Sites web, Intelligence artificielle, Automatisations, Configurateur, Coulisses | Avec le réglage « moins de mouvement », les oiseaux volaient, l’eau coulait, la grande roue tournait et la vue suivait la souris. | Tout est posé et ne bouge plus. Seuls le défilement et vos gestes changent l’image. |
 | Accueil sans JavaScript (Recit.module.css, Flotte.module.css) | La section « Montez à bord » remontait d'un écran : elle cachait la liste des métiers sur téléphone et une partie des services et prix sur ordinateur. Sur téléphone, les cinq services se superposaient | Les cinq services, leurs prix et la mention d'estimation se lisent à la suite à 390 et 1440 px. |
 | Recherche du site (components/Commandes.tsx) | Ne proposait que des pages. | Propose aussi jusqu'à 4 questions de la FAQ, après les pages, et ouvre la bonne réponse. |
@@ -502,6 +507,8 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /creations | Pendant le chargement, les dix noms s’empilaient sur le logo. | Ils paraissent à leur place, sur leur puits. |
 | /creations/eclat | Sur téléphone, deux flacons se superposaient pendant le chargement de la 3D. Le défaut n’existait que sur le site construit : deux feuilles de style s’y rangeaient dans un autre ordre. | Un seul flacon. La règle commune de la scène a un poids nul : la page a toujours le dernier mot. |
 | /creations/eclat, /creations/orbit | Si la police du projet ne se chargeait pas, les flacons n’éclairaient plus le mur et l’anneau de chiffres restait vide. | Le dessin se fait avec la police de secours. |
+| /creations/eclat, au téléphone couché | Le flacon passait sous l’en-tête et le mot sur le mur disparaissait. | Le cadrage de la tablette y sert aussi : flacon, mot et légende tiennent dans l’écran. |
+| /creations/eclat, sur tablette | À 1024 pixels de large, le mot de lumière tombait sur la légende. | La table remonte un peu, et le mot se pose au-dessus. |
 | /creations/flow | Téléphone couché : le mot était coupé en deux et le texte restait sous l’écran. | Le mot tient sur une ligne, avec le texte de part et d’autre du tuyau. |
 | /creations/form | Téléphone couché : le plan n’avait plus que 94 pixels de haut. | La place de l’ancienne barre du bas revient au dessin, qui s’affiche en entier. |
 | /creations/form, au téléphone | Le panneau du bas changeait de place à chaque étape : 0,12. | Il grandit vers le haut sans rien déplacer. 0,001. |
@@ -509,6 +516,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /creations/individual | Avec le réglage « moins de mouvement », la feuille imprimée prenait une hauteur fausse, avec un grand vide dessous. | La feuille se mesure une fois posée, et garde ses proportions. |
 | /creations/individual | Avec le réglage « moins de mouvement », la ligne lue par un lecteur d’écran commençait au milieu de l’écran, coupée. | Elle part du bord, et se fait glisser du doigt. |
 | /creations/individual | Le nom géant poussait toute sa ligne en s’ouvrant : 1,15 de décalage mesuré. | Chaque lettre se déplace seule. 0,05 sur ordinateur, 0,001 au téléphone. |
+| /creations/individual, au téléphone | Les derniers mots de la phrase étaient coupés à droite. | Le nom se plie sur trois rangs dès que les dix mots ne tiennent plus sur un seul. |
 | /creations/majstock | Public visé absent. En anglais, rien ne disait que l'extrait est en français. | « Pour les boutiques Shopify dont le fournisseur envoie son stock par fichier. » La légende anglaise prévient et traduit « sur commande ». |
 | /creations/majstock | Téléphone couché : un titre minuscule au milieu d’un carton vide. | La composition du grand écran, en petit : le nom, le tapis, la fiche du projet. |
 | /creations/majstock, au téléphone | Sur un réseau lent, la plus grande image arrivait après les autres : 3,3 secondes. | Elle est demandée en premier : 2,5 secondes. |
@@ -517,6 +525,9 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /creations/orbit, /creations/majstock | Le nom lu par un lecteur d’écran ne contenait pas le texte visible du bouton, et deux régions portaient le même nom. | Le nom commence par ce qu’on voit, et chaque région a le sien. |
 | /creations/orbit | Dans le moteur de Safari, un seul anneau de chiffres sur dix apparaissait sur le bateau. | Les dix sont là. |
 | /creations/orbit, au téléphone | Le point d’interrogation sautait à sa place quand le code arrivait : 0,33 de décalage mesuré. | Il y est dès le premier affichage. 0,05. |
+| /creations/orbit, au téléphone | Placer les noms autour des gouttes bloquait la page 0,6 seconde sur un téléphone lent. | Le même placement, calculé plus simplement : 0,2 seconde. |
+| /creations/orbit, au téléphone | Certains mois, un chiffre mordait sur le nom voisin : en janvier, « −57 % » touchait « Température ». | Chaque étiquette compte la largeur de son chiffre du mois, et le plus fort choisit sa place en premier : vérifié sur les douze mois. |
+| /creations/orbit, au téléphone | « Décembre » était coupé au bord de l’écran. | Les deux derniers mois s’écrivent vers la gauche. |
 | /creations/penelope | « Agent interne d'une entreprise de chauffage ». Le prix ne disait pas ce qu'il laisse de côté. | « Faite pour une société de chauffage, que nous ne nommons pas sans son accord. » Sous le prix : relier un logiciel de gestion ou ajouter la voix se chiffre dans le devis. |
 | /creations/penelope | Téléphone couché : le texte passait sur le tissu. Sur tablette, il touchait les galons. | Le texte se lit sous les franges, à côté de la navette. |
 | /creations/velocity | Téléphone couché : la vitesse s’affichait sur la voiture, illisible. | Elle se lit sous la voiture, au-dessus de la règle. |
@@ -567,6 +578,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /studio | « Compter les cookies » échouait dans un navigateur qui bloque le stockage. | Le compte s’affiche, avec zéro réglage gardé sur l’appareil. |
 | /studio | Sur téléphone, le pied de la tour cachait la fin de la question « Et chez vous, qu’est-ce qui manque ? ». Sur tablette, « Du solide » était rogné. | Le pied s’arrête avant la question, et les deux mots tiennent dans leur bande. |
 | Le démontage de la page, /studio et les pages sombres | Les couches sombres disparaissaient sur le fond sombre, et la première couche du studio était noire. | Un liseré les détache, et chaque couche garde ses couleurs. |
+| /studio, au téléphone | Le titre touchait le bouton de la berge, et la fin du texte passait sous les trois choix. | La consigne s’efface sur les écrans courts et les deux textes tiennent en entier. |
 | /tarifs : ouverture | La page s'ouvrait sur un site de luxe de 2 600 à 5 400 €, sans prix d'entrée visible. | Elle s'ouvre sur Essentiel, de 910 à 1 500 €. Les prix d'entrée sont dans le premier écran, téléphone et bureau : portfolio dès 450 €, automatisation dès 650 €, site dès 690 €, assistant dès 1 400 €. |
 | /tarifs : longueur | Page de 19 453 px au téléphone et 20 235 px au bureau. | « Trouver la bonne offre » est fusionné avec les quatre bassins : la réponse montre l'offre juste en dessous. Retirés : le barème des options (il reste dans le bassin), l'explication sous chaque option du tableau comparatif, la liste « pas compris » de chaque offre, une question et une phrase de fin. Comparaison interactive, options, part mensuelle, bonne offre et devis restent. |
 | Mention des prix sur /tarifs, /contact et /configurateur | « Barème provisoire, en cours de validation » huit fois sur /tarifs, deux fois sur /contact. | Deux fois sur /tarifs (près du premier prix et en bas), une fois sur /contact. Ailleurs sur ces pages : « Estimation, à confirmer par un devis. » Ce texte court est ajouté dans content/tarifs.ts ; aucun nombre n'y a changé. |
@@ -574,6 +586,8 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /tarifs | Dans le bassin, le trait entre deux dalles passait au milieu de « 2 pages de plus » : on croyait l’option annulée. | Le trait ne marque plus que les bords de la dalle. |
 | /tarifs, /faq, /coulisses, /intelligence-artificielle, /particuliers et cinq autres, sur téléphone | Avant de défiler, du texte passait entre les deux boutons du bas. | La bande du bas est pleine dès l’arrivée sur la page. Elle reste transparente seulement là où une image occupe tout l’écran. |
 | /tarifs, sur téléphone | Dans le comparateur, « Référencement » était coupé en deux. | La première colonne est plus large : aucun mot n’est coupé jusqu’à 360 pixels de large. |
+| /tarifs, au téléphone | Au chargement, la page se figeait 0,7 seconde sur un téléphone lent, le temps de peindre le bassin et de préparer l’écriture des prix. | Les matières se peignent par petites tranches et l’écriture des prix ne se prépare qu’une fois : 0,12 seconde. |
+| 404, au téléphone | Une des six commandes du jeu passait à la ligne, sous la barre du bas. | Elles tiennent sur une ligne, à portée du pouce. |
 | API contact, piège à robots | rr_duree=abc passait le contrôle des trois secondes. | Toute durée illisible, négative ou trop courte est refusée (422). |
 | Configurateur (Demande.tsx, Resultat.tsx, Configurateur.tsx) | En cas de panne, « Copier » et le lien e-mail n'emportaient ni le message tapé ni l'adresse e-mail. Après « Effacer mes traces », l'adresse de la page gardait les choix. | Le texte copié et le lien e-mail contiennent l'e-mail et le message. L'effacement nettoie aussi l'adresse de la page. |
 | Contact (Conversation.tsx, Secours.tsx) | À la lecture du code : si le navigateur interdit le stockage, l'écran serait resté sur « Votre lettre part… » après un envoi réussi. Une réponse 200 inattendue n'affichait aucune panne. Sans JavaScript, rien ne disait que les fichiers n'étaient pas partis. | Les trois cas sont traités. Seul le 200 inattendu a été rejoué dans un navigateur. |
@@ -587,6 +601,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | Réglages, au téléphone | Les menus étaient écrits en 15 pixels : sous 16, un iPhone agrandit toute la page dès qu’on y touche. | Ils sont à 16 pixels. |
 | Textes de toutes les pages | Un nombre pouvait se séparer de son unité en fin de ligne : « 12 / h 00 », « 6 / pages ». | Ils restent ensemble, et l’outil de typographie du projet y veille. |
 | Tout le site | Plusieurs scènes redessinaient la même image soixante fois par seconde sur une page immobile, ce qui use la batterie. | Une règle commune : une scène dit ce qu’elle vient de dessiner, et si rien n’a changé, l’animation dort jusqu’au prochain geste. |
+| Toutes les ouvertures, au téléphone | Dans Safari, quand ses barres sont dépliées, il ne reste que 664 pixels de haut : sur huit pages, des textes se touchaient, étaient coupés ou passaient sous la barre du bas. | Ces pages ont une mise en place pour écran court, vérifiée à 390 × 664 et à 360 × 640. |
 | Toutes les pages | Au téléphone, la bande de l’en-tête empêchait de toucher ce qui passait dessous. | Elle laisse passer le doigt, sauf sur ses propres boutons. |
 | Toutes les pages | Dans une fenêtre basse, « Professionnels » passait sur les réglages du menu. | La taille des liens vient de la hauteur qui reste. Douze fenêtres essayées, aucun lien couvert. |
 | Toutes les pages, sans JavaScript | « Menu », le son et les réglages du pied de page s’affichaient mais ne répondaient pas. Rien ne disait que les démonstrations étaient arrêtées. | Une phrase en haut de page le dit. « Menu » mène au plan du site, et les commandes sans effet ont disparu. |
