@@ -27,7 +27,7 @@ Puis ouvrir <http://localhost:3000>.
 | `components/tour/` | la tour de cuivre, le lac et la lumière en 3D |
 | `components/projets/` | deux outils réels (MajStock, Pénélope) et sept concepts |
 | `lib/` | moteur de prix, calcul de rentabilité, formulaire de contact, son, mouvement |
-| `assets-src/` | scripts Blender et sources qui produisent les modèles de `public/models/` |
+| `assets-src/` | scripts Blender et sources qui produisent les modèles de `public/models/`, et `berge.py`, qui produit la police des titres |
 | `docs/` | [mise en ligne](docs/deploiement.md), [où modifier quoi](docs/modifier.md), [guide du code](docs/guide.md), [direction artistique](docs/direction-artistique.md), [trois passes de raffinement](docs/raffinement.md), [performances mesurées](docs/performance.md), [captures des pages](docs/captures/), [cahier des charges](docs/brief.md) |
 | `tests/` | calculs, prix, formulaires et contenus : `npm test` ; parcours dans un navigateur : `npm run e2e` |
 | `scripts/` | version sans serveur pour GitHub Pages, images de secours, images de partage, typographie, mesure du poids et de la fluidité des pages, liens d'acompte |

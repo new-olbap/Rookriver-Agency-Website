@@ -13,7 +13,7 @@
 .couleurs li { flex: .34 1 0; min-width: 0; background: var(--nuit); box-shadow: inset 1px 0 rgb(143 195 177 / .3); transition: flex-grow 1s var(--riviere), background .6s; }
 .couleurs li[data-la] { flex-grow: 1; background: var(--c); }
 .couleurs button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 1rem .9rem 1.1rem; text-align: left; color: var(--e); overflow: hidden; font-size: var(--t-petit); line-height: 1.35; }
-.couleurs b { font: 400 clamp(1rem, 1.35vw, 1.5rem)/1.1 var(--affiche); letter-spacing: -.02em; }
+.couleurs b { font: 400 clamp(1rem, 1.35vw, 1.5rem)/1.1 var(--affiche); letter-spacing: -.02em; white-space: nowrap; }
 .couleurs button:disabled { color: #a9c4ba; cursor: default; }
 .couleurs button:disabled :is(b, .hex) { display: none; }
 .couleurs button:disabled span { writing-mode: vertical-rl; margin-top: auto; white-space: nowrap; }

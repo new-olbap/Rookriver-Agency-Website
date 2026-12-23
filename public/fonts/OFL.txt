@@ -1,7 +1,7 @@
 Berge
 Copyright (c) 2016-2021 Lucas Le Bihan (http://bretagnebretagne.fr/), with Reserved Font Name "Sporting Grotesque".
 Greek characters by George Triantafyllakos. Ampersand from Anybody, Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody).
-Modified for Rook & River: faceted outlines, EROS variation axis, heavier signs, non-breaking spaces. Built by assets-src/berge.py.
+Modified for Rook & River: faceted outlines, EROS variation axis, heavier signs, non-breaking spaces, a short f before tall letters, extra kerning. Built by assets-src/berge.py from assets-src/SportingGrotesque-Bold.otf.
 
 Literata
 Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)

@@ -146,6 +146,10 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ![Écrans courts, au téléphone, avant puis après](captures/avant-apres/ecrans-courts.jpg)
 
+**Les lettres des titres** (passe 03) : en haut, le crochet du f heurte la lettre suivante, et les 7 se touchent ; en bas, chaque lettre se lit seule.
+
+![Les lettres des titres, avant puis après](captures/avant-apres/lettres.jpg)
+
 ## Passe 01, direction artistique
 
 128 corrections.
@@ -447,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-178 corrections.
+181 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -629,3 +633,6 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | Toutes les pages, début du défilement | Sur huit pages, le titre passait sous le logo avant que le bandeau ne se pose. | Le bandeau se pose dès les premiers pixels. |
 | « Démonter la page » | L’aide devenait illisible quand une feuille claire passait derrière, et elle parlait de la touche Échap au téléphone. | Elle a son propre fond, et la touche n’est citée que s’il y a un clavier. |
 | /creations/majstock, le carton final | Sur l’étiquette, deux titres de colonnes se touchaient. | Ils ont leur place, au téléphone comme sur ordinateur. |
+| Tous les grands nombres | Dans la police du site, deux 7, deux 4 ou un signe et un 4 se touchaient en grand : « 77 h » sur /automatisations, « +45 % » sur /tarifs. | Un écart réglé dans la police elle-même, donc partout à la fois. |
+| Tous les grands titres | Le crochet du f heurtait la lettre suivante : « fini », « s’effacent », « français », « myself? ». D’autres couples se touchaient, comme « rt » ou « xt ». | La police a un second f, plus court, pris devant les lettres hautes. Tous les couples de lettres écrits sur le site ont été mesurés, les trop serrés sont écartés. |
+| /particuliers et /faq | Dans deux questions, « moi-même » pouvait se couper en fin de ligne. | Le mot reste entier. |

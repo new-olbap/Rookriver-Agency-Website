@@ -36,7 +36,7 @@ Ce qui est taillé s'use au contact de l'eau : c'est l'axe `EROS` de la police, 
 
 Couleurs de marque `--nuit --encre --vert --oxyde --cuivre --bronze --chaux --ecume`. Dans une section `data-theme="nuit|chaux|vert|cuivre"`, utiliser les rôles : `--fond` (fond), `--avant` (texte), `--fort` (titres), `--accent`, `--ligne`, `--creux` (fond plus profond).
 Corps de texte `--t-geant --t-1 --t-2 --t-3 --t-4 --t-chapo --t-corps --t-petit`. Jamais moins de 15 px. Grille `.grille` de 8 colonnes, marges `--marge`, gouttière `--gouttiere`, respiration verticale `--respiration`.
-Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule graisse, toujours en `font-weight: 400`) et `--texte` (Literata, 400 à 700).
+Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule graisse, toujours en `font-weight: 400`) et `--texte` (Literata, 400 à 700). Deux signes se touchent dans un grand titre ? Cela se règle dans `assets-src/berge.py`, table `CRENAGE`, puis on reconstruit la police : jamais avec une espace ou un `<span>` dans la page.
 
 ## Briques
 

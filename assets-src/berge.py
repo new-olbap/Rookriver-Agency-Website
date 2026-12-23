@@ -18,7 +18,7 @@ SOFT = math.radians(52)                                                 # angle 
 
 TEXT = ''.join(map(chr, range(0x20, 0x7f))) + ''.join(map(chr, range(0xa0, 0x100))) + 'ŒœŸŽžŠšıĀāĒēĪīŌōŪūĂăĄąĆćČčĎďĘęĚěĞğİŁłŃńŇňŐőŘřŚśŞşŤťŮůŰűŹźŻż‘’‚“”„‹›–—…•·°€×−→←↑↓№™ﬁﬂ\u202f\u2009\u00a0'
 font = TTFont(src)
-opt = subset.Options(); opt.layout_features = ['*']; opt.name_IDs = ['*']; opt.notdef_outline = True; opt.glyph_names = True
+opt = subset.Options(); opt.layout_features = ['kern']; opt.name_IDs = ['*']; opt.notdef_outline = True; opt.glyph_names = True
 s = subset.Subsetter(opt); s.populate(text=TEXT); s.subset(font)
 upm = font['head'].unitsPerEm; R = R * upm / 1000
 
@@ -125,9 +125,14 @@ def engraisser(rec, d):
     return [(o, [add(p, (d, 0)) for p in a]) for o, a in out]
 cmap = font.getBestCmap(); gras = {cmap[ord(c)]: d for c, d in MAIGRES.items() if ord(c) in cmap}
 gs, order = font.getGlyphSet(), font.getGlyphOrder()
+# un second f, au crochet plus court, pris devant les lettres hautes : serré comme il l'est sur le site, le f d'origine heurtait le point du i, le l, le « ? »
+HAUTES = 'bfhijkltmnpruvwy256890?!)]"\'’”»:îïíìâäáàêëûüúùôöóò'
+order.append('f.court'); font['hmtx']['f.court'] = font['hmtx']['f']
+court = lambda p: (293 + (p[0] - 293) * .72, p[1]) if p[0] > 293 and p[1] > 556 else p
 glyf, variations = {}, {}
 for name in order:
-    pen = DecomposingRecordingPen(gs); gs[name].draw(pen); g = Glyph()
+    pen = DecomposingRecordingPen(gs); gs[name.split('.court')[0]].draw(pen); g = Glyph()
+    if name == 'f.court': pen.value = [(o, [court(p) for p in a]) for o, a in pen.value]
     if gras.get(name): pen.value = engraisser(pen.value, gras[name]); font['hmtx'][name] = (font['hmtx'][name][0] + 2*gras[name], 0)
     if name == 'ampersand': pen.value = [(o, [tuple(p) if p else p for p in a]) for o, a in AMP['rec']]; font['hmtx'][name] = (AMP['adv'], 0)
     cs = segments(pen.value)
@@ -161,9 +166,18 @@ for i, v in {**keep, 1: family, 2: 'Regular', 3: f'{family}-EROS', 4: family, 6:
 fv = font['fvar'] = newTable('fvar'); ax = Axis(); ax.axisTag, ax.minValue, ax.defaultValue, ax.maxValue, ax.axisNameID = 'EROS', 0, 0, 100, nm.addName('Erosion'); fv.axes = [ax]; fv.instances = []
 gv = font['gvar'] = newTable('gvar'); gv.version, gv.reserved, gv.variations = 1, 0, variations
 font['post'].formatType = 3
-# les ligatures de la source gênent l'interlettrage serré
-for r in font['GSUB'].table.FeatureList.FeatureRecord:
-    if r.FeatureTag in ('liga', 'dlig'): r.Feature.LookupListIndex = []; r.Feature.LookupCount = 0
+# « ccmp » et non « liga » : les navigateurs coupent les ligatures dès qu'un texte a un interlettrage
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+addOpenTypeFeaturesFromString(font, "languagesystem DFLT dflt; languagesystem latn dflt; lookup court { sub f by f.court; } court; feature ccmp { sub f' lookup court [%s]; } ccmp;" % ' '.join(cmap[ord(c)] for c in HAUTES), tables=['GSUB'])
+# l'interlettrage du site descend à -0,055 em : voici, en millièmes d'em, de quoi écarter les couples qui se touchaient dans les grands titres. Les barres de « tt » et de « tf », elles, se rejoignent et ne gênent pas.
+from fontTools.otlLib.builder import buildPairPosGlyphs, buildValue
+CRENAGE = {65: 'f?', 50: 'xt kt yt kf yf gt gy', 45: '+4 −4 –4 f:', 40: 'LA TY TV K, kw ky vy xy yw ax', 38: '44', 30: 'rt rf Py g? k? y? k. k, k: k;', 26: '77', 20: 'tw ty ît f”', 15: '84 ff ft gg t? Ex KB', 10: '34 54', 5: 'fv fw fy', -85: 'Tê'}
+paires = {}
+for v, L in CRENAGE.items():
+    for a, b in L.split():
+        for d in ('f', 'f.court') if b == 'f' else (cmap[ord(b)],): paires['f.court' if a == 'f' and b in HAUTES else cmap[ord(a)], d] = (buildValue({'XAdvance': v}), None)
+crene = next(l for l in font['GPOS'].table.LookupList.Lookup if l.LookupType == 2)
+crene.SubTable[:0] = buildPairPosGlyphs(paires, font.getReverseGlyphMap(rebuild=True)); crene.SubTableCount = len(crene.SubTable)
 font.flavor = 'woff2'; font.save(out)
 
 # deux tirages fixes : la version usée sous l'eau de l'accueil, et le fichier que le devis PDF embarque
