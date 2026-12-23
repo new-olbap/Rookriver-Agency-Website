@@ -1,13 +1,13 @@
-# Dès qu'une publication échoue, elle est relancée une fois : réseau coupé, machine de GitHub en panne. Si l'échec se répète, c'est le code qu'il faut corriger.
-# Quand tous les essais ont passé et que seul « Publier » a échoué, le passage de chaque heure insiste, cinq fois au plus.
-# C'est aussi lui qui met le site en ligne la première fois, après l'activation de GitHub Pages. GitHub peut le retarder ou le sauter : « Run workflow » fait la même chose tout de suite.
+# Dès qu'une publication échoue, elle est relancée : réseau coupé, machine de GitHub en panne. Un essai du site raté deux fois vient du code, qu'il faut corriger.
+# Quand seul « Publier » échoue, c'est GitHub Pages qui ne répond pas : on réessaie encore après 15, 30 puis 60 minutes.
+# « Run workflow » relance tout de suite ; c'est aussi ce qui met le site en ligne la première fois, après l'activation de GitHub Pages.
 name: Reprendre la publication
 
 on:
   workflow_run: { workflows: [Publier le site], types: [completed], branches: [main] }
-  schedule:
-    - cron: '41 * * * *'
   workflow_dispatch:
+
+concurrency: { group: reprise } # deux reprises se suivent, elles ne se croisent pas
 
 permissions: { actions: write, pages: read }
 
@@ -15,20 +15,28 @@ jobs:
   reprendre:
     name: Reprendre
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 300
     steps:
       - run: |
           if [ "$(gh api "repos/$GH_REPO/pages" --jq .build_type 2>/dev/null)" != workflow ]; then
             echo "::notice::GitHub Pages n'est pas activé : Settings > Pages > Source > GitHub Actions."; exit 0
           fi
-          read -r id etat essai <<< "$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0] | "\(.id) \(.conclusion) \(.run_attempt)"')"
-          ratees=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[] | select(.conclusion == "failure") | .name] | join(", ")')
-          [ "$ratees" = Publier ] && [ "$GITHUB_EVENT_NAME" != workflow_run ] && plafond=5 || plafond=1 # au-delà, la cause n'est pas passagère
-          if [ "$etat" = failure ] && [ "$essai" -le $plafond ]; then
-            gh run rerun "$id" --failed && echo "::notice::Publication relancée"
-          else
-            echo "Rien à reprendre : $etat, ${ratees:-aucun échec}, essai $essai"
-          fi
+          lire() { until gh api "repos/$GH_REPO/actions/$1" --jq "$2"; do sleep 30; done; }
+          derniere() { lire 'workflows/deploy.yml/runs?branch=main&per_page=1' '.workflow_runs[0] | "\(.id) \(.status) \(.conclusion) \(.run_attempt)"'; }
+          [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && demande=oui || demande=
+          attentes=(0 0 15 30 60) # en minutes, selon le numéro de l'essai raté
+          while read -r id statut fin essai <<< "$(derniere)"; [ "$fin" = failure ]; do
+            ratees=$(lire "runs/$id/jobs?per_page=100" '[.jobs[] | select(.conclusion == "failure") | .name] | join(", ")')
+            if [ -z "$demande" ]; then
+              if [ "$essai" -gt 4 ] || { [ "$essai" -gt 1 ] && [ "$ratees" != Publier ]; }; then echo "::warning::Échec répété, à corriger : $ratees"; exit 0; fi
+              sleep "${attentes[$essai]}m"
+            fi
+            demande=
+            # entre-temps, un envoi plus récent a pu prendre la suite : c'est alors lui qu'on suit
+            if [ "$(derniere)" = "$id $statut $fin $essai" ]; then gh run rerun "$id" --failed; echo "::notice::Publication relancée après l'essai $essai : $ratees"; fi
+            while sleep 30; ! derniere | grep -q ' completed '; do :; done
+          done
+          echo "Rien à reprendre : $statut $fin, essai $essai"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

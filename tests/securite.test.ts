@@ -91,12 +91,12 @@ test('la page Confidentialité cite toutes les clés gardées dans le navigateur
 })
 test('« Effacer mes traces » : les réglages ne reviennent pas tout seuls', async () => {
   const m = new Map<string, string>(), stock = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v) }, removeItem: (k: string) => { m.delete(k) } }
-  Object.assign(globalThis, { window: { localStorage: stock } })
+  Object.assign(globalThis, { window: { localStorage: stock }, document: { createElement: () => ({ getContext: () => null }) } }) // un navigateur sans carte graphique
   try {
     const { oublierPrefs, usePrefs } = await import('../lib/prefs.ts'), p = usePrefs.getState()
     p.regler({ visites: 4, heure: 'nuit' }); assert.match(m.get('rr-prefs')!, /"visites":4/)
     oublierPrefs(); p.regler({ palierAuto: 'performance' }); assert.ok(!m.has('rr-prefs')); assert.equal(usePrefs.getState().visites, 0)
     p.regler({ son: true }); assert.match(m.get('rr-prefs')!, /"son":true/, 'un nouveau choix se garde')
     p.regler({ qualite: 'x' as never, heure: 'x' as never, palierAuto: 'cinema' }); const { qualite, heure, palier } = usePrefs.getState(); assert.deepEqual([qualite, heure, palier], ['auto', 'auto', 'cinema'], 'un mot inconnu venu de l’adresse ou du stockage vaut « auto »')
-  } finally { delete (globalThis as { window?: unknown }).window }
+  } finally { const g = globalThis as { window?: unknown; document?: unknown }; delete g.window; delete g.document }
 })

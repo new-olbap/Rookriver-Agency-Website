@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { P, questions, R, T as C } from '@/content/configurateur'
 import { experiences } from '@/components/labo'
 import { contact as K, descriptions, livre, pannes, questions as Q } from '@/content/contact'
@@ -89,7 +89,7 @@ test('sur un petit téléphone, chaque question du configurateur montre ses rép
   }
 })
 
-test('dans une fenêtre basse, rien n’est coupé : portes de l’accueil, tarifs, Éclat, la demande', async ({ page }, { project }) => {
+test('dans une fenêtre basse, rien n’est coupé : accueil, Professionnels, Studio, Individual, tarifs, Éclat, la demande', async ({ page }, { project }) => {
   test.skip(project.name !== 'telephone', 'téléphone')
   // un panneau collé, ou un cadre plus haut que l'écran, cache des réglages sans qu'aucune capture ne le montre
   const caches = (quoi: string, amener = false) => page.locator(quoi).evaluateAll((E, amener) => E.map(e => e.closest('label') ?? e).filter(e => {
@@ -97,14 +97,35 @@ test('dans une fenêtre basse, rien n’est coupé : portes de l’accueil, tari
     const r = e.getBoundingClientRect()
     return !e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
   }).length, amener)
-  for (const [width, height] of [[390, 664], [844, 390]]) {
+  // petit iPhone et petit Android avec leurs barres, iPhone courant avec ses barres, téléphone couché
+  for (const [width, height] of [[375, 553], [360, 640], [390, 664], [844, 390]]) {
     await page.setViewportSize({ width, height })
+    await page.goto('./professionnels')
+    await expect(page.getByRole('button', { name: 'Jouer le client' })).toHaveCount(1)
+    await expect.poll(() => caches('button:text("Jouer le client")')).toBe(0)
+    await page.goto('./studio')
+    const berge = page.locator('main section').first() // à la deuxième paire de textes, celui du bas finit au-dessus des boutons, ou de la barre du bas
+    await berge.evaluate((e: HTMLElement) => scrollTo({ top: (e.firstElementChild as HTMLElement).offsetHeight * 1.7, behavior: 'instant' }))
+    await expect(berge.locator('[data-actif]')).toHaveCount(1)
+    await expect.poll(() => berge.evaluate(e => { const g = e.querySelector('[role=group]')!; return (g.checkVisibility({ visibilityProperty: true }) ? g.getBoundingClientRect().top : innerHeight - 75) - e.querySelector('[data-actif] > div:last-child p')!.getBoundingClientRect().bottom })).toBeGreaterThan(0)
     await page.goto('./')
     const portes = page.locator('[aria-labelledby=portes-titre]')
     await expect(portes.locator('li a')).toHaveCount(19)
     await portes.evaluate((e: HTMLElement) => scrollTo({ top: e.offsetTop + (e.offsetHeight - innerHeight) * .7, behavior: 'instant' }))
     await expect.poll(() => caches('[aria-labelledby=portes-titre] li a')).toBe(0)
+    const ecluses = page.locator('[aria-labelledby=ecluses-titre]')
+    await ecluses.evaluate((e: HTMLElement) => scrollTo({ top: e.offsetTop + (e.offsetHeight - innerHeight) * .8, behavior: 'instant' }))
+    await expect(ecluses.locator('li[data-la] dd')).toHaveCount(2)
+    await expect.poll(() => ecluses.locator('li[data-la] dd').last().evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + 20, r.bottom - 4)) })).toBe(true) // sa dernière ligne
   }
+  for (const [width, height] of [[844, 390], [1366, 620]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('./creations/individual')
+    const cv = page.locator('[aria-labelledby=cases]')
+    await cv.evaluate((e: HTMLElement) => scrollTo({ top: e.offsetTop + (e.offsetHeight - innerHeight) * .97, behavior: 'instant' }))
+    await expect.poll(() => cv.locator('[data-vers]').last().evaluate(e => e.getBoundingClientRect().bottom - innerHeight)).toBeLessThan(0) // le point final de la phrase
+  }
+  await page.setViewportSize({ width: 844, height: 390 })
   await page.goto('./tarifs')
   await page.addStyleTag({ content: 'main * { pointer-events: auto !important }' }) // le bassin laisse passer le doigt, pas le regard
   expect(await page.locator('main li input[type=checkbox]').count()).toBeGreaterThan(10)
@@ -265,6 +286,44 @@ test('« Mouvement réduit » arrête aussi les animations de la feuille de styl
   await page.goto('./tarifs')
   await expect(page.locator('html[data-reduit]')).toBeAttached()
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && Number(a.effect?.getComputedTiming().duration) > 1).length)).toBe(0)
+})
+
+test('changer un réglage dans le menu ne fait pas sauter la page', async ({ page }) => {
+  await page.goto('./sites-web')
+  await page.addStyleTag({ content: '* { overflow-anchor: none !important }' }) // comme Safari, qui ne retient pas la page de lui-même
+  const lu = page.locator('main h2').nth(2), haut = () => lu.evaluate(e => Math.round(e.getBoundingClientRect().top))
+  await expect.poll(async () => { await lu.evaluate(e => scrollBy({ top: e.getBoundingClientRect().top - innerHeight / 2, behavior: 'instant' })); await page.waitForTimeout(400); return Math.abs(await haut() - page.viewportSize()!.height / 2) }).toBeLessThan(3)
+  for (const mouvement of ['reduit', 'complet']) {
+    const hauteur = await page.evaluate(() => document.documentElement.scrollHeight)
+    await page.locator('header button[aria-haspopup=dialog]').evaluate((b: HTMLElement) => b.click())
+    await page.getByRole('dialog').getByLabel(ui.mouvement.fr).selectOption(mouvement)
+    await page.keyboard.press('Escape')
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).not.toBe(hauteur)
+    await expect.poll(async () => Math.abs(await haut() - page.viewportSize()!.height / 2)).toBeLessThan(40)
+  }
+})
+
+test('choisir une qualité dans le menu fait revenir la 3D qui s’est retirée, sans faire sauter la page', async ({ page }) => {
+  await page.goto('./coulisses')
+  const [couper, remettre] = coulisses.essais.cas.find(c => c.cle === 'webgl')!.b!.map(b => bouton(page, b.fr))
+  await page.addStyleTag({ content: '* { overflow-anchor: none !important }' })
+  await couper.click(); await expect(remettre).toBeVisible(); await page.waitForTimeout(600)
+  const haut = (b: Locator) => b.evaluate(e => e.getBoundingClientRect().top), avant = await haut(remettre)
+  await page.locator('header button[aria-haspopup=dialog]').evaluate((b: HTMLElement) => b.click())
+  await page.getByRole('dialog').getByLabel(ui.qualite.fr).selectOption('performance')
+  await page.keyboard.press('Escape')
+  await expect(couper).toBeVisible()
+  await expect.poll(async () => Math.abs(await haut(couper) - avant)).toBeLessThan(40)
+})
+
+test('en mouvement réduit, la 3D garde sa définition entre deux gestes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./creations/eclat')
+  const toile = page.locator('main canvas').first(), notes = page.locator('main fieldset label'), largeur = () => toile.evaluate((c: HTMLCanvasElement) => c.width)
+  await expect(notes.first()).toBeVisible(); await page.waitForTimeout(2000)
+  const avant = await largeur()
+  for (let i = 0; i < 16; i++) { await notes.nth(i % 3).click(); await page.waitForTimeout(650) }
+  expect(await largeur()).toBe(avant)
 })
 
 test('la fonderie cachée s’ouvre en tapant « cuivre » et se ferme avec Échap', async ({ page, isMobile }) => {

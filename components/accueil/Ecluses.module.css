@@ -35,9 +35,14 @@
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   :global(html.js:not([data-reduit])) .toile { height: 56svh; }
   :global(html.js:not([data-reduit])) .textes { inset: 59svh 0 auto; width: auto; }
-  .textes h3 { font-size: clamp(1.9rem, 9vw, 3.4rem); }
+  .textes h3 { font-size: clamp(1.6rem, 8vw, 3.4rem); }
   .textes dl, :global(html.js:not([data-reduit])) .textes dl { grid-template-columns: 1fr; margin-top: .8rem; gap: .7rem; }
   .textes dd { font-size: clamp(1.02rem, 2.5vw, 1.5rem); line-height: 1.36; max-width: 26em; }
+}
+/* téléphone debout, barres du navigateur dépliées : la dernière phrase reste au-dessus de la barre du bas */
+@media (max-height: 760px) and (max-aspect-ratio: 1/1) {
+  :global(html.js:not([data-reduit])) .toile { height: 49svh; }
+  :global(html.js:not([data-reduit])) .textes { inset: 51svh 0 auto; }
 }
 /* téléphone couché : votre part et la nôtre côte à côte, pour tenir sous le dessin */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) { :global(html.js:not([data-reduit])) .textes dl { grid-template-columns: 1fr 1fr; gap: 0 2rem; } .textes dd { font-size: 1rem; max-width: none; } }

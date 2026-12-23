@@ -1,7 +1,7 @@
 .icones { display: grid; grid-template-columns: minmax(0, 46vw) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 6rem); padding-right: var(--marge); }
 /* la grande icône touche le bord gauche et reste en vue */
 .grand { position: sticky; top: 9svh; align-self: start; padding-left: var(--marge); }
-.grand svg:first-child { width: min(100%, 78svh); height: auto; aspect-ratio: 1; margin-left: calc(var(--marge) * -.6); overflow: visible; fill: none; stroke: var(--ecume); stroke-width: 1.7; stroke-linejoin: bevel; stroke-linecap: square; }
+.grand svg:first-child { width: min(100%, 91svh - 10.5rem); height: auto; aspect-ratio: 1; margin-left: calc(var(--marge) * -.6); overflow: visible; fill: none; stroke: var(--ecume); stroke-width: 1.7; stroke-linejoin: bevel; stroke-linecap: square; }
 .grand .grille { stroke: var(--vert); stroke-width: .035; opacity: .6; }
 .grand .courbe { stroke: var(--cuivre); stroke-dasharray: 1; animation: couler 1.5s var(--riviere) both; }
 @keyframes couler { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

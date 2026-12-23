@@ -13,7 +13,7 @@ import { Icone, type NomIcone } from './Icone'
 import { demonter } from './Demontage'
 import { chercher } from './faq/lire'
 import { couler } from './Fonderie'
-import { defilerVers, figer } from './Vie'
+import { defilerVers, figer, surPlace } from './Vie'
 import s from './Commandes.module.css'
 
 /** `secret` : n'apparaît que si on la cherche */
@@ -45,7 +45,7 @@ export default function Commandes({ fermer }: { fermer: () => void }) {
       { nom: t(ui.autreLangue), mots: 'langue language english francais', icone: 'message', faire: () => aller(href(autre, route ?? 'accueil', slug)) },
       { nom: lang === 'fr' ? 'Son : activer ou couper' : 'Sound: on or off', mots: 'musique audio muet mute', icone: 'son', faire: () => regler({ son: !usePrefs.getState().son }) },
       ...optionsPrefs.heure.map(o => ({ nom: t(ui.lumiere) + deux(lang) + t(o.l), mots: 'heure theme sombre clair dark light', icone: (o.v === 'nuit' ? 'nuit' : 'jour') as NomIcone, faire: () => regler({ heure: o.v }) })),
-      ...optionsPrefs.qualite.map(o => ({ nom: t(ui.qualite) + deux(lang) + t(o.l), mots: 'performance graphisme 3d quality', icone: 'reglages' as const, faire: () => regler({ qualite: o.v }) })),
+      ...optionsPrefs.qualite.map(o => ({ nom: t(ui.qualite) + deux(lang) + t(o.l), mots: 'performance graphisme 3d quality', icone: 'reglages' as const, faire: () => surPlace(() => regler({ qualite: o.v })) })),
       { nom: lang === 'fr' ? 'Démonter cette page' : 'Take this page apart', mots: 'coulisses eclater 3d teardown inspect', icone: 'deplacer', faire: demonter },
       ...(usePrefs.getState().webgl ? [{ nom: lang === 'fr' ? 'Couler du cuivre sur cette page' : 'Pour copper over this page', mots: 'dessiner verser metal creatif secret draw melt creative', icone: 'image' as const, faire: couler, secret: true }] : []),
       ...(studio.courriel ? [{ nom: lang === 'fr' ? 'Copier notre adresse e-mail' : 'Copy our email address', mots: 'mail contact', icone: 'copier' as const, faire: () => { navigator.clipboard.writeText(studio.courriel) } }] : []),

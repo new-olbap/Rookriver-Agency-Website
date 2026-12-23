@@ -1,6 +1,6 @@
 .ouverture { --horizon: 56%; --p: 0; height: 210svh; background: none; }
 .ouverture[data-plat] { height: 100svh; min-height: 40rem; }
-.colle { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: clip; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 55%) calc(var(--horizon) + 14%), var(--ciel-haut)); }
+.colle { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: clip; background: linear-gradient(var(--ciel-haut), var(--ciel-horizon) var(--horizon), color-mix(in oklab, var(--ciel-horizon), var(--ciel-haut) 55%) calc(var(--horizon) + 14%), var(--ciel-haut)); }
 .monde { position: absolute; inset: 0; isolation: isolate; }
 /* un voile de ciel derrière l'en-tête : il reste lisible devant le cuivre */
 .monde::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 11rem; background: linear-gradient(var(--ciel-haut) 30%, transparent); opacity: .86; pointer-events: none; }

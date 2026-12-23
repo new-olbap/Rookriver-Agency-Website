@@ -3,7 +3,8 @@
 .cadre ul { height: var(--h); display: grid; grid-template-rows: repeat(9, minmax(0, 1fr)); }
 .cadre li { display: grid; grid-template-columns: minmax(8rem, 2fr) 8fr; align-items: center; gap: var(--gouttiere); padding-inline: var(--marge); border-top: 1.5px solid var(--ligne); }
 .cadre li > span { font-size: var(--t-petit); }
-.cadre strong { font: 400 clamp(1.3rem, min(2.7vw, 4.7svh), 3.3rem)/1.02 var(--affiche); letter-spacing: -.035em; color: var(--fort); text-wrap: balance; }
+/* deux lignes tiennent dans une rangée (--h / 9), avec de l'air */
+.cadre strong { font: 400 clamp(1.3rem, min(2.7vw, var(--h) / 22), 3.3rem)/1.02 var(--affiche); letter-spacing: -.035em; color: var(--fort); text-wrap: balance; }
 .sec em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .eau { --fond: #14493e; position: absolute; inset: 4.6rem 0 0; translate: 0 calc((1 - var(--m)) * 100%); background: var(--fond); }
 .eau::after { content: ''; position: absolute; inset: 100% 0 auto; height: 6rem; background: var(--fond); }

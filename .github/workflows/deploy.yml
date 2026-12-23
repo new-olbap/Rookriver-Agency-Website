@@ -59,6 +59,8 @@ jobs:
           SITE_URL: ${{ steps.adresse.outputs.site }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           NEXT_PUBLIC_CONTACT_PHONE: ${{ vars.CONTACT_PHONE }}
+          NEXT_PUBLIC_MESURE_SCRIPT: ${{ vars.MESURE_SCRIPT }}
+          NEXT_PUBLIC_MESURE_SITE: ${{ vars.MESURE_SITE }}
       - uses: actions/upload-pages-artifact@v5
         with: { path: out, retention-days: 30 } # le temps qu'une publication manquée puisse être reprise (reprise.yml)
 

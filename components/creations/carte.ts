@@ -1,5 +1,5 @@
-import { hasard } from '@/lib/hasard'
-import { borner } from '@/lib/mouvement'
+import { hasard } from '../../lib/hasard.ts'
+import { borner } from '../../lib/mouvement.ts'
 
 /** Le quartier vu du ciel. Une unité vaut l'épaisseur d'une margelle, le sol est à z = 0, les couronnes à z = H. */
 export type Pt = [number, number]
@@ -103,13 +103,14 @@ export function peindre(g: CanvasRenderingContext2D, C: Carte, v: Vue, t: number
     g.beginPath(); g.moveTo(-.9, -.27); g.lineTo(.5, -.27); g.quadraticCurveTo(.9, -.2, 1.04, 0); g.quadraticCurveTo(.9, .2, .5, .27); g.lineTo(-.9, .27); g.fillStyle = ['#0e2b26', '#7c3c20', '#1f6355'][b]; g.fill(); g.fillStyle = ['#dd8f67', '#e2eae6', '#e6c98e'][b]; g.fillRect(-.42, -.18, .82, .36); g.fillStyle = '#f4f8f6'; g.fillRect(-.82, -.17, .3, .34); g.restore()
   }
   // ombres au sol : le soleil est en haut à gauche
-  C.plan.places.forEach(([x, y], i) => { if (i < 9) g.drawImage(C.ombreTour, x - BORD, y - BORD, COTE, COTE) })
+  const vide = C.plan.places.length - 1 // la dernière place est la place libre
+  C.plan.places.forEach(([x, y], i) => { if (i < vide) g.drawImage(C.ombreTour, x - BORD, y - BORD, COTE, COTE) })
   for (const a of C.arbres) g.drawImage(C.ombre, a.x + a.h * .36 - a.t * 1.3, a.y + a.h * .29 - a.t * 1.3, a.t * 2.6, a.t * 2.6)
   g.setTransform(d, 0, 0, d, 0, 0)
   for (const a of C.arbres) { const [x, y, k] = poser(v, a.x, a.y, a.h), w = a.t * 1.2 * k; if (x > -w && x < l + w && y > -w && y < h + w) g.drawImage(C.feuillages[a.k], x - w, y - w, w * 2, w * 2) }
   // le corps des tours : seules les faces tournées vers nous, la plus lointaine d'abord
   C.plan.places.map((q, i) => [Math.hypot(q[0] - v.x, q[1] - v.y), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => {
-    const [X, Y] = C.plan.places[i], libre = i === 9, haut = libre ? H * fantome : H - .45
+    const [X, Y] = C.plan.places[i], libre = i === vide, haut = libre ? H * fantome : H - .45
     if (libre) {
       g.strokeStyle = '#7c3c20'; g.lineWidth = Math.max(1.4, s * .035); g.setLineDash([s * .16, s * .11]); const B = [0, 1, 2, 3, 4, 5, 6, 7].map(k => sommet(X, Y, k)), trace = (z: number, a = BASE) => { g.beginPath(); for (let k = 0; k < 8; k++) g.lineTo(...(poser(v, ...sommet(X, Y, k, a), z).slice(0, 2) as Pt)); g.closePath(); g.stroke() }
       trace(0); trace(0, 1.04); if (fantome > .01) { trace(haut); trace(haut, 1.04); g.beginPath(); for (const b of B) { g.moveTo(...(poser(v, ...b).slice(0, 2) as Pt)); g.lineTo(...(poser(v, ...b, haut).slice(0, 2) as Pt)) } g.stroke() } g.setLineDash([]); return
@@ -118,7 +119,7 @@ export function peindre(g: CanvasRenderingContext2D, C: Carte, v: Vue, t: number
       const a = k * O, nx = Math.cos(a), ny = Math.sin(a); if ((v.x - X) * nx + (v.y - Y) * ny < BASE) continue
       const [p1, p2] = [sommet(X, Y, k - 1), sommet(X, Y, k)], q = (p: Pt, z: number) => poser(v, ...p, z), jour = Math.max(0, -nx * .78 - ny * .63), [b1, b2, h2, h1] = [q(p1, 0), q(p2, 0), q(p2, haut), q(p1, haut)]
       const face = () => { g.beginPath(); g.moveTo(b1[0], b1[1]); g.lineTo(b2[0], b2[1]); g.lineTo(h2[0], h2[1]); g.lineTo(h1[0], h1[1]); g.closePath(); g.fill() }
-      g.fillStyle = MURS[i]; face(); const o = g.createLinearGradient((b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2, (h1[0] + h2[0]) / 2, (h1[1] + h2[1]) / 2), N = .56 - jour * .5; o.addColorStop(0, `rgb(6 26 21 / ${N + .22})`); o.addColorStop(.5, `rgb(6 26 21 / ${N * .7})`); o.addColorStop(1, `rgb(6 26 21 / ${N * .45})`); g.fillStyle = o; face()
+      g.fillStyle = MURS[i % MURS.length]; face(); const o = g.createLinearGradient((b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2, (h1[0] + h2[0]) / 2, (h1[1] + h2[1]) / 2), N = .56 - jour * .5; o.addColorStop(0, `rgb(6 26 21 / ${N + .22})`); o.addColorStop(.5, `rgb(6 26 21 / ${N * .7})`); o.addColorStop(1, `rgb(6 26 21 / ${N * .45})`); g.fillStyle = o; face()
       g.strokeStyle = 'rgb(4 20 16 / .26)'; g.lineWidth = Math.max(.6, s * .012); g.beginPath(); for (let z = .5; z < haut; z += .5) { const [m, w] = [q(p1, z), q(p2, z)]; g.moveTo(m[0], m[1]); g.lineTo(w[0], w[1]) } g.moveTo(b1[0], b1[1]); g.lineTo(h1[0], h1[1]); g.stroke()
       const entre = (u: number): Pt => [p1[0] + (p2[0] - p1[0]) * u, p1[1] + (p2[1] - p1[1]) * u]
       for (const z of [1.9, 4.1]) { const w = [q(entre(.4), z), q(entre(.6), z), q(entre(.6), z + .95), q(entre(.4), z + .95)]; g.fillStyle = (i + k + (z > 2 ? 1 : 0)) % 3 ? '#0a1f1b' : '#ffd9a0'; g.beginPath(); w.forEach(e => g.lineTo(e[0], e[1])); g.fill() }

@@ -71,11 +71,20 @@
   .pres svg { height: 66%; }
 }
 @media (max-height: 800px) and (min-width: 861px) { .rue { --h: 51svh; } .prix small { display: none; } .prix .court { display: block; } .dit { inset-block-start: 5.8rem; } .dit h1 span:first-child { font-size: min(7.7vw, 12.6svh); } .dit h1:lang(en) span:first-child { font-size: min(6vw, 11svh); } .dit h1 span:last-child { font-size: min(3.3vw, 5.6svh); } .offre { margin-top: .6rem; font-size: 1rem; } }
-@media (max-width: 860px) and (max-height: 720px) { .rue { --h: 31svh; --sol: 15.9rem; } .dit h1 span:first-child { font-size: 8.7vw; } .dit h1:lang(en) span:first-child { font-size: 7.2vw; } .dit h1 span:last-child { font-size: 6.2vw; } }
+@media (max-width: 860px) and (max-height: 720px) { .rue { --h: 31svh; --sol: 15.9rem; } .dit h1 span:first-child { font-size: 8.7vw; } .dit h1:lang(en) span:first-child { font-size: 6.4vw; } .dit h1 span:last-child { font-size: 6.2vw; } .offre, .prix { font-size: .9375rem; } .prix { line-height: 1.25; } }
+/* fenêtre basse : le cadre ne dépasse jamais l'écran, sinon ses boutons restent dessous */
+@media (max-height: 620px) { :global([data-reduit]) .rue, .colle { min-height: 0; } }
+@media (max-height: 620px) and (min-width: 861px) { .rue { --h: 46svh; } }
+/* petit iPhone, barres dépliées : la rue plus basse, et les boutons au-dessus de la barre du bas */
+@media (max-width: 860px) and (max-height: 620px) and (orientation: portrait) {
+  .rue { --h: 23svh; --sol: 14.6rem; }
+  .dit h1 span:last-child { font-size: 4.5vw; }
+  .offre { margin-top: .35rem; line-height: 1.28; }
+  .bas { gap: .15rem; padding-bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+}
 /* téléphone couché : tout le décor tient dans la hauteur, le choix du métier reste sous la main */
 @media (max-height: 480px) and (orientation: landscape) {
   .rue { --h: 37svh; --sol: 5.6rem; }
-  :global([data-reduit]) .rue, .colle { min-height: 0; }
   .loin { height: 48svh; width: 18.9svh; }
   .dit { inset-block-start: 4.4rem; }
   .dit h1 span:first-child, .dit h1:lang(en) span:first-child { font-size: 2.3rem; }

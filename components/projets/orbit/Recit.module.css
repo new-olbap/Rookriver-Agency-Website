@@ -4,7 +4,7 @@
 
 /* ---- des cases à la distance */
 .cases { --t: 1; height: 300svh; }
-.fige { position: sticky; top: 0; height: 100svh; min-height: 36rem; display: grid; grid-template: auto minmax(0, 1fr) / 1fr; gap: 2.5rem; padding-block: 5.6rem 5.5rem; overflow: clip; }
+.fige { position: sticky; top: 0; height: 100svh; min-height: 34rem; display: grid; grid-template: auto minmax(0, 1fr) / 1fr; gap: 2.5rem; padding-block: 5.6rem 5.5rem; overflow: clip; }
 .avant, .apres { grid-area: 1 / 1; display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem; align-items: end; }
 .fige > div > p:last-child { font-size: 1.12rem; line-height: 1.45; }
 .avant { opacity: calc(1 - var(--t) * 3); }
@@ -85,7 +85,7 @@
 .capot dd { max-width: 40em; font-size: 1.12rem; line-height: 1.5; }
 
 @media (max-width: 899px), (max-height: 480px) {
-  .fige { padding-block: 1.6rem 6.6rem; gap: 1.4rem; min-height: 34rem; }
+  .fige { padding-block: 1.6rem 6.6rem; gap: 1.4rem; }
   .avant, .apres, .annee header, .caractere .mots, .poche, .deux { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; align-content: start; align-items: start; }
   .fige > div > p:last-child { font-size: 1rem; line-height: 1.4; }
   .champ { --o: 27; --m: 42; }

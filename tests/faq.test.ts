@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { chercher, lire } from '../components/faq/lire.ts'
 import { faq } from '../content/faq.ts'
 import { routes } from '../content/routes.ts'
-import { devisProjet, fourchette } from '../lib/prix.ts'
+import { chiffrer, choixVide, devisProjet, fourchette } from '../lib/prix.ts'
 
 test('chaque réponse de la FAQ est complète, sans jeton oublié, et mène à une vraie page', () => {
   const Q = faq.niveaux.flatMap(n => n.questions)
@@ -27,5 +27,6 @@ test('la recherche comprend une phrase entière, le féminin et le pluriel', () 
   assert.ok(ids('changer mes photos', 'fr').length < 3)
 })
 test('les prix de la FAQ sont arrondis comme sur les autres pages', () => {
-  assert.equal(lire('{hebergement}', 'fr'), fourchette(devisProjet('site').eau, 'fr')); assert.match(lire('{maintenance}', 'en'), /€45 to\u00a0€130/)
+  assert.equal(lire('{hebergement}', 'fr'), fourchette(devisProjet('site').eau, 'fr'))
+  assert.equal(lire('{maintenance}', 'en'), fourchette(chiffrer({ ...choixVide, projets: ['site'], fonctions: ['maintenance'] }).lignes.find(l => l.id === 'maintenance')!.eau, 'en'))
 })

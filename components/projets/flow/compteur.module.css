@@ -1,5 +1,5 @@
 .compteur { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; padding: clamp(4rem, 12svh, 8rem) var(--marge) clamp(5rem, 14svh, 9rem); overflow: clip; }
-.cadran { position: sticky; top: 14svh; width: min(100%, 36rem); justify-self: center; }
+.cadran { position: sticky; top: 14svh; width: min(100%, 36rem, 84svh); justify-self: center; }
 .cadran svg { display: block; width: 100%; overflow: visible; }
 .filet { animation: filer 2.2s linear infinite; }
 @keyframes filer { to { stroke-dashoffset: -170; } }

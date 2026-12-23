@@ -23,7 +23,7 @@ export function Essais({ lang, tarifs }: { lang: Lang; /** adresse de la page ou
   const agir: Record<string, () => void> = {
     webgl: () => { const peut = detecter().webgl; setSans(!peut); p.regler({ webgl: !p.webgl && peut }) },
     mouvement: () => p.regler({ mouvement: !p.reduit ? 'reduit' : matchMedia('(prefers-reduced-motion: reduce)').matches ? 'complet' : 'auto' }),
-    qualite: () => p.regler({ qualite: p.qualite === 'performance' ? 'auto' : 'performance' }),
+    qualite: () => p.regler({ webgl: p.webgl, qualite: p.qualite === 'performance' ? 'auto' : 'performance' }), // la 3D a son propre levier
     script: () => setNu(n => !n),
   }
   return (

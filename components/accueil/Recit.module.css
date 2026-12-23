@@ -96,7 +96,7 @@
 @media (max-height: 800px) and (min-aspect-ratio: 17/20) { .titre { font-size: clamp(min(3rem, 15.6vw), min(9.4vw, 15.6vh), 12rem); } .haut { padding-top: clamp(4.6rem, 11vh, 10rem); } .bloc { top: calc(var(--horizon) + 2.5svh); } .bloc p { font-size: 1.15rem; } }
 @media (max-height: 800px) and (min-aspect-ratio: 17/20) { .choses, .aide { display: none; } .panneau { padding-top: 4.6rem; } .question { font-size: clamp(1.9rem, 6.4svh, 3rem); margin-bottom: .6rem; } }
 /* téléphone couché, fenêtre très basse : une ligne au-dessus du titre, une dans l'eau, le bouton en bas */
-@media (max-height: 600px) and (min-aspect-ratio: 17/20) { .haut { position: relative; padding-top: 3.8rem; } .actions { position: absolute; bottom: 1.2rem; margin: 0; } .second, .grand { display: none; } .eau { font-size: .42em; } }
+@media (max-height: 600px) and (min-aspect-ratio: 17/20) { .mention { display: none; } .haut { position: relative; padding-top: 3.8rem; } .actions { position: absolute; bottom: 1.2rem; margin: 0; } .second, .grand { display: none; } .eau { font-size: .42em; } }
 @media (max-height: 600px) and (max-width: 860px) { .actions { display: none; } }
 @media (max-height: 480px) and (min-aspect-ratio: 17/20) {
   .bloc { top: calc(var(--horizon) + 1svh); width: 34vw; } .bloc h2 { font-size: 1.25rem; margin-bottom: .2em; } .bloc p { font-size: .95rem; line-height: 1.3; }
@@ -162,3 +162,5 @@
   .question { font-size: min(1rem, 4.1vw); line-height: 1.2; } .reperes { top: -.15rem; } .phrases { margin-top: .6rem; } .dit { font-size: min(6.4vw, 4svh); }
   .reponse { font-size: 1rem; line-height: 1.32; padding-top: .5rem; } .prix { font-size: .94rem; line-height: 1.3; } .liens { padding: .35rem 0 0; }
 }
+/* petit iPhone, barres dépliées : les deux liens d'une réponse tiennent sur un rang */
+@media (max-aspect-ratio: 17/20) and (max-height: 600px) { .panneau { height: 65svh; } .liens { flex-wrap: nowrap; gap: 1rem; } }

@@ -34,8 +34,14 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
   // une liste porte l'habillage de la maison : celui du système change avec le navigateur (Contact montre les siennes sur demande)
   if (chemin === href(l, 'contact')) await page.getByRole('button', { name: /d’un coup|at once/ }).click()
   expect(await page.evaluate(() => [...document.querySelectorAll('select')].filter(e => e.checkVisibility({ opacityProperty: true }) && getComputedStyle(e).appearance !== 'none').map(e => e.name || e.ariaLabel))).toEqual([])
-  // la page suit la fenêtre qu'on agrandit, puis qu'on rétrécit : une seule série passe par ces largeurs, tout déplié (mouvement réduit)
+  // une seule série passe par ces fenêtres
   if (project.name === '375') {
+    // basses : rien de collé n'est plus haut que la place qui lui reste, sinon son bas et ses boutons restent sous l'écran
+    for (const [width, height] of [[375, 553], [844, 390], [1280, 580]]) {
+      await page.setViewportSize({ width, height })
+      await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('main *')].filter(e => { const c = getComputedStyle(e); return c.position === 'sticky' && (parseFloat(c.top) || 0) + e.offsetHeight > innerHeight + 1 }).map(e => `${e.className} : ${e.innerText.slice(0, 40)}`)), `fenêtre ${width} × ${height}`).toEqual([])
+    }
+    // la page suit la fenêtre qu'on agrandit, puis qu'on rétrécit, tout déplié (mouvement réduit)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     for (const width of [1300, 900, 760, 600, 480, 320]) {
       await page.setViewportSize({ width, height: 800 })

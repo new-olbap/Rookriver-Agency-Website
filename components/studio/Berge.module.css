@@ -1,7 +1,7 @@
 @font-face { font-family: 'Berge usee'; src: url('/fonts/berge-usee.woff2') format('woff2'); font-display: swap; }
 .berge { --b: .5; --sortie: 0; --bx: calc(var(--b) * 100vw); height: 355svh; }
 /* sans WebGL : la même coupe, en aplats, avec un appareil de pierre dessiné */
-.colle { --mur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360'%3E%3Cpath d='M0 1H520M0 181H520M150 0V180M430 180V360' stroke='%23081714' stroke-opacity='.17' stroke-width='2'/%3E%3C/svg%3E"); position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: clip; background: linear-gradient(90deg, transparent var(--bx), var(--vert) 0), var(--mur), var(--chaux); color: var(--encre); }
+.colle { --mur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360'%3E%3Cpath d='M0 1H520M0 181H520M150 0V180M430 180V360' stroke='%23081714' stroke-opacity='.17' stroke-width='2'/%3E%3C/svg%3E"); position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: clip; background: linear-gradient(90deg, transparent var(--bx), var(--vert) 0), var(--mur), var(--chaux); color: var(--encre); }
 .toile { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
 .berge[data-grave] .toile { opacity: 1; }
 
@@ -105,10 +105,18 @@
   .berge .geste, .berge .barre p { display: none; }
   .ensemble { bottom: calc(8.8rem + env(safe-area-inset-bottom)); }
   .eau { top: calc(var(--by) + 1.9rem); } .pierre { top: calc(3.6rem + .4svh); }
-  .paire h2 { font-size: min(calc(var(--k) * 23vw), 14vw, calc(var(--k) * 10svh)); } .paire p { margin-top: .5rem; font-size: min(.96rem, 4vw); line-height: 1.34; }
+  /* deux lignes au plus, à gauche de la poignée : le texte dessous finit au-dessus des boutons */
+  .paire h2 { max-width: 10.4em; font-size: min(calc(var(--k) * 23vw), 14vw, calc(var(--k) * 8.4svh)); } .paire p { margin-top: .5rem; font-size: min(.96rem, 4vw); line-height: 1.34; }
 }
 /* encore plus court : cette précision reste écrite plus bas, dans l'équipe */
 @media (max-aspect-ratio: 17/20) and (max-height: 660px) { .manque { display: none; } }
+/* petit iPhone, barres dépliées : le nom est plus petit, et pendant la lecture la poignée suffit, les trois boutons laissent la place */
+@media (max-aspect-ratio: 17/20) and (max-height: 632px) {
+  .rook, .river, .berge:lang(en) .rook, .berge:lang(en) .river { font-size: min(13.9vw, 8.4svh); }
+  .ensemble, .berge:lang(en) .ensemble { font-size: min(6.4vw, 3.6svh); bottom: calc(8.2rem + env(safe-area-inset-bottom)); }
+  .chapo, .berge:lang(en) .chapo { top: calc(3.6rem + 18.9svh); }
+  .berge:not([data-etape='0']) .barre { opacity: 0; visibility: hidden; }
+}
 /* téléphone couché, fenêtre très basse : le cadre s'arrête au bas de l'écran, et chaque texte y tient en entier */
 @media (min-aspect-ratio: 17/20) and (max-height: 575px) {
   .colle { min-height: 0; }

@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { directions, fonctions, offres, projets, type IdFonction, type TypeProjet } from '../content/tarifs.ts'
-import { arrondir, chiffrer, choixVide, depuisAdresse, devisOffre, euros, fourchette, tenir, versAdresse, type Choix } from '../lib/prix.ts'
+import { directions, fonctions, offres, projets, reglages, type IdFonction, type TypeProjet } from '../content/tarifs.ts'
+import { arrondir, chiffrer, choixVide, depuisAdresse, devisOffre, euros, fourchette, tenir, versAdresse, type Choix, type F } from '../lib/prix.ts'
 
 const c = (o: Partial<Choix>): Choix => ({ ...choixVide, ...o })
 test('un site d’une page coûte sa base, rien de plus', () => {
   const d = chiffrer(c({ projets: ['site'], pages: 1 }))
-  assert.deepEqual(d.cuivre, [690, 1100]); assert.deepEqual(d.eau, [5, 25]); assert.equal(d.offre, 'essentiel')
+  assert.deepEqual(d.cuivre, arrondir(projets.site.prix)); assert.deepEqual(d.eau, arrondir(reglages.hebergement)); assert.equal(d.offre, 'essentiel')
 })
 test('toute combinaison donne une fourchette saine, et ajouter coûte toujours au moins autant', () => {
   for (const p of Object.keys(projets) as TypeProjet[]) for (const dir of Object.keys(directions) as (keyof typeof directions)[]) {
@@ -46,9 +46,9 @@ test('un petit budget réduit le projet avant de dire non', () => {
   const large = c({ projets: ['site'], budget: 9000 }); assert.equal(tenir(large).choix, large)
 })
 test('une automatisation égale une tâche : en compter trois coûte plus, sur la ligne du projet comme sur l’option', () => {
-  for (const o of [{ projets: ['automatisation'] }, { projets: ['site'], fonctions: ['automatisation'] }] as Partial<Choix>[]) {
+  for (const [o, [bas, haut]] of [[{ projets: ['automatisation'] }, projets.automatisation.mois], [{ projets: ['site'], fonctions: ['automatisation'] }, fonctions.automatisation.mois]] as [Partial<Choix>, F][]) {
     const l = (n: number) => chiffrer(c({ ...o, taches: n })).lignes.find(x => x.id === 'automatisation')!, un = l(1), trois = l(3)
-    assert.ok(trois.cuivre[0] > un.cuivre[0] * 2.5 && trois.cuivre[1] <= un.cuivre[1] * 3 && trois.eau[0] === un.eau[0] * 3); assert.equal(trois.nom.fr, '3 automatisations')
+    assert.ok(trois.cuivre[0] > un.cuivre[0] * 2.5 && trois.cuivre[1] <= un.cuivre[1] * 3 ); assert.deepEqual(trois.eau, arrondir([bas * 3, haut * 3])); assert.equal(trois.nom.fr, '3 automatisations')
   }
   assert.deepEqual(chiffrer(c({ projets: ['site'], taches: 5 })), chiffrer(c({ projets: ['site'] })), 'sans automatisation, le compte ne change rien')
   assert.equal(depuisAdresse('quoi=automatisation&taches=999')!.taches, 10)

@@ -5,7 +5,8 @@ import { adresse, laisserPasser, lire, memeOrigine } from '@/lib/limite'
 
 /** Assistant de démonstration. Inactif tant que la clé ET le modèle ne sont pas définis : la page cherche alors elle-même dans le dossier et le dit. */
 export const maxDuration = 60
-const actif = () => !!(process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_MODEL)
+const plafond = () => Number(process.env.ASSISTANT_PLAFOND_JOUR || 300) // 0, ou un nombre illisible, arrête l'assistant
+const actif = () => !!(process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_MODEL) && plafond() > 0
 export const GET = () => Response.json({ actif: actif() }, { headers: { 'cache-control': 'no-store' } })
 
 // une seule question : accepter un historique laisserait le visiteur écrire à la place de l'assistant
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
   const v = entree.safeParse(await lire(req, 4e3).then(c => JSON.parse(String(c))).catch(() => null))
   if (!v.success) return Response.json({ erreur: 'invalide' }, { status: 422 })
   // le plafond global borne la facture même si quelqu'un change d'adresse à chaque appel
-  if (!laisserPasser('ia:total', Number(process.env.ASSISTANT_PLAFOND_JOUR) || 300, 864e5)) return Response.json({ erreur: 'trop' }, { status: 429 })
+  if (!laisserPasser('ia:total', plafond(), 864e5)) return Response.json({ erreur: 'trop' }, { status: 429 })
   const { lang, question } = v.data
 
   const documents: Anthropic.Beta.BetaContentBlockParam[] = dossier.map(d => ({ type: 'document', title: d.titre[lang], source: { type: 'text', media_type: 'text/plain', data: d.phrases.map(p => p[lang]).join(' ') }, citations: { enabled: true } }))

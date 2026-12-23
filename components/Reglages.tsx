@@ -3,6 +3,7 @@ import { optionsPrefs, ui } from '@/content/interface'
 import { useIci } from '@/lib/contexte'
 import { usePrefs } from '@/lib/prefs'
 import { Icone } from './Icone'
+import { surPlace } from './Vie'
 import s from './Reglages.module.css'
 
 /** Qualité d'image, lumière, mouvement et son. Enregistrés sur l'appareil, jamais transmis. */
@@ -15,7 +16,7 @@ export function Reglages() {
       {choix.map(([cle, nom]) => (
         <label key={cle}>
           <span>{nom[lang]}</span>
-          <select value={p[cle]} onChange={e => p.regler({ [cle]: e.target.value })}>
+          <select value={p[cle]} onChange={({ currentTarget: c }) => surPlace(() => p.regler({ [cle]: c.value }), c.closest('dialog') ? undefined : c)}>
             {optionsPrefs[cle].map(o => <option key={o.v} value={o.v}>{o.l[lang]}</option>)}
           </select>
         </label>

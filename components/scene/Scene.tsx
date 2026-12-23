@@ -22,7 +22,9 @@ function Gouverneur({ setDpr }: { setDpr: (dpr: number) => void }) {
   const m = useRef({ somme: 0, n: 0, longues: 0, mesures: 0, lent: 0, bien: 0, patience: 3, dpr: 0 })
   const { palier, qualite, regler } = usePrefs()
   useEffect(() => { m.current = { somme: 0, n: 0, longues: 0, mesures: 0, lent: 0, bien: 0, patience: 3, dpr: Math.min(devicePixelRatio, DPR[palier][1]) }; setDpr(m.current.dpr) }, [palier, setDpr])
-  useFrame((_, dt) => {
+  useFrame(({ frameloop }, dt) => {
+    // la vitesse ne se mesure que dans une animation suivie : en mouvement réduit, c'est une image par geste ; dans un onglet caché, Firefox en demande encore, de plus en plus rarement
+    if (frameloop !== 'always' || document.hidden) return
     // une à trois images très longues de suite : l'onglet était caché, ou les nuanceurs se compilent ; davantage : la machine est lente
     const k = m.current; k.longues = dt > .5 ? k.longues + 1 : 0
     if (qualite !== 'auto' || (k.longues && k.longues < 4)) return

@@ -44,6 +44,12 @@
 .rang[data-ouverte] .etat { background-size: 100% 100%; color: var(--papier); }
 .bilan { margin: clamp(3rem, 9svh, 5.5rem) 0 0; font-size: clamp(2rem, 1.1rem + 2.8vw, 4rem); line-height: 1; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
 
+/* fenêtre basse : la feuille tient entière à côté des documents qu'elle remplit */
+@media (max-height: 700px) and (min-width: 861px) {
+  .papier { padding-block: 1.1rem; } .exemple { margin-bottom: .4rem; }
+  .champ { margin-top: .45rem; } .champ input { height: 44px; }
+  .souci { margin-top: .6rem; } .souci label { min-height: 36px; }
+}
 @media (max-width: 860px) {
   .tete { grid-template-columns: 1fr; }
   .ecran { --b: 5rem; grid-template-columns: minmax(0, 1fr); gap: 3.4rem; }

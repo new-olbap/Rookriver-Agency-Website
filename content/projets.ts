@@ -1,5 +1,5 @@
 import type { L } from '@/lib/i18n'
-import { ui } from './interface'
+import { ui } from './interface.ts'
 
 /** Deux outils réels et terminés, puis sept concepts du studio. L'étiquette de `marque()` est affichée partout où un projet apparaît. */
 export type Projet = {

@@ -12,7 +12,7 @@ Aucun paiement, aucun envoi et aucun service payant n'est actif.
 Adresse : <https://new-olbap.github.io/Rookriver-Agency-Website/>
 
 **Une seule fois**, dans le dépôt : Settings, puis Pages, puis « Build and deployment », Source : **GitHub Actions**. GitHub réserve ce réglage au propriétaire du dépôt.
-Avant ce réglage, chaque envoi est contrôlé en entier, mais le dernier travail, « Publier », échoue. Une fois le réglage fait, lancer la première publication : onglet Actions, « Reprendre la publication », « Run workflow ». Un passage automatique le fait aussi toutes les heures, mais GitHub prévient qu'il peut le retarder ou le sauter.
+Avant ce réglage, chaque envoi est contrôlé en entier, mais le dernier travail, « Publier », échoue. Une fois le réglage fait, lancer la première publication : onglet Actions, « Reprendre la publication », « Run workflow ».
 
 Ensuite, à chaque envoi sur `main`, `.github/workflows/deploy.yml` :
 
@@ -21,7 +21,7 @@ Ensuite, à chaque envoi sur `main`, `.github/workflows/deploy.yml` :
 3. essaie ces fichiers dans un navigateur, aux six tailles d'écran, ainsi que la version avec serveur ;
 4. les publie, puis attend que `version.txt` montre en ligne le commit envoyé.
 
-Un envoi plus récent annule la publication en cours : s'il échoue, on le corrige et on renvoie, car l'annulée ne reprend pas toute seule. Si une étape échoue, rien n'est publié et la version d'avant reste en ligne, sauf pour la toute dernière, qui attend seulement que la version se voie : elle est alors déjà publiée. Tout échec est relancé une fois, aussitôt, par `.github/workflows/reprise.yml`, au cas où une machine de GitHub serait tombée en panne ; s'il se répète, c'est le code qu'il faut corriger. Quand tous les essais sont passés et que seul « Publier » a échoué, le même fichier insiste toutes les heures, cinq fois au plus. GitHub suspend ce passage après 60 jours sans activité dans le dépôt ; il se réactive dans l'onglet Actions. Le journal est dans l'onglet Actions ; les captures et les traces d'un essai raté s'y téléchargent pendant 7 jours. Pour relancer sans rien changer : Actions, « Publier le site », « Run workflow ». « Re-run jobs », sur un ancien passage, republie la version de ce passage-là, pas la dernière.
+Un envoi plus récent annule la publication en cours : s'il échoue, on le corrige et on renvoie, car l'annulée ne reprend pas toute seule. Si une étape échoue, rien n'est publié et la version d'avant reste en ligne, sauf pour la toute dernière, qui attend seulement que la version se voie : elle est alors déjà publiée. Tout échec est relancé une fois, aussitôt, par `.github/workflows/reprise.yml`, au cas où une machine de GitHub serait tombée en panne ; s'il se répète, c'est le code qu'il faut corriger. Quand tous les essais sont passés et que seul « Publier » échoue encore, c'est GitHub Pages qui ne répond pas : le même fichier réessaie après 15, 30 puis 60 minutes. Le journal est dans l'onglet Actions ; les captures et les traces d'un essai raté s'y téléchargent pendant 7 jours. Pour relancer sans rien changer : Actions, « Publier le site », « Run workflow ». « Re-run jobs », sur un ancien passage, republie la version de ce passage-là, pas la dernière.
 
 **Voir cette version chez soi :**
 
@@ -45,8 +45,11 @@ Elle répond sur <http://localhost:4000/Rookriver-Agency-Website/>, avec les mê
 | Acomptes Stripe | absents |
 | En-têtes de sécurité (CSP et autres) | impossibles à régler chez GitHub Pages |
 | Anciennes adresses (`/en/tarifs`) | page 404, avec les liens utiles |
+| Plan du site (`/sitemap.xml`) et consignes aux moteurs (`/robots.txt`) | absents : les moteurs suivent les liens des pages |
 
-**Donner l'adresse e-mail publique :** dans le dépôt, Settings, « Secrets and variables », Actions, onglet Variables, créer `CONTACT_EMAIL` (et `CONTACT_PHONE` si besoin), puis relancer la publication. Ce sont des informations publiques, pas des secrets.
+**Donner l'adresse e-mail et le téléphone publics :** dans le dépôt, Settings, « Secrets and variables », Actions, onglet Variables, créer `CONTACT_EMAIL` et `CONTACT_PHONE`, puis relancer la publication. Ce sont des informations publiques, pas des secrets. Le téléphone fait partie des mentions obligatoires d'un site professionnel : sans lui, le site reste caché des moteurs de recherche.
+
+**Compter les visites :** au même endroit, créer `MESURE_SCRIPT` et `MESURE_SITE` (Plausible ou Umami, voir la partie 4), puis relancer la publication. La page Confidentialité change toute seule.
 
 **Un nom de domaine à vous :** Settings, Pages, « Custom domain ». Relancez la publication aussitôt après (Actions, « Publier le site », « Run workflow ») : d'ici là, le site s'affiche sans style ni images, et ses liens ne répondent pas.
 
@@ -59,7 +62,7 @@ Elle répond sur <http://localhost:4000/Rookriver-Agency-Website/>, avec les mê
 | Quoi | Où | Tant que c'est vide |
 | --- | --- | --- |
 | Raison sociale, forme juridique, SIRET, adresse, directeur de la publication, hébergeur, médiateur… | `content/studio.ts`, bloc `legal` | la page Mentions légales affiche la liste de ce qui manque |
-| E-mail et téléphone publics | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE` (sur GitHub : variables `CONTACT_EMAIL`, `CONTACT_PHONE`) | rien ne s'affiche |
+| E-mail et téléphone publics | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE` (sur GitHub : variables `CONTACT_EMAIL`, `CONTACT_PHONE`) | la page Mentions légales les signale et, sur GitHub Pages, tout le site reste caché des moteurs de recherche |
 | Une voie de réception des messages | un des services de la partie 4 | le formulaire dit clairement que l'envoi n'est pas branché, et propose de copier le message |
 | Prix confirmés | `content/tarifs.ts`, puis `valide = true` | tous les prix portent la mention « provisoire » |
 | Adresse définitive du site | `NEXT_PUBLIC_SITE_URL` | les moteurs de recherche et les partages reçoivent une mauvaise adresse |
@@ -88,7 +91,13 @@ npm run build
 npm start
 ```
 
-Le site répond alors sur <http://localhost:3000>, comme il le fera en ligne. Dans une autre fenêtre, le parcours complet dans un vrai navigateur :
+Le site répond alors sur <http://localhost:3000>, comme il le fera en ligne. Le parcours complet se fait dans un vrai navigateur, à installer la première fois :
+
+```bash
+npx playwright install chromium
+```
+
+Puis, dans une autre fenêtre :
 
 ```bash
 npm run e2e
@@ -130,7 +139,7 @@ Chaque service s'allume quand **toutes** ses variables sont remplies, et reste �
 | Google Agenda | poser un rappel à la date souhaitée | `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_CALENDAR_ID` | un compte de service invité dans l'agenda |
 | Assistant IA (Anthropic) | faire répondre la démonstration à des questions libres | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ASSISTANT_PLAFOND_JOUR` | une clé, le nom d'un modèle et un plafond de dépense chez Anthropic |
 | Stripe | encaisser un acompte | `PAIEMENTS_ACTIFS=oui`, `STRIPE_SECRET_KEY`, `LIENS_SECRET` | voir la partie 5 |
-| Plausible ou Umami | compter les visites sans cookie | `NEXT_PUBLIC_MESURE_SCRIPT`, `NEXT_PUBLIC_MESURE_SITE` | l'adresse du script et l'identifiant du site |
+| Plausible ou Umami | compter les visites sans cookie | `NEXT_PUBLIC_MESURE_SCRIPT`, `NEXT_PUBLIC_MESURE_SITE` (sur GitHub : variables `MESURE_SCRIPT`, `MESURE_SITE`) | l'adresse du script et l'identifiant du site |
 
 **Bon à savoir**
 
@@ -165,7 +174,7 @@ Le montant est signé : le client ne peut pas le modifier. Aucun bouton du site 
 
 ## 6. Après la mise en ligne
 
-- Ouvrir `/robots.txt` et `/sitemap.xml` : les adresses doivent être celles du vrai domaine. Déclarer le plan du site dans la Search Console de Google.
+- Version avec serveur : ouvrir `/robots.txt` et `/sitemap.xml`, dont les adresses doivent être celles du vrai domaine, puis déclarer le plan du site dans la Search Console de Google.
 - Partager l'adresse dans une messagerie pour voir l'image et le titre.
 - Ouvrir le site sur un vrai téléphone, un ordinateur modeste, un vrai Safari et un vrai Firefox. Ici, il a été vu dans Chromium, Firefox 162 et WebKitGTK 2.52 (le moteur de Safari) sous Linux, toujours sans carte graphique.
 - Mesurer la vitesse réelle (PageSpeed Insights), voir `docs/performance.md` pour les chiffres relevés pendant le développement.

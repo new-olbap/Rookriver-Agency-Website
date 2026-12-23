@@ -106,6 +106,7 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
   const surligne = phase === 'la' && fiche.phrases.length > 0
   useEffect(() => {
     const tracer = () => {
+      if (!cadre.current) return // page quittée : React vide les références avant d'arrêter la minuterie
       const c = cadre.current!.getBoundingClientRect(), a = papier.current!.querySelector('mark')?.getBoundingClientRect(), b = reponse.current!.getBoundingClientRect(), l = reponse.current!.querySelector('strong')?.getBoundingClientRect() ?? b
       if (!a) return setTrait('')
       // au téléphone, il monte de l'onglet ouvert au nom de la source

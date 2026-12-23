@@ -1,5 +1,5 @@
 .boutique { display: grid; grid-template-columns: 1.35fr 1fr; padding-top: 5vw; }
-.boutique .scene { position: sticky; top: 0; height: 100svh; min-height: 36rem; margin-top: -5vw; }
+.boutique .scene { position: sticky; top: 0; height: 100svh; min-height: 34rem; margin-top: -5vw; }
 .fiche { padding: clamp(4rem, 8vw, 8rem) var(--marge) clamp(9rem, 14vw, 14rem) clamp(2rem, 4.5vw, 5rem); display: grid; gap: 1.5rem; align-content: start; }
 .fiche h2 { font-size: clamp(2.8rem, 4.6vw, 5.4rem); }
 .nom { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-top: 1rem; font-size: 1.35rem; }

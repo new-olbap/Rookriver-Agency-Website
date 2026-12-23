@@ -36,7 +36,8 @@ export const usePrefs = create<Prefs>()(
       ...neuf,
       palier: 'equilibre', palierAuto: 'equilibre', webgl: true, logiciel: false, reduit: false, pret: false, couvert: false,
       // l'adresse (?qualite=) et le stockage du visiteur peuvent dire n'importe quoi : un mot inconnu vaut « auto »
-      regler: p => set(s => { const n = { ...s, ...p }, qualite = paliers.find(x => x === n.qualite); return { ...p, qualite: qualite ?? 'auto', heure: heures.find(x => x === n.heure) ?? 'auto', palier: qualite ?? n.palierAuto } }),
+      // choisir une qualité refait l'estimation de la machine : la 3D qui s'était retirée revient
+      regler: p => set(s => { const d = { ...(p.qualite && detecter()), ...p }, n = { ...s, ...d }, qualite = paliers.find(x => x === n.qualite); return { ...d, qualite: qualite ?? 'auto', heure: heures.find(x => x === n.heure) ?? 'auto', palier: qualite ?? n.palierAuto } }),
     }),
     {
       name: 'rr-prefs', partialize: ({ qualite, heure, mouvement, son, visites }) => ({ qualite, heure, mouvement, son, visites }),

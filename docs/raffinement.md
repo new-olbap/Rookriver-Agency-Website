@@ -451,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-230 corrections.
+255 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -682,6 +682,31 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /sites-web, /automatisations, /coulisses, sans carte graphique | Quand l’image remplaçait la 3D, la page raccourcissait et le texte sautait hors de l’écran. | Le texte qu’on lit garde sa place ; dans les Coulisses, il finit juste au-dessus de l’écran. |
 | /sites-web, au téléphone | En arrivant, l’atelier se dessinait une première fois plus large que l’écran : la page débordait sur le côté le temps d’une image. | Il connaît sa place avant de se dessiner. |
 | /tarifs | Quitter la page avant que les blocs du bassin soient prêts provoquait une erreur, invisible pour le visiteur. | Plus d’erreur. |
+| /creations/individual, du CV à la phrase | La phrase géante ne tenait pas dans l’écran : 115 px de trop sur un portable de 1366 × 620, deux lignes sous la barre du téléphone et, téléphone couché, onze lignes posées sur les textes suivants. | Sa taille suit aussi la hauteur de l’écran : elle est entière partout. Téléphone couché, le CV passe sur trois colonnes. |
+| /automatisations, les neuf tâches, écran bas | Les réponses de deux lignes remplissaient leur rangée et touchaient les filets. | La taille du texte suit la hauteur d’une rangée. |
+| /, « Où est-ce que ça coince ? », petit iPhone | « Estimer » et « Commencer par la première » passaient sous la barre du bas. | Les deux liens tiennent sur un rang, au-dessus de la barre. |
+| /, « Où est-ce que ça coince ? », fenêtre basse | La note sous les réponses sortait par le bas de l’écran. | Elle s’efface : le prix dit déjà « estimé ». |
+| /, les deux portes, petit iPhone | « Indépendant » et « Startup » restaient sous la barre du bas. | Les métiers sont plus serrés : tous se lisent et s’ouvrent. |
+| /, les écluses, iPhone | La dernière phrase du quatrième pas passait sous la barre du bas ; sur un petit iPhone, tout ce que fait le studio était caché. | L’image est moins haute et le texte remonte : les quatre pas se lisent en entier. |
+| /professionnels, petits téléphones | « Jouer le client » et les deux flèches restaient sous la barre du bas, « Vous avez déjà une équipe ? » se posait sur les toits, le titre anglais sur la tour. | Le cadre ne dépasse plus l’écran, la rue est plus basse et le titre plus petit. |
+| /professionnels, fenêtre basse d’ordinateur | Le bouton était coupé et la fin de l’estimation ne paraissait jamais. | Le cadre ne dépasse plus l’écran. |
+| /automatisations, petit iPhone | « Tournez la vanne » se posait sur la phrase, et le bas de la scène restait sous l’écran. | La roue rétrécit, la phrase tient en quatre lignes sous la consigne. |
+| /sites-web, /studio, Éclat, petit iPhone | Le cadre fixe était plus haut que l’écran : ses 23 derniers pixels ne paraissaient jamais. | Le cadre suit l’écran. Un essai mesure désormais chaque cadre fixe, sur toutes les pages, à trois tailles basses. |
+| /studio, iPhone, barres dépliées | La dernière ligne des textes sur la rivière passait sous les trois boutons. | Les titres tiennent sur deux lignes, et chaque texte finit au-dessus des boutons. |
+| /studio, petit iPhone | « En français, cela fait un château d’eau » se posait sur « l’eau », et deux lignes de texte restaient cachées. | Le nom est plus petit ; pendant la lecture, la poignée suffit et les trois boutons laissent la place. |
+| Toutes les scènes 3D, Firefox | Aller trois fois dans un autre onglet baissait la qualité, puis remplaçait la 3D par une image pour toute la visite. | La vitesse ne se mesure plus dans un onglet caché. |
+| Toutes les scènes 3D, en mouvement réduit | Le temps entre deux gestes comptait pour une image lente : la 3D perdait sa définition clic après clic, puis disparaissait. | La définition ne se règle que pendant une animation. |
+| Menu et recherche, « Qualité d’image » | Quand la 3D s’était retirée d’une machine trop lente, choisir une qualité ne changeait plus rien. | Choisir une qualité refait l’estimation de la machine : la 3D revient. |
+| Menu et pied de page, réglages, Safari et Firefox | Choisir « Réduit » au milieu d’une page la faisait sauter de près de 1 000 px : le texte lu sortait de l’écran. | Le texte qu’on lit garde sa place. |
+| Téléphone sans carte graphique | Toucher un lien à l’instant même où une image remplaçait la 3D ouvrait la page suivante en son milieu. | Elle s’ouvre en haut. |
+| /intelligence-artificielle | Quitter la page dès son arrivée provoquait une erreur, invisible pour le visiteur. | Plus d’erreur. |
+| /creations/flow, écran bas | La dernière ligne de la fiche, « Pour ce soir », ne paraissait qu’en quittant la scène : on ne la voyait pas remplir les documents. | La fiche est plus serrée et tient entière. |
+| /identite, les icônes, écran bas | « Copier le SVG » restait sous l’écran. | La grande icône prend la hauteur qui reste, le bouton est toujours visible. |
+| /particuliers, votre travail, écran bas | La dernière phrase de la colonne ne paraissait jamais. | La colonne, plus serrée, tient à côté de l’atelier. |
+| Tarifs | Changer trois des trente montants du barème arrêtait la publication : des essais recopiaient l’ancien prix. | Les essais lisent le barème. Chacun des trente montants a été changé à son tour : aucun ne bloque. |
+| Assistant IA | Un plafond de 0 question par jour comptait pour 300. | 0 arrête l’assistant, et la page revient à ses exemples. |
+| Créations | La carte supposait neuf projets : un dixième n’aurait pas eu de tour, et la place libre serait devenue pleine. | Elle compte les places, et `npm test` dit ce qui manque à un nouveau projet. |
+| Publication | Après une panne de GitHub Pages, la relance comptait sur un passage horaire que GitHub n’a jamais lancé. | La reprise attend elle-même, puis réessaie après 15, 30 et 60 minutes. Huit pannes jouées dans `tests/reprise.test.ts`. |
 | /, les écluses, téléphone couché | La fin de « Vous suivez le chantier… » passait sous l’écran. | Le texte prend toute sa colonne et tient en deux lignes. |
 | Toutes les pages, mode « contraste élevé » de Windows | On ne voyait plus quel choix était sélectionné. | Un contour l’entoure. |
 | Toutes les pages, à l’impression | L’en-tête et la barre du bas se répétaient par-dessus chaque feuille. | Ils ne s’impriment plus. |

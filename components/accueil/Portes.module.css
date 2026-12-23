@@ -41,7 +41,7 @@
 @media (max-width: 599px) and (max-height: 759px) and (max-aspect-ratio: 1/1) {
   .quais { padding-top: max(1.2rem, 100svh - 43rem); }
   .quai ul { margin-top: .75rem; }
-  .quai li a { min-height: clamp(2.3rem, (100svh - 10.9rem) / 12, 2.75rem); }
+  .quai li a { min-height: clamp(1.9rem, (100svh - 12rem) / 12, 2.75rem); }
 }
 
 /* téléphone couché, fenêtre très basse : quatre rangées au plus, pour que les deux listes tiennent au-dessus de l'eau */
