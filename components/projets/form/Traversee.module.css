@@ -93,7 +93,8 @@
   .cartouche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.6rem; align-items: start; padding-top: .6rem; }
   .volet h2 { font-size: 1.8rem; } .volet p { font-size: 1rem; line-height: 1.3; } .volet h2 ~ p + p { display: none; }
 }
-@media (max-height: 480px) { .cartouche { padding-bottom: .8rem; } .reperes [data-grand] { display: none !important; } }
+/* plan trop petit pour « Accueil » (deuxième repère) à côté de l'ascenseur */
+@media (max-height: 480px) { .cartouche { padding-bottom: .8rem; } .reperes :is([data-grand], :nth-child(2)) { display: none !important; } }
 /* sans JavaScript : les dessins se lisent à la suite */
 @media (scripting: none) {
   .traversee { height: auto !important; }

@@ -222,5 +222,10 @@
 }
 @media (max-width: 860px) and (max-height: 560px) { .regle { bottom: 4.6rem; } .entree { bottom: 8.6rem; } }
 @media (max-height: 480px) { .scene .regle { bottom: 1rem; } .scene .entree { bottom: 5rem; } .scene .compteur { font-size: 2.2rem; padding-block: 0 .1rem; } }
+/* mouvement réduit, fenêtre basse : la voiture est garée, elle reste sous la phrase */
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) {
+  :global(html[data-reduit]) .nuit p { font-size: min(9.4vw, 15svh); }
+  :global(html[data-reduit]) .passage { width: 74vw; }
+}
 /* sans JavaScript : ni étapes à parcourir, ni réglages qui ne répondent pas */
 @media (scripting: none) { :is(.piste, .nuit) { height: auto; } .piste :is(.geste, .bouton, .panneau, .regle), .volet > button { display: none; } }

@@ -69,7 +69,7 @@
   .echelle path { fill: none; stroke: var(--bleu); stroke-width: 1.4; }
   .echelle text { fill: var(--bleu); font-size: 1.0625rem; font-weight: 520; }
   .barre { margin-right: -8.5rem; padding-block: .8rem; gap: 2rem; font-size: 1.125rem; }
-  .mesure { position: static; clip-path: none; width: auto; height: auto; flex: 1; font-weight: 640; color: var(--bleu); }
+  .mesure { position: static; clip-path: none; width: auto; height: auto; flex: 1; overflow: visible; white-space: normal; font-weight: 640; line-height: 1.15; color: var(--bleu); }
   .vues { flex: 0 1 auto; gap: .4rem; }
   .vues button { padding-inline: 1.1rem; font-size: 1.125rem; }
 }

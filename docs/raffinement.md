@@ -451,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-219 corrections.
+222 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -671,6 +671,9 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /automatisations, les neuf tâches, téléphone couché | Des lettres de 9 pixels, pour que tout tienne. | Une rangée par tâche, en lettres de 15 pixels. |
 | /creations/majstock, sur ordinateur portable | Sous 730 pixels de haut, le tapis roulant passait devant le titre de la fiche et ses deux flèches. | La fiche garde sa place sous le tapis, quelle que soit la fenêtre. |
 | /creations/velocity, la nuit, téléphone couché | La dernière ligne de la phrase passait sous l’écran. | Les lettres se règlent aussi sur la hauteur. |
+| /creations/velocity, la nuit, mouvement réduit, fenêtre basse | La voiture, garée au milieu, cachait la deuxième ligne de la phrase. | Phrase et voiture se règlent sur la hauteur : l’une reste sous l’autre. |
+| /creations/form, le plan, téléphone couché | « Accueil » passait à moitié derrière « Ascenseur incliné ». | À cette échelle, le plan ne garde que deux repères. |
+| /creations/individual, la barre des lectures, téléphone couché | « 1 phrase, 45 mots, 11 secondes » était coupé avant la fin. | Le compte passe sur deux lignes, à la hauteur des boutons. |
 | /, les écluses, téléphone couché | La fin de « Vous suivez le chantier… » passait sous l’écran. | Le texte prend toute sa colonne et tient en deux lignes. |
 | Toutes les pages, mode « contraste élevé » de Windows | On ne voyait plus quel choix était sélectionné. | Un contour l’entoure. |
 | Toutes les pages, à l’impression | L’en-tête et la barre du bas se répétaient par-dessus chaque feuille. | Ils ne s’impriment plus. |
