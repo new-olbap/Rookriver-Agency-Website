@@ -451,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-225 corrections.
+230 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -677,6 +677,11 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /contact, tout le formulaire ouvert, sans serveur | « Votre lettre est prête » s’affichait sous un formulaire vide. | Le bloc dit ce qu’il reste à compléter, puis que la lettre est prête quand elle l’est. |
 | /contact, tout le formulaire ouvert, Safari | Les deux listes prenaient la boîte grise du système. | La flèche et le trait de la maison, comme partout ailleurs. Un essai contrôle toutes les listes de toutes les pages. |
 | Les champs de date, Safari | Une date vide s’y lisait à peine : Safari change lui-même la couleur du texte. | Une teinte lisible, plus claire qu’une date choisie. |
+| /labo, sans carte graphique | « Couronne » et « Initiales » demandaient de 4 à 15 secondes par image : le navigateur se figeait. | L’image fixe et les textes, tout de suite. Une qualité choisie à la main relance l’expérience. |
+| Toutes les scènes 3D, sans carte graphique | Le réglage automatique ne comptait pas les images de plus d’une demi-seconde : la machine la plus lente gardait la 3D pour toujours. | La 3D laisse place à l’image en moins de 30 secondes. |
+| /sites-web, /automatisations, /coulisses, sans carte graphique | Quand l’image remplaçait la 3D, la page raccourcissait et le texte sautait hors de l’écran. | Le texte qu’on lit garde sa place ; dans les Coulisses, il finit juste au-dessus de l’écran. |
+| /sites-web, au téléphone | En arrivant, l’atelier se dessinait une première fois plus large que l’écran : la page débordait sur le côté le temps d’une image. | Il connaît sa place avant de se dessiner. |
+| /tarifs | Quitter la page avant que les blocs du bassin soient prêts provoquait une erreur, invisible pour le visiteur. | Plus d’erreur. |
 | /, les écluses, téléphone couché | La fin de « Vous suivez le chantier… » passait sous l’écran. | Le texte prend toute sa colonne et tient en deux lignes. |
 | Toutes les pages, mode « contraste élevé » de Windows | On ne voyait plus quel choix était sélectionné. | Un contour l’entoure. |
 | Toutes les pages, à l’impression | L’en-tête et la barre du bas se répétaient par-dessus chaque feuille. | Ils ne s’impriment plus. |

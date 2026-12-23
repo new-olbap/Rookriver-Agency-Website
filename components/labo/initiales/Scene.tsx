@@ -5,7 +5,7 @@ import { borner, lisser, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import type { Lang } from '@/lib/i18n'
-import { alleger, lineaire } from '../rendu'
+import { alleger, lineaire, useCarte } from '../rendu'
 import type { PropsExperience } from '../types'
 import { brut, champ, flottant, mailler, stl, trous, type Champ } from './champ'
 import { creerMoteur, dessiner, reprises, type Moteur, type Vue } from './moteur'
@@ -29,7 +29,7 @@ function verdict(a: string, b: string, A: Champ, B: Champ, lang: Lang) {
 
 export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null)
-  const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), reduit = useReduit()
+  const palier = usePrefs(p => p.palier), webgl = useCarte(), reduit = useReduit()
   const [panne, setPanne] = useState(false), [mot, setMot] = useState('')
   const a = String(valeurs.a).trim(), b = String(valeurs.b).trim(), usure = Number(valeurs.usure), angle = Number(valeurs.angle), matiere = Math.max(0, MATIERES.indexOf(String(valeurs.matiere)))
   const plein = useMemo(() => brut(), [])

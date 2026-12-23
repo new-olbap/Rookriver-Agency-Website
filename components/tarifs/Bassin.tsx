@@ -35,8 +35,8 @@ export function Bassin({ lang }: { lang: Lang }) {
     const { pile, devis, vague } = useBassin.getState()
     c.ranger(pile, devis, vague)
     // rien n'est peint avant la première mesure : elle attend que les matières soient prêtes
-    const ro = observerTaille(mesurer); let ici = true
-    preparer().then(() => { if (ici) { ro.observe(scene.current!); quandPolices(scene.current!, mesurer) } })
+    const ro = observerTaille(mesurer), S = scene.current!; let ici = true // React vide `scene` avant de nous prévenir du départ
+    preparer().then(() => { if (ici) { ro.observe(S); quandPolices(S, mesurer) } })
     return () => { ici = false; ro.disconnect() }
   }, [lang, palier])
   useEffect(() => { cuve.current!.ranger(pile, devis, vague); if (reduit) cuve.current!.image(0, 0, true) }, [pile, devis, vague, reduit])

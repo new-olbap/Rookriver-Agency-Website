@@ -32,7 +32,8 @@ export default function Atelier({ lang }: { lang: Lang }) {
   const actif = cote === 'b' && b ? b : a, animation = reduit ? 0 : anim
 
   useLayoutEffect(() => {
-    const ro = observerTaille(([x]) => setTaille({ w: x.contentRect.width, h: x.contentRect.height })); ro.observe(boite.current!)
+    const e = boite.current!; setTaille({ w: e.clientWidth, h: e.clientHeight }) // avant la première image : sinon le cadre y déborde du téléphone
+    const ro = observerTaille(([x]) => setTaille({ w: x.contentRect.width, h: x.contentRect.height })); ro.observe(e)
     return () => ro.disconnect()
   }, [])
 

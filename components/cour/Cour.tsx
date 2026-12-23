@@ -38,6 +38,7 @@ export function Cour() {
   useEffect(() => {
     // peindre la vase et les reflets prend un instant : la page s'affiche d'abord
     const attente = setTimeout(() => {
+      if (!cadre.current) return
       const M = monde(), mesurer = () => {
         const t = toile.current; if (!t) return
         const C = cadre.current!.getBoundingClientRect(), P = plateau.current!.getBoundingClientRect(), d = Math.min(devicePixelRatio, palier === 'performance' ? 1 : 2), k = P.width / (N + 1.44)

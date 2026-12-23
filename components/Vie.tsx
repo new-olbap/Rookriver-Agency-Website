@@ -26,6 +26,18 @@ export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?
   scrollTo({ top: y + (o.decalage ?? 0), behavior: o.immediat || usePrefs.getState().reduit ? 'auto' : 'smooth' })
 }
 
+/** Change quelque chose sans que la page bouge sous les yeux : `repere`, ou ce qui occupe le milieu de l'écran, garde sa place même si la page change de hauteur. */
+export function surPlace(f: () => void, repere = document.elementFromPoint(innerWidth / 2, innerHeight / 2)) {
+  const places: [Element, number][] = []
+  for (let e = repere; e; e = e.parentElement) places.push([e, e.getBoundingClientRect().top])
+  f()
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    // le repère lui-même a pu partir avec la 3D : son plus proche parent encore là
+    const reste = places.find(([e]) => e.isConnected), d = reste ? reste[0].getBoundingClientRect().top - reste[1] : 0
+    if (Math.abs(d) > 1) defilerVers(scrollY + d, { immediat: true })
+  }))
+}
+
 /** Tout ce qui vit au niveau du document : préférences, défilement, lumière du moment, parallaxe de secours. */
 export function Vie() {
   const chemin = usePathname()

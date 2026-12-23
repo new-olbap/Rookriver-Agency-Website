@@ -4,6 +4,7 @@ import { NeutralToneMapping } from 'three'
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { surveiller } from '@/lib/gl'
 import { bride, usePrefs, type Palier } from '@/lib/prefs'
+import { surPlace } from '../Vie'
 import s from './Scene.module.css'
 
 /** Une erreur 3D ne casse jamais la page : on garde l'image de repli. */
@@ -18,23 +19,24 @@ const DPR: Record<Palier, [number, number]> = { performance: [.6, 1], equilibre:
 
 /** Baisse la définition quand la machine peine ; si cela ne suffit pas, change de palier, puis renonce à la 3D. Remonte quand tout va bien, deux fois plus patiemment après chaque baisse. Inactif si le visiteur a choisi lui-même. */
 function Gouverneur({ setDpr }: { setDpr: (dpr: number) => void }) {
-  const m = useRef({ somme: 0, n: -60, lent: 0, bien: 0, patience: 3, dpr: 0 })
+  const m = useRef({ somme: 0, n: 0, longues: 0, mesures: 0, lent: 0, bien: 0, patience: 3, dpr: 0 })
   const { palier, qualite, regler } = usePrefs()
-  // les soixante premières images servent à compiler : elles ne disent rien de la machine
-  useEffect(() => { m.current = { somme: 0, n: -60, lent: 0, bien: 0, patience: 3, dpr: Math.min(devicePixelRatio, DPR[palier][1]) }; setDpr(m.current.dpr) }, [palier, setDpr])
+  useEffect(() => { m.current = { somme: 0, n: 0, longues: 0, mesures: 0, lent: 0, bien: 0, patience: 3, dpr: Math.min(devicePixelRatio, DPR[palier][1]) }; setDpr(m.current.dpr) }, [palier, setDpr])
   useFrame((_, dt) => {
-    if (qualite !== 'auto' || dt > .5) return
-    const k = m.current; if (++k.n <= 0) return
+    // une à trois images très longues de suite : l'onglet était caché, ou les nuanceurs se compilent ; davantage : la machine est lente
+    const k = m.current; k.longues = dt > .5 ? k.longues + 1 : 0
+    if (qualite !== 'auto' || (k.longues && k.longues < 4)) return
     k.somme += dt
-    if (k.n < 50) return
+    if (++k.n < 50 && k.somme < 3) return
     const reel = k.n / k.somme, ips = bride() ? reel * 2 : reel; k.somme = k.n = 0
+    if (!k.mesures++) return // la première mesure sert à compiler : elle ne dit rien de la machine
     const max = Math.min(devicePixelRatio, DPR[palier][1]); k.bien = ips > 57 ? k.bien + 1 : 0
     if (k.bien >= k.patience && k.dpr < max) { k.bien = 0; k.dpr = Math.min(k.dpr * 1.15, max); setDpr(k.dpr) }
     if (ips > 42) return
     k.lent++; k.patience = Math.min(48, k.patience * 2)
     if (k.dpr > DPR[palier][0] + .05) { k.dpr = Math.max(DPR[palier][0], k.dpr * .82); setDpr(k.dpr) }
     else if (palier !== 'performance') regler({ palierAuto: palier === 'cinema' ? 'equilibre' : 'performance' })
-    else if (reel < 14 && k.lent > 5) regler({ webgl: false })
+    else if (reel < 14 && k.lent > 5) surPlace(() => regler({ webgl: false })) // des ouvertures épinglées redeviennent plates
   })
   return null
 }

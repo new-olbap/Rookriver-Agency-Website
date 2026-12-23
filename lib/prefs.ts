@@ -18,6 +18,8 @@ type Prefs = {
   palier: Palier
   palierAuto: Palier
   webgl: boolean
+  /** pas de carte graphique : c'est le processeur qui dessine la 3D */
+  logiciel: boolean
   reduit: boolean
   pret: boolean
   /** un dialogue couvre la page : les scènes derrière lui s'arrêtent */
@@ -32,7 +34,7 @@ export const usePrefs = create<Prefs>()(
   persist(
     set => ({
       ...neuf,
-      palier: 'equilibre', palierAuto: 'equilibre', webgl: true, reduit: false, pret: false, couvert: false,
+      palier: 'equilibre', palierAuto: 'equilibre', webgl: true, logiciel: false, reduit: false, pret: false, couvert: false,
       // l'adresse (?qualite=) et le stockage du visiteur peuvent dire n'importe quoi : un mot inconnu vaut « auto »
       regler: p => set(s => { const n = { ...s, ...p }, qualite = paliers.find(x => x === n.qualite); return { ...p, qualite: qualite ?? 'auto', heure: heures.find(x => x === n.heure) ?? 'auto', palier: qualite ?? n.palierAuto } }),
     }),
@@ -48,7 +50,7 @@ export const usePrefs = create<Prefs>()(
 export const oublierPrefs = () => usePrefs.getState().regler(neuf)
 
 /** Estime ce que la machine peut tenir. Le compteur d'images corrige ensuite, voir components/scene/Scene.tsx. */
-export function detecter(): { palierAuto: Palier; webgl: boolean } {
+export function detecter(): { palierAuto: Palier; webgl: boolean; logiciel?: boolean } {
   const c = document.createElement('canvas')
   const gl = c.getContext('webgl2', { failIfMajorPerformanceCaveat: false })
   if (!gl) return { palierAuto: 'performance', webgl: false }
@@ -56,8 +58,8 @@ export function detecter(): { palierAuto: Palier; webgl: boolean } {
   const gpu = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER))
   gl.getExtension('WEBGL_lose_context')?.loseContext()
   const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-  const tactile = matchMedia('(pointer: coarse)').matches
-  if (/swiftshader|llvmpipe|software|basic render/i.test(gpu) || n.connection?.saveData || (n.deviceMemory ?? 8) <= 2) return { palierAuto: 'performance', webgl: true }
+  const tactile = matchMedia('(pointer: coarse)').matches, logiciel = /swiftshader|llvmpipe|software|basic render/i.test(gpu)
+  if (logiciel || n.connection?.saveData || (n.deviceMemory ?? 8) <= 2) return { palierAuto: 'performance', webgl: true, logiciel }
   if (tactile || (n.hardwareConcurrency ?? 8) <= 4 || /intel(?!.*arc)|mali|adreno [1-6]\d\d/i.test(gpu)) return { palierAuto: 'equilibre', webgl: true }
   return { palierAuto: 'cinema', webgl: true }
 }

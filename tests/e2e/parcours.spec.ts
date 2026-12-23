@@ -167,6 +167,11 @@ test('une adresse partagée rouvre la bonne chose', async ({ page }) => {
   await expect(page.locator('tfoot')).toContainText('€')
 })
 
+test('sans carte graphique, le Labo montre une image au lieu de figer la page', async ({ page }) => {
+  await page.goto('./labo') // ce navigateur d'essai dessine la 3D avec le processeur
+  await expect(page.getByText('Voici une image qu’elle a produite')).toBeVisible()
+})
+
 test('la lettre s’écrit question par question et n’annonce un envoi que s’il a eu lieu', async ({ page }) => {
   test.skip(statique, 'essai précédent')
   await page.goto('./contact')

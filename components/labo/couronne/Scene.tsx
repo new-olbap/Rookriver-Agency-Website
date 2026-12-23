@@ -3,7 +3,7 @@ import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState,
 import { borner, observerTaille, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
-import { alleger, finesse, lineaire } from '../rendu'
+import { alleger, finesse, lineaire, useCarte } from '../rendu'
 import type { PropsExperience } from '../types'
 import { creerMoteur, depart, viser, type Impact, type Moteur, type Vue } from './moteur'
 import { regime, type Liquide } from './physique'
@@ -15,7 +15,7 @@ const NOMS = { eau: ['dâ€™eau', 'Water'], lait: ['de lait', 'Milk'], encre: ['dâ
 
 export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null)
-  const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), reduit = useReduit()
+  const palier = usePrefs(p => p.palier), webgl = useCarte(), reduit = useReduit()
   const [panne, setPanne] = useState(false)
   const hauteur = Number(valeurs.hauteur), taille = Number(valeurs.taille), temps = Number(valeurs.temps), liquide = valeurs.liquide as Liquide
   const r = useMemo(() => regime(hauteur, taille, liquide), [hauteur, taille, liquide])

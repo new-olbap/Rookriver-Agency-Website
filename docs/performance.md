@@ -2,7 +2,7 @@
 
 Mesures du 23 décembre 2026, sur la version de production du commit `7b8709e`, servie en local. Les six pages dont le code a changé en dernier (accueil, automatisations, tarifs, configurateur, Éclat, Orbit) ont été remesurées ; pour les autres, seules des règles de style pour petits écrans ont bougé depuis.
 
-**À savoir avant de lire.** La machine de mesure a 4 cœurs et **pas de carte graphique** : la 3D y est calculée par le processeur, ce qu'aucun visiteur ne vit. Les poids, la stabilité de la page, le travail du fil principal et la mémoire sont donc de vraies mesures. La cible de **60 images par seconde n'est pas vérifiée** : elle demande un vrai téléphone et un vrai ordinateur. La page `/coulisses` affiche les images par seconde de l'appareil qui la regarde, c'est le moyen le plus simple de le savoir.
+**À savoir avant de lire.** La machine de mesure a 4 cœurs et **pas de carte graphique** : la 3D y est calculée par le processeur, ce que vivent seulement les rares visiteurs sans carte graphique. Les poids, la stabilité de la page, le travail du fil principal et la mémoire sont donc de vraies mesures. La cible de **60 images par seconde n'est pas vérifiée** : elle demande un vrai téléphone et un vrai ordinateur. La page `/coulisses` affiche les images par seconde de l'appareil qui la regarde, c'est le moyen le plus simple de le savoir.
 
 ## En bref
 
@@ -168,7 +168,7 @@ L'onglet, lui, grossit pendant la visite des pages en 3D. Ce sont les images de 
 | Demandé | Dans le site |
 | :-- | :-- |
 | Trois niveaux automatiques | Performance, Équilibré, Cinéma. Choisis au départ selon la carte graphique, le nombre de cœurs, la mémoire et l'économie de données ; réglables à la main dans « Réglages ». |
-| Définition adaptée, qualité dynamique | Toutes les 50 images : sous 42 par seconde, la définition baisse de 18 %, puis le niveau, puis la 3D laisse place à une image fixe. Au-dessus de 57, elle remonte peu à peu. Un navigateur bridé à 30 images par seconde (économie d'énergie d'un iPhone) est reconnu : il garde sa netteté. Le réglage trouvé est gardé quand la page se redessine : avant, chaque réponse du configurateur remettait la netteté au maximum, et un téléphone lent devait tout recommencer. |
+| Définition adaptée, qualité dynamique | Toutes les 50 images, ou toutes les 3 secondes quand elles sont plus rares : sous 42 par seconde, la définition baisse de 18 %, puis le niveau, puis la 3D laisse place à une image fixe. Sans carte graphique, cela prend moins de 30 secondes, et les deux expériences du Labo les plus lourdes montrent leur image tout de suite. Au-dessus de 57, elle remonte peu à peu. Un navigateur bridé à 30 images par seconde (économie d'énergie d'un iPhone) est reconnu : il garde sa netteté. Le réglage trouvé est gardé quand la page se redessine : avant, chaque réponse du configurateur remettait la netteté au maximum, et un téléphone lent devait tout recommencer. |
 | Compression des modèles | Meshopt sur les cinq modèles, puis gzip : la tour passe de 686 à 402 ko, les salles de 639 à 278, la bibliothèque de Form de 803 à 374, la voiture de 664 à 300, le flacon de 74 à 39. Draco n'est pas ajouté, il ferait le même travail avec un second décodeur. |
 | Textures compressées | WebP, en deux tailles : 2048 pixels sur ordinateur, 1024 sur téléphone. |
 | KTX2 | Non retenu. Son décodeur ajoute 260 ko à télécharger, plus que toutes les textures de la tour sur téléphone (241 ko). Il ferait gagner de la mémoire graphique ; à reprendre si de grandes textures s'ajoutent. |

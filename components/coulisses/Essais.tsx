@@ -6,7 +6,7 @@ import { detecter, usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
 import { Bouton } from '../Bouton'
 import { Titre } from '../Titre'
-import { defilerVers } from '../Vie'
+import { defilerVers, surPlace } from '../Vie'
 import s from './Essais.module.css'
 
 const T = coulisses.essais
@@ -35,9 +35,7 @@ export function Essais({ lang, tarifs }: { lang: Lang; /** adresse de la page ou
             {c.b ? (
               <button className={s.levier} onClick={e => {
                 // la page change de hauteur quand le mouvement s'arrête : le levier doit rester sous la main
-                const el = e.currentTarget, y = el.getBoundingClientRect().top
-                jouer(coupe[c.cle] ? 'cuivre' : 'pierre', -.6); agir[c.cle]()
-                requestAnimationFrame(() => requestAnimationFrame(() => defilerVers(scrollY + el.getBoundingClientRect().top - y, { immediat: true })))
+                jouer(coupe[c.cle] ? 'cuivre' : 'pierre', -.6); surPlace(agir[c.cle], e.currentTarget)
               }}><i aria-hidden="true" /><span>{c.b[+coupe[c.cle]][lang]}</span></button>
             ) : <kbd className={s.touche} data-bas={tab || undefined}>{T.tab[lang]}</kbd>}
             <div><h3>{c.q[lang]}</h3><p>{c.r[lang]}</p>{c.cle === 'webgl' && sans && <p role="alert">{T.sans[lang]}</p>}{/* sans « allow-scripts », le navigateur n'exécute rien ; même origine, pour que les polices se chargent */}{c.cle === 'script' && nu && <iframe src={tarifs} sandbox="allow-same-origin" title={T.cadre[lang]} className={s.nu} />}</div>

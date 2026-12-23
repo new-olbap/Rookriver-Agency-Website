@@ -7,6 +7,9 @@ export const lineaire = (css: CSSStyleDeclaration, nom: string) => { const c = c
 export const finesse = (c: HTMLElement, palier: Palier, [max, points]: readonly number[], ech: number) =>
   Math.max(.5, Math.min(palier === 'cinema' ? Math.max(1.5, devicePixelRatio) : devicePixelRatio, max, Math.sqrt(points * 1e6 / (c.clientWidth * c.clientHeight))) * ech)
 
+/** Faux sans carte graphique : une image de la Couronne ou des Initiales y prend de 4 à 15 secondes et fige le navigateur. Une qualité choisie à la main passe outre. */
+export const useCarte = () => usePrefs(p => p.webgl && !(p.logiciel && p.qualite === 'auto'))
+
 /** Plus de 24 ms par image pendant deux secondes : moins de points, jamais sous le plancher. Le visiteur qui a choisi sa qualité la garde entière. */
 export function alleger(m: { ech: number; lent: number; duree: number }, dt: number, plancher = .5) {
   if (usePrefs.getState().qualite !== 'auto') { m.ech = 1; return }
