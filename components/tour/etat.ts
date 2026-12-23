@@ -26,6 +26,7 @@ export const creerEtat = () => {
     // texte de la page redessiné aux mêmes places : rouge = phrase dans l'eau, vert = mot debout dont le lac montre le reflet
     uPhrase: { value: null as Texture | null }, uPhraseForce: { value: 0 }, uTremble: { value: 1 }, uRes: attendu<Vector2>(),
     uMot: { value: 0 }, uHorizonY: { value: .34 }, // force du reflet du texte debout, et hauteur de l'horizon dans l'écran (0 en bas)
+    uAncre: { value: .34 }, // hauteur de l'horizon au moment où ce texte a été redessiné : il suit ensuite la ligne d'eau
   } satisfies Record<string, IUniform>
   return { u, /** écartement au pied des étages A, B, C et de la couronne ; angle de la tour */
     ouverture: [0, 0, 0, 0] as [number, number, number, number], tour: 0,

@@ -33,9 +33,10 @@ export function Berge({ lang }: { lang: Lang }) {
     etat.onde ??= new Onde(N, .3, .965, .008)
     const m = pret && webgl ? plein(toile.current!, FRAG) : null, mot = document.createElement('canvas')
     const mesurer = () => {
+      const st = cadre.current!.style, sortie = st.getPropertyValue('--sortie'); st.setProperty('--sortie', '0') // les lettres se mesurent au repos, même si la page est déjà descendue
       const r = c.getBoundingClientRect()
-      etat.L = [...c.querySelectorAll<HTMLElement>('h1 i')].map(el => { const q = el.getBoundingClientRect(); return { el, x: q.left - r.left, y: q.top - r.top, w: q.width, h: q.height, c: el.textContent!, q: -1 } })
-      etat.vu = ''
+      etat.L = [...c.querySelectorAll<HTMLElement>('h1 i')].map(el => { const q = el.getBoundingClientRect(); return { el, x: q.left - r.left, y: q.top - r.top, w: q.width, h: q.height, c: el.textContent!, q: -1 } }).filter(l => l.w) // une phrase masquée sur les écrans très bas n'est pas gravée non plus
+      st.setProperty('--sortie', sortie); etat.vu = ''
       if (!m || !etat.L.length) return
       const dpr = Math.min(devicePixelRatio, 2), x = mot.getContext('2d')!
       mot.width = r.width * dpr; mot.height = r.height * dpr
@@ -51,9 +52,8 @@ export function Berge({ lang }: { lang: Lang }) {
       setGrave(true)
     }
     let vivant = true
-    const go = () => { if (vivant && scrollY < innerHeight * .4) mesurer() }
     Promise.all([document.fonts.load("40px 'Berge usee'"), document.fonts.ready]).catch(() => {}).then(() => { if (vivant) mesurer() }) // police absente : on mesure avec celle qui la remplace
-    const ro = observerTaille(go); ro.observe(c)
+    const ro = observerTaille(mesurer); ro.observe(c)
     return () => { vivant = false; ro.disconnect(); m?.detruire(); moteur.current = null; setGrave(false) }
   }, [pret, webgl, lang])
 

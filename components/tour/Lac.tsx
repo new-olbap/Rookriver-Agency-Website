@@ -44,7 +44,7 @@ export class Rides {
 const VERT = /* glsl */ `varying vec3 vW;varying vec4 vR;uniform mat4 uProj;
 void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vR=uProj*w;gl_Position=projectionMatrix*viewMatrix*w;}`
 const FRAG = /* glsl */ `
-uniform sampler2D uReflet,uRides,uGrain,uPhrase;uniform float uT,uNiveau,uPhraseForce,uTremble,uReel,uTrouble,uMot,uHorizonY;uniform vec3 uHaut,uHorizon,uProfond,uSoleil,uFeu,uLettres;uniform vec2 uRes;
+uniform sampler2D uReflet,uRides,uGrain,uPhrase;uniform float uT,uNiveau,uPhraseForce,uTremble,uReel,uTrouble,uMot,uHorizonY,uAncre;uniform vec3 uHaut,uHorizon,uProfond,uSoleil,uFeu,uLettres;uniform vec2 uRes;
 varying vec3 vW;varying vec4 vR;
 void main(){
   vec2 p=vW.xz;vec3 E=cameraPosition-vW;float dist=length(E);vec3 V=E/dist;
@@ -66,12 +66,12 @@ void main(){
   float sol=pow(max(dot(R,uSoleil),0.),420.)*3.+pow(max(dot(R,uSoleil),0.),46.)*.22;
   vec3 corps=mix(uProfond,uHaut,.22)+uHaut*clamp(h*dans*.8,-.05,.25);
   vec3 col=mix(corps,reflet,F);
-  // la phrase que l'eau répond à celle d'en haut : calée sur l'écran, déformée par la pente de l'eau
+  // la phrase que l'eau répond à celle d'en haut : posée sur la ligne d'eau, déformée par la pente de l'eau
   vec2 s=gl_FragCoord.xy/uRes;
-  vec2 pu=s+vec2(N.x*.085,N.z*.15)*(.35+(1.-s.y)*.6)*uTremble;
+  vec2 pu=s+vec2(0.,uAncre-uHorizonY)+vec2(N.x*.085,N.z*.15)*(.35+(1.-s.y)*.6)*uTremble;
   float l=texture2D(uPhrase,pu).r;
   // reflet d'un mot debout sur l'horizon, allongé et brisé par les rides ; la tour passe devant. Il pâlit vers nous, là où se pose le petit texte
-  vec2 pm=vec2(s.x,uHorizonY+(uHorizonY-s.y)*.86)+vec2(N.x*.05,N.z*.1)*(.3+(uHorizonY-s.y)*2.2);
+  vec2 pm=vec2(s.x,uAncre+(uHorizonY-s.y)*.86)+vec2(N.x*.05,N.z*.1)*(.3+(uHorizonY-s.y)*2.2);
   float mo=texture2D(uPhrase,pm).g*uMot*(1.-clamp(rf.a*uReel,0.,1.))*mix(1.,.5,smoothstep(0.,.16,uHorizonY-s.y));
   col=mix(col,uLettres,mo*F*.62);
   col+=sol*uFeu;

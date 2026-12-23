@@ -56,7 +56,7 @@ export default function Atelier({ lang }: { lang: Lang }) {
 
   const choisir = (x: Style) => { regler(b ? { [cote]: x } : { a: x }) }
   // au téléphone, le style choisi reste visible dans la bande
-  useEffect(() => { const el = bande.current?.querySelector<HTMLElement>('input:checked')?.parentElement, p = el?.parentElement; if (p && p.scrollWidth > p.clientWidth) p.scrollTo({ left: el!.offsetLeft - p.clientWidth / 2 + el!.offsetWidth / 2, behavior: reduit ? 'auto' : 'smooth' }) }, [actif, reduit])
+  useEffect(() => { const el = bande.current?.querySelector<HTMLElement>('input:checked')?.parentElement, p = el?.parentElement; if (p && p.scrollWidth > p.clientWidth) p.scrollTo({ left: el!.offsetLeft - p.clientWidth / 2 + el!.offsetWidth / 2, behavior: reduit ? 'auto' : 'smooth' }) }, [actif, reduit, etroit])
 
   const W = LARGEURS[format], H = Math.max(0, taille.h - 38), z = taille.w ? (format === 'telephone' && !etroit ? H / 780 : taille.w / W) : 1, w = W * z, h = format === 'ordinateur' ? (etroit ? w * .72 : Math.min(H, w * .72)) : H
   const couture = (x: number) => { const c = borner(x, .04, .96); cadre.current!.style.setProperty('--c', `${(c * 100).toFixed(2)}%`); cadre.current!.querySelector('[data-couture]')?.setAttribute('aria-valuenow', String(Math.round(c * 100))); return c }

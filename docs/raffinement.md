@@ -451,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-190 corrections.
+206 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -645,3 +645,19 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /tarifs, les offres au téléphone | Quand on défilait vite, une vague montait sur les noms des offres. | La crête s’arrête dessous. |
 | /professionnels, le devis au téléphone | Sous « La chiffrer », le trait dépassait le mot. | Il a la largeur du texte. |
 | Accueil | La petite ligne au-dessus du titre commençait un peu à gauche des lettres. | Elle est alignée sur le titre et sur le logo. |
+| /intelligence-artificielle et /automatisations, entre 480 et 760 px de large | La grande image dépassait la page de 1 à 3 px : on pouvait la faire glisser un peu de côté. | L’image suit la marge de la page. |
+| /creations, à 320 px de large | Sans les animations, le tableau de chaque projet dépassait de 7 px. | Les colonnes se resserrent. Un essai automatique passe désormais chaque page par six largeurs. |
+| /sites-web, l’essai en direct | Quand on tournait une tablette ou qu’on rétrécissait la fenêtre, l’essai gardait son ancienne largeur : la page dépassait l’écran, jusqu’à 399 px. | L’essai suit la fenêtre dans les deux sens, et le style choisi reste visible dans le ruban. |
+| Accueil, le tableau des prix vers 900 px | Il dépassait de 5 px en français, de 10 px en anglais. | Il passe en liste un peu plus tôt. |
+| /tarifs sur tablette | Un des deux blocs du bassin était trop plat pour porter son nom. | Il est plus étroit, donc plus haut, et son nom se lit. |
+| /en/work/individual, à 320 px de large | La grille du CV dépassait de 20 px. | Elle tient, avec des marges plus serrées. |
+| Le bouton du bas, à 320 px, en anglais | « Estimate my project » touchait ses bords. | Le texte est un peu plus petit sur ces écrans. |
+| Accueil, au téléphone | Après être descendu puis remonté, « Ensuite, ça coule de source » restait peint trop haut, derrière le pied de la tour. | La phrase suit la ligne d’eau. |
+| /confidentialite | Les pas dans le sable ne s’effaçaient jamais au-dessus de l’eau : ils s’empilaient sur le texte, sur la page qui dit « Ici, vos traces s’effacent ». | Chaque pas s’efface avec le temps, l’eau l’efface tout de suite, et personne ne marche sur les mots. |
+| /studio, quand on tourne le téléphone | Le titre gravé restait dessiné pour l’écran couché : écrasé, et posé sur le texte. | Il est regravé à la bonne taille, même si la page est déjà descendue. |
+| /studio, téléphone couché | Le texte sur la rivière et le lien vers les prix restaient sous le bas de l’écran. | Chaque texte tient dans l’écran, et les trois boutons aussi. |
+| Accueil, téléphone couché | Les textes de Rook et de River, la dernière question et les étapes étaient coupés en bas ; le lien vers les créations était caché sous l’eau. | Tout se lit, jusqu’au plus petit téléphone. |
+| /creations/maison-aube, téléphone couché | Les deux téléphones de la page faisaient 640 px de large. | Ils gardent une taille de téléphone, et les deux se voient ensemble. |
+| /creations/eclat, téléphone couché | Le mot dessiné par la lumière débordait, et sa légende était coupée. | Le mot, le réglage et la légende tiennent dans l’écran. |
+| Toutes les pages, mode « contraste élevé » de Windows | On ne voyait plus quel choix était sélectionné. | Un contour l’entoure. |
+| Toutes les pages, à l’impression | L’en-tête et la barre du bas se répétaient par-dessus chaque feuille. | Ils ne s’impriment plus. |

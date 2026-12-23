@@ -69,7 +69,7 @@
 /* au pouce : l'essentiel descend en bas de l'écran. Pas sur un téléphone couché : la hauteur y manque, la largeur non */
 @media (max-width: 599px), (max-width: 860px) and (min-height: 481px) {
   .cta { position: fixed; z-index: 1; left: var(--marge); right: calc(var(--marge) + min(7.2rem, 31vw)); bottom: calc(.8rem + env(safe-area-inset-bottom)); margin: 0; }
-  .cta > * { width: 100%; padding-inline: .5rem; font-size: min(1.02rem, max(13.8px, 3.9vw)); white-space: nowrap; }
+  .cta > * { width: 100%; padding-inline: .5rem; font-size: min(1.02rem, max(13px, 3.9vw)); white-space: nowrap; }
   .menu { position: fixed; right: var(--marge); bottom: calc(.8rem + env(safe-area-inset-bottom)); background: var(--fond); color: var(--fort); padding: 0 min(1rem, 4.2vw); width: min(6.6rem, 28.5vw); font-size: min(1.02rem, 4.4vw); justify-content: center; clip-path: polygon(.7rem 0, 100% 0, 100% calc(100% - .7rem), calc(100% - .7rem) 100%, 0 100%, 0 .7rem); }
   /* une bande pleine, pour que le texte ne passe pas entre les deux boutons ; sur une ouverture en image, seulement une fois la page défilée */
   .pouce:has(.cta)::before { content: ''; position: fixed; inset: auto 0 0; height: calc(4.7rem + env(safe-area-inset-bottom)); background: var(--fond); opacity: .999; box-shadow: 0 -1px var(--ligne); translate: 0 102%; transition: translate .45s var(--tour), background .35s; }

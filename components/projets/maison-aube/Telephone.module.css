@@ -22,5 +22,5 @@
 @media (max-width: 860px) {
   .poche { padding-block: 5rem; }
   .duo { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--marge) * -1); padding: .5rem var(--marge) 3.5rem; scrollbar-width: none; }
-  .ecran { flex: 0 0 76vw; scroll-snap-align: center; translate: none; }
+  .ecran { flex: 0 0 min(76vw, 22rem); scroll-snap-align: center; translate: none; }
 }

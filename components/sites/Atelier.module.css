@@ -1,4 +1,5 @@
-.atelier { display: grid; grid-template-columns: minmax(13rem, 2.1fr) 7fr; column-gap: clamp(1.4rem, 3vw, 3.4rem); padding-inline: var(--marge); }
+/* minmax(0, …) : le cadre prend la largeur mesurée de sa colonne, qui doit donc pouvoir rétrécir avec la fenêtre */
+.atelier { display: grid; grid-template-columns: minmax(13rem, 2.1fr) minmax(0, 7fr); column-gap: clamp(1.4rem, 3vw, 3.4rem); padding-inline: var(--marge); }
 .phrase { grid-column: 1 / -1; font: 400 clamp(1.5rem, 3.1vw, 3.3rem)/1.28 var(--affiche); letter-spacing: -.03em; color: var(--fort); text-wrap: balance; }
 .phrase input, .phrase select { font: inherit; letter-spacing: inherit; color: var(--bronze); background: none; border: 0; border-bottom: .07em solid var(--cuivre); border-radius: 0; padding: 0; line-height: 1.15; max-width: 100%; }
 .phrase input { width: calc(var(--l) * .74em); max-width: 100%; }

@@ -5,7 +5,7 @@
 .mur h1 { position: relative; font-size: var(--t-geant); line-height: .98; color: var(--bronze); text-shadow: 1px 2px 1px rgb(255 255 255 / .75), 0 -1px 0 rgb(8 23 20 / .5); }
 .mur h1 span { display: block; width: fit-content; white-space: nowrap; }
 .mur[data-grave] canvas { opacity: 1; }
-.mur[data-grave] h1 { color: transparent; text-shadow: none; }
+@media screen { .mur[data-grave] h1 { color: transparent; text-shadow: none; } }
 .entree { display: grid; grid-template-columns: 5fr 3fr; gap: var(--gouttiere); align-items: start; padding: clamp(2rem, 5vh, 3.5rem) var(--marge); }
 .entree p { max-width: 28em; text-wrap: balance; }
 /* note à la craie, laissée par le tailleur de pierre */

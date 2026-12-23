@@ -39,6 +39,8 @@
   .textes dl, :global(html.js:not([data-reduit])) .textes dl { grid-template-columns: 1fr; margin-top: .8rem; gap: .7rem; }
   .textes dd { font-size: clamp(1.02rem, 2.5vw, 1.5rem); line-height: 1.36; max-width: 26em; }
 }
+/* téléphone couché : votre part et la nôtre côte à côte, pour tenir sous le dessin */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { :global(html.js:not([data-reduit])) .textes dl { grid-template-columns: 1fr 1fr; gap: 0 2rem; } }
 /* à plat (mouvement réduit, ou sans JavaScript), le texte est sous le dessin et les quatre étapes sont côte à côte : leur titre tient dans sa colonne */
 :global(html:is(:not(.js), [data-reduit])) .textes { padding-top: clamp(1.6rem, 3vw, 3rem); }
 @media (min-width: 600px) { :global(html:is(:not(.js), [data-reduit])) .textes h3 { font-size: clamp(2rem, 2.7vw, 3.2rem); } }

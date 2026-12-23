@@ -25,7 +25,11 @@ function Realisateur({ horloge, cadre, textes, fini, etat, rides }: Props & { et
   const m = useRef({ px: 0, py: 0, son: 0, fini: false, p: null as Plan | null, mot: 0, force: 0, tourne: 0, vitesse: 0, prise: false, sy: 9 })
   const texte = useMemo(() => texteEcran(), [])
   /** 0 : l'accroche et sa réponse dans l'eau. 1 et 2 : le mot géant, dont le lac montre le reflet. */
-  const tracer = useMemo(() => (mot: number) => { const c = cadre.current; if (c) texte.tracer(c, [null, textes.rook, textes.river][mot]?.current ?? null, mot ? null : textes.dansLeau.current) }, [texte, cadre, textes])
+  const tracer = useMemo(() => async (mot: number) => {
+    const c = cadre.current; if (!c) return
+    await texte.tracer(c, [null, textes.rook, textes.river][mot]?.current ?? null, mot ? null : textes.dansLeau.current)
+    etat.u.uAncre.value = 1 - parseFloat(getComputedStyle(c).getPropertyValue('--horizon')) / 100
+  }, [texte, cadre, textes, etat])
   useEffect(() => {
     etat.u.uPhrase.value = texte.tex
     const f = () => tracer(m.current.mot), ro = observerTaille(f)

@@ -98,6 +98,13 @@
 /* téléphone couché, fenêtre très basse : une ligne au-dessus du titre, une dans l'eau, le bouton en bas */
 @media (max-height: 600px) and (min-aspect-ratio: 17/20) { .haut { position: relative; padding-top: 3.8rem; } .actions { position: absolute; bottom: 1.2rem; margin: 0; } .second, .grand { display: none; } .eau { font-size: .42em; } }
 @media (max-height: 600px) and (max-width: 860px) { .actions { display: none; } }
+@media (max-height: 480px) and (min-aspect-ratio: 17/20) {
+  .bloc { top: calc(var(--horizon) + 1svh); width: 34vw; } .bloc h2 { font-size: 1.25rem; margin-bottom: .2em; } .bloc p { font-size: .95rem; line-height: 1.3; }
+  .panneau { width: 57vw; padding-top: 2.6rem; } .question { max-width: none; margin-bottom: .3rem; font-size: min(1.4rem, 3.1vw); }
+  .dit { min-height: 2.1rem; padding-block: .12rem; font-size: 1.05rem; } .reponse { font-size: 1rem; } .prix { margin-top: .3rem; } .liens { gap: .3rem 1rem; padding: .35rem 0 0; }
+}
+/* le plus petit des téléphones couchés : la tour passe derrière le texte, un voile de ciel les sépare */
+@media (max-height: 480px) and (max-width: 760px) and (min-aspect-ratio: 17/20) { .bloc::before { content: ''; position: absolute; z-index: -1; inset: -1.5rem calc(-1 * var(--marge)) -6rem; background: linear-gradient(transparent, color-mix(in srgb, color-mix(in srgb, var(--ciel-haut), var(--ciel-horizon)) 80%, transparent) 2.5rem); } }
 
 /* format portrait : autre mise en scène, la tour en haut, le texte au pouce */
 @media (max-aspect-ratio: 17/20) {

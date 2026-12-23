@@ -19,6 +19,7 @@
   .phrase { font-size: 9.4vw; line-height: 1.24; }
   .dit { font-size: 1.5rem; }
 }
+@media (max-width: 22em) { .grille { font-size: 1rem; } .grille > div { padding-inline: .4rem; } }
 
 /* Scène au défilement. Sans JavaScript ou en mouvement réduit, on lit la même chose de haut en bas. */
 :global(html.js:not([data-reduit])) {

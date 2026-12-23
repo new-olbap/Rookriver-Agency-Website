@@ -21,7 +21,7 @@ const calculer = (choix: Choix) => ({ choix, devis: chiffrer(choix) })
 /** La page s'ouvre sur l'offre la plus simple : personne n'a encore rien demandé. */
 const debut = depart('essentiel')
 /** Au téléphone, deux colonnes de blocs larges : le nom gravé reste lisible. */
-export const largeurMin = () => innerWidth <= 860 ? 3 : 2
+export const largeurMin = () => innerWidth < 600 ? 3 : 2
 
 export const useBassin = create<Bassin>()((set, get) => ({
   ...calculer(debut), pile: ranger([], tailler(debut)), vague: 0, geste: null,

@@ -47,3 +47,9 @@ html[data-reduit] *, html[data-reduit] *::before, html[data-reduit] *::after { a
 
 /* texte très agrandi sur un petit écran : les mots longs se coupent au lieu de pousser la page */
 @media (max-width: 19em) { body { overflow-wrap: anywhere; hyphens: auto; } }
+
+/* contraste élevé (Windows) : les fonds disparaissent, un contour dit ce qui est choisi */
+@media (forced-colors: active) { :is(label:has(:checked), [aria-pressed='true'], [aria-selected='true']):not(:focus-visible, :has(:focus-visible)) { outline: 2px solid Highlight; outline-offset: -2px; } }
+
+/* sur papier, les barres fixes se répéteraient par-dessus chaque feuille */
+@media print { body > header, .evitement { display: none !important; } }

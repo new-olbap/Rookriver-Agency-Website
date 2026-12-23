@@ -52,3 +52,5 @@
   .quai { width: 86vw; padding-top: 14svh; }
   .libre { width: 84vw; padding-top: 16svh; }
 }
+/* téléphone couché : le titre, le texte et le lien tiennent au-dessus de l'eau */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .quai { padding-top: 2.6rem; } .quai h2 { font-size: 2.2rem; } .quai p { margin-block: .6rem .2rem; font-size: 1rem; } }

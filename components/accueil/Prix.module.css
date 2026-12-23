@@ -24,7 +24,7 @@
 .flot { color: var(--oxyde); font: 400 var(--t-4)/1.5 var(--affiche); font-variation-settings: 'EROS' 100; letter-spacing: -.01em; }
 .bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 2.4rem; }
 
-@media (max-width: 56.2em) {
+@media (max-width: 60em) {
   .phrase { font-size: clamp(min(2.5rem, 13vw), 12.6vw, 6rem); }
   .cuivre { --r: 70vw 50vw; }
   .table, .table tbody, .table tr { display: block; }

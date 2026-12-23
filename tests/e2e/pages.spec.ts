@@ -10,7 +10,7 @@ const pages = (['fr', 'en'] as const).flatMap(l => [
   ...projets.map(p => ({ l, chemin: href(l, 'creations', p.slug) })),
 ])
 
-for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async ({ page }) => {
+for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async ({ page }, { project }) => {
   const erreurs: string[] = []
   page.on('pageerror', e => erreurs.push(e.message))
   page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()) })
@@ -31,6 +31,14 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   expect(await page.evaluate(() => [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.src))).toEqual([])
   expect(await page.evaluate(() => [...document.querySelectorAll('button, a[href]')].filter(e => !(e.closest('[aria-hidden="true"]') || e.textContent!.trim() || e.getAttribute('aria-label') || e.querySelector('[aria-label], title, img[alt]:not([alt=""])'))).map(e => e.outerHTML.slice(0, 160)))).toEqual([])
+  // la page suit la fenêtre qu'on agrandit, puis qu'on rétrécit : une seule série passe par ces largeurs, tout déplié (mouvement réduit)
+  if (project.name === '375') {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    for (const width of [1300, 900, 760, 600, 480, 320]) {
+      await page.setViewportSize({ width, height: 800 })
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `largeur ${width}`).toBeLessThanOrEqual(0)
+    }
+  }
   expect(erreurs).toEqual([])
 })
 

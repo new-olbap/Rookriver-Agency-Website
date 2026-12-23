@@ -18,3 +18,5 @@
   .pied ol { grid-template-columns: 1fr; }
   .pied li { grid-area: 1 / 1; opacity: 0; min-height: 6em; }
 }
+/* téléphone couché : le mot, le réglage et sa légende tiennent dans l'écran */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .plateau { min-height: 0; padding-block: 1.4rem .6rem; gap: .4rem; } .titre h2 { font-size: 1.7rem; } .toile { height: 100%; aspect-ratio: auto; } .pied ol { margin-top: 0; } .pied li { min-height: 3em; font-size: 1rem; } }

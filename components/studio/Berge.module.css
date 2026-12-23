@@ -8,7 +8,7 @@
 .heros { position: absolute; inset: 0; pointer-events: none; }
 .titre { position: static; letter-spacing: -.045em; color: var(--encre); }
 .titre i { font-style: normal; }
-.berge[data-grave] .titre { color: transparent; }
+@media screen { .berge[data-grave] .titre { color: transparent; } }
 .ligne { display: block; white-space: nowrap; }
 .mot { white-space: nowrap; }
 .rook, .river, .ensemble { position: absolute; font-size: min(10.3vw, 18.5svh); line-height: .86; }
@@ -109,6 +109,16 @@
 }
 /* encore plus court : cette précision reste écrite plus bas, dans l'équipe */
 @media (max-aspect-ratio: 17/20) and (max-height: 660px) { .manque { display: none; } }
+/* téléphone couché, fenêtre très basse : le cadre s'arrête au bas de l'écran, et chaque texte y tient en entier */
+@media (min-aspect-ratio: 17/20) and (max-height: 575px) {
+  .colle { min-height: 0; }
+  .long, .manque, .ensemble, .barre p { display: none; } .court { display: block; }
+  .chapo { width: 38vw; }
+  .poignee { width: 3.8rem; height: 3.8rem; margin: -1.9rem; }
+  .pierre { top: 4.4rem; width: calc(var(--bx) - var(--marge) - 2.6rem); } .eau { bottom: 4.4rem; left: calc(var(--bx) + 2.9rem); width: calc(100vw - var(--bx) - var(--marge) - 2.9rem); }
+  .paire h2 { font-size: calc(var(--k) * min(11vw, 17svh)); } .paire p { margin-top: .6rem; font-size: 1rem; line-height: 1.36; }
+  .barre { left: auto; bottom: .7rem; }
+}
 /* sans JavaScript, chaque paire se lit à la suite */
 :global(html:not(.js)) .berge, :global(html:not(.js)) .colle { height: auto; position: static; }
 :global(html:not(.js)) .heros { position: relative; height: 100svh; }
