@@ -31,6 +31,9 @@ for (const { l, chemin } of pages) test(`${chemin} s'affiche sans erreur`, async
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   expect(await page.evaluate(() => [...document.images].filter(i => !i.hasAttribute('alt')).map(i => i.src))).toEqual([])
   expect(await page.evaluate(() => [...document.querySelectorAll('button, a[href]')].filter(e => !(e.closest('[aria-hidden="true"]') || e.textContent!.trim() || e.getAttribute('aria-label') || e.querySelector('[aria-label], title, img[alt]:not([alt=""])'))).map(e => e.outerHTML.slice(0, 160)))).toEqual([])
+  // une liste porte l'habillage de la maison : celui du système change avec le navigateur (Contact montre les siennes sur demande)
+  if (chemin === href(l, 'contact')) await page.getByRole('button', { name: /d’un coup|at once/ }).click()
+  expect(await page.evaluate(() => [...document.querySelectorAll('select')].filter(e => e.checkVisibility({ opacityProperty: true }) && getComputedStyle(e).appearance !== 'none').map(e => e.name || e.ariaLabel))).toEqual([])
   // la page suit la fenêtre qu'on agrandit, puis qu'on rétrécit : une seule série passe par ces largeurs, tout déplié (mouvement réduit)
   if (project.name === '375') {
     await page.emulateMedia({ reducedMotion: 'reduce' })

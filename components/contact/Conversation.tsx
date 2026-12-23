@@ -17,7 +17,7 @@ import { jouer } from '@/lib/son'
 import { statique } from '@/lib/statique'
 import type { Chute } from './Bassin'
 import { Champs } from './Champs'
-import { estSujet, facultatifs, fautes as verifierTout, fichiersBons, lireDepart, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Depart, type Fautes, type Question, type Valeurs } from './lettre'
+import { estSujet, facultatifs, fautes as verifierTout, fichiersBons, lireDepart, nomChamp, parcours, phrases, prenom, resumer, suivante, texteLettre, vide, type Depart, type Fautes, type Question, type Valeurs } from './lettre'
 import s from './Conversation.module.css'
 
 const Bassin = dynamic(() => import('./Bassin').then(m => m.Bassin), { ssr: false })
@@ -133,11 +133,12 @@ export function Conversation({ lang, depart, secours }: Props & { depart: Depart
       {fichiers.length > 0 && <ul>{fichiers.map((f, i) => <li key={i}><span>{f.name}</span><button type="button" onClick={() => { setFichiers(fichiers.filter((_, k) => k !== i)); document.getElementById('tout-fichiers')?.focus() }} aria-label={`${T.retirer[lang]} ${f.name}`}><Icone nom="fermer" /></button></li>)}</ul>}
     </div>
   )
-  // sans serveur, rien ne peut partir : la lettre s'emporte au lieu de s'envoyer
+  // sans serveur, rien ne peut partir : la lettre s'emporte au lieu de s'envoyer, une fois finie
   const trouble = etat in pannes ? pannes[etat as keyof typeof pannes] : null, panne = statique ? T.sansServeur : trouble
+  const manque = statique ? Object.keys(verifierTout(v)) as (keyof Valeurs)[] : []
   const depot = (
     <div className={s.depot}>
-      {panne && (
+      {manque.length > 0 ? <div className={s.panne}><p className={s.panneTitre}>{T.inachevee.t[lang]}</p><p>{T.inachevee.p[lang]}{deux(lang)}{manque.map(c => nomChamp(c, lang).replace(/ \(.*/, '').replace(/^./, x => x.toLowerCase())).join(', ')}.</p></div> : panne && (
         <div className={s.panne} role={trouble ? 'alert' : undefined}>
           <p className={s.panneTitre}>{panne.t[lang]}</p><p>{panne.p[lang]}</p>
           <div className={s.secoursActions}>

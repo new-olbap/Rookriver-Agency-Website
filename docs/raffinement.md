@@ -451,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-222 corrections.
+225 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -674,6 +674,9 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /creations/velocity, la nuit, mouvement réduit, fenêtre basse | La voiture, garée au milieu, cachait la deuxième ligne de la phrase. | Phrase et voiture se règlent sur la hauteur : l’une reste sous l’autre. |
 | /creations/form, le plan, téléphone couché | « Accueil » passait à moitié derrière « Ascenseur incliné ». | À cette échelle, le plan ne garde que deux repères. |
 | /creations/individual, la barre des lectures, téléphone couché | « 1 phrase, 45 mots, 11 secondes » était coupé avant la fin. | Le compte passe sur deux lignes, à la hauteur des boutons. |
+| /contact, tout le formulaire ouvert, sans serveur | « Votre lettre est prête » s’affichait sous un formulaire vide. | Le bloc dit ce qu’il reste à compléter, puis que la lettre est prête quand elle l’est. |
+| /contact, tout le formulaire ouvert, Safari | Les deux listes prenaient la boîte grise du système. | La flèche et le trait de la maison, comme partout ailleurs. Un essai contrôle toutes les listes de toutes les pages. |
+| Les champs de date, Safari | Une date vide s’y lisait à peine : Safari change lui-même la couleur du texte. | Une teinte lisible, plus claire qu’une date choisie. |
 | /, les écluses, téléphone couché | La fin de « Vous suivez le chantier… » passait sous l’écran. | Le texte prend toute sa colonne et tient en deux lignes. |
 | Toutes les pages, mode « contraste élevé » de Windows | On ne voyait plus quel choix était sélectionné. | Un contour l’entoure. |
 | Toutes les pages, à l’impression | L’en-tête et la barre du bas se répétaient par-dessus chaque feuille. | Ils ne s’impriment plus. |

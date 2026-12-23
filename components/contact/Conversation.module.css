@@ -19,6 +19,7 @@
 .aide { margin-top: .5rem; }
 .saisie { width: 100%; min-height: 3.25rem; margin-top: .4rem; padding: .3rem 0 .45rem; background: none; border: 0; border-bottom: 2px solid var(--vert); border-radius: 0; color: var(--fort); caret-color: var(--cuivre); font-size: max(1.0625rem, 16px); line-height: 1.4; accent-color: var(--cuivre); }
 .saisie::placeholder { color: var(--avant); opacity: .75; }
+select.saisie { appearance: none; padding-right: 1.35em; background: var(--fleche); cursor: pointer; }
 .saisie:focus { outline: none; border-color: var(--cuivre); box-shadow: 0 2px 0 var(--cuivre); }
 .saisie[aria-invalid] { border-bottom-style: dashed; border-color: var(--cuivre); }
 .saisie option { background: var(--nuit); color: var(--ecume); }

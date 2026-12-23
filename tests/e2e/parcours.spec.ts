@@ -151,6 +151,11 @@ test('sans serveur, la lettre et la demande s’emportent et rien n’annonce un
   await page.getByLabel(Q.courriel.q.fr).fill('camille@exemple.fr'); await suivant()
   await expect(page.getByText(K.sansServeur.t.fr)).toBeVisible(); await expect(bouton(page, K.envoyer.fr)).toHaveCount(0)
   await expect(page.getByText(livre.titre.fr, { exact: true })).toHaveCount(0)
+
+  // tout le formulaire ouvert et vide : la lettre ne se dit pas prête
+  await page.evaluate(() => localStorage.clear()); await page.goto('./contact')
+  await bouton(page, K.tout.fr).click()
+  await expect(page.getByText(K.inachevee.t.fr)).toBeVisible(); await expect(page.getByText(K.sansServeur.t.fr)).toHaveCount(0)
 })
 
 test('une adresse partagée rouvre la bonne chose', async ({ page }) => {

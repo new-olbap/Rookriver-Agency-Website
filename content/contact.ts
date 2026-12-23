@@ -26,6 +26,8 @@ export const contact = {
     t: { fr: 'Votre lettre est prête.', en: 'Your letter is ready.' },
     p: { fr: 'Ce formulaire n’est pas encore relié à notre boîte : rien ne part d’ici. Emportez-la.', en: 'This form is not connected to our inbox yet, so nothing leaves from here. Take your letter with you.' },
   },
+  /** la même version, tant qu'il reste une ligne à écrire */
+  inachevee: { t: { fr: 'Votre lettre n’est pas finie.', en: 'Your letter isn’t finished yet.' }, p: { fr: 'À compléter', en: 'Still to fill in' } },
   /** la même version, sans JavaScript */
   sansJs: { fr: 'Cette lettre s’écrit avec JavaScript. Sans lui, elle ne peut être ni remplie ni copiée.', en: 'This letter needs JavaScript. Without it, it can be neither filled in nor copied.' },
   /** une messagerie peut couper un long message ouvert depuis un lien */
