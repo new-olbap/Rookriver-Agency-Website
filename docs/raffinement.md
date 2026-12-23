@@ -451,7 +451,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-181 corrections.
+190 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -636,3 +636,12 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | Tous les grands nombres | Dans la police du site, deux 7, deux 4 ou un signe et un 4 se touchaient en grand : « 77 h » sur /automatisations, « +45 % » sur /tarifs. | Un écart réglé dans la police elle-même, donc partout à la fois. |
 | Tous les grands titres | Le crochet du f heurtait la lettre suivante : « fini », « s’effacent », « français », « myself? ». D’autres couples se touchaient, comme « rt » ou « xt ». | La police a un second f, plus court, pris devant les lettres hautes. Tous les couples de lettres écrits sur le site ont été mesurés, les trop serrés sont écartés. |
 | /particuliers et /faq | Dans deux questions, « moi-même » pouvait se couper en fin de ligne. | Le mot reste entier. |
+| /faq, les réponses | Avec les animations, l’eau s’assombrissait trop tôt : des réponses écrites à l’encre foncée tombaient à 1,9 de contraste, pour 4,5 demandé. | L’eau reste claire jusqu’au bas des questions claires, puis fonce entre les deux étages. Le plus faible contraste mesuré est de 5,6. La profondeur écrite sur la sonde change de couleur avec l’eau. |
+| /faq, au téléphone | L’exemple de recherche était coupé : « prix, photos, donn ». | Il se lit en entier. |
+| /studio, la descente | Le tuyau passait sur des lettres : « Dessiner » au téléphone, « Open the valve » en anglais, « Ce que vous voyez » sur tablette. | Chaque texte garde sa distance, mesurée à douze tailles d’écran dans les deux langues. |
+| /intelligence-artificielle, au téléphone | Le trait qui relie la réponse à sa source tombait à côté de l’onglet, et les noms des onglets se touchaient presque. | Il part du nom de la source et arrive sur l’onglet ouvert. Les onglets ont des marges égales. |
+| /automatisations, le graphique du calculateur | Le mois choisi restait écrit au début de l’axe, loin du curseur. | Il suit le curseur. |
+| /tarifs, le bassin au téléphone | « par mois » touchait le bord de l’écran. | Il en reste écarté, même quand tous les blocs sont posés. |
+| /tarifs, les offres au téléphone | Quand on défilait vite, une vague montait sur les noms des offres. | La crête s’arrête dessous. |
+| /professionnels, le devis au téléphone | Sous « La chiffrer », le trait dépassait le mot. | Il a la largeur du texte. |
+| Accueil | La petite ligne au-dessus du titre commençait un peu à gauche des lettres. | Elle est alignée sur le titre et sur le logo. |

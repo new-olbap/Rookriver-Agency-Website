@@ -61,11 +61,11 @@
   .tete h2 { font-size: 15.4vw; }
   .tete p { margin-top: 1.4rem; }
   .etage { display: block; min-height: 0; padding-block: 2.4rem 5.5rem; }
-  .nous h3 { font-size: min(16.5vw, 6rem); }
+  .nous h3 { font-size: min(14.4vw, 6rem); }
   .nous p { margin-top: 1.1rem; padding-right: 4.4rem; }
   .etage:nth-child(even) .nous p { padding: 0 0 0 4.4rem; }
   .vous { margin-top: 2.6rem; }
-  .etage:nth-child(odd) .vous { padding-left: 3.4rem; }
+  .etage:nth-child(odd) .vous { padding-left: max(3.4rem, 14vw); }
   .etage:nth-child(even) .vous { padding-right: 3.4rem; }
   .etage:nth-child(odd) .vous > p { padding-left: 1rem; }
   .etage:nth-child(even) .vous > p { padding-right: 1rem; }
@@ -80,5 +80,6 @@
 .etage:nth-child(4) .nous { grid-column: 1 / 9; }
 .etage:nth-child(4) .nous p { max-width: 21em; }
 .etage:nth-child(4) h3 { font-size: clamp(min(3.1rem, 16.1vw), 10.6vw, 13rem); }
+:global(html:lang(en)) .etage:nth-child(4) h3 { font-size: clamp(min(3.1rem, 16.1vw), 9.4vw, 11.5rem); max-width: 6.5em; margin-left: auto; } /* « the valve » est plus long : il reste à côté du tuyau, sur deux lignes */
 /* deux étages sans objet : la rivière traverse dans le vide laissé entre les textes */
-@media (max-width: 860px) { .etage:nth-child(4) h3 { font-size: 15vw; } .etage:nth-child(n + 4) .vous { margin-top: 10.5rem; } .etage:nth-child(4) { padding-bottom: 2.6rem; } }
+@media (max-width: 860px) { .etage:nth-child(4) h3 { font-size: 15vw; } :global(html:lang(en)) .etage:nth-child(4) h3 { font-size: 13.6vw; } .etage:nth-child(n + 4) .vous { margin-top: 10.5rem; } .etage:nth-child(4) { padding-bottom: 2.6rem; } }

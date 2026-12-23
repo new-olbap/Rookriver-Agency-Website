@@ -1,0 +1,32 @@
+# Une fois par heure : si la dernière version a passé tous les essais et que seule sa publication a échoué, « Publier » est relancé.
+# C'est aussi ce qui met le site en ligne la première fois, dans l'heure qui suit l'activation de GitHub Pages.
+name: Reprendre la publication
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions: { actions: write, pages: read }
+
+jobs:
+  reprendre:
+    name: Reprendre
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          if [ "$(gh api "repos/$GH_REPO/pages" --jq .build_type 2>/dev/null)" != workflow ]; then
+            echo "::notice::GitHub Pages n'est pas activé : Settings > Pages > Source > GitHub Actions."; exit 0
+          fi
+          read -r id etat essai <<< "$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0] | "\(.id) \(.conclusion) \(.run_attempt)"')"
+          ratees=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[] | select(.conclusion == "failure") | .name] | join(", ")')
+          # cinq reprises au plus : au-delà, la cause n'est pas passagère
+          if [ "$etat, $ratees" = "failure, Publier" ] && [ "$essai" -le 5 ]; then
+            gh run rerun "$id" --failed && echo "::notice::Publication relancée"
+          else
+            echo "Rien à reprendre : $etat, ${ratees:-aucun échec}, essai $essai"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

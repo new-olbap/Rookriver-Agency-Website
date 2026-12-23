@@ -19,7 +19,7 @@
 .titre i, .mot i { font-style: normal; }
 .debout, .eau { position: absolute; z-index: 1; left: calc(var(--marge) - .05em); white-space: nowrap; }
 .debout { bottom: calc(100% - var(--pose) - .115em); }
-.quoi { display: block; margin-bottom: .9em; font-size: .19em; line-height: 1.15; letter-spacing: -.025em; }
+.quoi { display: block; margin: 0 0 .9em .22em; font-size: .19em; line-height: 1.15; letter-spacing: -.025em; }
 .eau { z-index: 3; top: calc(var(--pose) + .22em); font-size: .6em; line-height: 1; font-family: 'Berge usee', var(--affiche); }
 /* sans 3D, la tour de la photo reste à droite */
 @media (min-aspect-ratio: 17/20) { .recit:not([data-eau]) .bloc + .bloc { left: var(--marge); right: auto; } }

@@ -106,10 +106,11 @@ export function Ouverture({ lang, prix }: { lang: Lang; prix: ReactNode }) {
   const surligne = phase === 'la' && fiche.phrases.length > 0
   useEffect(() => {
     const tracer = () => {
-      const c = cadre.current!.getBoundingClientRect(), a = papier.current!.querySelector('mark')?.getBoundingClientRect(), b = reponse.current!.getBoundingClientRect(), f = papier.current!.getBoundingClientRect()
+      const c = cadre.current!.getBoundingClientRect(), a = papier.current!.querySelector('mark')?.getBoundingClientRect(), b = reponse.current!.getBoundingClientRect(), l = reponse.current!.querySelector('strong')?.getBoundingClientRect() ?? b
       if (!a) return setTrait('')
-      if (innerWidth <= 860) { const x = f.left - c.left + 12, y = b.bottom - c.top; return setTrait(`M${f.right - c.left - 34} ${f.top - c.top + 4}C${f.right - c.left - 34} ${y + 6} ${x + 40} ${f.top - c.top - 8} ${x} ${y + 4}`) }
-      const l = reponse.current!.querySelector('strong')?.getBoundingClientRect() ?? b, x1 = a.left - c.left - 8, y1 = a.top - c.top + 14, x2 = l.right - c.left + 16, y2 = l.top - c.top + l.height / 2, bord = Math.max(x2, b.right - c.left - 20), dx = (x1 - bord) * .55
+      // au téléphone, il monte de l'onglet ouvert au nom de la source
+      if (innerWidth <= 860) { const o = papier.current!.querySelector('[aria-pressed="true"]')!.getBoundingClientRect(), x1 = o.left + o.width / 2 - c.left, y1 = papier.current!.getBoundingClientRect().top - c.top + 4, x2 = l.left + l.width / 2 - c.left, y2 = l.bottom - c.top + 9, m = (y1 + y2) / 2; return setTrait(`M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`) }
+      const x1 = a.left - c.left - 8, y1 = a.top - c.top + 14, x2 = l.right - c.left + 16, y2 = l.top - c.top + l.height / 2, bord = Math.max(x2, b.right - c.left - 20), dx = (x1 - bord) * .55
       setTrait(`M${x1} ${y1}C${x1 - dx} ${y1} ${bord + dx} ${y2} ${bord} ${y2}H${x2}`)
     }
     if (!surligne) return setTrait('')

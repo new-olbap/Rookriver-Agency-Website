@@ -21,9 +21,9 @@ export function LigneEau({ calme }: { calme?: boolean }) {
     if (e.py && Math.sign(y) !== Math.sign(e.py) && Math.abs(y - e.py) < 400) { e.o.toucher(pointeur.x / innerWidth, Math.sign(e.py - y) * Math.min(13, 3 + Math.abs(pointeur.vy) * .3), .035); jouer('goutte', pointeur.nx) }
     e.py = y
     e.o.pas()
-    // la section commence à 84 : un creux s'arrête avant, sinon son fond le couperait à plat
+    // la section commence à 84 : un creux s'arrête avant, sinon son fond le couperait à plat. Calme, une crête s'arrête aussi : des noms sont écrits juste au-dessus
     const trace = (k: number, amp: number, dec: number, repos: number) => {
-      const n = e.o.n, P = Array.from({ length: n }, (_, i) => { const x = i / (n - 1); const y = e.o.h[i] * k + Math.sin(x * 9 + t * .7 + dec) * amp + Math.sin(x * 21 - t * 1.1 + dec) * amp * .45; return [x * 1440, repos - (y < 0 ? 11 * Math.tanh(y / 11) : y)] })
+      const n = e.o.n, P = Array.from({ length: n }, (_, i) => { const x = i / (n - 1); const y = e.o.h[i] * k + Math.sin(x * 9 + t * .7 + dec) * amp + Math.sin(x * 21 - t * 1.1 + dec) * amp * .45; return [x * 1440, repos - (y < 0 ? 11 * Math.tanh(y / 11) : calme ? 30 * Math.tanh(y / 30) : y)] })
       let d = `M-2 140L-2 ${P[0][1].toFixed(1)}`
       for (let i = 0; i < n - 1; i++) d += `Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${((P[i][0] + P[i + 1][0]) / 2).toFixed(1)} ${((P[i][1] + P[i + 1][1]) / 2).toFixed(1)}`
       return d + `L1442 ${P[n - 1][1].toFixed(1)}L1442 140Z`

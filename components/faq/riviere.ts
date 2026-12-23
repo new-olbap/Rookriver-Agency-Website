@@ -16,19 +16,20 @@ export function riviere(police: string) {
   return {
     /** une question s'ouvre : la ligne tressaille */
     secouer() { vx += 90 },
-    dessiner(g: CanvasRenderingContext2D, o: { t: number; dt: number; l: number; h: number; d: number; haut: number; lit: number; cotes: Cote[]; etroit: boolean; langue: string }) {
-      const { t, dt, l, h, d, haut, lit, cotes, etroit } = o, rx = etroit ? l - 25 : l * .8
+    dessiner(g: CanvasRenderingContext2D, o: { t: number; dt: number; l: number; h: number; d: number; haut: number; lit: number; clair: number; noir: number; cotes: Cote[]; etroit: boolean; langue: string }) {
+      const { t, dt, l, h, d, haut, lit, clair, noir, cotes, etroit } = o, rx = etroit ? l - 25 : l * .8
       const metre = (yy: number) => { const i = Math.max(1, cotes.findIndex(c => c.y > yy)), a = cotes[i - 1] ?? cotes[cotes.length - 2], b = cotes[i] ?? cotes[cotes.length - 1]; return a.m + (yy - a.y) / (b.y - a.y) * (b.m - a.m) }
+      // jusqu'à `clair`, le texte est sombre : l'eau reste assez claire pour lui, puis fonce avant `noir`, où le texte devient clair
+      const fin = metre(clair) || 1, ombre = (yy: number) => { const m = metre(yy); return melanger(m / fin * 2.6, m, lisser(clair, noir, yy)) }
       g.setTransform(d, 0, 0, d, 0, 0)
-      const f = g.createLinearGradient(0, 0, 0, h); for (let k = 0; k <= 8; k++) f.addColorStop(k / 8, teinte(metre(haut + h * k / 8))); g.fillStyle = f; g.fillRect(0, 0, l, h)
+      const f = g.createLinearGradient(0, 0, 0, h); for (let k = 0; k <= 32; k++) f.addColorStop(k / 32, teinte(ombre(haut + h * k / 32))); g.fillStyle = f; g.fillRect(0, 0, l, h)
       // la lumière entre par la surface et se perd ; la vague couvre les 56 premiers pixels
-      const jour = 1 - lisser(.4, 3.4, metre(haut))
+      const jour = 1 - lisser(.4, 3.4, ombre(haut))
       if (jour > 0) for (let k = 0; k < 6; k++) {
         const b = l * (.08 + k * .19) + Math.sin(t * .13 + k * 2) * l * .05, w = l * (.03 + (k * 37 % 5) * .012), n = h * 1.1, i = g.createLinearGradient(0, Math.max(0, 56 - haut), 0, n); i.addColorStop(0, 'rgb(244 255 248 / 0)'); i.addColorStop(.14, `rgb(244 255 248 / ${(jour * (.2 + .08 * Math.sin(t * .4 + k * 1.7))).toFixed(3)})`); i.addColorStop(1, 'rgb(244 255 248 / 0)')
         g.fillStyle = i; g.beginPath(); g.moveTo(b, 0); g.lineTo(b + w, 0); g.lineTo(b + w * 2.6 + h * .32, n); g.lineTo(b + h * .32 - w * .6, n); g.fill()
       }
       g.save(); g.translate(0, -haut)
-      const nuit = lisser(3, 5, metre(haut + h * .5))
 
       // le lit : sable, galets, herbes
       if (haut + h > lit - 260) {
@@ -45,8 +46,8 @@ export function riviere(police: string) {
       const N = etroit ? 9 : 20, mx = etroit ? l * .6 : l * .79, my = borner(haut + h * (.4 + .22 * Math.sin(t * .19)), cotes[0].y + 90, lit - 230)
       while (P.length < N) P.push({ x: mx + (r() - .5) * l * .4, y: my + (r() - .5) * 240, vx: -40, vy: 0, t: .75 + r() * .6, f: r() * 9 })
       if (Math.abs(P[0].y - my) > h * 1.6) P.forEach(p => { p.y += my - P[0].y - Math.sign(my - P[0].y) * h * .9 })
-      g.fillStyle = nuit > .5 ? 'rgb(143 195 177 / .36)' : `rgb(12 56 47 / ${etroit ? .26 : .42})`
       for (const p of P) {
+        g.fillStyle = ombre(p.y) > 4 ? 'rgb(143 195 177 / .36)' : `rgb(12 56 47 / ${etroit ? .26 : .42})`
         let ax = (mx + Math.cos(t * .23 + p.f * .2) * l * (etroit ? .4 : .17) - p.x) * .5, ay = (my + Math.sin(p.f * 2 + t * .3) * 95 - p.y) * .9
         for (const q of P) { const dx = p.x - q.x, dy = p.y - q.y, n = dx * dx + dy * dy; if (q !== p && n < 2300) { ax += dx * 1.6; ay += dy * 2.2 } }
         for (const [X, Y, R, F] of [[pointeur.x, pointeur.y + haut, 150, 900], [rx + x, y, 70, 400]]) { const dx = p.x - X, dy = p.y - Y, n = Math.hypot(dx, dy) || 1; if (n < R) { ax += dx / n * F * (1 - n / R); ay += dy / n * F * (1 - n / R) } }
@@ -67,7 +68,8 @@ export function riviere(police: string) {
       for (const v of V) { v.vie -= dt * .45; v.x += v.vx * dt * v.vie; v.y += v.vy * dt * v.vie; v.r += dt * 16; g.fillStyle = `rgb(96 134 118 / ${(Math.max(0, v.vie) * .16).toFixed(3)})`; g.beginPath(); g.arc(v.x, v.y, v.r, 0, 7); g.fill() }
       for (const L of [B, V]) for (let k = L.length; k--;) if (L[k].vie <= 0) L.splice(k, 1)
       const X = rx + x, corde = (Y: number) => { const u = borner((Y - Math.max(0, haut - 40)) / Math.max(1, y - Math.max(0, haut - 40))); return rx + x * u * u }
-      g.strokeStyle = nuit > .5 ? '#c9b48c' : '#4a3a20'; g.lineWidth = 2.4; g.beginPath(); for (let Y = Math.max(0, haut - 40); Y < y - 34; Y += 26) g.lineTo(corde(Y), Y); g.lineTo(X, y - 34); g.stroke()
+      const profond = ombre(y) > 4
+      g.strokeStyle = profond ? '#c9b48c' : '#4a3a20'; g.lineWidth = 2.4; g.beginPath(); for (let Y = Math.max(0, haut - 40); Y < y - 34; Y += 26) g.lineTo(corde(Y), Y); g.lineTo(X, y - 34); g.stroke()
       // un nœud par mètre, une lanière de cuir par étage
       g.font = `400 ${etroit ? 12 : 15}px ${police}`; g.textBaseline = 'middle'; g.textAlign = 'right'
       for (let i = 0; i < cotes.length - 1; i++) for (let m = Math.ceil(cotes[i].m) || 1; m < cotes[i + 1].m; m++) {
@@ -80,7 +82,7 @@ export function riviere(police: string) {
       g.lineWidth = 3; g.strokeStyle = '#c99a4e'; g.beginPath(); g.arc(0, -38, 6, 0, 7); g.stroke()
       for (const [a, b, A, C, c] of [[-9, -3, -17, -6, '#5d6b6a'], [-3, 5, -6, 9, '#8b9997'], [5, 9, 9, 17, '#3d4a49']] as const) { g.fillStyle = c; g.beginPath(); g.moveTo(a, -32); g.lineTo(b, -32); g.lineTo(C, 24); g.lineTo(C * .82, 32); g.lineTo(A * .82, 32); g.lineTo(A, 24); g.fill() }
       g.fillStyle = 'rgb(255 255 255 / .28)'; g.fillRect(-1.5, -30, 1.6, 52); g.fillStyle = '#c99a4e'; g.fillRect(-10, -33, 20, 3.4); g.fillStyle = 'rgb(6 24 20 / .35)'; g.fillRect(-13, 6, 26, 1.4); g.fillRect(-14.5, 13, 29, 1.4); g.restore()
-      if (!etroit) { g.fillStyle = nuit > .5 ? '#e8f3ee' : '#0c2520'; g.textAlign = 'left'; g.fillText(`${metre(y).toLocaleString(o.langue, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m`, X + 30, y + 2) }
+      if (!etroit) { g.fillStyle = profond ? '#e8f3ee' : '#0c2520'; g.textAlign = 'left'; g.fillText(`${metre(y).toLocaleString(o.langue, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m`, X + 30, y + 2) }
       g.restore()
     },
   }

@@ -13,11 +13,11 @@ import { chercher, lire } from './lire'
 import { riviere, type Cote } from './riviere'
 import s from './Sonde.module.css'
 
-const TOUTES = T.niveaux.flatMap(v => v.questions)
+const TOUTES = T.niveaux.flatMap(v => v.questions), SOMBRE = T.niveaux.findIndex(v => v.theme === 'nuit')
 
 export function Sonde({ lang }: { lang: Lang }) {
   const bloc = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), poulie = useRef<SVGGElement>(null), eau = useRef<ReturnType<typeof riviere>>(null)
-  const mesures = useRef<{ cotes: Cote[]; lit: number }>(null)
+  const mesures = useRef<{ cotes: Cote[]; lit: number; clair: number; noir: number }>(null)
   const [mot, setMot] = useState('')
   const reduit = useReduit()
   const cle = mot.trim(), trouves = chercher(TOUTES, mot, lang), n = trouves.length
@@ -34,7 +34,8 @@ export function Sonde({ lang }: { lang: Lang }) {
       const d = Math.min(1.5, devicePixelRatio), S = [...b.querySelectorAll<HTMLElement>('[data-m]')], lit = b.offsetHeight - Math.min(230, innerHeight * .26)
       // redimensionner vide la toile : une question qui s'ouvre ne doit pas éteindre l'eau
       const w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
-      mesures.current = { lit, cotes: [...S.map((e, i) => ({ y: i ? e.parentElement!.offsetTop + 90 : 0, m: Number(e.dataset.m) })), { y: b.offsetHeight + 400, m: 14 }] }
+      const bord = S[SOMBRE].parentElement!, clair = bord.offsetTop - parseFloat(getComputedStyle(S[SOMBRE - 1].parentElement!).paddingBottom)
+      mesures.current = { lit, clair, noir: Math.max(clair + 110, bord.offsetTop + parseFloat(getComputedStyle(bord).paddingTop)), cotes: [...S.map((e, i) => ({ y: i ? e.parentElement!.offsetTop + 90 : 0, m: Number(e.dataset.m) })), { y: b.offsetHeight + 400, m: 14 }] }
     }
     const ro = observerTaille(mesurer); ro.observe(b); ro.observe(c)
     return () => ro.disconnect()

@@ -85,7 +85,7 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
           <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path className={s.axe} d="M0 200H1000" /><path className={s.lv} d={ligne('verse')} /><path className={s.lr} d={ligne('rendu')} /><path className={s.fil} d={`M${X(mois)} 0V200`} /></svg>
           {pm != null && pm <= DUREE && <span className={s.point} style={{ left: `${pm / DUREE * 100}%`, top: `calc((100% - 2rem) * ${(Y(q.cuivre + q.eau * pm) / 200).toFixed(4)})` }} data-droite={pm > 15 || undefined}><i /><b>{T.equilibre[lang]}</b></span>}
           <input type="range" min={0} max={DUREE} value={mois} aria-label={T.glisser[lang]} aria-valuetext={`${T.mois[lang]} ${mois}. ${T.verse[lang]} ${euros(verse, lang)}, ${T.rendu[lang].toLowerCase()} ${euros(rendu, lang)}`} data-curseur={T.mois[lang]} onChange={x => { vivant.current.auto = false; setMois(+x.target.value) }} />
-          <p aria-hidden="true"><span>{T.mois[lang]} {mois}</span><span>{DUREE}{fr ? '\u00a0mois' : '\u00a0months'}</span></p>
+          <p aria-hidden="true"><span>{mois > 2 && 0}</span><b style={{ '--m': mois / DUREE } as CSSProperties}>{T.mois[lang]}{'\u00a0'}{mois}</b><span>{mois < 18 && `${DUREE}\u00a0${fr ? 'mois' : 'months'}`}</span></p>
         </div>
       </figure>
 

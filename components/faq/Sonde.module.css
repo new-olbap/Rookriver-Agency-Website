@@ -8,6 +8,8 @@
 .chercher svg { width: 1.6rem; height: 1.6rem; }
 .chercher input { min-height: 3.6rem; width: 100%; background: none; border: 0; font: 400 var(--t-3)/1.2 var(--texte); outline-offset: .6rem; }
 .chercher input::placeholder { color: inherit; opacity: .62; }
+/* sa place vide coupait la fin de l'exemple */
+.chercher input:placeholder-shown::-webkit-search-cancel-button { display: none; }
 .chercher input:focus-visible { outline-offset: -3px; }
 /* la croix du navigateur était blanche sur le ciel clair */
 .chercher input::-webkit-search-cancel-button { appearance: none; width: 2.75rem; height: 2.75rem; background: currentColor; cursor: pointer; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5L19 19M19 5L5 19' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 50% / 1.3rem no-repeat; }

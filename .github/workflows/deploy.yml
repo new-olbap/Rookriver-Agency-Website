@@ -60,7 +60,7 @@ jobs:
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           NEXT_PUBLIC_CONTACT_PHONE: ${{ vars.CONTACT_PHONE }}
       - uses: actions/upload-pages-artifact@v5
-        with: { path: out }
+        with: { path: out, retention-days: 30 } # le temps qu'une publication manquée puisse être reprise (reprise.yml)
 
   # les fichiers essayés ici sont exactement ceux qui seront publiés
   essayer:

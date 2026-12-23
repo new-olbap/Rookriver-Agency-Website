@@ -86,6 +86,7 @@ Polices `--affiche` (Berge, axe `EROS` de 0 taillé à 100 usé, une seule grais
 - Sans JavaScript, une phrase en haut de chaque page (`ui.sansJs`) prévient que les démonstrations ne répondent pas, et « Menu » mène au plan du site dans le pied de page (`#plan`). Une commande qui ne servirait à rien se cache avec `:global(html:not(.js)) .maClasse`.
 - Un seul contexte WebGL actif par écran. Rien ne tourne hors écran. En mouvement réduit, l'état final est affiché directement, et rien ne bouge tout seul : l'horloge de l'eau est arrêtée, la vue ne suit pas la souris. Une nouvelle animation qui tourne en continu doit donc lire `useReduit()`.
 - Tout se fait au clavier et au doigt : cibles d'au moins 44 px, vrai `<button>`, vrai `<input>`, `aria-live` pour les résultats, focus visible, contraste AA.
+- Le contraste se mesure avec les animations, réponses et menus ouverts. En mouvement réduit, le fond n'est pas le même : c'est ainsi que des réponses de la FAQ, écrites sur une eau devenue trop sombre, avaient échappé aux contrôles.
 - Mobile (390 px) dessiné pour lui-même, pas réduit. Rien ne déborde en largeur. Une barre fixe occupe les 5 rem du bas de l'écran sous 860 px. Elle est pleine, sauf au premier écran des pages qui s'ouvrent sur une image (`IMAGE` dans `components/Entete.tsx`).
 - Images dans `public/img` en AVIF ou WebP, `width` et `height` renseignés, `loading="lazy"` sous la ligne de flottaison.
 - Pas de nouvelle dépendance npm sans nécessité absolue.

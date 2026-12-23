@@ -12,7 +12,7 @@ Aucun paiement, aucun envoi et aucun service payant n'est actif.
 Adresse : <https://new-olbap.github.io/Rookriver-Agency-Website/>
 
 **Une seule fois**, dans le dépôt : Settings, puis Pages, puis « Build and deployment », Source : **GitHub Actions**. GitHub réserve ce réglage au propriétaire du dépôt.
-Avant ce réglage, chaque envoi est contrôlé en entier, mais le dernier travail, « Publier », échoue. Une fois le réglage fait, relancer la publication : onglet Actions, « Publier le site », « Run workflow ».
+Avant ce réglage, chaque envoi est contrôlé en entier, mais le dernier travail, « Publier », échoue. Une fois le réglage fait, le site part en ligne tout seul dans l'heure. Pour l'avoir tout de suite : onglet Actions, « Reprendre la publication », « Run workflow ».
 
 Ensuite, à chaque envoi sur `main`, `.github/workflows/deploy.yml` :
 
@@ -21,7 +21,7 @@ Ensuite, à chaque envoi sur `main`, `.github/workflows/deploy.yml` :
 3. essaie ces fichiers dans un navigateur, aux six tailles d'écran, ainsi que la version avec serveur ;
 4. les publie, puis attend que `version.txt` montre en ligne le commit envoyé.
 
-Un envoi plus récent annule la publication en cours : s'il échoue, on le corrige et on renvoie, car l'annulée ne reprend pas toute seule. Si une étape échoue, rien n'est publié et la version d'avant reste en ligne, sauf pour la toute dernière, qui attend seulement que la version se voie : elle est alors déjà publiée. Le journal est dans l'onglet Actions ; les captures et les traces d'un essai raté s'y téléchargent pendant 7 jours. Pour relancer sans rien changer : Actions, « Publier le site », « Run workflow ». « Re-run jobs », sur un ancien passage, republie la version de ce passage-là, pas la dernière.
+Un envoi plus récent annule la publication en cours : s'il échoue, on le corrige et on renvoie, car l'annulée ne reprend pas toute seule. Si une étape échoue, rien n'est publié et la version d'avant reste en ligne, sauf pour la toute dernière, qui attend seulement que la version se voie : elle est alors déjà publiée. Quand tous les essais sont passés et que seul « Publier » a échoué, `.github/workflows/reprise.yml` le relance toutes les heures, cinq fois au plus. GitHub suspend ce passage après 60 jours sans activité dans le dépôt ; il se réactive dans l'onglet Actions. Le journal est dans l'onglet Actions ; les captures et les traces d'un essai raté s'y téléchargent pendant 7 jours. Pour relancer sans rien changer : Actions, « Publier le site », « Run workflow ». « Re-run jobs », sur un ancien passage, republie la version de ce passage-là, pas la dernière.
 
 **Voir cette version chez soi :**
 

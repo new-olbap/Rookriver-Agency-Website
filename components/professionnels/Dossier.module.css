@@ -44,6 +44,6 @@
   .note { margin-top: 1.8rem; }
   .comptes { grid-template-columns: minmax(0, 1fr); }
   .gros { margin-top: 0; } .gros span { font-size: min(clamp(4rem, 11vw, 13rem), 145vw / var(--n)); }
-  .prix a { padding-inline: 1rem; } .somme span { font-size: min(2.3rem, 11vw); }
+  .prix > a { padding-inline: 1rem; } .somme span { font-size: min(2.3rem, 11vw); }
 }
 .temps .lien { padding-block: .55rem; }

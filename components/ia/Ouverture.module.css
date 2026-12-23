@@ -76,7 +76,7 @@
   .dit { font-size: 1.5rem; }
   .papier { width: auto; } .prix { margin-top: 1.8rem; }
   .onglets { padding: 0; gap: 1px; }
-  .onglets button { flex: 1 1 0; padding: 0 .1rem; font-size: .9375rem; letter-spacing: -.03em; clip-path: none; }
+  .onglets button { padding: 0; font-size: clamp(.875rem, 3.5vw, .9375rem); letter-spacing: -.035em; clip-path: none; }
   .eau { stroke-width: 6; }
 }
 @media (max-width: 860px) and (max-height: 520px) { .monde { position: relative; height: 52svh; } }
