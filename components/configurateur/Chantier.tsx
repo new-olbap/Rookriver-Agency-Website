@@ -46,7 +46,9 @@ export function Chantier({ racine, lang, etape, choix, coules, quandBudget }: { 
     k.poli = v(k.poli, brut.poli, 3); k.age = v(k.age, choix.fonctions.includes('maintenance') ? brut.age * .35 : brut.age, 1.6); k.lueur = brut.lueur
     // cadrage : la tour ne bouge pas à l'écran quand l'eau monte, c'est l'horizon qui se déplace
     const P = L <= 860 ? PLANS.etroit : L < 1200 ? PLANS.moyen : PLANS.large, q = etape === 6 ? P.fin : P
-    k.z = v(k.z, q.z + (k.ouv[0] + k.ouv[1]) * (L <= 860 ? 2.1 : 2.7), 3.2); k.sx = v(k.sx, q.sx, 3.2); k.part = v(k.part, q.part, 3.2)
+    // téléphone : dans une scène basse, la tour recule pour que sa couronne (9,5 de haut) reste sous l'en-tête (62 px)
+    const z = L <= 860 ? Math.max(q.z, 9.5 / (1.005 - 62 / H) / TAN) : q.z
+    k.z = v(k.z, z + (k.ouv[0] + k.ouv[1]) * (L <= 860 ? 2.1 : 2.7), 3.2); k.sx = v(k.sx, q.sx, 3.2); k.part = v(k.part, z > q.z ? 1.005 - OEIL / z / TAN : q.part, 3.2)
     k.niveau = v(k.niveau, etape === 4 && choix.budget ? hauteurPrix(choix.budget) - .02 : .35, 2.4)
     if (tourne && !geste.current && !reduit()) k.tire += dt * .16
     k.angle = v(k.angle, .12 + etape * .05 + k.tire, geste.current ? 14 : 4)

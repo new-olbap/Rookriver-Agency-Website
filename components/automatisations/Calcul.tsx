@@ -63,9 +63,12 @@ export function Calcul({ lang, devis, mention, lien }: { lang: Lang; devis: { cu
     [L.mort[lang], pm == null ? (fr ? 'jamais' : 'never') : enMois(pm), pm == null ? (fr ? `Le temps rendu vaut ${euros(r.valeurMois, lang)} par mois, l’usage en coûte ${euros(q.eau, lang)}.` : `The time returned is worth ${euros(r.valeurMois, lang)} a month, running it costs ${euros(q.eau, lang)}.`) : fr ? `${euros(q.cuivre, lang)} de mise en place ÷ (${euros(r.valeurMois, lang)} rendus − ${euros(q.eau, lang)} d’usage) chaque mois.` : `${euros(q.cuivre, lang)} for setup ÷ (${euros(r.valeurMois, lang)} returned − ${euros(q.eau, lang)} running cost) each month.`],
   ]
   const P = T.phrase[lang], champ = (c: keyof typeof BORNES) => <Nombre lang={lang} champ={c} nom={T.champs[c][lang]} v={c === 'part' ? Math.round(e.part * 100) : e[c]} changer={v => changer({ [c]: c === 'part' ? v / 100 : v })} />
+  // à côté d'un champ la ligne peut toujours se couper, même devant une espace insécable : l'unité voyage avec lui
+  const avecUnite = (c: keyof typeof BORNES, suite: string, blanc: string) => { const [unite, ...reste] = suite.split(' '); return <><span className={s.colle}>{champ(c)}{blanc}{unite}</span> {reste.join(' ')}</> }
+  const verbe = T.verbes[tache][lang], coupe = verbe.lastIndexOf(' ') + 1
   return (
     <div className={s.calcul}>
-      <p className={s.phrase}>{P[0]} <span className={s.choix}><select aria-label={T.champs.tache[lang]} value={tache} onChange={x => { const t = x.target.value as Tache; setTache(t); changer(pick(taches[t])) }}>{(Object.keys(taches) as Tache[]).map(t => <option key={t} value={t}>{T.verbes[t][lang]}</option>)}</select><span aria-hidden="true">{T.verbes[tache][lang]}</span></span>{P[1]} {champ('repetitions')} {P[2]} {champ('minutes')} {P[3]} {champ('personnes')} {P[4]} {champ('taux')}{'\u00a0'}{P[5]} {champ('part')}{fr ? '\u00a0' : ''}{P[6]}</p>
+      <p className={s.phrase}>{P[0]} <span className={s.choix}><select aria-label={T.champs.tache[lang]} value={tache} onChange={x => { const t = x.target.value as Tache; setTache(t); changer(pick(taches[t])) }}>{(Object.keys(taches) as Tache[]).map(t => <option key={t} value={t}>{T.verbes[t][lang]}</option>)}</select><span aria-hidden="true">{verbe.slice(0, coupe)}<span className={s.fin}>{verbe.slice(coupe)}</span></span></span>{P[1]} {champ('repetitions')} {P[2]} {champ('minutes')} {P[3]} {champ('personnes')} {P[4]} {avecUnite('taux', P[5], '\u00a0')} {avecUnite('part', P[6], fr ? '\u00a0' : '')}</p>
 
       <figure className={s.vases}>
         <figcaption className="vh">{T.figure[lang]}</figcaption>

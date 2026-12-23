@@ -97,7 +97,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
   const quoi = T.inconnus[lang].filter((x, i) => x && !fait[i] && !saute(i, choix))
   const pourquoi = fin || !quoi.length ? T.ecartFin[lang] : !fait[1] ? T.ecartDepart[lang] : T.ecart[lang].replace('{quoi}', liste(quoi, lang))
   const connu = choix.projets.length > 0, yb = hauteurPrix(choix.budget ?? 0)
-  const repondu = etape === 3 || fait[etape], pas = (n: 1 | -1) => aller(etape + n * (saute(etape + n, choix) ? 2 : 1))
+  const repondu = etape === 3 || fait[etape], passe = T.passer[lang].split(' ') /* sur téléphone, le premier mot suffit à côté de « Menu » */, pas = (n: 1 | -1) => aller(etape + n * (saute(etape + n, choix) ? 2 : 1))
   const suivant = () => { if (etape === 3) repondre(3, {}); pas(1) }
 
   return (
@@ -131,7 +131,7 @@ export function Configurateur({ lang }: { lang: Lang }) {
             <div className={s.pied}>
               <p className={`petit ${s.pourquoi}`}>{pourquoi} <span className={s.mentionBas}>{courte[lang]}</span></p>
               <div className={s.actions}>
-                <Bouton type="submit" grand genre={repondu ? 'plein' : 'ligne'}>{!repondu ? T.passer[lang] : etape === 5 ? T.voir[lang] : T.suivant[lang]}</Bouton>
+                <Bouton type="submit" grand genre={repondu ? 'plein' : 'ligne'}>{!repondu ? <>{passe[0]}<span className={s.suite}> {passe.slice(1).join(' ')}</span></> : etape === 5 ? T.voir[lang] : T.suivant[lang]}</Bouton>
                 {etape > 0 && <Bouton genre="nu" onClick={() => pas(-1)}>{T.retour[lang]}</Bouton>}
               </div>
             </div>

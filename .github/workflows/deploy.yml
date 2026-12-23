@@ -64,13 +64,15 @@ jobs:
 
   # les fichiers essayés ici sont exactement ceux qui seront publiés
   essayer:
-    name: Essais ${{ matrix.taille }}
+    name: Essais ${{ matrix.taille }}, partie ${{ matrix.partie }}
     needs: construire
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
+      fail-fast: false # toutes les pannes d'un coup, au lieu de la première
       matrix:
         taille: [ordinateur, telephone, '1920', '1280', '1024', '375']
+        partie: [1, 2] # la 3D se calcule ici sans carte graphique : une seule machine dépassait parfois sa limite de temps
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -80,23 +82,25 @@ jobs:
       - uses: actions/download-artifact@v8
         with: { name: github-pages }
       - run: mkdir out && tar -xf artifact.tar -C out
-      - run: npm run e2e -- --project=${{ matrix.taille }}
+      - run: npm run e2e -- --project=${{ matrix.taille }} --shard=${{ matrix.partie }}/2
         env:
           NEXT_PUBLIC_STATIQUE: oui
           NEXT_PUBLIC_BASE: ${{ needs.construire.outputs.base }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }} # les textes attendus en dépendent
       - if: failure()
         uses: actions/upload-artifact@v7
-        with: { name: 'traces ${{ matrix.taille }}', path: test-results, retention-days: 7 }
+        with: { name: 'traces ${{ matrix.taille }} ${{ matrix.partie }}', path: test-results, retention-days: 7 }
 
   # la version avec serveur (formulaire, assistant, acomptes) n'est pas publiée ici, mais elle doit rester bonne
   serveur:
-    name: Essais avec serveur, ${{ matrix.taille }}
+    name: Essais avec serveur, ${{ matrix.taille }}, partie ${{ matrix.partie }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
+      fail-fast: false # toutes les pannes d'un coup, au lieu de la première
       matrix:
         taille: [ordinateur, telephone]
+        partie: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -104,10 +108,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run build
-      - run: npm run e2e -- --project=${{ matrix.taille }}
+      - run: npm run e2e -- --project=${{ matrix.taille }} --shard=${{ matrix.partie }}/2
       - if: failure()
         uses: actions/upload-artifact@v7
-        with: { name: 'traces serveur ${{ matrix.taille }}', path: test-results, retention-days: 7 }
+        with: { name: 'traces serveur ${{ matrix.taille }} ${{ matrix.partie }}', path: test-results, retention-days: 7 }
 
   publier:
     name: Publier

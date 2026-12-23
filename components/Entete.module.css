@@ -1,6 +1,7 @@
 /* quand seul le texte est agrandi, l'en-tête passe sur deux lignes au lieu de sortir de l'écran (au téléphone : les bornes en vw) */
 .entete { position: fixed; z-index: 50; inset: 0 var(--barre, 0px) auto 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .2rem 2rem; padding: 1.1rem var(--marge); background: none !important; color: var(--fort); transition: color .35s; pointer-events: none; }
-.entete::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--fond); translate: 0 -101%; transition: translate .45s var(--tour), background .35s; }
+/* .999 : sous un bandeau tout à fait opaque, Chromium oublie de dessiner autant de rangées au bord opposé d'une toile WebGL */
+.entete::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--fond); opacity: .999; translate: 0 -101%; transition: translate .45s var(--tour), background .35s; }
 .entete[data-pose]::before { translate: 0; }
 .entete > *, .entete::before { transition: translate .45s var(--tour), background .35s; }
 /* caché en descendant, sauf si le clavier y est */
@@ -71,7 +72,7 @@
   .cta > * { width: 100%; padding-inline: .5rem; font-size: min(1.02rem, max(13.8px, 3.9vw)); white-space: nowrap; }
   .menu { position: fixed; right: var(--marge); bottom: calc(.8rem + env(safe-area-inset-bottom)); background: var(--fond); color: var(--fort); padding: 0 min(1rem, 4.2vw); width: min(6.6rem, 28.5vw); font-size: min(1.02rem, 4.4vw); justify-content: center; clip-path: polygon(.7rem 0, 100% 0, 100% calc(100% - .7rem), calc(100% - .7rem) 100%, 0 100%, 0 .7rem); }
   /* une bande pleine, pour que le texte ne passe pas entre les deux boutons ; sur une ouverture en image, seulement une fois la page défilée */
-  .pouce:has(.cta)::before { content: ''; position: fixed; inset: auto 0 0; height: calc(4.7rem + env(safe-area-inset-bottom)); background: var(--fond); box-shadow: 0 -1px var(--ligne); translate: 0 102%; transition: translate .45s var(--tour), background .35s; }
+  .pouce:has(.cta)::before { content: ''; position: fixed; inset: auto 0 0; height: calc(4.7rem + env(safe-area-inset-bottom)); background: var(--fond); opacity: .999; box-shadow: 0 -1px var(--ligne); translate: 0 102%; transition: translate .45s var(--tour), background .35s; }
   .pouce[data-bande]::before, .entete[data-pose] .pouce::before { translate: 0; }
   .pouce:not(:has(.cta)) .menu { background: var(--fort); color: var(--fond); }
   .entete[data-cache]:not(:has(:focus-visible)) .actions, .entete[data-cache]:not(:has(:focus-visible)) .rond[data-son] { translate: none; }

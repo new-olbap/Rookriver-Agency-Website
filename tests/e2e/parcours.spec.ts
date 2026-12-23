@@ -74,6 +74,21 @@ test('le configurateur va jusqu’au résultat, se souvient et donne un PDF', as
   await expect(page.locator('tfoot')).toHaveText(total.replace(/\s+/g, ' ').trim(), { useInnerText: true })
 })
 
+test('sur un petit téléphone, chaque question du configurateur montre ses réponses sans défiler', async ({ page }, { project }) => {
+  test.skip(project.name !== 'telephone', 'rangée de boutons du téléphone')
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.goto('./configurateur')
+  for (const { titre } of questions.slice(0, 6)) {
+    await expect(page.getByRole('heading', { name: titre.fr.replace(/\n/g, ' ') })).toBeVisible()
+    // une réponse compte si le doigt l'atteint en haut comme en bas : ni sous la tour, ni sous les boutons
+    await expect.poll(() => page.locator('form label, form input[type=range]').evaluateAll(E => E.filter(e => {
+      const r = e.getBoundingClientRect(), x = r.left + r.width / 2
+      return [r.top + 4, r.bottom - 4].every(y => e.contains(document.elementFromPoint(x, y)))
+    }).length)).toBeGreaterThan(1)
+    await page.locator('form button[type=submit]').click()
+  }
+})
+
 test('la demande de devis dit la vérité quand rien n’est branché', async ({ page }) => {
   test.skip(statique, 'sans serveur, la demande s’emporte : essai suivant')
   await page.goto('./configurateur?etape=projets')

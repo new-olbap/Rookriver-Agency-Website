@@ -17,7 +17,7 @@ export function Depart({ lang }: { lang: Lang }) {
       <Piece nom="ouvert" />
       <span className={s.fente}><span className={s.feuille} style={{ transform: FACE }}><span ref={feuille}>
         <b>inventaire_a_importer.csv</b>
-        <table aria-label={fr ? 'Contenu du fichier' : 'File contents'}><thead><tr><th scope="col">SKU</th><th scope="col">On hand (current)</th><th scope="col">On hand (new)</th></tr></thead>
+        <table aria-label={fr ? 'Contenu du fichier' : 'File contents'}><thead><tr><th scope="col">SKU</th><th scope="col">On hand<br />(current)</th><th scope="col">On hand<br />(new)</th></tr></thead>
           <tbody>{l.map(c => <tr key={c.sku}><td>{c.sku}</td><td>{c.actuel}</td><td>{c.nouveau}</td></tr>)}</tbody></table>
         {!l.length && <em>{fr ? 'Vous avez tout refusé : le fichier serait vide.' : 'You declined everything: the file would be empty.'}</em>}
       </span></span></span>

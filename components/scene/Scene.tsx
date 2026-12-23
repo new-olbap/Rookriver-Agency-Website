@@ -1,5 +1,5 @@
 'use client'
-import { Canvas, useFrame, useThree, type CanvasProps } from '@react-three/fiber'
+import { Canvas, useFrame, type CanvasProps } from '@react-three/fiber'
 import { NeutralToneMapping } from 'three'
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { surveiller } from '@/lib/gl'
@@ -17,8 +17,8 @@ class Garde extends Component<{ children: ReactNode; echec: () => void }> {
 const DPR: Record<Palier, [number, number]> = { performance: [.6, 1], equilibre: [.85, 1.5], cinema: [1, 2] }
 
 /** Baisse la définition quand la machine peine ; si cela ne suffit pas, change de palier, puis renonce à la 3D. Remonte quand tout va bien, deux fois plus patiemment après chaque baisse. Inactif si le visiteur a choisi lui-même. */
-function Gouverneur() {
-  const setDpr = useThree(t => t.setDpr), m = useRef({ somme: 0, n: -60, lent: 0, bien: 0, patience: 3, dpr: 0 })
+function Gouverneur({ setDpr }: { setDpr: (dpr: number) => void }) {
+  const m = useRef({ somme: 0, n: -60, lent: 0, bien: 0, patience: 3, dpr: 0 })
   const { palier, qualite, regler } = usePrefs()
   // les soixante premières images servent à compiler : elles ne disent rien de la machine
   useEffect(() => { m.current = { somme: 0, n: -60, lent: 0, bien: 0, patience: 3, dpr: Math.min(devicePixelRatio, DPR[palier][1]) }; setDpr(m.current.dpr) }, [palier, setDpr])
@@ -62,6 +62,8 @@ export function Scene({ children, repli, etiquette, toujours, quandPrete, classN
   const boite = useRef<HTMLDivElement>(null)
   const { webgl, palier, reduit, pret, couvert } = usePrefs(), toile = palier === 'performance' ? 'a' : 'b' // une toile neuve par type d'antialias
   const [visible, setVisible] = useState(false), [prete, setPrete] = useState('')
+  // un état, pas le setDpr de la toile : appelé en pleine image, celui-ci efface le décentrement de l'objectif, et chaque rendu React remettrait le maximum
+  const [dpr, setDpr] = useState(0)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '5%' })
     io.observe(boite.current!)
@@ -73,7 +75,7 @@ export function Scene({ children, repli, etiquette, toujours, quandPrete, classN
       {repli && <div className={s.repli} data-cache={active && prete === toile ? '' : undefined}>{repli}</div>}
       {active && (
         <Garde echec={() => setPrete('')}>
-          <Canvas key={toile} frameloop={!visible || couvert ? 'never' : reduit && !toujours ? 'demand' : 'always'} dpr={DPR[palier][1]} onCreated={({ gl }) => {
+          <Canvas key={toile} frameloop={!visible || couvert ? 'never' : reduit && !toujours ? 'demand' : 'always'} dpr={dpr || DPR[palier][1]} onCreated={({ gl }) => {
               gl.toneMapping = NeutralToneMapping
               // la carte graphique peut reprendre son contexte à tout moment : l'image de repli revient le temps qu'il faut
               const c = gl.domElement; surveiller(c); c.addEventListener('webglcontextlost', () => { if (c.isConnected) { c.style.visibility = 'hidden'; setPrete('') } })
@@ -83,7 +85,7 @@ export function Scene({ children, repli, etiquette, toujours, quandPrete, classN
               {children}
               <Premiere pret={() => { setPrete(toile); quandPrete?.() }} />
             </Suspense>
-            <Gouverneur />
+            <Gouverneur setDpr={setDpr} />
           </Canvas>
         </Garde>
       )}

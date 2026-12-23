@@ -6,7 +6,9 @@
 .nombre [aria-invalid='true'] { border-color: #ffb59a; }
 .nombre em { position: absolute; z-index: 2; left: 50%; top: 100%; translate: -50%; padding: .2rem .6rem; white-space: nowrap; font: 600 var(--t-petit)/1.4 var(--texte); letter-spacing: 0; background: #ffd9c7; color: #3a1307; }
 .choix { position: relative; display: inline; color: var(--ecume); border-bottom: 3px solid #2fa58c; }
-.choix::after { content: ''; display: inline-block; width: .32em; height: .32em; margin: 0 .1em .16em .3em; border: solid; border-width: 0 3px 3px 0; rotate: 45deg; }
+/* le chevron est un fond : posé en bloc, il partait seul à la ligne */
+.fin { --trait: transparent 36%, currentColor 0 64%, transparent 0; padding-right: .98em; background: linear-gradient(45deg, var(--trait)) calc(100% - .42em) 51% / .25em .25em no-repeat, linear-gradient(-45deg, var(--trait)) calc(100% - .18em) 51% / .25em .25em no-repeat; }
+.colle { white-space: nowrap; }
 .choix select { position: absolute; inset: -.2em 0; width: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
 .choix select option { color: #081714; background: #f4f8f6; }
 .choix:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
@@ -79,4 +81,11 @@
   .heros strong { font-size: min(25vw, 112vw / var(--c)); }
   .grad text { font-size: 21px; } .pieds strong { font-size: min(1.8rem, 6.4vw); }
   .hyp label > span { grid-template-columns: 1fr; }
+}
+/* barres du téléphone dépliées : le résultat reste sous les yeux pendant qu'on change la phrase */
+@media (max-width: 860px) and (max-height: 760px) and (orientation: portrait) {
+  .calcul { gap: 1.6rem; }
+  .phrase { font-size: 1.38rem; }
+  .nombre input { min-height: 2.2rem; margin-block: -.1rem; }
+  .choix { border: 0; text-decoration: underline 3px #2fa58c; text-underline-offset: .28em; }
 }

@@ -66,7 +66,7 @@ export function Entete() {
       }
       // on descend : l'en-tête s'efface ; on remonte : il revient, sur un fond plein
       const sy = scrollY; if (Math.abs(sy - avant) > 6) { b.toggleAttribute('data-cache', sy > avant && sy > 160); avant = sy }
-      b.toggleAttribute('data-pose', sy > 60)
+      b.toggleAttribute('data-pose', sy > 8) // tôt : sur plusieurs pages, le titre passe sous le logo dès les premiers pixels
     }
     maj()
     const id = setInterval(maj, 400)

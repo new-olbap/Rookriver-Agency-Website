@@ -61,7 +61,7 @@
 .page[data-style='luxe'] .fondA { inset: .6rem; border: 1px solid #a9874888; }
 /* futuriste : une grille qui bascule */
 .page[data-style='futuriste'] { background: #05090e; color: #dff6ff; }
-.page[data-style='futuriste'] .accroche { font-family: var(--affiche); font-size: clamp(1.5rem, 2.2vw, 2.3rem); font-stretch: 125%; }
+.page[data-style='futuriste'] .accroche { font-family: var(--affiche); font-size: clamp(1.5rem, 2.2vw, 2.3rem); }
 .page[data-style='futuriste'] .fondA { inset: -20% -40% -30%; background: repeating-linear-gradient(#4fd2ff55 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, #4fd2ff55 0 1px, transparent 1px 28px); transform: perspective(420px) rotateX(calc(58deg - var(--y) * 20deg)) rotateZ(calc((var(--x) - .5) * 30deg)); mask: linear-gradient(transparent 10%, #000 70%); }
 .page[data-style='futuriste'] button { border-color: #4fd2ff; background: #05090e; clip-path: polygon(.7rem 0, 100% 0, 100% 100%, 0 100%, 0 .7rem); }
 /* immersif : trois plans, trois vitesses */
@@ -121,8 +121,12 @@
   .projets { grid-template-columns: 1fr; } .projet strong { font-size: 1.4rem; } .projet { padding-block: .75rem .85rem; }
   .styles { grid-template-columns: 1fr; } .exemple { order: -1; min-height: 15.5rem; } .accroche { font-size: 1.9rem; }
   .page[data-style='editorial'] .accroche { font-size: 2.6rem; } .page[data-style='creatif'] .accroche { font-size: 2.2rem; }
-  .noms { display: flex; flex-wrap: wrap; gap: 3px; } .nom, .nom:has(:checked) { padding: .4rem .8rem .5rem; background: var(--plaque); flex: 1 1 auto; font-size: 1.15rem; }
+  .noms { display: flex; flex-wrap: wrap; gap: 3px; } .nom, .nom:has(:checked) { padding: .4rem .8rem .5rem; background: var(--plaque); flex: 1 1 auto; font-size: min(1.15rem, 4.5vw); }
   .bloc { flex-basis: 40%; }
   .somme { --dispo: 86vw; font-size: min(17.5vw, 8rem, var(--dispo) / (var(--n) * .77 + .95)); }
   .rythme strong { font-size: 1.9rem; }
 }
+/* téléphone : l'exemple reste assez bas pour que les styles se voient dessous */
+@media (max-width: 599px) { .styles { row-gap: .5rem; } .exemple { min-height: 11.5rem; } .page { padding-block: .7rem .5rem; } .horaires:empty { display: none; } }
+/* barres du téléphone dépliées : les six profils d'un coup d'œil */
+@media (max-width: 860px) and (max-height: 760px) and (orientation: portrait) { .mots { display: grid; grid-template-columns: 1fr 1fr; } .mot { padding-inline: .5rem; font-size: max(13.6px, min(4vw, 1.35rem)); letter-spacing: -.045em; } }

@@ -447,7 +447,7 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 
 ## Passe 03, vitesse et clarté commerciale
 
-171 corrections.
+178 corrections.
 
 | Page | Avant | Après |
 | --- | --- | --- |
@@ -622,3 +622,10 @@ Chaque passe a relu tout le site, page par page, aux tailles d’écran du cahie
 | /en/work/orbit, /en/work/majstock | Le fichier téléchargé et une ligne du contrôle restaient en français. | « week », « orbit-example.csv », « row 8 ». |
 | Pièces jointes (lib/envoi.ts) | Le type annoncé par le navigateur était transmis tel quel à n8n. | Le type vient de l'extension, dont le contenu est déjà vérifié. |
 | Remise du message (lib/envoi.ts) | Une redirection suivie, ou un « 200 » contenant une erreur, comptait comme un envoi réussi. Un service trop lent donnait « pas parti », alors qu'il avait peut-être reçu le message. | Redirection et erreur dans un 200 comptent comme des pannes. Un délai dépassé donne « Pas de réponse : nous ne savons pas si votre lettre est arrivée », en français et en anglais, sur Contact et dans le configurateur. |
+| /configurateur, téléphone aux barres dépliées | La tour et la question prenaient toute la hauteur : il fallait défiler pour voir les réponses, puis pour trouver le bouton. | Les réponses des six questions se voient d’emblée, et les boutons restent en bas, sur la ligne du menu. Un essai automatique le vérifie. |
+| Toutes les scènes de la tour | À chaque changement de netteté, une image sortait mal cadrée. Au configurateur, chaque réponse remettait aussi la netteté au maximum. | Plus aucune image mal cadrée, et le réglage trouvé pour l’appareil est gardé. |
+| /contact, « Votre lettre » | Dès que le bandeau du haut se posait, une bande vide apparaissait en bas de l’écran. C’est un défaut de Chromium avec les bandeaux opaques. | Le bandeau est très légèrement translucide, l’œil ne le voit pas, et l’eau est dessinée jusqu’en bas. |
+| /automatisations, le calculateur au téléphone | Le résultat passait sous la barre pendant qu’on changeait les nombres. Le chevron et le signe « € » partaient seuls à la ligne. | La phrase est plus compacte sur un petit écran : le résultat reste visible. Chaque unité suit son nombre. |
+| Toutes les pages, début du défilement | Sur huit pages, le titre passait sous le logo avant que le bandeau ne se pose. | Le bandeau se pose dès les premiers pixels. |
+| « Démonter la page » | L’aide devenait illisible quand une feuille claire passait derrière, et elle parlait de la touche Échap au téléphone. | Elle a son propre fond, et la touche n’est citée que s’il y a un clavier. |
+| /creations/majstock, le carton final | Sur l’étiquette, deux titres de colonnes se touchaient. | Ils ont leur place, au téléphone comme sur ordinateur. |

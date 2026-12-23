@@ -43,5 +43,5 @@ export function Demontage() {
     return () => { boite.remove(); removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('keydown', k); page.forEach(e => { e.inert = false }); figer(false); if (location.pathname === ici) { defilerVers(y, { immediat: true }); avant.current?.focus({ preventScroll: true }) } }
   }, [actif, lang])
   if (!actif) return null
-  return <div className={s.barre} data-theme="nuit"><p>{lang === 'fr' ? 'Faites tourner la page. Échap pour la remonter.' : 'Turn the page around. Press Escape to put it back together.'}</p><Bouton onClick={() => setActif(false)} autoFocus>{lang === 'fr' ? 'Remonter la page' : 'Put it back together'}</Bouton></div>
+  return <div className={s.barre} data-theme="nuit"><p>{lang === 'fr' ? 'Faites tourner la page.' : 'Turn the page around.'}<span> {lang === 'fr' ? 'Échap pour la remonter.' : 'Press Escape to put it back together.'}</span></p><Bouton onClick={() => setActif(false)} autoFocus>{lang === 'fr' ? 'Remonter la page' : 'Put it back together'}</Bouton></div>
 }

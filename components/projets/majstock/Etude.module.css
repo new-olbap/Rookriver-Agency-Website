@@ -79,7 +79,7 @@
 .feuille { position: absolute; left: 1.02em; top: 2.2em; transform-origin: 0 0; display: block; }
 .feuille > span { display: block; width: 1.12em; min-height: 1.5em; padding: .06em .07em; background: var(--blanc); box-shadow: 0 0 .05em rgb(60 32 5 / .5); will-change: translate; }
 .feuille b { display: block; font: 900 .082em/1 var(--pochoir); padding-bottom: .4em; border-bottom: .16em solid; }
-.feuille table { width: 100%; border-collapse: collapse; font-size: .052em; line-height: 1.35; margin-top: .6em; text-align: left; } .feuille td { white-space: nowrap; } .feuille :is(td, th) { padding: .16em 0; border-bottom: 1px solid rgb(26 18 10 / .25); } .feuille :is(td, th):not(:first-child) { text-align: right; } .feuille td { font-weight: 650; } .feuille em { font-size: .055em; }
+.feuille table { width: 100%; border-collapse: collapse; font-size: .052em; line-height: 1.35; margin-top: .6em; text-align: left; } .feuille :is(td, th) { white-space: nowrap; padding: .16em 0; border-bottom: 1px solid rgb(26 18 10 / .25); } .feuille :is(td, th):not(:first-child) { text-align: right; padding-left: .25em; } .feuille td { font-weight: 650; } .feuille em { font-size: .055em; }
 .emporter { position: absolute; left: 1.5em; top: -4.6em; transform-origin: 0 0; padding: .28em .6em .32em; font: 900 .125em/1.1 var(--epaules); text-transform: uppercase; background: var(--vert); color: #fff; white-space: nowrap; min-height: 2.75rem; }
 .emporter:hover { background: #084f27; } .emporter:disabled { background: #6f665b; }
 .mention { font-size: 1rem; padding-block: 1rem 1.5rem; }
