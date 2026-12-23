@@ -32,7 +32,7 @@ export function Poids({ lang }: { lang: Lang }) {
   const mots = useMemo(() => {
     if (!W) return null
     // sur une feuille étroite, la police prend la première ligne et donne l'échelle de la seconde
-    const parts = CLES.map(c => poids[c] / (etroit ? poids.police : total) * W), avant = CLES.map(() => etroit ? W / 3 : W / 4)
+    const parts = CLES.map(c => poids[c] / (etroit ? poids.police : total) * W), avant = CLES.map((_, i) => etroit ? i ? W / 3 : W : W / 4)
     const T = CLES.map(c => { const L = [...t.mots[c]], T = mesurer(L, ligne.current!); T[0] = rogner(T[0], L[0]); T[T.length - 1] = rogner(T[T.length - 1], L[L.length - 1], true); return T })
     const F = Math.min(...parts.map((l, i) => (l - 14) / T[i].reduce((a, x) => a + x[0], 0))) // le plus petit mot, en filet d'encre, fixe le corps de toute la ligne
     return CLES.map((_, i) => { const l = (vrai ? parts : avant)[i]; return { l, F, us: justifier(T[i], T[i].map(() => 0), (l - 14) / F) } })

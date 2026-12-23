@@ -1,11 +1,11 @@
 .prix { padding-inline: var(--marge); }
 .phrase { font: 400 clamp(min(2.3rem, 12vw), 6.8vw, 9.2rem)/1 var(--affiche); letter-spacing: -.035em; text-wrap: balance; }
 .cuivre, .eau { display: block; background-clip: text; -webkit-background-clip: text; color: transparent; padding-block: .06em .12em; }
-/* métal : un ciel, un horizon sombre, un sol ; le reflet suit le pointeur */
-.cuivre { background-image: radial-gradient(34vw 24vw at var(--x, 34%) var(--y, 30%), #fff6ea 0, rgb(255 226 200 / .85) 14%, transparent 62%), linear-gradient(178deg, #f0b48f 0, #c9754c 24%, #6d311a 47%, #a4532f 53%, #e39b74 76%, #8f4427 100%); }
+/* métal : un ciel, un horizon sombre, un sol ; le reflet suit le pointeur. Le plus clair garde 3 pour 1 de contraste sur la chaux */
+.cuivre { --r: 34vw 24vw; background-image: radial-gradient(var(--r) at var(--x, 34%) var(--y, 30%), #bc6d45 14%, transparent 62%), linear-gradient(178deg, #b9683f 0, #96491f 24%, #4f200d 47%, #7d3c1d 53%, #b5653c 76%, #6a2f16 100%); }
 /* verre et eau : le niveau monte dans les lettres quand la phrase monte à l'écran */
 .eau { margin-top: .1em; font-variation-settings: 'EROS' 100; --v: calc((1 - var(--n, .7)) * 108% - 4%);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 1200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2349957f'/%3E%3Cstop offset='.5' stop-color='%231f6355'/%3E%3Cstop offset='1' stop-color='%230b2f28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 20Q50 0 100 20T200 20T300 20T400 20V1200H0Z'/%3E%3C/svg%3E"), linear-gradient(#a9c9be, #93b9ac);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 1200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%233f8a74'/%3E%3Cstop offset='.5' stop-color='%231f6355'/%3E%3Cstop offset='1' stop-color='%230b2f28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' d='M0 20Q50 0 100 20T200 20T300 20T400 20V1200H0Z'/%3E%3C/svg%3E"), linear-gradient(#a9c9be, #93b9ac);
   background-repeat: repeat-x, no-repeat; background-size: 32vw 200%, 100% 100%; background-position: 0 var(--v), 0 0; animation: flot 7s linear infinite; }
 @keyframes flot { to { background-position-x: 32vw, 0; } }
 :global([data-reduit]) .eau { animation: none; }
@@ -26,7 +26,7 @@
 
 @media (max-width: 56.2em) {
   .phrase { font-size: clamp(min(2.5rem, 13vw), 12.6vw, 6rem); }
-  .cuivre { background-image: radial-gradient(70vw 50vw at var(--x, 34%) var(--y, 30%), #fff6ea 0, rgb(255 226 200 / .85) 14%, transparent 62%), linear-gradient(178deg, #f0b48f 0, #c9754c 24%, #6d311a 47%, #a4532f 53%, #e39b74 76%, #8f4427 100%); }
+  .cuivre { --r: 70vw 50vw; }
   .table, .table tbody, .table tr { display: block; }
   .table thead { display: none; }
   .table tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr); padding-block: 1.6rem; gap: .3rem 1rem; }

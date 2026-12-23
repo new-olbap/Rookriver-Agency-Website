@@ -77,7 +77,8 @@
   .nom span + span { top: calc(7.3 * var(--mp)); left: calc(.078 * var(--mp)); }
 }
 @media (max-width: 860px) {
-  .cartouche { display: block; padding: .9rem var(--marge) calc(5.2rem + env(safe-area-inset-bottom)); }
+  /* sa hauteur suit le texte : posé par « translate » depuis le bas de l'écran, il grandit sans compter comme un saut de mise en page */
+  .cartouche { display: block; inset: 100% 0 auto; translate: 0 -100%; padding: .9rem var(--marge) calc(5.2rem + env(safe-area-inset-bottom)); }
   /* 99 % : un panneau opaque fait disparaître le haut de la toile 3D dans certaines versions de Chrome */
   .cartouche { background: color-mix(in srgb, var(--fond) 99%, transparent); border-top: 1px solid currentColor; }
   .volet h2 { font-size: 2.5rem; }
@@ -97,7 +98,7 @@
 @media (scripting: none) {
   .traversee { height: auto !important; }
   .colle { position: static; height: auto; overflow: visible; container-type: normal; }
-  .cartouche { position: static; display: block; padding-top: 100svh; }
+  .cartouche { position: static; display: block; translate: none; padding-top: 100svh; }
   .textes { display: block; }
   .volet { clip-path: none; visibility: visible; margin-bottom: 2rem; }
   .commandes { display: none; }

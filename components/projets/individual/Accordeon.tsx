@@ -29,14 +29,15 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       us.forEach((u, k) => {
         const i = a + k, el = L[i], col = largeur(e.T[i], u) * e.F, long = mots[i].length * .6 * taille
         // le mot du dessous prend la largeur de sa colonne ; trop long, il pousse le suivant
-        const m = borner((col + (i === 9 ? fin * e.F : 0)) * .94 / long, .82, 1), pousse = Math.max(0, bout - x), g = blanc(NOM[i], u) * e.F + pousse
+        const m = borner((col + (i === 9 ? fin * e.F : 0)) * .94 / long, .82, 1), pousse = Math.max(0, bout - x), g = blanc(NOM[i], u) * e.F + pousse, place = (k ? x : -g).toFixed(1) + 'px'
         bout = x + pousse + long * m + taille * .4; x += col + (jeu > 1 ? jeu : 0)
-        const f = axes(u) + jeu.toFixed(0) + '/' + pousse.toFixed(0)
+        const f = axes(u) + place + '/' + pousse.toFixed(0)
         if (e.vu[i] === f) return
-        e.vu[i] = f; el.style.fontVariationSettings = axes(u); el.style.marginLeft = (k ? jeu > 1 ? jeu : 0 : -g) + 'px'
+        e.vu[i] = f; el.style.fontVariationSettings = axes(u); el.style.translate = place
         el.style.setProperty('--g', g.toFixed(1) + 'px')
         el.style.setProperty('--m', (100 * m).toFixed(0))
       })
+      if (z === 10) b.querySelector<HTMLElement>(`.${s.point}`)!.style.translate = (x - (jeu > 1 ? jeu : 0)).toFixed(1) + 'px'
     })
   }, [mots])
 
@@ -47,7 +48,6 @@ export function Accordeon({ mots, tirer: geste, actif = true, boucle = false, pl
       const W = b.clientWidth, H = b.clientHeight, debout = W / H < 1.15, mot = parseFloat(getComputedStyle(b).getPropertyValue('--mot')) * 16
       const T = mesurer(NOM, b); (debout ? COUPES : [0, 10]).forEach(c => { if (c < 10) T[c] = rogner(T[c], NOM[c]); if (c && c < 10) T[c - 1] = rogner(T[c - 1], NOM[c - 1], true) })
       Object.assign(e, { W, debout, F: debout ? Math.min((H / 3 - mot) / MAJ, W / 1.1) : Math.min((H - mot) / MAJ, W / 1.15), T, vu: [] })
-      b.querySelectorAll<HTMLElement>(`.${s.l}`).forEach(l => { l.style.marginLeft = '' })
       b.toggleAttribute('data-debout', debout); b.style.fontSize = e.F + 'px'
       if (fixe || !actif) { e.l = 1; e.A = 0 }
       dessiner(); b.dataset.pret = ''

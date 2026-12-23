@@ -24,7 +24,7 @@ export const contact = {
   } : {
     debut: { fr: 'Ce formulaire n’est pas encore relié à notre boîte : à la fin, vous pourrez emporter votre lettre.', en: 'This form is not connected to our inbox yet: at the end, you can take your letter with you.' },
     t: { fr: 'Votre lettre est prête.', en: 'Your letter is ready.' },
-    p: { fr: 'Ce formulaire n’est pas encore relié à notre boîte : rien ne part d’ici. Emportez-la.', en: 'This form is not connected to our inbox yet, so nothing leaves from here. Take it with you.' },
+    p: { fr: 'Ce formulaire n’est pas encore relié à notre boîte : rien ne part d’ici. Emportez-la.', en: 'This form is not connected to our inbox yet, so nothing leaves from here. Take your letter with you.' },
   },
   /** la même version, sans JavaScript */
   sansJs: { fr: 'Cette lettre s’écrit avec JavaScript. Sans lui, elle ne peut être ni remplie ni copiée.', en: 'This letter needs JavaScript. Without it, it can be neither filled in nor copied.' },

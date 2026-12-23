@@ -1,14 +1,17 @@
 /* Une ligne de dix lettres quand la boîte est large, trois lignes (IN, DIVI, DUAL) quand elle est haute. */
 .acc { --mot: 2.1; position: relative; width: 100%; height: 100%; color: var(--bleu); display: flex; justify-content: flex-start; align-content: flex-start; line-height: 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; font-size: 28vw; font-variation-settings: 'wdth' 50, 'wght' 460; }
-.r { display: flex; height: .675em; }
+.r { position: relative; display: flex; height: .675em; }
 .l { position: relative; display: block; height: .675em; line-height: .795em; /* la ligne de base tombe pile en bas de la boîte */ white-space: pre; }
-.l::after { content: attr(data-mot); position: absolute; left: var(--g, 0); top: calc(100% + .55rem); font-size: clamp(1rem, 1.32vw, 1.1875rem); line-height: 1.2; font-variation-settings: 'wdth' var(--m, 60), 'wght' 520; color: var(--encre); }
+.l::after { content: attr(data-mot); position: absolute; left: 0; translate: var(--g, 0) 0; top: calc(100% + .55rem); font-size: clamp(1rem, 1.32vw, 1.1875rem); line-height: 1.2; font-variation-settings: 'wdth' var(--m, 60), 'wght' 520; color: var(--encre); }
 .point { align-self: flex-end; width: .125em; height: .125em; margin-left: .02em; border-radius: 50%; background: var(--point); cursor: grab; touch-action: none; flex: none; }
+/* placées par « translate » : une lettre qui s'ouvre pousse les autres sans que le navigateur y voie un saut de mise en page */
+:global(.js) .l, :global(.js) .point { position: absolute; left: 0; top: 0; }
+:global(.js) .point { top: .55em; }
 .point:active { cursor: grabbing; }
 :global(html[data-reduit]) .point { cursor: auto; touch-action: auto; }
 .acc[data-debout] { flex-direction: column; justify-content: space-between; --mot: 1.8; }
 .acc[data-debout] .r { height: calc(.675em + var(--mot) * 1rem); }
-.acc[data-debout] .point { width: .19em; height: .19em; margin: 0 0 calc(var(--mot) * 1rem) .035em; }
+.acc[data-debout] .point { width: .19em; height: .19em; margin-left: .035em; top: .485em; }
 .acc[data-debout] .l::after { font-size: 1rem; top: calc(100% + .35rem); }
 :global(.js) .acc:not([data-pret]) { opacity: 0; }
 :global(html:not(.js)) .acc { font-size: 44vw; }

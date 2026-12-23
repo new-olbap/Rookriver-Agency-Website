@@ -22,11 +22,12 @@ for (const page of pages) {
     const html = await (await fetch(BASE + page)).text()
     await p.goto(BASE + page + (QUALITE ? (page.includes('?') ? '&' : '?') + 'qualite=' + QUALITE : ''), { waitUntil: 'load', timeout: 90000 }); await p.waitForTimeout(8000)
     phase = 1
+    const lcp = await p.evaluate(() => mesure.lcp) // avant de défiler : ensuite, chaque grande image qui arrive en serait un nouveau
     const lire = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value * 1000])), avant = await lire()
     // un défilement régulier du haut en bas, au plus 16 secondes
     await p.evaluate(async () => { const H = document.documentElement.scrollHeight - innerHeight, d = Math.min(16000, H / innerHeight * 900), t0 = performance.now(); for (let x = 0; x < 1; mesure.n++) { x = Math.min(1, (performance.now() - t0) / d); scrollTo(0, H * x); await new Promise(requestAnimationFrame) } })
     const apres = await lire(); await p.waitForTimeout(1500)
-    const { lcp, cls, n, utiles } = await p.evaluate(() => ({ ...mesure, utiles: [...document.scripts, ...document.styleSheets].map(x => x.src || x.href) }))
+    const { cls, n, utiles } = await p.evaluate(() => ({ ...mesure, utiles: [...document.scripts, ...document.styleSheets].map(x => x.src || x.href) }))
     const type = ({ u }) => { const nom = new URL(u).pathname; return /_rsc=/.test(u) || /\.(js|css)$/.test(nom) && !utiles.includes(u) ? 'suite' : html.includes(nom.split('/').pop()) && /\.(js|css|woff2)$/.test(nom) || nom === page ? 'page' : 'reste' }
     const ko = f => Math.round(Object.values(r).filter(f).reduce((s, x) => s + x.o, 0) / 1024)
     const { processInfo } = await (await b.newBrowserCDPSession()).send('SystemInfo.getProcessInfo')

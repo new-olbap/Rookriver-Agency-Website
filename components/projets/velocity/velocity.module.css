@@ -12,12 +12,14 @@
 .piste[data-theme='nuit'] .scene { color: #fff1e6; }
 .scene[data-prise] { cursor: grabbing; } .scene:has(.repli) { cursor: auto; }
 .ciel { position: absolute; inset: 0 0 auto; height: var(--hz); overflow: clip; background: linear-gradient(var(--zen), var(--mi) 60%, var(--hor)); }
-.miroir { top: var(--hz); transform: scaleY(-1); }
+/* l'horizon bouge sans arrêt : tout est calé en haut et posé dessus par « transform », pour que rien ne compte comme un saut de mise en page */
+.miroir { transform: translateY(var(--hz)) scaleY(-1); }
 .ciel i { position: absolute; }
-.astre { left: 0; bottom: 0; width: 5rem; aspect-ratio: 1; margin: 0 0 -2.5rem -2.5rem; border-radius: 50%; background: var(--astre); box-shadow: 0 0 6rem 3rem color-mix(in srgb, var(--astre) 45%, transparent); transform: translate(var(--ax, -999px), calc(var(--ay, 0px) * -1)); }
-.montsLoin, .montsPres { inset: auto 0 0; height: 76px; background: var(--mont); mask: url(/img/projets/velocity/monts-loin.svg) var(--loin, 0) 100% / 2400px 100% repeat-x; opacity: .42; }
+.astre { left: 0; top: 0; width: 5rem; aspect-ratio: 1; margin: -2.5rem 0 0 -2.5rem; border-radius: 50%; background: var(--astre); box-shadow: 0 0 6rem 3rem color-mix(in srgb, var(--astre) 45%, transparent); transform: translate(var(--ax, -999px), calc(var(--hz) - var(--ay, 0px))); }
+.montsLoin, .montsPres { inset: 0 0 auto; height: 76px; transform: translateY(calc(var(--hz) - 100%)); background: var(--mont); mask: url(/img/projets/velocity/monts-loin.svg) var(--loin, 0) 100% / 2400px 100% repeat-x; opacity: .42; }
 .montsPres { height: 52px; mask-image: url(/img/projets/velocity/monts-pres.svg); mask-position-x: var(--pres, 0); opacity: .85; }
-.nom { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; white-space: nowrap; font: 800 var(--corps)/.675 var(--anybody), sans-serif; font-variation-settings: 'wdth' var(--wdth), 'wght' 800; font-kerning: none; letter-spacing: 0; color: var(--lettres); transform: translate(var(--nx), .06em) scaleY(var(--tasse)); transform-origin: 50% 91%; transition: opacity .5s; }
+/* il tient toute la largeur entre deux marges, donc il part de la gauche : centré, il sauterait quand sa police arrive */
+.nom { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding-left: max(16px, 3.6vw); white-space: nowrap; font: 800 var(--corps)/.675 var(--anybody), sans-serif; font-variation-settings: 'wdth' var(--wdth), 'wght' 800; font-kerning: none; letter-spacing: 0; color: var(--lettres); transform: translate(var(--nx), calc(var(--hz) - 100% + .06em)) scaleY(var(--tasse)); transform-origin: 50% 91%; transition: opacity .5s; }
 .scene:is([data-vue='laque'], [data-vue='jantes'], [data-vue='verre'], [data-vue='feux']) .nom { opacity: 0; }
 /* avant l'eau, pas de reflet net : on lirait le nom deux fois, dont une à l'envers */
 .miroir .nom { transition: opacity 1s; } .scene:not([data-eau], :has(.repli)) .miroir .nom { opacity: .12; }
@@ -70,7 +72,7 @@
 .reglette { position: relative; height: 4rem; display: block; }
 .reglette input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; direction: rtl; touch-action: pan-y; }
 .graduation { position: absolute; inset: 0 0 auto; height: 1.6rem; opacity: .75; background: linear-gradient(90deg, currentColor 1.5px, transparent 0) 0 0 / calc((100% - 1.5px) / 10) 100% repeat-x, linear-gradient(90deg, currentColor 1px, transparent 0) 0 0 / calc((100% - 1.5px) / 50) 50% repeat-x; }
-.plein { position: absolute; right: 0; top: 0; height: 1.6rem; width: calc(var(--v) * 100%); background: var(--b); border-left: 4px solid currentColor; min-width: 4px; opacity: .92; }
+.plein { position: absolute; inset: 0 0 auto; height: 1.6rem; background: linear-gradient(90deg, currentColor 4px, var(--b) 0) right / calc(4px + var(--v) * (100% - 4px)) 100% no-repeat; opacity: .92; }
 .chiffres { position: absolute; inset: 1.9rem 0 auto; display: flex; justify-content: space-between; font-size: 1rem; line-height: 1.2; font-variation-settings: 'wdth' 110, 'wght' 600; }
 .chiffres span { width: 0; display: flex; justify-content: center; }
 .chiffres span:first-child { justify-content: flex-start; } .chiffres span:last-child { justify-content: flex-end; }

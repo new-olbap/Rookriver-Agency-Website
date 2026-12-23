@@ -88,7 +88,7 @@ export const projets: Record<IdProjet, Projet> = {
   vente: {
     reponse: { fr: 'Vendre en ligne', en: 'Sell online' },
     alt: { fr: 'Une tour d’échecs faite de colis en carton noués de ficelle', en: 'A chess rook built from cardboard parcels tied with string' },
-    titre: { fr: 'Trois objets\nsuffisent pour vendre.', en: 'Three things\nare enough to sell.' },
+    titre: { fr: 'Trois objets\nsuffisent pour vendre.', en: 'Three items\nand you have a shop.' },
     objet: { fr: 'Une petite boutique', en: 'A small shop' },
     fabrique: { fr: 'De belles photos, un prix, un panier, un paiement. Vous recevez la commande, vous emballez, vous postez. Si vous vendez peu de choses, un site simple avec un bouton pour payer coûte bien moins qu’une vraie boutique, et on commence par là.', en: 'Good photos, a price, a basket, a payment. The order reaches you, you wrap it, you post it. If you only sell a few things, a simple site with a pay button costs far less than a full shop, and that is where to start.' },
     precise: { fr: 'Vous vendez…', en: 'You are selling…' },
