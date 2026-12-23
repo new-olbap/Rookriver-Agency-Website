@@ -18,6 +18,8 @@ export type Poignee = {
   action?: (cle: string) => void | Promise<L>
   /** autre fichier proposé au téléchargement, par exemple un STL */
   fichier?: { nom: L; extension: string; creer: () => Promise<Blob> }
+  /** sans carte graphique : la phrase qui remplace la consigne et, s'ils ne servent plus tous, les réglages et outils qui servent encore */
+  fige?: { mot: L; garde?: string[] }
 }
 /** `changer` : la scène règle elle-même un paramètre de sa fiche (un clavier, une poignée posée dans l'image) */
 export type PropsExperience = { valeurs: Valeurs; lang: Lang; actif: boolean; changer: (cle: string, v: number | string) => void; ref: Ref<Poignee> }

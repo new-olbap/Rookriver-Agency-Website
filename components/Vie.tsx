@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
+import { flushSync } from 'react-dom'
 import Lenis from 'lenis'
 import { animer, reveiller } from '@/lib/mouvement'
 import { ArriveePage } from '@/lib/navigation'
@@ -19,6 +20,7 @@ export const figer = (oui: boolean) => {
 }
 export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?: boolean; decalage?: number } = {}) => {
   reveiller()
+  if (o.immediat) lenis?.resize() // la page vient peut-être de grandir
   if (lenis) return lenis.scrollTo(cible, { immediate: o.immediat, force: o.immediat, offset: o.decalage }) // force : même arrêté derrière un dialogue
   const el = typeof cible === 'string' ? document.querySelector(cible) : cible
   if (el === null) return
@@ -26,26 +28,28 @@ export const defilerVers = (cible: string | number | HTMLElement, o: { immediat?
   scrollTo({ top: y + (o.decalage ?? 0), behavior: o.immediat || usePrefs.getState().reduit ? 'auto' : 'smooth' })
 }
 
-/** Ce qui occupe le milieu de l'écran. Derrière un dialogue ouvert, la page ne répond plus à `elementFromPoint` : on y descend bloc par bloc. */
-const auMilieu = () => {
-  const y = innerHeight / 2, vu = document.elementFromPoint(innerWidth / 2, y)
-  if (!vu?.closest('dialog')) return vu
-  let e: Element = document.getElementById('contenu')!
-  for (let f: Element | undefined = e; f; f = [...e.children].find(x => { const r = x.getBoundingClientRect(); return r.top <= y && r.bottom > y })) e = f
+/** Le texte qu'on lit : le plus proche du milieu de l'écran, parmi ceux qui se voient. Un dialogue ouvert par-dessus n'y change rien. */
+const lu = () => {
+  let e: Element | null = null, pres = Infinity
+  for (const x of document.querySelectorAll('#contenu :is(h1, h2, h3, p, li, label, button)')) {
+    const r = x.getBoundingClientRect(), d = Math.abs(r.top + r.bottom - innerHeight)
+    if (d < pres && r.height && r.right > 0 && r.left < innerWidth && (x.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true)) { e = x; pres = d }
+  }
   return e
 }
 
-/** Change quelque chose sans que la page bouge sous les yeux : `repere`, ou ce qui occupe le milieu de l'écran, garde sa place même si la page change de hauteur. */
-export function surPlace(f: () => void, repere = auMilieu()) {
+/** Change quelque chose sans que la page bouge sous les yeux : `repere`, ou le texte qu'on lit, garde sa place même si la page change de hauteur. */
+export function surPlace(f: () => void, repere = lu()) {
   const places: [Element, number][] = [], ici = location.pathname
   for (let e = repere; e; e = e.parentElement) places.push([e, e.getBoundingClientRect().top])
-  f()
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  const caler = () => {
     if (location.pathname !== ici) return // un lien touché entre-temps : la nouvelle page s'ouvre en haut
     // le repère lui-même a pu partir avec la 3D : son plus proche parent encore là
     const reste = places.find(([e]) => e.isConnected), d = reste ? reste[0].getBoundingClientRect().top - reste[1] : 0
     if (Math.abs(d) > 1) defilerVers(scrollY + d, { immediat: true })
-  }))
+  }
+  flushSync(f); caler() // avant la prochaine image : sinon une autre partie de la page passe comme un éclair
+  requestAnimationFrame(() => requestAnimationFrame(caler)) // puis ce que les effets ont encore changé
 }
 
 /** Tout ce qui vit au niveau du document : préférences, défilement, lumière du moment, parallaxe de secours. */

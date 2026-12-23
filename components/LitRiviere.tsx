@@ -73,5 +73,5 @@ export function LitRiviere() {
     // chaque ride part avec son âge et non sa date : `t` repasse par zéro toutes les mille secondes, et ne bouge pas en mouvement réduit
     e.m.dessiner({ mot: e.tex, taille, t: reduit ? 12 : t % 1000, rides: e.rides.map((v, i) => i % 4 === 2 ? t - v : v) })
   })
-  return <canvas ref={ref} className={s.lit} role="img" aria-label="Rook & River" />
+  return <canvas ref={ref} className={s.lit} data-fixe={(pret && !webgl) || undefined} role="img" aria-label="Rook & River" />
 }

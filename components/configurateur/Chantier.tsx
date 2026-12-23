@@ -68,7 +68,7 @@ export function Chantier({ racine, lang, etape, choix, coules, quandBudget }: { 
     quandBudget(prixHauteur(k.part * K + OEIL - (e.clientY - r.top) / r.height * K))
   }
   return (
-    <div ref={boite} className={s.chantier} data-verse={verse || undefined} data-curseur={T[verse ? 'verser' : 'tourner'][lang]}
+    <div ref={boite} className={s.chantier} data-verse={verse || undefined} data-curseur={verse || webgl ? T[verse ? 'verser' : 'tourner'][lang] : undefined}
       onPointerDown={e => { if (!e.button) bouger(e, true) }} onPointerMove={e => bouger(e)} onPointerUp={() => { geste.current = null }} onPointerCancel={() => { geste.current = null }}>
       <div className={s.braise} />
       <div className={s.dessin} data-cache={prete && webgl ? '' : undefined}><Dessin choix={choix} roue={roue} fiches={fiches} etiquette={T.tour[lang]} /></div>

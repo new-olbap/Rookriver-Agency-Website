@@ -3,7 +3,7 @@ import { Canvas, useFrame, type CanvasProps } from '@react-three/fiber'
 import { NeutralToneMapping } from 'three'
 import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { surveiller } from '@/lib/gl'
-import { bride, usePrefs, type Palier } from '@/lib/prefs'
+import { bride, tenue, usePrefs, type Palier } from '@/lib/prefs'
 import { surPlace } from '../Vie'
 import s from './Scene.module.css'
 
@@ -17,7 +17,7 @@ class Garde extends Component<{ children: ReactNode; echec: () => void }> {
 
 const DPR: Record<Palier, [number, number]> = { performance: [.6, 1], equilibre: [.85, 1.5], cinema: [1, 2] }
 
-/** Baisse la définition quand la machine peine ; si cela ne suffit pas, change de palier, puis renonce à la 3D. Remonte quand tout va bien, deux fois plus patiemment après chaque baisse. Inactif si le visiteur a choisi lui-même. */
+/** Baisse la définition quand la machine peine ; si cela ne suffit pas, change de palier, puis renonce à la 3D. Remonte quand tout va bien, deux fois plus patiemment après chaque baisse. Inactif si le visiteur a choisi « Équilibré » ou « Cinéma ». */
 function Gouverneur({ setDpr }: { setDpr: (dpr: number) => void }) {
   const m = useRef({ somme: 0, n: 0, longues: 0, mesures: 0, lent: 0, bien: 0, patience: 3, dpr: 0 })
   const { palier, qualite, regler } = usePrefs()
@@ -27,7 +27,7 @@ function Gouverneur({ setDpr }: { setDpr: (dpr: number) => void }) {
     if (frameloop !== 'always' || document.hidden) return
     // une à trois images très longues de suite : l'onglet était caché, ou les nuanceurs se compilent ; davantage : la machine est lente
     const k = m.current; k.longues = dt > .5 ? k.longues + 1 : 0
-    if (qualite !== 'auto' || (k.longues && k.longues < 4)) return
+    if (tenue(qualite) || (k.longues && k.longues < 4)) return
     k.somme += dt
     if (++k.n < 50 && k.somme < 3) return
     const reel = k.n / k.somme, ips = bride() ? reel * 2 : reel; k.somme = k.n = 0
@@ -38,7 +38,7 @@ function Gouverneur({ setDpr }: { setDpr: (dpr: number) => void }) {
     k.lent++; k.patience = Math.min(48, k.patience * 2)
     if (k.dpr > DPR[palier][0] + .05) { k.dpr = Math.max(DPR[palier][0], k.dpr * .82); setDpr(k.dpr) }
     else if (palier !== 'performance') regler({ palierAuto: palier === 'cinema' ? 'equilibre' : 'performance' })
-    else if (reel < 14 && k.lent > 5) surPlace(() => regler({ webgl: false })) // des ouvertures épinglées redeviennent plates
+    else if (reel < 14 && k.lent > 5) setTimeout(() => surPlace(() => regler({ webgl: false }))) // des ouvertures épinglées redeviennent plates ; hors de l'image en cours, qui a encore besoin de la page
   })
   return null
 }

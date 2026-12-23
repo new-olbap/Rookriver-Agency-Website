@@ -11,7 +11,7 @@ export const coulisses = {
     faits: [
       { t: { fr: 'triangles', en: 'triangles' }, p: { fr: 'Une tour en 3D, c’est ça : de petites facettes planes, posées bord à bord. Le métal, la pluie et la lumière viennent se poser dessus.', en: 'That is all a 3D tower is: small flat facets laid edge to edge. Metal, rain and light are then laid on top.' } },
       { t: { fr: 'ko', en: 'KB' }, p: { fr: 'Le fichier de la tour. Moins qu’une photo prise au téléphone, parce qu’on n’envoie que la forme.', en: 'The tower’s file. Less than a photo taken on a phone, because we only send the shape.' } },
-      { t: { fr: 'vidéo', en: 'videos' }, p: { fr: 'Le cuivre verdit là où votre doigt passe. Une vidéo ne saurait pas que vous êtes là.', en: 'The copper turns green where your finger passes. A video would not know you were there.' } },
+      { t: { fr: 'vidéo', en: 'videos' }, p: { fr: 'En 3D, le cuivre verdit là où votre doigt passe. Une vidéo ne saurait pas que vous êtes là.', en: 'In 3D, the copper turns green where your finger passes. A video would not know you were there.' } },
     ],
   },
   vague: {

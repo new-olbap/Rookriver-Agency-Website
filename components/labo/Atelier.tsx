@@ -45,7 +45,7 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
   const [slug, setSlug] = useState(depart), [toutes, setToutes] = useState<Record<string, Valeurs>>({ [depart]: reglages })
   const [joue, setJoue] = useState(false), [plein, setPlein] = useState(false), [visible, setVisible] = useState(true), [ouvert, setOuvert] = useState(true), [mot, setMot] = useState('')
   const cadre = useRef<HTMLElement>(null), sortie = useRef<HTMLButtonElement>(null), poignee = useRef<Poignee>(null), touche = useRef(false)
-  const [fichier, setFichier] = useState<Poignee['fichier']>()
+  const [fichier, setFichier] = useState<Poignee['fichier']>(), [fige, setFige] = useState<Poignee['fige']>()
   // un lien du menu vers le labo, suivi depuis le labo : la page rend d'autres réglages sans se remonter
   const [recus, setRecus] = useState(reglages)
   if (recus !== reglages) { setRecus(reglages); setSlug(depart); setToutes({ [depart]: reglages }); setJoue(false); setFichier(undefined) }
@@ -77,7 +77,7 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
   }, [plein, ouvert])
   useEffect(() => { if (!mot || mot === T.calcul[lang]) return; const i = setTimeout(() => setMot(''), 4000); return () => clearTimeout(i) }, [mot, lang])
 
-  const recevoir = useCallback((h: Poignee | null) => { poignee.current = h; setFichier(h?.fichier) }, [])
+  const recevoir = useCallback((h: Poignee | null) => { poignee.current = h; setFichier(h?.fichier); setFige(h?.fige) }, [])
   const regler = (n: Valeurs) => { touche.current = true; setToutes(t => ({ ...t, [slug]: { ...t[slug], ...n } })) }
   const passer = (n: string) => { if (n === slug) return; touche.current = true; jouer('goutte'); inonder(cadre.current!, () => flushSync(() => { setSlug(n); setJoue(false); setFichier(undefined) })) }
   const onglets = (e: KeyboardEvent) => {
@@ -100,6 +100,7 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
     catch (e) { if ((e as Error).name !== 'AbortError') { history.replaceState(history.state, '', url); setMot(T.pasCopie[lang]) } }
   }
 
+  const sert = (cle: string) => !fige?.garde || ['plein', 'copier', 'telecharger', ...fige.garde].includes(cle)
   const outils: [NomIcone, L, () => void][] = [
     ['deplacer', T.hasard, () => { regler(auHasard(x)); jouer('goutte') }], ['rejouer', T.initial, () => regler(defauts(x))],
     ['plein', plein ? T.sortir : T.plein, grandir], ['image', T.image, () => emporter(async () => poignee.current?.image(), 'png', T.pasImage)], ['copier', T.lien, partager],
@@ -111,7 +112,7 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
       <div className={s.scene} onPointerDown={() => setJoue(true)}>{Vue && <Vue key={slug} ref={recevoir} valeurs={v} lang={lang} actif={visible} changer={(c, n) => regler({ [c]: n })} />}</div>
       <header className={s.tete}>
         <h1>{T.titre[lang]}</h1>
-        <p className="chapo">{x.consigne[lang]}</p>
+        <p className="chapo">{(fige?.mot ?? x.consigne)[lang]}</p>
       </header>
       <div className={s.rang}>
         <p>{T.nom[lang]}</p>
@@ -124,9 +125,9 @@ export function Atelier({ lang, depart, reglages }: { lang: Lang; depart: string
         <p role="status" className={s.etat}>{mot}</p>
         <div className={s.dedans} inert={!ouvert}>
           <div className={s.outils}>
-            {outils.map(([icone, nom, f]) => <button key={icone} data-outil={icone} onClick={f} data-curseur={nom[lang]}><Icone nom={icone} /><span>{nom[lang]}</span></button>)}
+            {outils.filter(([icone]) => sert(icone)).map(([icone, nom, f]) => <button key={icone} data-outil={icone} onClick={f} data-curseur={nom[lang]}><Icone nom={icone} /><span>{nom[lang]}</span></button>)}
           </div>
-          {x.params.map(p => <Commande key={slug + p.cle} p={p} v={v[p.cle] ?? ''} lang={lang} changer={n => regler({ [p.cle]: n })} agir={() => { setJoue(true); Promise.resolve(poignee.current?.action?.(p.cle)).then(r => { if (r) setMot(r[lang]) }) }} />)}
+          {x.params.filter(p => sert(p.cle)).map(p => <Commande key={slug + p.cle} p={p} v={v[p.cle] ?? ''} lang={lang} changer={n => regler({ [p.cle]: n })} agir={() => { setJoue(true); Promise.resolve(poignee.current?.action?.(p.cle)).then(r => { if (r) setMot(r[lang]) }) }} />)}
         </div>
       </div>
       {plein && <button ref={sortie} className={s.sortir} onClick={grandir}><Icone nom="fermer" titre={T.sortir[lang]} /></button>}

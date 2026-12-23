@@ -5,7 +5,7 @@ import { surveiller } from '@/lib/gl'
 import { borner, observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
-import { alleger, finesse } from '../rendu'
+import { alleger, FIGE, finesse, useCarte } from '../rendu'
 import type { PropsExperience } from '../types'
 import { creerMoteur, type Moteur, type Reglages, type Vue } from './moteur'
 import { EXEMPLES, type Pierre } from './plan'
@@ -17,7 +17,7 @@ const NOMS = { calcaire: ['calcaire', 'limestone'], granit: ['granit', 'granite'
 
 export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null)
-  const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), reduit = useReduit()
+  const palier = usePrefs(p => p.palier), webgl = useCarte(), reduit = useReduit()
   const [panne, setPanne] = useState(false), [mur, setMur] = useState({ l: 0, n: 0, t: 0 })
   const e = useRef({ tour: 0, but: 0, dx: 0, dy: 0, ech: 1, lent: 0, duree: 0, vu: '', exemple: 0, doigts: new Map<number, number>(), trace: -1, tours: 0 })
   const reg: Reglages = { hauteur: Number(valeurs.hauteur), usure: Number(valeurs.ruine), heure: Number(valeurs.heure), pierre: valeurs.pierre as Pierre, palier, fixe: reduit }, dernier = useRef(reg)
@@ -61,6 +61,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
       if (c === 'exemple') moteur.current?.exemple(EXEMPLES[e.current.exemple = (e.current.exemple + 1) % EXEMPLES.length])
       if (reduit) figer()
     },
+    fige: !webgl || panne ? FIGE : undefined,
   }))
 
   const point = (p: PointerEvent) => { const b = toile.current!.getBoundingClientRect(); return moteur.current?.viser(vue(), p.clientX - b.left, p.clientY - b.top) }
@@ -80,7 +81,6 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   const fr = lang === 'fr', n = (x: number) => x.toLocaleString(lang)
   if (!webgl || panne) return <div ref={cadre} className={`${s.scene} ${s.repli}`}>
     <img src="/img/labo/rempart/repli.webp" width={1600} height={1000} alt={fr ? 'Maquette d’une ville fortifiée au bord d’une rivière, posée sur une carte en relief.' : 'Model of a walled town beside a river, set on a relief map.'} />
-    <p>{fr ? 'Cette expérience a besoin de la carte graphique. Voici une image qu’elle a produite.' : 'This experiment needs the graphics card. Here is an image it produced.'}</p>
   </div>
   const matiere = NOMS[reg.pierre][fr ? 0 : 1]
   return <div ref={cadre} className={s.scene}>

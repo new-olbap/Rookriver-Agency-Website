@@ -43,7 +43,7 @@ export const effets: Record<IdFonction, L> = {
   tableau: { fr: 'Une échelle de crue, pour lire le niveau d’un coup d’œil.', en: 'A flood gauge, to read the level at a glance.' },
   ia: { fr: 'L’étage s’ouvre : quelqu’un range et retrouve vos fiches.', en: 'A floor opens: someone files and finds your cards.' },
   animations: { fr: 'Des oiseaux tournent autour.', en: 'Birds circle around it.' },
-  troisd: { fr: 'La tour tourne sur elle-même.', en: 'The tower turns on itself.' },
+  troisd: { fr: 'En 3D, la tour tourne sur elle-même.', en: 'In 3D, the tower turns on itself.' },
 }
 
 export const rangs: Record<1 | 2 | 3, L> = {

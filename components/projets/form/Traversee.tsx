@@ -77,7 +77,7 @@ export function Traversee({ lang }: { lang: Lang }) {
       <div ref={colle} className={s.colle}>
         <div className={s.repli} aria-hidden="true">
           {['site', 'mobilier', 'structure'].map(n => <img key={n} src={`/img/projets/form/plan-${n}.svg`} alt="" width={12000} height={9000} />)}
-          {prete || webgl || ['coupe', 'maquette', 'visite'].map((n, i) => <img key={n} className={s.vue} data-vue={i + 1} src={`/img/projets/form/vue-${n}.webp`} alt="" width={1600} height={1000} />)}
+          {webgl || ['coupe', 'maquette', 'visite'].map((n, i) => <img key={n} className={s.vue} data-vue={i + 1} src={`/img/projets/form/vue-${n}.webp`} alt="" width={1600} height={1000} />)}
         </div>
         <Toile etat={etat} quandPrete={() => setPrete(true)} />
         <h1 className={s.nom} aria-label="FORM" style={{ viewTransitionName: 'projet' }}><span aria-hidden="true">FO</span><span aria-hidden="true">RM</span></h1>

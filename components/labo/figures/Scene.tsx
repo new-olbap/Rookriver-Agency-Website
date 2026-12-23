@@ -3,7 +3,7 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSS
 import { surveiller } from '@/lib/gl'
 import { observerTaille, pointeur, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
-import { alleger, finesse } from '../rendu'
+import { alleger, finesse, useCarte } from '../rendu'
 import type { PropsExperience } from '../types'
 import { bord, calculer, champ, COTE, nommer, repondre, type Doigt, type Forme, type Modes } from './modes'
 import { creerMoteur, viser, type Cadre, type Grain, type Moteur, type Vue } from './moteur'
@@ -25,10 +25,11 @@ const NOMS = {
   sable: ['du sable', 'sand'], sel: ['du sel', 'salt'], cuivre: ['de la limaille de cuivre', 'copper filings'],
 } as const
 type Tenu = Doigt & { id: number; but: number }
+const A_PLAT = { mot: { fr: 'Changez la note : le dessin se réorganise. Sans carte graphique, il est calculé mais montré à plat.', en: 'Change the note: the drawing rearranges. Without a graphics card, it is computed but shown flat.' } }
 
 export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null), voix = useRef<Voix | null>(null)
-  const palier = usePrefs(p => p.palier), webgl = usePrefs(p => p.webgl), son = usePrefs(p => p.son), regler = usePrefs(p => p.regler), reduit = useReduit()
+  const palier = usePrefs(p => p.palier), webgl = useCarte(), son = usePrefs(p => p.son), regler = usePrefs(p => p.regler), reduit = useReduit()
   const [panne, setPanne] = useState(false), [pret, setPret] = useState(0), [lu, setLu] = useState({ hz: 0, eclat: 1 })
   const note = Number(valeurs.note), force = Number(valeurs.force), forme = valeurs.plaque as Forme, grain = valeurs.grain as Grain, nb = Number(valeurs.doigts), ecoute = valeurs.ecoute === 'note'
   const plat = !webgl || panne
@@ -145,6 +146,7 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
       return moteur.current && e.current.cadre ? moteur.current.image(vue()) : null
     },
     action: c => { if (c !== 'souffler') return; if (reduit || plat) dernier.current(); else e.current.souffle = true },
+    fige: plat ? A_PLAT : undefined,
   }))
 
   // un doigt par pointeur, tant qu'il appuie
@@ -169,7 +171,6 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     <div className={s.touche} data-curseur={fr ? 'Retenir' : 'Hold'} onPointerDown={bas} onPointerMove={bouge} onPointerUp={haut} onPointerCancel={haut} />
     <div className={s.bas}>
       <p className={s.note} aria-hidden><b>{nommer(hz, lang)}</b> {hz.toLocaleString(lang)} Hz{hz === note && `, ${figure}`}</p>
-      {plat && <p>{fr ? 'Sans carte graphique, la figure est calculée mais dessinée à plat.' : 'Without a graphics card, the figure is computed but drawn flat.'}</p>}
       {ecoute && !son && <button className={s.muet} onClick={() => regler({ son: true })}>{fr ? 'Le son du site est coupé. L’activer' : 'Site sound is off. Turn it on'}</button>}
       <div className={s.clavier} role="group" aria-label={fr ? 'Clavier' : 'Keyboard'} style={{ '--n': BLANCHES } as CSSProperties} onPointerDown={p => { (p.target as Element).releasePointerCapture?.(p.pointerId); glisser(p) }} onPointerMove={glisser}>
         {CLAVIER.map(t => <button key={t.hz} data-hz={t.hz} data-noire={t.noire || undefined} data-grave={t.hz < 650 || undefined} aria-pressed={note === t.hz} aria-label={nommer(t.hz, lang)} style={{ '--i': t.place } as CSSProperties} onClick={() => jouerTouche(t.hz)} />)}

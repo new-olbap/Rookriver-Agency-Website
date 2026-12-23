@@ -1,2 +1,4 @@
-.lit { width: 100%; height: clamp(15rem, 30vw, 34rem); margin-top: clamp(2rem, 5vw, 5rem); background: var(--nuit); }
-@media (max-width: 700px) { .lit { height: 66vw; } }
+.lit { --image: url(/img/riviere.webp); width: 100%; height: clamp(15rem, 30vw, 34rem); margin-top: clamp(2rem, 5vw, 5rem); background: var(--nuit); }
+@media (max-width: 700px) { .lit { --image: url(/img/riviere-e.webp); height: 66vw; } }
+/* sans 3D ni JavaScript : la rivière photographiée, arrêtée comme en mouvement réduit */
+.lit[data-fixe], :global(html:not(.js)) .lit { background: var(--nuit) var(--image) center / cover; }

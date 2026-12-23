@@ -27,6 +27,8 @@ function verdict(a: string, b: string, A: Champ, B: Champ, lang: Lang) {
   return ''
 }
 
+const FIGE_ICI = { mot: { fr: 'Tapez deux lettres. Le bloc en 3D a besoin de la carte graphique ; son fichier, lui, se calcule quand même.', en: 'Type two letters. The 3D block needs the graphics card; its file can still be made.' }, garde: ['a', 'b', 'usure', 'deplacer', 'rejouer'] }
+
 export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExperience) {
   const cadre = useRef<HTMLDivElement>(null), toile = useRef<HTMLCanvasElement>(null), moteur = useRef<Moteur | null>(null)
   const palier = usePrefs(p => p.palier), webgl = useCarte(), reduit = useReduit()
@@ -85,11 +87,13 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
   }, actif && webgl && !panne)
 
   // l'atelier relit fichier à chaque nouvelle poignée : elle doit rester la même
+  const fixe = !webgl || panne
   const dernier = useRef({ vue, usure }); useEffect(() => { dernier.current = { vue, usure } })
   useImperativeHandle(ref, () => ({
     image: async () => moteur.current && cadre.current?.clientWidth ? moteur.current.image(dernier.current.vue()) : null,
     fichier: { nom: { fr: 'Fichier 3D (STL)', en: '3D file (STL)' }, extension: 'stl', creer: async () => new Blob([stl(mailler(...e.current.champs, dernier.current.usure))], { type: 'model/stl' }) },
-  }), [])
+    fige: fixe ? FIGE_ICI : undefined,
+  }), [fixe])
 
   const bas = (p: PointerEvent) => { if (p.isPrimary) e.current.geste = { x: p.clientX, y: p.clientY, depart: e.current.ang, glisse: false } }
   const bouge = (p: PointerEvent) => {
@@ -103,9 +107,9 @@ export default function Scene({ valeurs, lang, actif, changer, ref }: PropsExper
     const x = m.ang + m.vit * .22; m.cible = Math.round(x < 17 ? 0 : x > 73 ? 90 : x); m.tenu = false; changer('angle', m.cible)
   }
 
-  if (!webgl || panne) return <div ref={cadre} className={`${s.scene} ${s.repli}`}>
+  if (fixe) return <div ref={cadre} className={`${s.scene} ${s.repli}`}>
     <b>{a || 'R'}</b><b>{b || '&'}</b>
-    <p className={s.note} role="status">{lang === 'fr' ? 'Cette expérience a besoin de la carte graphique. Le fichier 3D, lui, se calcule quand même.' : 'This experiment needs the graphics card. The 3D file can still be made.'} {mot}</p>
+    <p className={s.note} role="status">{mot}</p>
   </div>
   const fr = lang === 'fr', A = a ? `« ${a} »` : 'un bloc brut', B = b ? `« ${b} »` : 'un bloc brut', EA = a ? `“${a}”` : 'a raw block', EB = b ? `“${b}”` : 'a raw block'
   return <div ref={cadre} className={s.scene}>

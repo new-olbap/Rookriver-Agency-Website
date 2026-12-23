@@ -3,7 +3,7 @@ import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState,
 import { borner, observerTaille, suivre, useImage, useReduit } from '@/lib/mouvement'
 import { usePrefs } from '@/lib/prefs'
 import { jouer } from '@/lib/son'
-import { alleger, finesse, lineaire, useCarte } from '../rendu'
+import { alleger, FIGE, finesse, lineaire, useCarte } from '../rendu'
 import type { PropsExperience } from '../types'
 import { creerMoteur, depart, viser, type Impact, type Moteur, type Vue } from './moteur'
 import { regime, type Liquide } from './physique'
@@ -80,6 +80,7 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
   useImperativeHandle(ref, () => ({
     image: async () => moteur.current && cadre.current?.clientWidth ? moteur.current.image(vue(), definition()) : null,
     action: c => { if (c === 'goutte') lacher((Math.random() - .5) * 1.6, (Math.random() - .5) * 1.2) },
+    fige: !webgl || panne ? FIGE : undefined,
   }))
 
   const bas = (p: PointerEvent) => { if (!p.isPrimary) return; e.current.geste = { x: p.clientX, y: p.clientY, bouge: false }; if (p.pointerType === 'mouse') toile.current!.setPointerCapture(p.pointerId) }
@@ -97,7 +98,6 @@ export default function Scene({ valeurs, lang, actif, ref }: PropsExperience) {
 
   if (!webgl || panne) return <div ref={cadre} className={`${s.scene} ${s.repli}`}>
     <img src="/img/labo/couronne/repli.webp" width={1600} height={1000} alt={lang === 'fr' ? 'Couronne d’eau figée au-dessus d’un bassin noir, ses pointes prêtes à lâcher leurs gouttes.' : 'A crown of water frozen above a black basin, its points about to let go of their drops.'} />
-    <p>{lang === 'fr' ? 'Cette expérience a besoin de la carte graphique. Voici une image qu’elle a produite.' : 'This experiment needs the graphics card. Here is an image it produced.'}</p>
   </div>
   const n = (x: number) => x.toLocaleString(lang), pointes = r.eclat < .3 ? (lang === 'fr' ? 'lèvre ronde sans pointes' : 'smooth rim, no points') : lang === 'fr' ? `${r.N} pointes` : `${r.N} points`
   return <div ref={cadre} className={s.scene}>

@@ -79,5 +79,8 @@ export function heureLocale(d = new Date()): Heure {
   return h < 6 || h >= 21 ? 'nuit' : h < 9 ? 'aube' : h < 17 ? 'jour' : 'soir'
 }
 
+/** Le visiteur tient à cette qualité : le site n'y touche plus. « Performance » aide les machines lentes, elle peut encore baisser ou laisser place à une image. */
+export const tenue = (q: Prefs['qualite']) => q === 'equilibre' || q === 'cinema'
+
 /** Pour le code hors React (transitions, simulations). */
 export const reduit = () => usePrefs.getState().reduit
